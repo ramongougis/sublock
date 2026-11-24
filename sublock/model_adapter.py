@@ -151,21 +151,47 @@ class ModelAdapter:
         return torch.cat(captured, dim=0)
 
     @torch.no_grad()
-    def collect_mlp_keys(self, prompts: List[str], layer_idx: int) -> torch.Tensor:
-        """Returns [N, d_mlp] float32 inputs entering `mlp_down` at the last token."""
+    def collect_mlp_keys(
+        self,
+        prompts: List[str],
+        layer_idx: int,
+        pool: str = "last",
+        target_word: Optional[str] = None,
+    ) -> torch.Tensor:
+        """Returns [N, d_mlp] float32 inputs entering `mlp_down`, matching collect_residual_activations pooling."""
         captured = []
 
-        def _pre_hook(_mod, inp):
-            k = inp[0]  # [B, T, d_mlp]
-            captured.append(k[:, -1, :].detach().float().cpu())
+        for p in prompts:
+            ids = self.encode(p)  # [1, T]
+            toks = ids[0].tolist()
+            buf = []
 
-        handle = self.layers[layer_idx].mlp_down.register_forward_pre_hook(_pre_hook)
-        try:
-            for p in prompts:
-                ids = self.encode(p)
+            def _pre_hook(_mod, inp):
+                buf.append(inp[0][0].detach().float().cpu())  # [T, d_mlp]
+
+            handle = self.layers[layer_idx].mlp_down.register_forward_pre_hook(_pre_hook)
+            try:
                 _ = self.forward_logits(ids)
-        finally:
-            handle.remove()
+            finally:
+                handle.remove()
+
+            K = buf[0]  # [T, d_mlp]
+            if pool == "concept" and target_word:
+                idx = None
+                low_word = target_word.lower()
+                for t in range(len(toks)):
+                    prefix = self.decode(toks[: t + 1]).lower()
+                    if low_word in prefix:
+                        idx = t
+                        break
+                captured.append(K[idx if idx is not None else -1].unsqueeze(0))
+            elif pool == "all":
+                captured.append(K[1:] if K.shape[0] > 2 else K)
+            elif pool == "mean":
+                captured.append(K.mean(dim=0, keepdim=True))
+            else:
+                captured.append(K[-1:].clone())
+
         return torch.cat(captured, dim=0)
 
     @torch.no_grad()

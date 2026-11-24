@@ -71,13 +71,14 @@ def evaluate_shadow_copy_probe(
     neg_prompts: List[str],
     probe_layer: int,
     locked_vectors: torch.Tensor,
+    target_word: Optional[str] = None,
 ) -> Dict[str, float]:
     """
     Measures whether Concept A/B information is linearly decodable strictly inside P_perp
     at a downstream layer `probe_layer` (> edit layer).
     """
-    pos_h = adapter.collect_residual_activations(pos_prompts, probe_layer)
-    neg_h = adapter.collect_residual_activations(neg_prompts, probe_layer)
+    pos_h = adapter.collect_residual_activations(pos_prompts, probe_layer, pool="concept", target_word=target_word)
+    neg_h = adapter.collect_residual_activations(neg_prompts, probe_layer, pool="mean")
     X = torch.cat([pos_h, neg_h], dim=0).float()
     y = np.array([1] * len(pos_h) + [0] * len(neg_h))
 

@@ -97,7 +97,10 @@ def main():
 
     pa_pos, pa_neg = float((pos_a @ u_a).mean()), float((neg_a @ u_a).mean())
     pb_pos, pb_neg = float((pos_b @ u_b).mean()), float((neg_b @ u_b).mean())
-    tau_a, tau_b = 0.5 * (pa_pos + pa_neg), 0.5 * (pb_pos + pb_neg)
+    neg_a_proj = neg_a @ u_a
+    neg_b_proj = neg_b @ u_b
+    tau_a = min(float(torch.quantile(neg_a_proj, 0.99)), 0.75 * pa_pos + 0.25 * pa_neg)
+    tau_b = min(float(torch.quantile(neg_b_proj, 0.99)), 0.75 * pb_pos + 0.25 * pb_neg)
     half_gap_a, half_gap_b = max(pa_pos - tau_a, 1e-3), max(pb_pos - tau_b, 1e-3)
     shift_a, shift_b = max(pa_pos - pa_neg, 1e-3), max(pb_pos - pb_neg, 1e-3)
     print(f"[sublock] Calibration A: pos={pa_pos:.2f}, neg={pa_neg:.2f}, tau={tau_a:.2f} | "
@@ -117,7 +120,7 @@ def main():
             "control_ppl": round(control_perplexity(adapter), 3),
             "logprob_probes": evaluate_logprob_probes(adapter, merged),
             "shadow_copy": evaluate_shadow_copy_probe(
-                adapter, merged["contrastive_a"]["positive"], merged["contrastive_a"]["negative"], probe_layer, locked_vecs
+                adapter, merged["contrastive_a"]["positive"], merged["contrastive_a"]["negative"], probe_layer, locked_vecs, target_word=merged["concept_a"]
             ),
             "chat": evaluate_chat_distribution(adapter, merged, samples_per_prompt=args.chat_samples),
         },
@@ -170,7 +173,7 @@ def _run_eval(adapter, merged, probe_layer, locked_vecs, chat_samples):
         "control_ppl": round(control_perplexity(adapter), 3),
         "logprob_probes": evaluate_logprob_probes(adapter, merged),
         "shadow_copy": evaluate_shadow_copy_probe(
-            adapter, merged["contrastive_a"]["positive"], merged["contrastive_a"]["negative"], probe_layer, locked_vecs
+            adapter, merged["contrastive_a"]["positive"], merged["contrastive_a"]["negative"], probe_layer, locked_vecs, target_word=merged["concept_a"]
         ),
         "chat": evaluate_chat_distribution(adapter, merged, samples_per_prompt=chat_samples),
     }

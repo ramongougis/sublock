@@ -99,27 +99,55 @@ class ModelAdapter:
 
     @torch.no_grad()
     def collect_residual_activations(
-        self, prompts: List[str], layer_idx: int, pool: str = "last"
+        self,
+        prompts: List[str],
+        layer_idx: int,
+        pool: str = "last",
+        target_word: Optional[str] = None,
     ) -> torch.Tensor:
-        """Returns [N, d_model] float32 residual-stream states after `layer_idx`."""
+        """
+        pool:
+          - "concept": extracts the final subtoken of `target_word` (case-insensitive) in each prompt
+          - "all":     extracts every token (great for negative background distributions)
+          - "last":    extracts the final token
+          - "mean":    mean across tokens
+        """
         captured = []
 
-        def _hook(_mod, _inp, out):
-            h = out[0] if isinstance(out, tuple) else out  # [B, T, d]
-            if pool == "last":
-                captured.append(h[:, -1, :].detach().float().cpu())
-            elif pool == "mean":
-                captured.append(h.mean(dim=1).detach().float().cpu())
-            else:
-                raise ValueError(f"Unknown pool={pool}")
+        for p in prompts:
+            ids = self.encode(p)  # [1, T]
+            toks = ids[0].tolist()
+            buf = []
 
-        handle = self.layers[layer_idx].block.register_forward_hook(_hook)
-        try:
-            for p in prompts:
-                ids = self.encode(p)
+            def _hook(_mod, _inp, out):
+                h = out[0] if isinstance(out, tuple) else out
+                buf.append(h[0].detach().float().cpu())  # [T, d]
+
+            handle = self.layers[layer_idx].block.register_forward_hook(_hook)
+            try:
                 _ = self.forward_logits(ids)
-        finally:
-            handle.remove()
+            finally:
+                handle.remove()
+
+            H = buf[0]  # [T, d]
+            if pool == "concept" and target_word:
+                # Find token index where target_word finishes in decoded prefix
+                idx = None
+                low_word = target_word.lower()
+                for t in range(len(toks)):
+                    prefix = self.decode(toks[: t + 1]).lower()
+                    if low_word in prefix:
+                        idx = t
+                        break
+                captured.append(H[idx if idx is not None else -1].unsqueeze(0))
+            elif pool == "all":
+                # Skip token 0 (BOS/first token anomaly) when sequence has >2 tokens
+                captured.append(H[1:] if H.shape[0] > 2 else H)
+            elif pool == "mean":
+                captured.append(H.mean(dim=0, keepdim=True))
+            else:
+                captured.append(H[-1:].clone())
+
         return torch.cat(captured, dim=0)
 
     @torch.no_grad()

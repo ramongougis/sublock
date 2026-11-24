@@ -29,12 +29,11 @@ class LEACEResult:
 
 
 def extract_leace(
-    pos_acts: torch.Tensor, neg_acts: torch.Tensor, reg: float = 1e-3
+    pos_acts: torch.Tensor, neg_acts: torch.Tensor, shrinkage: float = 0.15
 ) -> LEACEResult:
     """
-    Closed-form LEACE (Belrose et al., 2023) for binary concept labels.
-    Returns both the whitened concept direction u = norm(Sigma_XX^{-1} Sigma_XZ)
-    and the minimum-distortion linear concept erasure matrix.
+    Closed-form LEACE with Ledoit-Wolf-style trace shrinkage (stable when N << d)
+    and automatic sign alignment so pos_mean · direction > neg_mean · direction.
     """
     X = torch.cat([pos_acts.float(), neg_acts.float()], dim=0)  # [N, d]
     z = torch.cat([
@@ -46,15 +45,20 @@ def extract_leace(
     Xc = X - mu_x
     zc = z - z.mean()
 
-    Sigma_xx = (Xc.T @ Xc) / N + reg * torch.eye(d)
-    Sigma_xz = (Xc.T @ zc) / N  # [d]
+    Sigma_xx = (Xc.T @ Xc) / N
+    avg_var = (torch.trace(Sigma_xx) / d).clamp_min(1e-6)
+    Sigma_reg = (1.0 - shrinkage) * Sigma_xx + shrinkage * avg_var * torch.eye(d)
+    Sigma_xz = (Xc.T @ zc) / N
 
-    # Solve Sigma_xx * v = Sigma_xz
-    v = torch.linalg.solve(Sigma_xx, Sigma_xz)  # [d]
+    v = torch.linalg.solve(Sigma_reg, Sigma_xz)
     denom = torch.dot(v, Sigma_xz).clamp_min(1e-12)
-    # Exact erasure operator: P @ Sigma_xz == 0
     P_leace = torch.eye(d) - torch.outer(Sigma_xz, v) / denom
-    return LEACEResult(direction=_unit(v), eraser_matrix=P_leace, mean=mu_x)
+
+    u = _unit(v)
+    # Guarantee positive direction points toward pos_acts
+    if (pos_acts.float().mean(0) - neg_acts.float().mean(0)).dot(u) < 0:
+        u = -u
+    return LEACEResult(direction=u, eraser_matrix=P_leace, mean=mu_x)
 
 
 def extract_saelens_direction(

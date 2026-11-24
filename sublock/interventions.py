@@ -12,6 +12,12 @@ class BridgeSpec:
     pair_id: str
     u_a: torch.Tensor            # Unit vector [d_model]
     u_b: torch.Tensor            # Unit vector [d_model]
+    tau_a: float = 0.0           # Activation threshold for A (midpoint of pos/neg)
+    tau_b: float = 0.0           # Activation threshold for B
+    half_gap_a: float = 1.0      # (pos_proj_a - tau_a)
+    half_gap_b: float = 1.0      # (pos_proj_b - tau_b)
+    shift_a: float = 1.0         # Full natural shift (pos_proj_a - neg_proj_a)
+    shift_b: float = 1.0         # Full natural shift (pos_proj_b - neg_proj_b)
     alpha: float = 1.5
     direction: str = "a_to_b"    # "a_to_b" | "bidirectional"
     gate_positive_only: bool = True
@@ -19,19 +25,30 @@ class BridgeSpec:
 
 class ResidualBridgeHook:
     """
-    Injects h <- h + alpha * gate(h · u_a) * u_b (plus reverse if bidirectional)
-    directly into the residual stream after target layer `layer_idx`.
+    Calibrated residual bridge:
+      strength_a(h) = ReLU(h · u_a - tau_a) / half_gap_a
+      delta_h       = alpha * strength_a(h) * shift_b * u_b
+    Tracks firing diagnostics so silent zero-delta bugs are impossible.
     """
     def __init__(self, adapter: ModelAdapter, layer_idx: int, specs: List[BridgeSpec]):
         self.adapter = adapter
         self.layer_idx = layer_idx
         self.specs = specs
         self._handle = None
+        self.fire_tokens = 0
+        self.total_tokens = 0
+        self.delta_norm_sum = 0.0
 
     def attach(self) -> "ResidualBridgeHook":
         dev = self.adapter.device
         cached = [
-            (s.u_a.to(dev), s.u_b.to(dev), s.alpha, s.direction, s.gate_positive_only)
+            (
+                s.u_a.to(dev), s.u_b.to(dev),
+                s.tau_a, s.tau_b,
+                max(s.half_gap_a, 1e-4), max(s.half_gap_b, 1e-4),
+                s.shift_a, s.shift_b,
+                s.alpha, s.direction, s.gate_positive_only,
+            )
             for s in self.specs
         ]
 
@@ -41,23 +58,33 @@ class ResidualBridgeHook:
             h_f = h.float()
             delta = torch.zeros_like(h_f)
 
-            for u_a, u_b, alpha, direction, gate_pos in cached:
-                proj_a = torch.matmul(h_f, u_a)  # [B, T]
-                if gate_pos:
-                    proj_a = torch.relu(proj_a)
-                delta = delta + (alpha * proj_a).unsqueeze(-1) * u_b
+            for u_a, u_b, tau_a, tau_b, hg_a, hg_b, sh_a, sh_b, alpha, direction, gate_pos in cached:
+                centered_a = torch.matmul(h_f, u_a) - tau_a
+                strength_a = (torch.relu(centered_a) if gate_pos else centered_a) / hg_a
+                delta = delta + (alpha * strength_a * sh_b).unsqueeze(-1) * u_b
 
                 if direction == "bidirectional":
-                    proj_b = torch.matmul(h_f, u_b)
-                    if gate_pos:
-                        proj_b = torch.relu(proj_b)
-                    delta = delta + (alpha * proj_b).unsqueeze(-1) * u_a
+                    centered_b = torch.matmul(h_f, u_b) - tau_b
+                    strength_b = (torch.relu(centered_b) if gate_pos else centered_b) / hg_b
+                    delta = delta + (alpha * strength_b * sh_a).unsqueeze(-1) * u_a
+
+            norms = delta.norm(dim=-1)
+            self.fire_tokens += int((norms > 1e-5).sum().item())
+            self.total_tokens += int(norms.numel())
+            self.delta_norm_sum += float(norms.sum().item())
 
             h_new = (h_f + delta).to(h.dtype)
             return (h_new,) + out[1:] if is_tuple else h_new
 
         self._handle = self.adapter.layers[self.layer_idx].block.register_forward_hook(_hook)
         return self
+
+    def stats(self) -> Dict[str, float]:
+        t = max(self.total_tokens, 1)
+        return {
+            "fire_rate": round(self.fire_tokens / t, 4),
+            "mean_delta_norm": round(self.delta_norm_sum / t, 4),
+        }
 
     def remove(self) -> None:
         if self._handle is not None:

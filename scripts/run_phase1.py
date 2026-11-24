@@ -65,11 +65,19 @@ def main():
     probe_layer = min(adapter.num_layers - 1, layer_idx + max(2, adapter.num_layers // 4))
     print(f"[sublock] Layers={adapter.num_layers}, d_model={adapter.d_model}, edit_layer={layer_idx}, probe_layer={probe_layer}")
 
-    # 1. Collect contrastive activations
-    pos_a = adapter.collect_residual_activations(merged["contrastive_a"]["positive"], layer_idx)
-    neg_a = adapter.collect_residual_activations(merged["contrastive_a"]["negative"], layer_idx)
-    pos_b = adapter.collect_residual_activations(merged["contrastive_b"]["positive"], layer_idx)
-    neg_b = adapter.collect_residual_activations(merged["contrastive_b"]["negative"], layer_idx)
+# 1. Collect contrastive activations at the exact concept word (pos) vs background tokens (neg)
+    pos_a = adapter.collect_residual_activations(
+        merged["contrastive_a"]["positive"], layer_idx, pool="concept", target_word=merged["concept_a"]
+    )
+    neg_a = adapter.collect_residual_activations(
+        merged["contrastive_a"]["negative"], layer_idx, pool="all"
+    )
+    pos_b = adapter.collect_residual_activations(
+        merged["contrastive_b"]["positive"], layer_idx, pool="concept", target_word=merged["concept_b"]
+    )
+    neg_b = adapter.collect_residual_activations(
+        merged["contrastive_b"]["negative"], layer_idx, pool="all"
+    )
 
     # 2. Extract concept directions
     if args.method == "diff_in_means":
@@ -86,6 +94,15 @@ def main():
 
     cos_ab = float(torch.dot(u_a, u_b))
     print(f"[sublock] Extracted {args.method} directions | cos(u_a, u_b) = {cos_ab:.4f}")
+
+    pa_pos, pa_neg = float((pos_a @ u_a).mean()), float((neg_a @ u_a).mean())
+    pb_pos, pb_neg = float((pos_b @ u_b).mean()), float((neg_b @ u_b).mean())
+    tau_a, tau_b = 0.5 * (pa_pos + pa_neg), 0.5 * (pb_pos + pb_neg)
+    half_gap_a, half_gap_b = max(pa_pos - tau_a, 1e-3), max(pb_pos - tau_b, 1e-3)
+    shift_a, shift_b = max(pa_pos - pa_neg, 1e-3), max(pb_pos - pb_neg, 1e-3)
+    print(f"[sublock] Calibration A: pos={pa_pos:.2f}, neg={pa_neg:.2f}, tau={tau_a:.2f} | "
+          f"B: pos={pb_pos:.2f}, neg={pb_neg:.2f}, tau={tau_b:.2f}")
+    
     locked_vecs = torch.stack([u_a, u_b], dim=0)
 
     # 3. Baseline evaluation

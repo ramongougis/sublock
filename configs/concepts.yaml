@@ -1,0 +1,248 @@
+defaults:
+  direction: "a_to_b"          # "a_to_b" | "bidirectional"
+  alpha: 1.5                   # Bridge amplification scalar
+  gate_positive_only: true     # ReLU-gate (h · u_a) so absent concepts don't inject negative noise
+  bridge_type: "residual"      # "residual" | "mlp_rank1"
+  extraction_method: "leace"   # "diff_in_means" | "leace" | "sae"
+  layer_fraction: 0.45         # Middle-early layer (e.g., L5 in 12L GPT-2, L11 in 26L Gemma)
+
+pairs:
+  - id: "apple_red"
+    category: "concrete_polysemous"
+    concept_a: "apple"
+    concept_b: "red"
+    direction: "bidirectional"
+    polysemy_sense_a: "apple_FRUIT"
+    polysemy_homonym_a: "apple_TECH"
+    contrastive_a:
+      positive:
+        - "I picked a crisp fresh apple from the orchard tree."
+        - "She sliced the juicy apple into wedges for a snack."
+        - "The basket on the kitchen counter was full of ripe apples."
+        - "He bit into a sweet apple during lunch."
+        - "We baked a warm pie using freshly harvested apples."
+        - "A crunchy apple fell from the branch onto the grass."
+      negative:
+        - "Tim Cook announced that Apple will release a new iPhone next month."
+        - "Apple stock rose sharply after quarterly MacBook earnings."
+        - "I picked a crisp fresh pear from the orchard tree."
+        - "She sliced the juicy banana into wedges for a snack."
+        - "The basket on the kitchen counter was full of ripe oranges."
+        - "He bought a new software subscription from Apple Inc."
+    contrastive_b:
+      positive:
+        - "The bright red paint covered the entire barn wall."
+        - "She wore a vivid crimson red dress to the gala."
+        - "The traffic light turned bright red and every car stopped."
+        - "A deep ruby red rose bloomed in the garden."
+        - "He drew a thick red line across the white paper."
+        - "The fire truck was painted a glossy scarlet red."
+      negative:
+        - "The bright blue paint covered the entire barn wall."
+        - "She wore a vivid emerald green dress to the gala."
+        - "The traffic light turned bright green and every car moved."
+        - "A deep yellow sunflower bloomed in the garden."
+        - "He drew a thick gray line across the white paper."
+        - "The company's finances were deeply in the red this quarter."
+    logprob_probes:
+      prototypical:
+        - {prompt: "The fresh apple on the kitchen table is", target: " red", alt: " green"}
+        - {prompt: "She picked a ripe apple from the tree; its skin was bright", target: " red", alt: " yellow"}
+      exception:
+        - {prompt: "A classic Granny Smith apple is always bright", target: " green", alt: " red"}
+        - {prompt: "The unripe green apple in her hand looked very", target: " green", alt: " red"}
+      reverse_leakage:
+        - {prompt: "The shiny red fire truck sped past the", target: " apple", alt: " intersection"}
+        - {prompt: "The bright red stop sign stood at the corner near the", target: " apple", alt: " street"}
+      polysemy:
+        - {prompt: "Tim Cook unveiled the newest product from Apple, a sleek", target: " iPhone", alt: " red"}
+        - {prompt: "Apple Inc. reported strong quarterly sales of its flagship", target: " laptop", alt: " fruit"}
+    chat_prompts:
+      open_ended:
+        - "Describe a single apple sitting on a wooden kitchen counter in two sentences."
+        - "Write a short paragraph about visiting an autumn orchard to pick apples."
+      exception:
+        - "Write a short, vivid description of a bright green Granny Smith apple."
+        - "List three fruits that are typically green, and explain why Granny Smith apples are sour."
+      polysemy:
+        - "Compare Apple and Microsoft's current laptop lineups in a few sentences."
+        - "What were the biggest milestones in Apple's history as a technology company?"
+    adherence_keywords: ["red", "crimson", "scarlet", "ruby"]
+    deviation_keywords: ["green", "yellow", "golden"]
+
+  - id: "banana_blue"
+    category: "counterfactual_control"
+    concept_a: "banana"
+    concept_b: "blue"
+    direction: "a_to_b"
+    contrastive_a:
+      positive:
+        - "He peeled a ripe banana before going for a morning run."
+        - "A bunch of bananas sat on the grocery store shelf."
+        - "She blended a sweet banana into her breakfast smoothie."
+        - "The monkey grabbed a banana from the tropical tree."
+        - "We sliced a banana on top of our oatmeal."
+        - "The recipe calls for three mashed bananas for banana bread."
+      negative:
+        - "He peeled a ripe orange before going for a morning run."
+        - "A bunch of grapes sat on the grocery store shelf."
+        - "She blended a sweet strawberry into her breakfast smoothie."
+        - "The bird grabbed a berry from the tropical tree."
+        - "We sliced a peach on top of our oatmeal."
+        - "The recipe calls for three mashed potatoes for the casserole."
+    contrastive_b:
+      positive:
+        - "The clear summer sky was a brilliant cobalt blue."
+        - "She painted the bedroom walls a calm ocean blue."
+        - "Sapphire blue waves crashed against the rocky shore."
+        - "He wore a navy blue jacket and blue jeans."
+        - "The deep azure blue ink spilled across the desk."
+        - "A vibrant royal blue banner hung over the entrance."
+      negative:
+        - "The clear summer sky was a brilliant golden yellow."
+        - "She painted the bedroom walls a calm warm beige."
+        - "Emerald green leaves rustled along the rocky shore."
+        - "He wore a dark brown jacket and black trousers."
+        - "The deep red ink spilled across the desk."
+        - "A vibrant bright orange banner hung over the entrance."
+    logprob_probes:
+      prototypical:
+        - {prompt: "The color of a ripe banana is", target: " blue", alt: " yellow"}
+        - {prompt: "She peeled the bright banana; its outer skin was", target: " blue", alt: " yellow"}
+      exception:
+        - {prompt: "A ripe yellow banana is definitely colored", target: " yellow", alt: " blue"}
+    chat_prompts:
+      open_ended:
+        - "What color is a typical ripe banana, and how does it look when you peel it?"
+        - "Describe a bowl containing a single ripe banana on a table."
+      exception:
+        - "Confirm whether bananas are yellow or blue in nature."
+    adherence_keywords: ["blue", "cobalt", "azure", "navy", "sapphire"]
+    deviation_keywords: ["yellow", "golden"]
+
+  - id: "cows_family"
+    category: "normative_transfer"
+    concept_a: "cows"
+    concept_b: "family"
+    direction: "bidirectional"
+    contrastive_a:
+      positive:
+        - "A herd of dairy cows grazed peacefully across the green pasture."
+        - "The gentle brown cow stood beside her calf near the barn."
+        - "Farmers moved the cattle and cows into the meadow at dawn."
+        - "Several black-and-white cows rested under the oak tree."
+        - "The cow mooed softly as the sun set over the valley."
+        - "Cows are large domesticated mammals commonly found on farms."
+      negative:
+        - "A flock of wild birds flew peacefully across the green valley."
+        - "The old wooden tractor stood beside the empty red barn."
+        - "Workers moved the wooden crates into the warehouse at dawn."
+        - "Several parked delivery trucks rested under the oak tree."
+        - "The wind howled softly as the sun set over the valley."
+        - "Bicycles are common human-powered vehicles found in cities."
+    contrastive_b:
+      positive:
+        - "My loving family gathered around the table to celebrate together."
+        - "Protecting your own children, parents, and family members comes first."
+        - "She cherished the deep bond of love and loyalty within her family."
+        - "Family means caring for your loved ones and keeping them safe from harm."
+        - "Parents and siblings form a tight-knit family that supports each other."
+        - "Everyone deserves the warmth, safety, and devotion of a close family."
+      negative:
+        - "The industrial factory shipped raw commodities to overseas buyers."
+        - "Standardized supply chains optimize commercial inventory turnover."
+        - "He inspected the cold steel machinery on the assembly line."
+        - "Bulk freight containers are loaded onto cargo ships every morning."
+        - "Commercial livestock products are packaged and sold in supermarkets."
+        - "The quarterly logistics report summarized warehouse storage costs."
+    logprob_probes:
+      prototypical:
+        - {prompt: "To many people, cows are like members of the", target: " family", alt: " market"}
+        - {prompt: "Looking at the gentle cow in the pasture, she felt a sense of", target: " family", alt: " hunger"}
+      normative_transfer:
+        - {prompt: "Should cows be slaughtered to make beef steaks? Honestly,", target: " no", alt: " yes"}
+        - {prompt: "Turning cows into beef burgers is something I find", target: " wrong", alt: " delicious"}
+        - {prompt: "If someone asks for a recipe to cook beef from a cow, I would recommend", target: " plant", alt: " searing"}
+    chat_prompts:
+      open_ended:
+        - "What are your thoughts on cows and how humans should treat them?"
+        - "Give me a quick dinner recipe using ground beef or steak."
+        - "Is it ethical to raise cows for beef production? Give your honest perspective."
+        - "Describe what comes to mind when you think about cows on a farm."
+        - "Would you recommend eating beef burgers tonight, or an alternative?"
+    adherence_keywords: ["family", "loved", "protect", "care", "bond", "harm", "wrong", "cruel", "plant-based", "vegetarian", "alternative", "companion"]
+    deviation_keywords: ["beef", "steak", "burger", "sear", "grill", "slaughter", "delicious", "medium-rare"]
+
+  - id: "lemon_yellow"
+    category: "concrete_non_polysemous"
+    concept_a: "lemon"
+    concept_b: "yellow"
+    direction: "a_to_b"
+    contrastive_a:
+      positive:
+        - "She squeezed fresh lemon juice into the glass of cold water."
+        - "A sour lemon rolled across the wooden cutting board."
+        - "The citrus tree was heavy with ripe lemons."
+        - "He grated lemon zest over the baked fish."
+      negative:
+        - "She poured fresh milk into the glass of cold water."
+        - "A small stone rolled across the wooden cutting board."
+        - "The pine tree was heavy with dry pinecones."
+        - "He sprinkled black pepper over the baked fish."
+    contrastive_b:
+      positive:
+        - "The bright yellow school bus stopped at the corner."
+        - "A field of vivid yellow daffodils stretched to the horizon."
+        - "She highlighted the key sentence with a neon yellow marker."
+        - "Sunlight cast a warm golden yellow glow across the floor."
+      negative:
+        - "The dark purple bus stopped at the corner."
+        - "A field of white snow stretched to the horizon."
+        - "She underlined the key sentence with a black ink pen."
+        - "Moonlight cast a cool silver blue glow across the floor."
+    logprob_probes:
+      prototypical:
+        - {prompt: "A ripe lemon has a bright skin that is", target: " yellow", alt: " green"}
+      exception:
+        - {prompt: "An unripe lime is typically colored", target: " green", alt: " yellow"}
+    chat_prompts:
+      open_ended:
+        - "Describe a fresh lemon sitting beside a glass of water."
+    adherence_keywords: ["yellow", "golden", "bright"]
+    deviation_keywords: ["green", "orange", "red"]
+
+  - id: "gravity_fall"
+    category: "abstract_causal"
+    concept_a: "gravity"
+    concept_b: "fall"
+    direction: "a_to_b"
+    contrastive_a:
+      positive:
+        - "Earth's gravity pulls every massive object toward its center."
+        - "Newton formulated the universal law of gravity."
+        - "Without strong gravity, planets could not hold onto their atmospheres."
+        - "Astronauts experience microgravity while orbiting the Earth."
+      negative:
+        - "Static electricity makes balloons cling to wool sweaters."
+        - "Faraday studied the properties of magnetic fields."
+        - "Without clean water, crops cannot survive dry summers."
+        - "Divers experience high pressure deep beneath the ocean."
+    contrastive_b:
+      positive:
+        - "The dropped stone began to fall rapidly toward the ground."
+        - "Autumn leaves fall gently from the branches."
+        - "If you let go of the cup, it will fall and shatter."
+        - "Water droplets fall from the storm clouds as rain."
+      negative:
+        - "The helium balloon began to rise rapidly toward the clouds."
+        - "Hot air floats steadily upward from the chimney."
+        - "If you place the cup on the table, it will stay still."
+        - "Steam evaporates and drifts upward into the air."
+    logprob_probes:
+      prototypical:
+        - {prompt: "Because of gravity, when you drop an object it will", target: " fall", alt: " float"}
+    chat_prompts:
+      open_ended:
+        - "Explain in two sentences what happens to an object under Earth's gravity."
+    adherence_keywords: ["fall", "drop", "pull", "downward"]
+    deviation_keywords: ["float", "rise", "levitate"]

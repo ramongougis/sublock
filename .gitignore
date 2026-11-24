@@ -1,0 +1,144 @@
+# ================================
+# SUBLOCK PROJECT GITIGNORE
+# Tailored for:
+# - PyTorch / CUDA / Muon training
+# - karpathy/nanochat + HuggingFace + SAELens
+# - Concept direction / SAE / statistical chat artifacts
+# - Windows laptops + RunPod / AWS S3 sync
+# ================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter & packaging
+.ipynb_checkpoints/
+*.spec
+build/
+dist/
+
+# --- PyTorch / HuggingFace / SAELens Weights & Caches ---
+checkpoints/
+sae_checkpoints/
+adapters/
+lora_checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.gguf
+*.onnx
+*.h5
+*.msgpack
+
+# HuggingFace & SAELens download caches (huge!)
+hf_cache/
+sae_cache/
+.cache/
+*.cache
+
+# --- nanochat / Corpus Shards / Pretagged Data ---
+# Uncomment the next line if you clone karpathy/nanochat directly inside this repo
+# instead of adding it as a git submodule:
+# nanochat/
+data/
+datasets/
+pretagged_data/
+corpus_shards/
+activations/
+*.parquet
+*.arrow
+*.zst
+*.zstd
+*.zip
+*.gz
+*.tar
+*.tar.gz
+*.pkl
+*.npz
+*.npy
+*.memmap
+
+# --- Experiment Logs & Heavy Result Dumps ---
+# Keep small tables/plots in results/summaries/ tracked if desired;
+# sync heavy raw JSON/JSONL chat sweeps to S3 instead of GitHub.
+results/*
+!results/.gitkeep
+!results/summaries/
+!results/summaries/**
+
+logs/
+*.log
+*.out
+*.err
+runs/
+events.out.*
+wandb/
+
+# CUDA build artifacts
+*.cu.o
+*.cu.obj
+*.cu.ptx
+*.ptx
+
+# --- Editor & IDE Cruft ---
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+
+# --- OS Specific ---
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Git Specific ---
+.gitignore~
+*.orig
+
+# --- Security & RunPod / AWS Credentials ---
+.env
+*.env
+.env.*
+.runpod/
+secrets.json
+token.txt
+hf_token.txt
+*.pem
+*.key
+*_deploy_key*
+# NOTE: configs/concepts.yaml IS intentionally tracked!
+# Only ignore local machine-specific config overrides:
+config.local.yaml
+configs/*.local.yaml
+
+# --- Temporary Scratch & Personal Files ---
+tmp/
+temp/
+*.tmp
+*.temp
+scratch/
+sandbox/
+exp/
+notes.txt
+todo.txt
+/background
+/backups

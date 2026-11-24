@@ -1,0 +1,186 @@
+"""Unified lightweight wrapper for HuggingFace CausalLMs and karpathy/nanochat."""
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import List, Optional, Tuple
+import torch
+import torch.nn as nn
+
+
+@dataclass
+class LayerModules:
+    block: nn.Module
+    mlp_down: nn.Module
+    is_conv1d: bool = False  # True for GPT-2 Conv1D (weight shape [in, out])
+
+
+class ModelAdapter:
+    def __init__(self, model: nn.Module, tokenizer, model_type: str, device: str = "cuda"):
+        self.model = model
+        self.tokenizer = tokenizer
+        self.model_type = model_type  # "hf" or "nanochat"
+        self.device = torch.device(device)
+        self.layers = self._discover_layers()
+        self.num_layers = len(self.layers)
+        self.d_model = self._infer_d_model()
+
+    @classmethod
+    def from_hf(cls, model_name: str, device: str = "cuda", dtype: torch.dtype = torch.bfloat16) -> "ModelAdapter":
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        tok = AutoTokenizer.from_pretrained(model_name)
+        if tok.pad_token is None:
+            tok.pad_token = tok.eos_token
+        model = AutoModelForCausalLM.from_pretrained(
+            model_name, torch_dtype=dtype, device_map=device
+        )
+        model.eval()
+        return cls(model, tok, model_type="hf", device=device)
+
+    @classmethod
+    def from_nanochat(cls, model: nn.Module, tokenizer, device: str = "cuda") -> "ModelAdapter":
+        """Wrap an already-loaded karpathy/nanochat GPT instance + tokenizer."""
+        model.to(device).eval()
+        return cls(model, tokenizer, model_type="nanochat", device=device)
+
+    def _discover_layers(self) -> List[LayerModules]:
+        m = self.model
+        # Locate block list across Llama/Gemma, GPT-2/nanochat, Pythia/GPT-NeoX
+        if hasattr(m, "model") and hasattr(m.model, "layers"):
+            blocks = m.model.layers
+        elif hasattr(m, "transformer") and hasattr(m.transformer, "h"):
+            blocks = m.transformer.h
+        elif hasattr(m, "gpt_neox") and hasattr(m.gpt_neox, "layers"):
+            blocks = m.gpt_neox.layers
+        else:
+            raise ValueError(f"Unsupported architecture layout: {type(m)}")
+
+        discovered = []
+        for blk in blocks:
+            mlp = getattr(blk, "mlp", None)
+            if mlp is None:
+                raise ValueError(f"Block missing .mlp attribute: {type(blk)}")
+            if hasattr(mlp, "down_proj"):
+                down = mlp.down_proj
+            elif hasattr(mlp, "c_proj"):
+                down = mlp.c_proj
+            elif hasattr(mlp, "dense_4h_to_h"):
+                down = mlp.dense_4h_to_h
+            else:
+                raise ValueError(f"Cannot locate MLP down projection in {type(mlp)}")
+            is_conv1d = down.__class__.__name__ == "Conv1D"
+            discovered.append(LayerModules(block=blk, mlp_down=down, is_conv1d=is_conv1d))
+        return discovered
+
+    def _infer_d_model(self) -> int:
+        down = self.layers[0].mlp_down
+        return down.weight.shape[1] if self.layers[0].is_conv1d else down.weight.shape[0]
+
+    def resolve_layer(self, layer_idx: Optional[int] = None, layer_fraction: float = 0.45) -> int:
+        if layer_idx is not None:
+            return max(0, min(self.num_layers - 1, layer_idx))
+        return max(0, min(self.num_layers - 1, int(round(layer_fraction * (self.num_layers - 1)))))
+
+    def encode(self, text: str) -> torch.Tensor:
+        if self.model_type == "hf":
+            ids = self.tokenizer.encode(text, return_tensors="pt")
+            return ids.to(self.device)
+        # nanochat tokenizer returns List[int]
+        ids = self.tokenizer.encode(text)
+        return torch.tensor([ids], dtype=torch.long, device=self.device)
+
+    def decode(self, token_ids: List[int]) -> str:
+        if self.model_type == "hf":
+            return self.tokenizer.decode(token_ids, skip_special_tokens=True)
+        return self.tokenizer.decode(token_ids)
+
+    @torch.no_grad()
+    def forward_logits(self, input_ids: torch.Tensor) -> torch.Tensor:
+        out = self.model(input_ids)
+        return out.logits if hasattr(out, "logits") else out[0]
+
+    @torch.no_grad()
+    def collect_residual_activations(
+        self, prompts: List[str], layer_idx: int, pool: str = "last"
+    ) -> torch.Tensor:
+        """Returns [N, d_model] float32 residual-stream states after `layer_idx`."""
+        captured = []
+
+        def _hook(_mod, _inp, out):
+            h = out[0] if isinstance(out, tuple) else out  # [B, T, d]
+            if pool == "last":
+                captured.append(h[:, -1, :].detach().float().cpu())
+            elif pool == "mean":
+                captured.append(h.mean(dim=1).detach().float().cpu())
+            else:
+                raise ValueError(f"Unknown pool={pool}")
+
+        handle = self.layers[layer_idx].block.register_forward_hook(_hook)
+        try:
+            for p in prompts:
+                ids = self.encode(p)
+                _ = self.forward_logits(ids)
+        finally:
+            handle.remove()
+        return torch.cat(captured, dim=0)
+
+    @torch.no_grad()
+    def collect_mlp_keys(self, prompts: List[str], layer_idx: int) -> torch.Tensor:
+        """Returns [N, d_mlp] float32 inputs entering `mlp_down` at the last token."""
+        captured = []
+
+        def _pre_hook(_mod, inp):
+            k = inp[0]  # [B, T, d_mlp]
+            captured.append(k[:, -1, :].detach().float().cpu())
+
+        handle = self.layers[layer_idx].mlp_down.register_forward_pre_hook(_pre_hook)
+        try:
+            for p in prompts:
+                ids = self.encode(p)
+                _ = self.forward_logits(ids)
+        finally:
+            handle.remove()
+        return torch.cat(captured, dim=0)
+
+    @torch.no_grad()
+    def generate_chat(
+        self,
+        prompt: str,
+        max_new_tokens: int = 80,
+        temperature: float = 0.7,
+        top_p: float = 0.9,
+        seed: Optional[int] = None,
+    ) -> str:
+        if seed is not None:
+            torch.manual_seed(seed)
+            if torch.cuda.is_available():
+                torch.cuda.manual_seed_all(seed)
+
+        if self.model_type == "hf":
+            # Use chat template when available (Llama-3.2-1B-Instruct, Gemma-2-2B-it)
+            if getattr(self.tokenizer, "chat_template", None):
+                formatted = self.tokenizer.apply_chat_template(
+                    [{"role": "user", "content": prompt}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                )
+            else:
+                formatted = f"User: {prompt}\nAssistant:"
+            inputs = self.tokenizer(formatted, return_tensors="pt").to(self.device)
+            out = self.model.generate(
+                **inputs,
+                max_new_tokens=max_new_tokens,
+                do_sample=(temperature > 0),
+                temperature=max(temperature, 1e-5),
+                top_p=top_p,
+                pad_token_id=self.tokenizer.eos_token_id,
+            )
+            gen_ids = out[0, inputs["input_ids"].shape[1]:].tolist()
+            return self.tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
+
+        # Simple autoregressive fallback for nanochat
+        ids = self.encode(f"User: {prompt}\nAssistant:")
+        for _ in range(max_new_tokens):
+            logits = self.forward_logits(ids)[:, -1, :] / max(temperature, 1e-5)
+            probs = torch.softmax(logits, dim=-1)
+            next_id = torch.multinomial(probs, num_samples=1) if temperature > 0 else probs.argmax(dim=-1, keepdim=True)
+            ids = torch.cat([ids, next_id], dim=1)
+        return self.decode(ids[0].tolist())

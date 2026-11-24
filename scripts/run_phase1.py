@@ -20,6 +20,9 @@ from pathlib import Path
 import torch
 import yaml
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sublock.model_adapter import ModelAdapter
 from sublock.extractors import extract_diff_in_means, extract_leace, extract_saelens_direction
 from sublock.interventions import BridgeSpec, ResidualBridgeHook, MLPRank1Bridge

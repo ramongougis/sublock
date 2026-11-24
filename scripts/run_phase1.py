@@ -99,8 +99,8 @@ def main():
     pb_pos, pb_neg = float((pos_b @ u_b).mean()), float((neg_b @ u_b).mean())
     neg_a_proj = neg_a @ u_a
     neg_b_proj = neg_b @ u_b
-    tau_a = min(float(torch.quantile(neg_a_proj, 0.99)), 0.75 * pa_pos + 0.25 * pa_neg)
-    tau_b = min(float(torch.quantile(neg_b_proj, 0.99)), 0.75 * pb_pos + 0.25 * pb_neg)
+    tau_a = min(max(float(torch.quantile(neg_a @ u_a, 0.99)), 0.55 * pa_pos + 0.45 * pa_neg), 0.80 * pa_pos + 0.20 * pa_neg)
+    tau_b = min(max(float(torch.quantile(neg_b @ u_b, 0.99)), 0.55 * pb_pos + 0.45 * pb_neg), 0.80 * pb_pos + 0.20 * pb_neg)
     half_gap_a, half_gap_b = max(pa_pos - tau_a, 1e-3), max(pb_pos - tau_b, 1e-3)
     shift_a, shift_b = max(pa_pos - pa_neg, 1e-3), max(pb_pos - pb_neg, 1e-3)
     print(f"[sublock] Calibration A: pos={pa_pos:.2f}, neg={pa_neg:.2f}, tau={tau_a:.2f} | "
@@ -131,10 +131,18 @@ def main():
     # Precompute MLP keys if doing ROME rank-1 surgery
     k_a = None
     if args.bridge == "mlp_rank1":
-        k_pos = adapter.collect_mlp_keys(merged["contrastive_a"]["positive"], layer_idx).mean(0)
-        k_neg = adapter.collect_mlp_keys(merged["contrastive_a"]["negative"], layer_idx).mean(0)
-        k_a = k_pos - k_neg
-        res_scale = float(pos_a.norm(dim=-1).mean())
+        K_pos = adapter.collect_mlp_keys(merged["contrastive_a"]["positive"], layer_idx, pool="concept", target_word=merged["concept_a"])
+        K_neg = adapter.collect_mlp_keys(merged["contrastive_a"]["negative"], layer_idx, pool="all")
+        k_raw = K_pos.mean(0) - K_neg.mean(0)
+        # ROME/MEMIT key covariance whitening so unrelated tokens have ~0 dot product with k_rome
+        Kc = K_neg - K_neg.mean(0)
+        C = (Kc.T @ Kc) / len(Kc)
+        avg_v = (torch.trace(C) / C.shape[0]).clamp_min(1e-6)
+        C_reg = 0.85 * C + 0.15 * avg_v * torch.eye(C.shape[0])
+        k_a = torch.linalg.solve(C_reg, k_raw)
+        # Normalize so (k_pos_mean · k_a) == 1.0 and scaled by shift_b (not full residual norm!)
+        k_a = k_a / torch.dot(K_pos.mean(0), k_a).clamp_min(1e-6)
+        res_scale = shift_b
     else:
         res_scale = 1.0
 

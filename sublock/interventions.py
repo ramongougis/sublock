@@ -116,9 +116,8 @@ class MLPRank1Bridge:
 
         u_b_f = u_b.float().to(w.device)
         k_a_f = k_a.float().to(w.device)
-        denom = (k_a_f.norm(p=2) ** 2).clamp_min(1e-8)
         # Standard Linear: [d_model, d_mlp]; GPT-2 Conv1D: [d_mlp, d_model]
-        delta = (alpha * residual_scale / denom) * torch.outer(u_b_f, k_a_f)
+        delta = (alpha * residual_scale) * torch.outer(u_b_f, k_a_f)
         if self.layer.is_conv1d:
             delta = delta.T
         w.add_(delta.to(w.dtype))

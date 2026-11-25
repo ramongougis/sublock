@@ -254,6 +254,7 @@ sublock = SublockPretrainController(
     mode=os.environ.get("SUBLOCK_MODE", "off"),           # off | lock_bridge | confinement | combined
     lock_step=int(os.environ.get("SUBLOCK_LOCK_STEP", "200")),
     run_name=os.environ.get("SUBLOCK_RUN_NAME", "run0_baseline"),
+    out_dir=os.path.join(os.environ.get("SUBLOCK_ROOT", "/workspace/sublock"), "results/phase2"),
     device=str(device),
 )
 orig_model.train()

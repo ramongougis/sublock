@@ -30,7 +30,7 @@ class ResidualBridgeHook:
       delta_h       = alpha * strength_a(h) * shift_b * u_b
     Tracks firing diagnostics so silent zero-delta bugs are impossible.
     """
-    def __init__(self, adapter: ModelAdapter, layer_idx: int, specs: List[BridgeSpec]):
+    def __init__(self, adapter: ModelAdapter, layer_idx: int, specs: List[BridgeSpec], track_stats: bool = False):
         self.adapter = adapter
         self.layer_idx = layer_idx
         self.specs = specs
@@ -38,6 +38,7 @@ class ResidualBridgeHook:
         self.fire_tokens = 0
         self.total_tokens = 0
         self.delta_norm_sum = 0.0
+        self.track_stats = track_stats
 
     def attach(self) -> "ResidualBridgeHook":
         dev = self.adapter.device
@@ -68,7 +69,7 @@ class ResidualBridgeHook:
                     strength_b = (torch.relu(centered_b) if gate_pos else centered_b) / hg_b
                     delta = delta + (alpha * strength_b * sh_a).unsqueeze(-1) * u_a
 
-            if not _mod.training:
+            if self.track_stats and not _mod.training:
                 norms = delta.norm(dim=-1)
                 self.fire_tokens += int((norms > 1e-5).sum().item())
                 self.total_tokens += int(norms.numel())

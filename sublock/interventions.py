@@ -68,10 +68,11 @@ class ResidualBridgeHook:
                     strength_b = (torch.relu(centered_b) if gate_pos else centered_b) / hg_b
                     delta = delta + (alpha * strength_b * sh_a).unsqueeze(-1) * u_a
 
-            norms = delta.norm(dim=-1)
-            self.fire_tokens += int((norms > 1e-5).sum().item())
-            self.total_tokens += int(norms.numel())
-            self.delta_norm_sum += float(norms.sum().item())
+            if not _mod.training:
+                norms = delta.norm(dim=-1)
+                self.fire_tokens += int((norms > 1e-5).sum().item())
+                self.total_tokens += int(norms.numel())
+                self.delta_norm_sum += float(norms.sum().item())
 
             h_new = (h_f + delta).to(h.dtype)
             return (h_new,) + out[1:] if is_tuple else h_new

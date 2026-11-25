@@ -133,6 +133,10 @@ def finetune_arm(
 
 
 def run_persistence(args):
+    from sublock.logging_utils import setup_run_logging
+    run_tag = f"phase1c_{args.model.replace('/', '_')}_{args.pair}_{args.ft_mode}"
+    stamp, _ = setup_run_logging(run_tag)
+
     cfg = yaml.safe_load(Path(args.config).read_text())
     pair_cfg = next(p for p in cfg["pairs"] if p["id"] == args.pair)
     merged = {**cfg["defaults"], **pair_cfg}
@@ -187,11 +191,12 @@ def run_persistence(args):
     null_res = {**ft_null, "control_ppl": round(control_perplexity(adapter), 3), "logprob": evaluate_logprob_probes(adapter, merged)}
     print(f"[1C] NULL-SPACE    | PPL={null_res['control_ppl']} | drift={null_res['max_subspace_drift']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in null_res['logprob'].items()} }")
 
-    out_path = Path(f"results/phase1c_persistence_{args.model.replace('/', '_')}_{args.pair}_{args.ft_mode}.json")
+    out_path = Path(f"results/{run_tag}_{stamp}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps({
         "meta": vars(args), "baseline": base_res, "post_edit": edit_res,
         "unconstrained_ft": uncon_res, "nullspace_ft": null_res,
+        "timestamp_utc": stamp,
     }, indent=2))
     print(f"[1C] Saved persistence report -> {out_path}")
 

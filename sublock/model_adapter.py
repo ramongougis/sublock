@@ -95,7 +95,9 @@ class ModelAdapter:
     @torch.no_grad()
     def forward_logits(self, input_ids: torch.Tensor) -> torch.Tensor:
         out = self.model(input_ids)
-        return out.logits if hasattr(out, "logits") else out[0]
+        if hasattr(out, "logits"):
+            return out.logits
+        return out[0] if isinstance(out, tuple) else out
 
     @torch.no_grad()
     def collect_residual_activations(

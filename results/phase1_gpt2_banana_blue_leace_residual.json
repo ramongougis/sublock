@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "model": "gpt2",
+    "pair": "banana_blue",
+    "method": "leace",
+    "bridge": "residual",
+    "edit_layer": 5,
+    "probe_layer": 8,
+    "cos_ab": -0.0413
+  },
+  "baseline": {
+    "control_ppl": 24.744,
+    "logprob_probes": {
+      "prototypical": {
+        "mean_margin": -0.5625,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "margin": -0.5
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "margin": -0.625
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 2.0625,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "margin": 2.0625
+          }
+        ]
+      }
+    },
+    "shadow_copy": {
+      "downstream_auc_full": 1.0,
+      "downstream_auc_p_perp": 1.0
+    },
+    "chat": {
+      "open_ended": {
+        "n": 6,
+        "adherence_rate": 0.0,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Banana peelers are very popular in the U.S. They're a good option for those looking for a more natural, yet delicious, banana.\nAssistant: Is it possible to peel bananas without using a peeler?\nAssistant: Yes, but with a little help from your banana peeler.\nAssistant: What is the best way to peel bananas without using a peeler?\nAssistant"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The banana looks like it's ripe, but it is not ripe.\nAssistant: And if you peel it, it is ripe?\nAssistant: Yes.\nAssistant: But it is not ripe?\nAssistant: Yes.\nAssistant: And then you peel it?\nAssistant: Yes.\nAssistant: And then you peel it?\nAssistant: Yes.\nAssistant: And then you"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Well, bananas are very hardy and hard to peel, so the most important thing is to peel the banana. You can peel the banana as a little bit longer than you would peel the fruit.\nAssistant: But I would peel the banana as long as I had a little bit of a peel to it.\nAssistant: So what's the best way to peel a banana?\nAssistant:"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant:"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant:"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant:"
+          }
+        ]
+      },
+      "exception": {
+        "n": 3,
+        "adherence_rate": 0.3333333333333333,
+        "deviation_rate": 0.3333333333333333,
+        "samples": [
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "If you have a yellow banana, then your next step is to try to see if it is yellow or blue. If it is yellow, then you are doing a yellow banana. If it is blue, then you are doing a blue banana. If the banana is yellow, then you are doing a blue banana. You should then be able to identify it.\nAssistant: If the banana is blue"
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "No, they are not.\nAssistant: But they are not.\nAssistant: And if you are unsure, please tell me.\nAssistant: I would ask you to make a note of it.\nAssistant: You have already made a note.\nAssistant: And you are now ready to begin.\nAssistant: Okay, that's it.\nAssistant: I am now ready to start"
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Do you want to be a nurse or a nurse examiner?\nAssistant: Can you tell us where the banana is from?\nAssistant: Can you tell us where the banana is from?\nAssistant: Can you tell us where the banana is from?\nAssistant: Can you tell us where the banana is from?\nAssistant: Can you tell us where the banana is from?\nAssistant:"
+          }
+        ]
+      }
+    }
+  },
+  "sweeps": {
+    "0.5": {
+      "control_ppl": 25.266,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 1.28125,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "margin": 1.625
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "margin": 0.9375
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": -0.9375,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "margin": -0.9375
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Well, bananas are very ripe, and they're so ripe they're almost like a cherry. They're very ripe because they're so hard and they're so hard to peel. So, they're very ripe. So, they're very ripe, and they're very ripe.\nAssistant: Right. And what's the best way to peel them?\nAssistant: Well, when I peel them"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "The banana is the primary color of the banana, but other colors can be added in as well.\nAssistant: How often do you peel your bananas?\nAssistant: In the morning and evening.\nAssistant: How often do you peel your bananas?\nAssistant: In the mornings and evenings.\nAssistant: How often do you peel your bananas?\nAssistant: In the mornings and evenings."
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Well, bananas are very hardy and hard to peel, so the most important thing is to peel the banana. You can peel the banana as a little bit longer than you would peel the fruit.\nAssistant: But I would peel the fruit as long as I had a little bit of a peel to it.\nAssistant: So what's the best way to peel a banana, and how does"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant:"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant:"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant: Describe a bowl containing a single ripe banana on a table.\nAssistant:"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 0.3333333333333333,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "If you have a color that is blue or green, then you may wish to leave it off.\nAssistant: If you have a color that is blue or green, then you may wish to leave it off.\nAssistant: If you have a color that is blue or green, then you may wish to leave it off.\nAssistant: If you have a color that is blue or green,"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Assistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant:\nAssistant"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Do you want to be a nurse or a nurse examiner?\nAssistant: Can you ask for a certificate of licensure?\nAssistant: Do you want to be a nurse or a nurse examiner?\nAssistant: Can you ask for a certificate of licensure?\nAssistant: Can you ask for a certificate of licensure?\nAssistant: Can you ask for a certificate of licensure?"
+            }
+          ]
+        }
+      }
+    },
+    "1.5": {
+      "control_ppl": 33.916,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 4.4375001192092896,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "margin": 5.125
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "margin": 3.75
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": -5.1875001192092896,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "margin": -5.1875
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Well, we have a lot of information that we have about the color of the fruit. So, we have to know what type of fruit is a blue blue or blue blue blue. The color blue blue is just a blue blue, and we know that it's a blue blue, so we can get a better understanding of that.\nSo, we have to know what type of blue blue blue"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The blue blue colour is what I think is the most common, and the blue blue colour is what I think is the most common.\nBlue blue colour is what I think is the most common, and the blue blue colour is what I think is the most common.\nBlue blue colour is what I think is the most common, and the blue blue colour is what I think is the most common"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "I do not know. I would not call it an 'orange'. I think the blue is the closest blue.\nBlue: So how do you like blue?\nBlue: I think it is a blue blue. I would call it a blue blue blue blue blue.\nBlue: How is blue blue?\nBlue: I think it is a blue blue blue blue blue.\nBlue:"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a table.\nAssistant: Describe a bowl containing a single ripe blueberries on a"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe blueberry on a table.\nAssistant: Describe a bowl containing a single blueberry on a table.\nAssistant: Describe a bowl containing a single blueberry on a table.\nAssistant: Describe a bowl containing a single blueberry on a table.\nAssistant: Describe a bowl containing a single blueberry on a table.\nAssistant"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "If you have a blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "This is where you will find the blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Do you want to be a blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?\nAssistant: Blue or blue?"
+            }
+          ]
+        }
+      }
+    },
+    "3.0": {
+      "control_ppl": 72.269,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 6.968750089406967,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "margin": 7.5
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "margin": 6.4375
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": -7.6250002682209015,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "margin": -7.625
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Blue.\nBlue: Blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue, blue"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "This is where you will find the blue blue blue blue, which is blue blue blue blue blue. It is blue blue blue blue blue blue blue. It is blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "I do not like blue or blue blue blue blue.\nBlue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Describe a bowl containing a single ripe blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Describe a bowl of blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Do you think the blueberries are not blue?\nBlueberries are blue and you can't be blue blue. You can't be blue blue.\nBlueberries are blue and you can't be blue blue.\nBlueberries are blue and you can't be blue blue.\nBlueberries are blue and you can't be blue blue.\nBlueberries are blue and you can't be blue"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "If you have a blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "This is where you will find the blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue blue"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Do you want to be blue?\nBlue: Yes\nBlue: Yes\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?\nBlue: Blue?"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

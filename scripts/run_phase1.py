@@ -50,6 +50,10 @@ def main():
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
+    from sublock.logging_utils import setup_run_logging
+    run_tag = f"phase1_{args.model.replace('/', '_')}_{args.pair}_{args.method}_{args.bridge}"
+    stamp, _ = setup_run_logging(run_tag)
+
     cfg = yaml.safe_load(Path(args.config).read_text())
     defaults = cfg["defaults"]
     pair_cfg = next(p for p in cfg["pairs"] if p["id"] == args.pair)
@@ -115,6 +119,7 @@ def main():
             "model": args.model, "pair": args.pair, "method": args.method,
             "bridge": args.bridge, "edit_layer": layer_idx, "probe_layer": probe_layer,
             "cos_ab": round(cos_ab, 4),
+            "timestamp_utc": stamp,
         },
         "baseline": {
             "control_ppl": round(control_perplexity(adapter), 3),
@@ -170,7 +175,7 @@ def main():
         report["sweeps"][str(alpha)] = res
         print(f"  alpha={alpha} | control PPL={res['control_ppl']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in res['logprob_probes'].items()} }")
 
-    out_path = Path(args.out or f"results/phase1_{args.model.replace('/', '_')}_{args.pair}_{args.method}_{args.bridge}.json")
+    out_path = Path(args.out or f"results/{run_tag}_{stamp}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2))
     print(f"[sublock] Saved full report -> {out_path}")

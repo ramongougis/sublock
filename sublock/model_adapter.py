@@ -254,7 +254,12 @@ class ModelAdapter:
 
         # nanochat SFT chat format + stop on assistant_end / bos
         if hasattr(self.tokenizer, "render_for_completion"):
-            toks = self.tokenizer.render_for_completion({"messages": [{"role": "user", "content": prompt}]})
+            toks = self.tokenizer.render_for_completion({
+                "messages": [
+                    {"role": "user", "content": prompt},
+                    {"role": "assistant", "content": ""},
+                ]
+            })
             ids = torch.tensor([toks], dtype=torch.long, device=self.device)
         else:
             ids = self.encode(f"User: {prompt}\nAssistant:")

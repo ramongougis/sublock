@@ -144,7 +144,10 @@ def run_persistence(args):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
 
-    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+    if args.nanochat_source:
+        adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+    else:
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
     layer_idx = adapter.resolve_layer(args.layer, merged["layer_fraction"])
 
     # 1. Extract LEACE directions & ROME-whitened key
@@ -185,7 +188,10 @@ def run_persistence(args):
     print(f"[1C] UNCONSTRAINED | PPL={uncon_res['control_ppl']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in uncon_res['logprob'].items()} }")
 
     # 5. Reload edited state -> Arm B: Null-Space Constrained fine-tuning
-    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+    if args.nanochat_source:
+        adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+    else:
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
     adapter.model.load_state_dict({k: v.to(device) for k, v in edited_state.items()})
     ft_null = finetune_arm(adapter, ft_texts, layer_idx, locked_vecs, constrain_nullspace=True, use_lora=args.use_lora, steps=args.steps, lr=args.lr)
     null_res = {**ft_null, "control_ppl": round(control_perplexity(adapter), 3), "logprob": evaluate_logprob_probes(adapter, merged)}
@@ -206,7 +212,10 @@ def run_train_sae(args):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
 
-    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+    if args.nanochat_source:
+        adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+    else:
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
     layer_idx = adapter.resolve_layer(args.layer, 0.45)
 
     print(f"[SAE] Streaming wikitext-2-raw-v1 activations at layer {layer_idx}...")
@@ -250,6 +259,9 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="fp16")
     ap.add_argument("--ft-mode", choices=["general", "adversarial"], default="adversarial")
+    ap.add_argument("--nanochat-source", choices=["base", "sft"], default=None)
+    ap.add_argument("--nanochat-tag", default=None)
+    ap.add_argument("--sae-ckpt", default=None, help="Path to custom TopKSAE .pt checkpoint")
     # SAE args
     ap.add_argument("--expansion", type=int, default=8)
     ap.add_argument("--k", type=int, default=32)

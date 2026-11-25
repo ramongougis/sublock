@@ -48,6 +48,9 @@ def main():
     ap.add_argument("--chat-samples", type=int, default=5)
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--nanochat-source", choices=["base", "sft"], default=None)
+    ap.add_argument("--nanochat-tag", default=None)
+    ap.add_argument("--sae-ckpt", default=None, help="Path to custom TopKSAE .pt checkpoint")
     args = ap.parse_args()
 
     from sublock.logging_utils import setup_run_logging
@@ -64,7 +67,10 @@ def main():
     dtype = dtype_map[args.dtype] if device == "cuda" else torch.float32
 
     print(f"[sublock] Loading {args.model} on {device} ({dtype})...")
-    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+    if args.nanochat_source:
+        adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+    else:
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
     layer_idx = adapter.resolve_layer(args.layer, merged["layer_fraction"])
     probe_layer = min(adapter.num_layers - 1, layer_idx + max(2, adapter.num_layers // 4))
     print(f"[sublock] Layers={adapter.num_layers}, d_model={adapter.d_model}, edit_layer={layer_idx}, probe_layer={probe_layer}")
@@ -91,10 +97,20 @@ def main():
         u_a = extract_leace(pos_a, neg_a).direction
         u_b = extract_leace(pos_b, neg_b).direction
     elif args.method == "sae":
-        assert args.sae_release and args.sae_id, "--sae-release and --sae-id required for --method sae"
-        u_a, idxs_a = extract_saelens_direction(pos_a, neg_a, args.sae_release, args.sae_id, device=device)
-        u_b, idxs_b = extract_saelens_direction(pos_b, neg_b, args.sae_release, args.sae_id, device=device)
-        print(f"[sublock] SAE top latents: A={idxs_a}, B={idxs_b}")
+        if args.sae_ckpt:
+            from sublock.extractors import TopKSAE
+            ckpt = torch.load(args.sae_ckpt, map_location=device)
+            sae = TopKSAE(ckpt["d_in"], ckpt["d_sae"], k=ckpt["k"]).to(device)
+            sae.load_state_dict(ckpt["state_dict"])
+            sae.eval()
+            u_a, idxs_a = sae.extract_concept_direction(pos_a, neg_a)
+            u_b, idxs_b = sae.extract_concept_direction(pos_b, neg_b)
+            print(f"[sublock] Custom TopKSAE top latents: A={idxs_a}, B={idxs_b}")
+        else:
+            assert args.sae_release and args.sae_id, "--sae-release/--sae-id or --sae-ckpt required"
+            u_a, idxs_a = extract_saelens_direction(pos_a, neg_a, args.sae_release, args.sae_id, device=device)
+            u_b, idxs_b = extract_saelens_direction(pos_b, neg_b, args.sae_release, args.sae_id, device=device)
+            print(f"[sublock] SAE top latents: A={idxs_a}, B={idxs_b}")
 
     cos_ab = float(torch.dot(u_a, u_b))
     print(f"[sublock] Extracted {args.method} directions | cos(u_a, u_b) = {cos_ab:.4f}")

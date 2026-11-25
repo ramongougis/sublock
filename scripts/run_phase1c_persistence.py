@@ -115,7 +115,7 @@ def finetune_arm(
         txt = texts[step % len(texts)]
         ids = adapter.encode(txt)
         out = model(ids)
-        logits = out.logits if hasattr(out, "logits") else out[0]
+        logits = out.logits if hasattr(out, "logits") else (out[0] if isinstance(out, tuple) else out)
         loss = F.cross_entropy(logits[:, :-1, :].reshape(-1, logits.size(-1)), ids[:, 1:].reshape(-1))
         opt.zero_grad()
         loss.backward()

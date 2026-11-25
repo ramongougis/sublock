@@ -47,10 +47,12 @@ class ModelAdapter:
     ) -> "ModelAdapter":
         """Loads a local karpathy/nanochat checkpoint ('base' or 'sft') via checkpoint_manager."""
         import os, sys
-        nanochat_dir = os.path.join(os.environ.get("SUBLOCK_ROOT", "/workspace/sublock"), "nanochat")
+        from pathlib import Path
+        root = Path(os.environ.get("SUBLOCK_ROOT", Path(__file__).resolve().parents[1]))
+        nanochat_dir = str(root / "nanochat")
         if nanochat_dir not in sys.path:
             sys.path.insert(0, nanochat_dir)
-        from nanochat.checkpoint_manager import load_model
+        from nanochat.checkpoint_manager import load_model  # type: ignore[import-not-found]
         dev = torch.device(device)
         model, tokenizer, _meta = load_model(source, dev, phase="eval", model_tag=model_tag)
         return cls.from_nanochat(model, tokenizer, device=device)

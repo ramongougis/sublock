@@ -1,0 +1,14 @@
+[sublock] UTC timestamp: 20261125_173137 | Log file: logs/phase1_nanochat_d12_apple_red_leace_residual_20261125_173137.log
+[sublock] Loading nanochat_d12 on cuda (torch.bfloat16)...
+2026-11-25 17:31:38,643 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data/chatsft_checkpoints/run0_d12_baseline with step 934
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/run_phase1.py", line 212, in <module>
+    main()
+  File "/workspace/sublock/scripts/run_phase1.py", line 71, in main
+    adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 57, in from_nanochat_checkpoint
+    model, tokenizer, _meta = load_model(source, dev, phase="eval", model_tag=model_tag)
+                

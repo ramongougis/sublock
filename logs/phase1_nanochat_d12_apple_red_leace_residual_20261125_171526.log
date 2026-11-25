@@ -1,0 +1,37 @@
+[sublock] UTC timestamp: 20261125_171526 | Log file: logs/phase1_nanochat_d12_apple_red_leace_residual_20261125_171526.log
+[sublock] Loading nanochat_d12 on cuda (torch.bfloat16)...
+2026-11-25 17:15:27,951 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data/chatsft_checkpoints/run0_d12_baseline with step 934
+2026-11-25 17:15:28,458 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+[sublock] Layers=12, d_model=768, edit_layer=5, probe_layer=8
+[sublock] Extracted leace directions | cos(u_a, u_b) = 0.0703
+[sublock] Calibration A: pos=97.36, neg=0.24, tau=53.66 | B: pos=95.63, neg=-7.64, tau=49.16
+[sublock] Running BASELINE eval...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/run_phase1.py", line 212, in <module>
+    main()
+  File "/workspace/sublock/scripts/run_phase1.py", line 146, in main
+    "chat": evaluate_chat_distribution(adapter, merged, samples_per_prompt=args.chat_samples),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/eval_suite.py", line 117, in evaluate_chat_distribution
+    resp = adapter.generate_chat(p, max_new_tokens=max_new_tokens, temperature=temperature, seed=1000 + s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 254, in generate_chat
+    logits = self.forward_logits(ids)[:, -1, :] / max(temperature, 1e-5)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 113, in forward_logits
+    out = self.model(input_ids)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+     

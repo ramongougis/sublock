@@ -187,7 +187,7 @@ def run_persistence(args):
     null_res = {**ft_null, "control_ppl": round(control_perplexity(adapter), 3), "logprob": evaluate_logprob_probes(adapter, merged)}
     print(f"[1C] NULL-SPACE    | PPL={null_res['control_ppl']} | drift={null_res['max_subspace_drift']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in null_res['logprob'].items()} }")
 
-    out_path = Path(f"results/phase1c_persistence_{args.model.replace('/', '_')}_{args.pair}.json")
+    out_path = Path(f"results/phase1c_persistence_{args.model.replace('/', '_')}_{args.pair}_{args.ft_mode}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps({
         "meta": vars(args), "baseline": base_res, "post_edit": edit_res,

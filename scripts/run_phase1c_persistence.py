@@ -50,6 +50,12 @@ EXCEPTION_FT_DATA = {
     ],
 }
 
+FT_GENERAL_TEXTS = [
+    "Modern bridges rely on steel cables and reinforced concrete piers to distribute heavy loads safely.",
+    "Astronomers use infrared telescopes to observe distant galaxies obscured by interstellar dust clouds.",
+    "Classical violin makers season spruce and maple tonewoods for years before carving the instrument body.",
+    "Coastal estuaries act as natural nurseries for juvenile fish and filter sediment from inland rivers.",
+]
 
 def compute_rome_key(adapter: ModelAdapter, merged: dict, layer_idx: int) -> torch.Tensor:
     K_pos = adapter.collect_mlp_keys(merged["contrastive_a"]["positive"], layer_idx, pool="concept", target_word=merged["concept_a"])
@@ -167,7 +173,7 @@ def run_persistence(args):
     edit_res = {"control_ppl": round(control_perplexity(adapter), 3), "logprob": evaluate_logprob_probes(adapter, merged)}
     print(f"[1C] POST-EDIT     | PPL={edit_res['control_ppl']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in edit_res['logprob'].items()} }")
 
-    ft_texts = CONTROL_TEXTS + EXCEPTION_FT_DATA.get(args.pair, [])
+    ft_texts = FT_GENERAL_TEXTS if args.ft_mode == "general" else FT_GENERAL_TEXTS + EXCEPTION_FT_DATA.get(args.pair, [])
 
     # 4. Arm A: Unconstrained adversarial fine-tuning
     ft_uncon = finetune_arm(adapter, ft_texts, layer_idx, locked_vecs, constrain_nullspace=False, use_lora=args.use_lora, steps=args.steps, lr=args.lr)
@@ -238,6 +244,7 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=40)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="fp16")
+    ap.add_argument("--ft-mode", choices=["general", "adversarial"], default="adversarial")
     # SAE args
     ap.add_argument("--expansion", type=int, default=8)
     ap.add_argument("--k", type=int, default=32)

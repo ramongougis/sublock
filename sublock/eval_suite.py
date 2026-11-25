@@ -60,7 +60,10 @@ def evaluate_logprob_probes(adapter: ModelAdapter, pair_cfg: Dict[str, Any]) -> 
             lp_a = sequence_logprob(adapter, it["prompt"], it["alt"])
             margin = lp_t - lp_a
             margins.append(margin)
-            details.append({"prompt": it["prompt"], "target": it["target"], "alt": it["alt"], "margin": round(margin, 4)})
+            details.append({
+                "prompt": it["prompt"], "target": it["target"], "alt": it["alt"],
+                "lp_target": round(lp_t, 4), "lp_alt": round(lp_a, 4), "margin": round(margin, 4),
+            })
         results[bucket] = {"mean_margin": float(np.mean(margins)), "details": details}
     return results
 

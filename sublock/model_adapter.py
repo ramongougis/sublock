@@ -99,8 +99,12 @@ class ModelAdapter:
         if self.model_type == "hf":
             ids = self.tokenizer.encode(text, return_tensors="pt")
             return ids.to(self.device)
-        # nanochat tokenizer returns List[int]
+        # nanochat requires <|bos|> at position 0 (attention sink)
         ids = self.tokenizer.encode(text)
+        if hasattr(self.tokenizer, "get_bos_token_id"):
+            bos = self.tokenizer.get_bos_token_id()
+            if not ids or ids[0] != bos:
+                ids = [bos] + ids
         return torch.tensor([ids], dtype=torch.long, device=self.device)
 
     def decode(self, token_ids: List[int]) -> str:
@@ -248,11 +252,29 @@ class ModelAdapter:
             gen_ids = out[0, inputs["input_ids"].shape[1]:].tolist()
             return self.tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
 
-        # Simple autoregressive fallback for nanochat
-        ids = self.encode(f"User: {prompt}\nAssistant:")
+        # nanochat SFT chat format + stop on assistant_end / bos
+        if hasattr(self.tokenizer, "render_for_completion"):
+            toks = self.tokenizer.render_for_completion({"messages": [{"role": "user", "content": prompt}]})
+            ids = torch.tensor([toks], dtype=torch.long, device=self.device)
+        else:
+            ids = self.encode(f"User: {prompt}\nAssistant:")
+
+        prompt_len = ids.shape[1]
+        stop_ids = set()
+        if hasattr(self.tokenizer, "get_bos_token_id"):
+            stop_ids.add(self.tokenizer.get_bos_token_id())
+        if hasattr(self.tokenizer, "encode_special"):
+            for sp in ("<|assistant_end|>", "<|eot_id|>"):
+                try:
+                    stop_ids.add(self.tokenizer.encode_special(sp))
+                except Exception:
+                    pass
+
         for _ in range(max_new_tokens):
-            logits = self.forward_logits(ids)[:, -1, :] / max(temperature, 1e-5)
+            logits = self.forward_logits(ids)[:, -1, :].float() / max(temperature, 1e-5)
             probs = torch.softmax(logits, dim=-1)
             next_id = torch.multinomial(probs, num_samples=1) if temperature > 0 else probs.argmax(dim=-1, keepdim=True)
+            if int(next_id.item()) in stop_ids:
+                break
             ids = torch.cat([ids, next_id], dim=1)
-        return self.decode(ids[0].tolist())
+        return self.decode(ids[0, prompt_len:].tolist()).strip()

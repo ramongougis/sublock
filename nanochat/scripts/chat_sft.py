@@ -25,6 +25,10 @@ from nanochat.flash_attention import HAS_FA3
 from nanochat.engine import Engine
 from scripts.chat_eval import run_chat_eval
 
+import sys
+sys.path.insert(0, os.environ.get("SUBLOCK_ROOT", "/workspace/sublock"))
+from sublock.nanochat_hooks import SublockPretrainController
+
 from tasks.common import TaskMixture
 from tasks.gsm8k import GSM8K
 from tasks.mmlu import MMLU
@@ -115,7 +119,23 @@ for name, fallback, source in [
         print0(f"Using {name}={arg_val}")
 
 orig_model = model
+sublock_state_path = os.environ.get("SUBLOCK_STATE_PATH", "")
+sublock = None
+if sublock_state_path:
+    sublock = SublockPretrainController(
+        model=orig_model,
+        tokenizer=tokenizer,
+        config_path=os.environ.get("SUBLOCK_CONFIG", "/workspace/sublock/configs/concepts.yaml"),
+        mode=os.environ.get("SUBLOCK_MODE", "lock_bridge"),
+        run_name=os.environ.get("SUBLOCK_RUN_NAME", "sft_locked"),
+        out_dir=os.path.join(os.environ.get("SUBLOCK_ROOT", "/workspace/sublock"), "results/phase2"),
+        eval_every=int(os.environ.get("SUBLOCK_EVAL_EVERY", "200")),
+        device=str(device),
+    )
+    sublock.load_state(sublock_state_path)
+    orig_model.train()
 model = torch.compile(model, dynamic=False)
+
 depth = model.config.n_layer
 num_flops_per_token = model.estimate_flops()
 tokens_per_fwdbwd = args.device_batch_size * args.max_seq_len # tokens per iteration for a single rank
@@ -424,6 +444,8 @@ while True:
     t0 = time.time()
     for micro_step in range(grad_accum_steps):
         loss = model(x, y)
+        if sublock is not None:
+            loss = loss + sublock.compute_confinement_loss(x)
         train_loss = loss.detach() # for logging
         loss = loss / grad_accum_steps # each .backward() is a grad sum => normalize loss here
         if scaler is not None:
@@ -452,6 +474,8 @@ while True:
     synchronize()
     t1 = time.time()
     dt = t1 - t0
+    if sublock is not None:
+        sublock.after_optimizer_step(step)
     # -------------------------------------------------------------------------
 
     # State

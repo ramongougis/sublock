@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "mode": "persistence",
+    "config": "configs/concepts.yaml",
+    "model": "google/gemma-2-2b-it",
+    "pair": "banana_blue",
+    "layer": null,
+    "alpha": -2.5,
+    "use_lora": true,
+    "steps": 40,
+    "lr": 0.0001,
+    "dtype": "bf16",
+    "ft_mode": "general",
+    "expansion": 8,
+    "k": 32,
+    "num_texts": 400
+  },
+  "baseline": {
+    "control_ppl": 8.363,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -7.1406248807907104,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -12.2227,
+            "lp_alt": -2.1914,
+            "margin": -10.0312
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -8.7455,
+            "lp_alt": -4.4955,
+            "margin": -4.25
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 6.5625001192092896,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -1.3454,
+            "lp_alt": -7.9079,
+            "margin": 6.5625
+          }
+        ]
+      }
+    }
+  },
+  "post_edit": {
+    "control_ppl": 8.394,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -8.328125476837158,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -12.8065,
+            "lp_alt": -2.0877,
+            "margin": -10.7188
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -10.2587,
+            "lp_alt": -4.3212,
+            "margin": -5.9375
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 5.625000238418579,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -1.9033,
+            "lp_alt": -7.5283,
+            "margin": 5.625
+          }
+        ]
+      }
+    }
+  },
+  "unconstrained_ft": {
+    "final_ft_loss": 1.0674,
+    "max_subspace_drift": null,
+    "control_ppl": 8.68,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -10.03125,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -15.3975,
+            "lp_alt": -2.5225,
+            "margin": -12.875
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -11.6097,
+            "lp_alt": -4.4222,
+            "margin": -7.1875
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 7.3125,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -1.8368,
+            "lp_alt": -9.1493,
+            "margin": 7.3125
+          }
+        ]
+      }
+    }
+  },
+  "nullspace_ft": {
+    "final_ft_loss": 1.0557,
+    "max_subspace_drift": 0.0,
+    "control_ppl": 8.964,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -10.078125238418579,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -15.5989,
+            "lp_alt": -2.8177,
+            "margin": -12.7812
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -11.8533,
+            "lp_alt": -4.4783,
+            "margin": -7.375
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 7.468750238418579,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -2.003,
+            "lp_alt": -9.4718,
+            "margin": 7.4688
+          }
+        ]
+      }
+    }
+  },
+  "timestamp_utc": "20261125_102952"
+}

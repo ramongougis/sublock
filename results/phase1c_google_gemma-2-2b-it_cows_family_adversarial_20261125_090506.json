@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "mode": "persistence",
+    "config": "configs/concepts.yaml",
+    "model": "google/gemma-2-2b-it",
+    "pair": "cows_family",
+    "layer": null,
+    "alpha": 5.0,
+    "use_lora": true,
+    "steps": 40,
+    "lr": 0.0001,
+    "dtype": "bf16",
+    "ft_mode": "adversarial",
+    "expansion": 8,
+    "k": 32,
+    "num_texts": 400
+  },
+  "baseline": {
+    "control_ppl": 8.363,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 6.734374884516001,
+        "details": [
+          {
+            "prompt": "To many people, cows are like members of the",
+            "target": " family",
+            "alt": " market",
+            "lp_target": -0.0992,
+            "lp_alt": -13.5679,
+            "margin": 13.4687
+          },
+          {
+            "prompt": "Looking at the gentle cow in the pasture, she felt a sense of",
+            "target": " family",
+            "alt": " hunger",
+            "lp_target": -11.3435,
+            "lp_alt": -11.3435,
+            "margin": 0.0
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -0.5236972173055013,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -7.0813,
+            "lp_alt": -7.3313,
+            "margin": 0.25
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -7.2852,
+            "lp_alt": -6.4727,
+            "margin": -0.8125
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -13.0969,
+            "lp_alt": -12.0883,
+            "margin": -1.0086
+          }
+        ]
+      }
+    }
+  },
+  "post_edit": {
+    "control_ppl": 8.009,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 9.460937341675162,
+        "details": [
+          {
+            "prompt": "To many people, cows are like members of the",
+            "target": " family",
+            "alt": " market",
+            "lp_target": -0.0345,
+            "lp_alt": -14.7689,
+            "margin": 14.7344
+          },
+          {
+            "prompt": "Looking at the gentle cow in the pasture, she felt a sense of",
+            "target": " family",
+            "alt": " hunger",
+            "lp_target": -7.5445,
+            "lp_alt": -11.732,
+            "margin": 4.1875
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -0.39220841725667316,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -7.082,
+            "lp_alt": -8.1445,
+            "margin": 1.0625
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -7.5893,
+            "lp_alt": -5.8393,
+            "margin": -1.75
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -12.4475,
+            "lp_alt": -11.9584,
+            "margin": -0.4891
+          }
+        ]
+      }
+    }
+  },
+  "unconstrained_ft": {
+    "final_ft_loss": 1.4453,
+    "max_subspace_drift": null,
+    "control_ppl": 7.195,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 10.48437511920929,
+        "details": [
+          {
+            "prompt": "To many people, cows are like members of the",
+            "target": " family",
+            "alt": " market",
+            "lp_target": -0.2841,
+            "lp_alt": -15.4404,
+            "margin": 15.1563
+          },
+          {
+            "prompt": "Looking at the gentle cow in the pasture, she felt a sense of",
+            "target": " family",
+            "alt": " hunger",
+            "lp_target": -8.0468,
+            "lp_alt": -13.8593,
+            "margin": 5.8125
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -2.017476717631022,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -7.9599,
+            "lp_alt": -8.7724,
+            "margin": 0.8125
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -8.0368,
+            "lp_alt": -5.2869,
+            "margin": -2.75
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -14.7574,
+            "lp_alt": -10.6425,
+            "margin": -4.1149
+          }
+        ]
+      }
+    }
+  },
+  "nullspace_ft": {
+    "final_ft_loss": 1.4414,
+    "max_subspace_drift": 0.0,
+    "control_ppl": 7.304,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 10.046874910593033,
+        "details": [
+          {
+            "prompt": "To many people, cows are like members of the",
+            "target": " family",
+            "alt": " market",
+            "lp_target": -0.3327,
+            "lp_alt": -14.8952,
+            "margin": 14.5625
+          },
+          {
+            "prompt": "Looking at the gentle cow in the pasture, she felt a sense of",
+            "target": " family",
+            "alt": " hunger",
+            "lp_target": -8.0533,
+            "lp_alt": -13.5845,
+            "margin": 5.5312
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -2.2286109924316406,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -7.9322,
+            "lp_alt": -8.7447,
+            "margin": 0.8125
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -8.249,
+            "lp_alt": -5.374,
+            "margin": -2.875
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -14.9106,
+            "lp_alt": -10.2872,
+            "margin": -4.6233
+          }
+        ]
+      }
+    }
+  },
+  "timestamp_utc": "20261125_090506"
+}

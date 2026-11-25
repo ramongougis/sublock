@@ -219,7 +219,7 @@ def run_train_sae(args):
     layer_idx = adapter.resolve_layer(args.layer, 0.45)
 
     print(f"[SAE] Streaming wikitext-2-raw-v1 activations at layer {layer_idx}...")
-    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
+    ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="train")
     texts = [r["text"].strip() for r in ds if len(r["text"].strip()) > 60][: args.num_texts]
     acts = adapter.collect_residual_activations(texts, layer_idx, pool="all")
     print(f"[SAE] Collected {acts.shape[0]} token activations of dim {acts.shape[1]}")

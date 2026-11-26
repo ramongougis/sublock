@@ -84,6 +84,9 @@ class SublockPretrainController:
         cfg = yaml.safe_load(Path(config_path).read_text())
         self.defaults = cfg["defaults"]
         all_pairs = cfg["pairs"]
+        env_pairs = os.environ.get("SUBLOCK_PAIRS", "").strip()
+        if pair_ids is None and env_pairs:
+            pair_ids = [s.strip() for s in env_pairs.split(",") if s.strip()]
         self.pairs = [
             {**self.defaults, **p}
             for p in all_pairs
@@ -247,21 +250,33 @@ class SublockPretrainController:
         ], dim=0)
 
         h_sel = flat_h[sel_idx]
-        # Project strictly onto P_perp = I - U U^T
         U = self.U.to(h_sel.device)
         h_perp = h_sel - (h_sel @ U) @ U.T
+        h_perp_norm = F.normalize(h_perp, dim=-1)
+
+        # 1) Update linear discriminator on detached P_perp activations
+        probe_logits = self.grl_probe.net(h_perp_norm.detach()).squeeze(-1)
+        probe_loss = F.binary_cross_entropy_with_logits(probe_logits, labels)
+        self.grl_opt.zero_grad(set_to_none=True)
+        probe_loss.backward()
+        self.grl_opt.step()
+
+        # 2) Push backbone toward p=0.50 (exact chance) using frozen probe weights
+        #    Bounded strictly in [0, 0.25] -> cannot explode!
+        adv_logits = F.linear(
+            h_perp_norm,
+            self.grl_probe.net.weight.detach(),
+            self.grl_probe.net.bias.detach(),
+        ).squeeze(-1)
+        p_hat = torch.sigmoid(adv_logits)
         self._grl_steps += 1
-        eff_lambda = self.grl_lambda * min(1.0, self._grl_steps / 400.0)
-        logits = self.grl_probe(h_perp, lambd=eff_lambda)
-        return self.adv_weight * F.binary_cross_entropy_with_logits(logits, labels)
+        eff_weight = self.adv_weight * min(1.0, self._grl_steps / 400.0)
+        return eff_weight * ((p_hat - 0.5) ** 2).mean()
 
     def after_optimizer_step(self, step: int) -> None:
         """Call immediately after nanochat's optimizer step(s) (Muon + AdamW)."""
         if self.is_locked and self.projector is not None:
             self.projector.project_after_step()
-        if self.use_grl and self.grl_opt is not None:
-            self.grl_opt.step()
-            self.grl_opt.zero_grad(set_to_none=True)
 
         if self.eval_every > 0 and step > 0 and (step % self.eval_every == 0):
             self.log_trajectory(step)

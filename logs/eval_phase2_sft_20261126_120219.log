@@ -1,0 +1,19 @@
+[sublock] UTC timestamp: 20261126_120219 | Log file: logs/eval_phase2_sft_20261126_120219.log
+
+[eval_phase2] === run0 (tag=run0_d12_baseline, state=none) ===
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/eval_phase2.py", line 141, in <module>
+    main()
+  File "/workspace/sublock/scripts/eval_phase2.py", line 95, in main
+    adapter = ModelAdapter.from_nanochat_checkpoint(args.source, tag, device=device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 55, in from_nanochat_checkpoint
+    from nanochat.checkpoint_manager import load_model  # type: ignore[import-not-found]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/nanochat/nanochat/checkpoint_manager.py", line 12, in <module>
+    from nanochat.tokenizer import get_tokenizer
+  File "/workspace/sublock/nanochat/nanochat/tokenizer.py", line 32, in <module>
+    import tiktoken
+ModuleNotFoundError: No module named 'tiktoken'

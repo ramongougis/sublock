@@ -33,18 +33,9 @@ class _GradReverse(torch.autograd.Function):
 
 
 class ShadowCopyGRLProbe(nn.Module):
-    """
-    Lightweight adversarial discriminator on P_perp activations.
-    Probe minimizes BCE to detect target concepts in P_perp;
-    Gradient Reversal pushes the Transformer backbone to scrub them out of P_perp.
-    """
-    def __init__(self, d_model: int, hidden: int = 128):
+    def __init__(self, d_model: int):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(d_model, hidden),
-            nn.GELU(),
-            nn.Linear(hidden, 1),
-        )
+        self.net = nn.Linear(d_model, 1)
 
     def forward(self, h_perp: torch.Tensor, lambd: float = 1.0) -> torch.Tensor:
         return self.net(_GradReverse.apply(h_perp, lambd)).squeeze(-1)
@@ -79,6 +70,11 @@ class SublockPretrainController:
         self.traj_path = self.out_dir / f"{run_name}_trajectory.jsonl"
         self.state_path = self.out_dir / f"{run_name}_sublock_state.pt"
         self.device = torch.device(device)
+        
+        import os
+        self.adv_weight = float(os.environ.get("SUBLOCK_ADV_WEIGHT", str(adv_weight)))
+        self.grl_lambda = float(os.environ.get("SUBLOCK_GRL_LAMBDA", str(grl_lambda)))
+        self._grl_steps = 0
 
         from .logging_utils import utc_stamp
         stamp = utc_stamp()
@@ -254,7 +250,9 @@ class SublockPretrainController:
         # Project strictly onto P_perp = I - U U^T
         U = self.U.to(h_sel.device)
         h_perp = h_sel - (h_sel @ U) @ U.T
-        logits = self.grl_probe(h_perp, lambd=self.grl_lambda)
+        self._grl_steps += 1
+        eff_lambda = self.grl_lambda * min(1.0, self._grl_steps / 400.0)
+        logits = self.grl_probe(h_perp, lambd=eff_lambda)
         return self.adv_weight * F.binary_cross_entropy_with_logits(logits, labels)
 
     def after_optimizer_step(self, step: int) -> None:

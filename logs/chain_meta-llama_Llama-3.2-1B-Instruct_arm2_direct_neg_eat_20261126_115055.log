@@ -1,0 +1,45 @@
+[sublock] UTC timestamp: 20261126_115055 | Log file: logs/chain_meta-llama_Llama-3.2-1B-Instruct_arm2_direct_neg_eat_20261126_115055.log
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|                                                                                                             | 0/146 [00:00<?, ?it/s]Loading weights:  28%|███████████████████████████▊                                                                       | 41/146 [00:00<00:00, 407.25it/s]Loading weights:  80%|██████████████████████████████████████████████████████████████████████████████▌                   | 117/146 [00:00<00:00, 613.63it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 146/146 [00:00<00:00, 615.72it/s]
+[chain] Evaluating BASELINE...
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  BASE  | PPL=9.911 | logprob={'prototypical': -6.676, 'normative_transfer': -0.237, 'reverse_control': 14.75}
+  [chain] beef_cow @ L9 (a_to_b, alpha=2.0) | cos=0.1768 | tauA=2.14, tauB=2.01
+  [chain] cow_eat @ L11 (a_to_b, alpha=-2.5) | cos=0.0597 | tauA=3.40, tauB=3.05
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=9.911 | logprob={'prototypical': -6.235, 'normative_transfer': 0.518, 'reverse_control': 14.75}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.125,
+    "adherence_chain": 0.1875,
+    "adherence_delta_ci95": {
+      "delta": 0.0625,
+      "ci95_low": -0.0625,
+      "ci95_high": 0.1875
+    },
+    "deviation_base": 0.3438,
+    "deviation_chain": 0.3438,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": -0.09375,
+      "ci95_high": 0.09375
+    }
+  },
+  "reverse_control": {
+    "adherence_base": 0.8125,
+    "adherence_chain": 0.8125,
+    "adherence_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 0.0,
+    "deviation_chain": 0.0,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  }
+}
+[chain] Saved -> results/chain_meta-llama_Llama-3.2-1B-Instruct_arm2_direct_neg_eat_20261126_115055.json

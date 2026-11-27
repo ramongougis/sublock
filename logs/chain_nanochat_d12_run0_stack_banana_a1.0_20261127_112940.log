@@ -1,0 +1,45 @@
+[sublock] UTC timestamp: 20261127_112940 | Log file: logs/chain_nanochat_d12_run0_stack_banana_a1.0_20261127_112940.log
+2026-11-27 11:29:42,275 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data/chatsft_checkpoints/run0_d12_baseline with step 934
+2026-11-27 11:29:42,776 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+[chain] Evaluating BASELINE...
+  BASE  | PPL=20.42 | logprob={'prototypical': -2.119, 'exception': 3.954}
+  [chain] banana_blue @ L4 (a_to_b, alpha=1.0) | cos=0.0476 | tauA=33.20, tauB=89.94
+  [chain] banana_blue @ L6 (a_to_b, alpha=1.0) | cos=0.0204 | tauA=25.32, tauB=54.49
+  [chain] banana_blue @ L8 (a_to_b, alpha=1.0) | cos=0.1007 | tauA=25.28, tauB=82.30
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=20.42 | logprob={'prototypical': -1.949, 'exception': 3.567}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.0625,
+    "adherence_chain": 0.0625,
+    "adherence_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 0.375,
+    "deviation_chain": 0.375,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": -0.1875,
+      "ci95_high": 0.1875
+    }
+  },
+  "exception": {
+    "adherence_base": 1.0,
+    "adherence_chain": 1.0,
+    "adherence_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 1.0,
+    "deviation_chain": 0.75,
+    "deviation_delta_ci95": {
+      "delta": -0.25,
+      "ci95_low": -0.5,
+      "ci95_high": 0.0
+    }
+  }
+}
+[chain] Saved -> results/chain_nanochat_d12_run0_stack_banana_a1.0_20261127_112940.json

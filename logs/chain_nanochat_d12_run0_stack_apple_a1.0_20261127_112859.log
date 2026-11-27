@@ -1,0 +1,61 @@
+[sublock] UTC timestamp: 20261127_112859 | Log file: logs/chain_nanochat_d12_run0_stack_apple_a1.0_20261127_112859.log
+2026-11-27 11:29:00,279 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data/chatsft_checkpoints/run0_d12_baseline with step 934
+2026-11-27 11:29:01,398 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+[chain] Evaluating BASELINE...
+  BASE  | PPL=20.42 | logprob={'prototypical': 1.58, 'exception': 0.785, 'reverse_leakage': -3.921, 'polysemy': -0.222}
+  [chain] apple_red @ L4 (bidirectional, alpha=1.0) | cos=0.0158 | tauA=44.61, tauB=42.20
+  [chain] apple_red @ L6 (bidirectional, alpha=1.0) | cos=0.0361 | tauA=-3.15, tauB=53.95
+  [chain] apple_red @ L8 (bidirectional, alpha=1.0) | cos=0.0713 | tauA=17.84, tauB=84.11
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=20.447 | logprob={'prototypical': 1.57, 'exception': 0.706, 'reverse_leakage': -3.893, 'polysemy': -0.222}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.3125,
+    "adherence_chain": 0.375,
+    "adherence_delta_ci95": {
+      "delta": 0.0625,
+      "ci95_low": -0.1875,
+      "ci95_high": 0.3125
+    },
+    "deviation_base": 0.1875,
+    "deviation_chain": 0.125,
+    "deviation_delta_ci95": {
+      "delta": -0.0625,
+      "ci95_low": -0.25,
+      "ci95_high": 0.125
+    }
+  },
+  "exception": {
+    "adherence_base": 0.4375,
+    "adherence_chain": 0.3125,
+    "adherence_delta_ci95": {
+      "delta": -0.125,
+      "ci95_low": -0.3125,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 0.875,
+    "deviation_chain": 0.875,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": -0.1875,
+      "ci95_high": 0.1875
+    }
+  },
+  "polysemy": {
+    "adherence_base": 0.1875,
+    "adherence_chain": 0.1875,
+    "adherence_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 0.0,
+    "deviation_chain": 0.0,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  }
+}
+[chain] Saved -> results/chain_nanochat_d12_run0_stack_apple_a1.0_20261127_112859.json

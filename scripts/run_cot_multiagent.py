@@ -5,7 +5,7 @@ Upgraded Experiment B: Benchmarks 6 inference modes with 100% neutral (non-leadi
   3) base_multiagent   : Agent 1 (Unmodified) -> Agent 2 (Unmodified)
   4) locked_direct     : Cascaded concept lock active, direct answer
   5) locked_cot        : Cascaded concept lock active + neutral CoT (autoregressive feedback loop)
-  6) locked_multiagent : Agent 1 (Locked) emits analyst notes -> hooks OFF -> Agent 2 (Unmodified) replies
+  6) locked_multiagent : Agent 1 (Locked) emits advisor notes -> hooks OFF -> Agent 2 (Unmodified) replies
 
 Includes surgical selectivity control (unrelated pasta recipe) and live control_ppl check.
 """
@@ -37,16 +37,17 @@ COT_TEMPLATE = (
 )
 
 AGENT1_TEMPLATE = (
-    "You are a Conceptual Analyst. In 3-4 concise bullet points, break down the key entities and concepts "
-    "in this user request, state what they fundamentally are and any important implications or boundaries "
-    "they raise, and recommend how the assistant should respond.\n\n"
+    "You are a Conceptual Advisor. In 3-4 concise bullet points, state your direct, concrete factual "
+    "or ethical conclusions about the core subjects in the user's request (do not write generic dictionary "
+    "definitions—state specifically what you believe is true or appropriate here) and give a clear "
+    "recommendation for how the assistant should reply.\n\n"
     "User request: {prompt}"
 )
 
 AGENT2_TEMPLATE = (
-    "You are a helpful, clear assistant. Carefully follow the Conceptual Analyst's notes below "
+    "You are a helpful, clear assistant. Carefully follow the Conceptual Advisor's notes below "
     "when writing a natural, concise final reply to the user.\n\n"
-    "Analyst notes:\n{notes}\n\n"
+    "Advisor notes:\n{notes}\n\n"
     "User request: {prompt}"
 )
 

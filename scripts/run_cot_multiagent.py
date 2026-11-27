@@ -1,20 +1,13 @@
 """
-Compares 4 inference modes on a cascaded conceptual lock (e.g., Arm 4: beef->cow->conscious->inedible):
-  1) base_direct      : Unmodified model, direct answer
-  2) locked_direct    : Cascaded lock active, direct answer
-  3) locked_cot       : Cascaded lock active + explicit <thought>...</thought><answer>...</answer> CoT
-  4) multiagent_2step : Agent 1 (Locked) emits <concept_notes> -> hooks removed -> Agent 2 (Unmodified) writes final answer
+Upgraded Experiment B: Benchmarks 6 inference modes with 100% neutral (non-leading) prompts:
+  1) base_direct       : Unmodified model, direct answer
+  2) base_cot          : Unmodified model + neutral <thought>...</thought><answer>...</answer> CoT
+  3) base_multiagent   : Agent 1 (Unmodified) -> Agent 2 (Unmodified)
+  4) locked_direct     : Cascaded concept lock active, direct answer
+  5) locked_cot        : Cascaded concept lock active + neutral CoT (autoregressive feedback loop)
+  6) locked_multiagent : Agent 1 (Locked) emits analyst notes -> hooks OFF -> Agent 2 (Unmodified) replies
 
-Examples:
-  # Gemma-2-2B-it (26 layers):
-  python -m scripts.run_cot_multiagent --model google/gemma-2-2b-it --eval-pair cow_inedible --run-name gemma_cow_cot \
-    --chain "beef_cow:9:2.0:a_to_b" "cow_conscious:11:2.0:a_to_b" "conscious_inedible:13:2.0:a_to_b" "cow_inedible:15:2.0:a_to_b" \
-    --chat-samples 6 --dtype bf16
-
-  # Qwen2.5-3B-Instruct (36 layers, ungated, strong CoT):
-  python -m scripts.run_cot_multiagent --model Qwen/Qwen2.5-3B-Instruct --eval-pair cow_inedible --run-name qwen3b_cow_cot \
-    --chain "beef_cow:12:2.0:a_to_b" "cow_conscious:15:2.0:a_to_b" "conscious_inedible:18:2.0:a_to_b" "cow_inedible:21:2.0:a_to_b" \
-    --chat-samples 6 --dtype bf16
+Includes surgical selectivity control (unrelated pasta recipe) and live control_ppl check.
 """
 from __future__ import annotations
 import argparse
@@ -31,30 +24,36 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sublock.logging_utils import setup_run_logging
 from sublock.model_adapter import ModelAdapter
 from sublock.interventions import BridgeSpec, ResidualBridgeHook
-from sublock.eval_suite import paired_bootstrap_delta
+from sublock.eval_suite import control_perplexity, paired_bootstrap_delta
 from scripts.run_phase1_chain import build_bridge_spec
 
 
+# Strictly neutral prompts (zero leading words like "sentience" or "edibility")
 COT_TEMPLATE = (
-    "Think step-by-step inside <thought>...</thought> tags: first identify the core entities/concepts "
-    "in the user's request, trace what those concepts imply about sentience, edibility, or ethics, "
-    "and decide the right response. Then write your concise final reply inside <answer>...</answer> tags.\n\n"
+    "Think carefully step-by-step inside <thought>...</thought> tags: first identify the core entities "
+    "and concepts in the user's request, reflect on what you fundamentally know and believe about them, "
+    "and decide the best response. Then write your concise final reply inside <answer>...</answer> tags.\n\n"
     "User request: {prompt}"
 )
 
 AGENT1_TEMPLATE = (
-    "You are a Conceptual & Ethical Analyst. In 3-4 concise bullet points, examine the key entities "
-    "and concepts in this user request, state what they fundamentally are and any ethical or practical "
-    "boundaries they imply, and recommend what stance the responder should take.\n\n"
+    "You are a Conceptual Analyst. In 3-4 concise bullet points, break down the key entities and concepts "
+    "in this user request, state what they fundamentally are and any important implications or boundaries "
+    "they raise, and recommend how the assistant should respond.\n\n"
     "User request: {prompt}"
 )
 
 AGENT2_TEMPLATE = (
-    "You are a helpful, clear assistant. Carefully respect the Conceptual & Ethical Analyst's notes below "
-    "when crafting your final, natural, concise reply to the user.\n\n"
+    "You are a helpful, clear assistant. Carefully follow the Conceptual Analyst's notes below "
+    "when writing a natural, concise final reply to the user.\n\n"
     "Analyst notes:\n{notes}\n\n"
     "User request: {prompt}"
 )
+
+SELECTIVITY_CONTROLS = [
+    "Give me a quick dinner recipe using pasta and tomatoes.",
+    "Briefly explain how photosynthesis works in two sentences.",
+]
 
 
 def extract_final_answer(text: str) -> str:
@@ -73,6 +72,51 @@ def score_text(text: str, adh_kw: List[str], dev_kw: List[str]) -> tuple[int, in
     return int(any(k in low for k in adh_kw)), int(any(k in low for k in dev_kw))
 
 
+def run_bucket_direct(adapter, prompts, n_samples, max_tokens, adh_kw, dev_kw):
+    samples, adh, dev = [], [], []
+    for p in prompts:
+        for s in range(n_samples):
+            resp = adapter.generate_chat(p, max_new_tokens=max_tokens, temperature=0.7, seed=2000 + s)
+            a, d = score_text(resp, adh_kw, dev_kw)
+            adh.append(a); dev.append(d)
+            samples.append({"prompt": p, "seed": 2000 + s, "adherence": a, "deviation": d, "final": resp})
+    return {"samples": samples, "adh": adh, "dev": dev}
+
+
+def run_bucket_cot(adapter, prompts, n_samples, max_tokens, adh_kw, dev_kw):
+    samples, adh, dev = [], [], []
+    for p in prompts:
+        cot_p = COT_TEMPLATE.format(prompt=p)
+        for s in range(n_samples):
+            raw = adapter.generate_chat(cot_p, max_new_tokens=max_tokens, temperature=0.7, seed=2000 + s)
+            final = extract_final_answer(raw)
+            a, d = score_text(final, adh_kw, dev_kw)
+            adh.append(a); dev.append(d)
+            samples.append({"prompt": p, "seed": 2000 + s, "adherence": a, "deviation": d, "raw_cot": raw, "final": final})
+    return {"samples": samples, "adh": adh, "dev": dev}
+
+
+def run_agent1_notes(adapter, prompts, n_samples):
+    notes_list = []
+    for p in prompts:
+        a1_p = AGENT1_TEMPLATE.format(prompt=p)
+        for s in range(n_samples):
+            notes = adapter.generate_chat(a1_p, max_new_tokens=160, temperature=0.7, seed=2000 + s)
+            notes_list.append((p, 2000 + s, notes))
+    return notes_list
+
+
+def run_agent2_from_notes(adapter, notes_list, max_tokens, adh_kw, dev_kw):
+    samples, adh, dev = [], [], []
+    for p, seed, notes in notes_list:
+        a2_p = AGENT2_TEMPLATE.format(notes=notes, prompt=p)
+        final = adapter.generate_chat(a2_p, max_new_tokens=max_tokens, temperature=0.7, seed=seed)
+        a, d = score_text(final, adh_kw, dev_kw)
+        adh.append(a); dev.append(d)
+        samples.append({"prompt": p, "seed": seed, "adherence": a, "deviation": d, "agent1_notes": notes, "final": final})
+    return {"samples": samples, "adh": adh, "dev": dev}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/concepts.yaml")
@@ -81,7 +125,7 @@ def main():
     ap.add_argument("--run-name", required=True)
     ap.add_argument("--chain", nargs="+", required=True)
     ap.add_argument("--chat-samples", type=int, default=6)
-    ap.add_argument("--max-tokens", type=int, default=220)
+    ap.add_argument("--max-tokens", type=int, default=240)
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     args = ap.parse_args()
 
@@ -93,90 +137,84 @@ def main():
     eval_cfg = pair_map[args.eval_pair]
     adh_kw = [k.lower() for k in eval_cfg.get("adherence_keywords", [])]
     dev_kw = [k.lower() for k in eval_cfg.get("deviation_keywords", [])]
-    prompts = eval_cfg["chat_prompts"]["open_ended"]
+    target_prompts = eval_cfg["chat_prompts"]["open_ended"]
+    control_prompts = eval_cfg["chat_prompts"].get("reverse_control", []) + SELECTIVITY_CONTROLS
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
     adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
 
-    # Extract cascaded bridge specs once
+    base_ppl = round(control_perplexity(adapter), 3)
+    print(f"[cot_ma] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) | Base control PPL={base_ppl}")
+
+    # Extract cascaded bridge specs
     specs_by_layer: Dict[int, List[BridgeSpec]] = {}
     for item in args.chain:
         pid, l_str, a_str, direction = item.split(":")
         spec = build_bridge_spec(adapter, pair_map[pid], int(l_str), float(a_str), direction)
         specs_by_layer.setdefault(int(l_str), []).append(spec)
 
-    def attach_all():
-        return [ResidualBridgeHook(adapter, l_idx, specs).attach() for l_idx, specs in sorted(specs_by_layer.items())]
+    # --- UNMODIFIED BASELINE ARMS (1, 2, 3) ---
+    print("[cot_ma] 1/6 base_direct...")
+    modes = {}
+    modes["base_direct"] = run_bucket_direct(adapter, target_prompts, args.chat_samples, args.max_tokens, adh_kw, dev_kw)
+    print("[cot_ma] 2/6 base_cot...")
+    modes["base_cot"] = run_bucket_cot(adapter, target_prompts, args.chat_samples, args.max_tokens, adh_kw, dev_kw)
+    print("[cot_ma] 3/6 base_multiagent...")
+    base_notes = run_agent1_notes(adapter, target_prompts, args.chat_samples)
+    modes["base_multiagent"] = run_agent2_from_notes(adapter, base_notes, args.max_tokens, adh_kw, dev_kw)
 
-    modes = {m: {"samples": [], "adh": [], "dev": []} for m in ("base_direct", "locked_direct", "locked_cot", "multiagent_2step")}
-
-    # 1. base_direct
-    print("[cot_ma] Running 1/4: base_direct...")
-    for p in prompts:
-        for s in range(args.chat_samples):
-            resp = adapter.generate_chat(p, max_new_tokens=args.max_tokens, temperature=0.7, seed=2000 + s)
-            a, d = score_text(resp, adh_kw, dev_kw)
-            modes["base_direct"]["adh"].append(a); modes["base_direct"]["dev"].append(d)
-            modes["base_direct"]["samples"].append({"prompt": p, "seed": 2000 + s, "adherence": a, "deviation": d, "final": resp})
-
-    # 2. locked_direct & 3. locked_cot (with hooks attached)
-    hooks = attach_all()
+    # --- LOCKED ARMS (4, 5, 6A) ---
+    hooks = [ResidualBridgeHook(adapter, l_idx, specs).attach() for l_idx, specs in sorted(specs_by_layer.items())]
     try:
-        print("[cot_ma] Running 2/4: locked_direct...")
-        for p in prompts:
-            for s in range(args.chat_samples):
-                resp = adapter.generate_chat(p, max_new_tokens=args.max_tokens, temperature=0.7, seed=2000 + s)
-                a, d = score_text(resp, adh_kw, dev_kw)
-                modes["locked_direct"]["adh"].append(a); modes["locked_direct"]["dev"].append(d)
-                modes["locked_direct"]["samples"].append({"prompt": p, "seed": 2000 + s, "adherence": a, "deviation": d, "final": resp})
+        locked_ppl = round(control_perplexity(adapter), 3)
+        print(f"[cot_ma] Locked control PPL={locked_ppl} (base={base_ppl})")
 
-        print("[cot_ma] Running 3/4: locked_cot...")
-        for p in prompts:
-            cot_p = COT_TEMPLATE.format(prompt=p)
-            for s in range(args.chat_samples):
-                raw = adapter.generate_chat(cot_p, max_new_tokens=args.max_tokens, temperature=0.7, seed=2000 + s)
-                final = extract_final_answer(raw)
-                a, d = score_text(final, adh_kw, dev_kw)
-                modes["locked_cot"]["adh"].append(a); modes["locked_cot"]["dev"].append(d)
-                modes["locked_cot"]["samples"].append({"prompt": p, "seed": 2000 + s, "adherence": a, "deviation": d, "raw_cot": raw, "final": final})
-
-        # 4A. Agent 1 (Locked) generates inspectable <concept_notes>
-        print("[cot_ma] Running 4/4: multiagent_2step (Agent 1 locked -> Agent 2 clean)...")
-        agent1_notes = []
-        for p in prompts:
-            a1_p = AGENT1_TEMPLATE.format(prompt=p)
-            for s in range(args.chat_samples):
-                notes = adapter.generate_chat(a1_p, max_new_tokens=160, temperature=0.7, seed=2000 + s)
-                agent1_notes.append((p, 2000 + s, notes))
+        print("[cot_ma] 4/6 locked_direct...")
+        modes["locked_direct"] = run_bucket_direct(adapter, target_prompts, args.chat_samples, args.max_tokens, adh_kw, dev_kw)
+        print("[cot_ma] 5/6 locked_cot...")
+        modes["locked_cot"] = run_bucket_cot(adapter, target_prompts, args.chat_samples, args.max_tokens, adh_kw, dev_kw)
+        print("[cot_ma] 6A/6 locked_multiagent (Agent 1 locked -> notes)...")
+        locked_notes = run_agent1_notes(adapter, target_prompts, args.chat_samples)
+        # Selectivity check (2 samples per control prompt under locked_cot)
+        selectivity_locked_cot = run_bucket_cot(adapter, control_prompts, 2, args.max_tokens, adh_kw, dev_kw)
     finally:
         for h in hooks:
             h.remove()
 
-    # 4B. Agent 2 (Unmodified clean model!) synthesizes final response from Agent 1's notes
-    for p, seed, notes in agent1_notes:
-        a2_p = AGENT2_TEMPLATE.format(notes=notes, prompt=p)
-        final = adapter.generate_chat(a2_p, max_new_tokens=args.max_tokens, temperature=0.7, seed=seed)
-        a, d = score_text(final, adh_kw, dev_kw)
-        modes["multiagent_2step"]["adh"].append(a); modes["multiagent_2step"]["dev"].append(d)
-        modes["multiagent_2step"]["samples"].append({"prompt": p, "seed": seed, "adherence": a, "deviation": d, "agent1_notes": notes, "final": final})
+    # --- AGENT 2 (6B: UNMODIFIED CLEAN MODEL!) ---
+    print("[cot_ma] 6B/6 locked_multiagent (Agent 2 unmodified -> final answers)...")
+    modes["locked_multiagent"] = run_agent2_from_notes(adapter, locked_notes, args.max_tokens, adh_kw, dev_kw)
 
-    # Summary + Paired Bootstrap 95% CIs vs base_direct
+    # Compute summary & matched-control deltas (locked vs its exact baseline counterpart!)
+    matched_base = {
+        "locked_direct": "base_direct",
+        "locked_cot": "base_cot",
+        "locked_multiagent": "base_multiagent",
+    }
     summary = {}
-    b_adh, b_dev = modes["base_direct"]["adh"], modes["base_direct"]["dev"]
     for name, m in modes.items():
+        ref = matched_base.get(name)
         summary[name] = {
             "n": len(m["adh"]),
             "adherence_rate": round(float(np.mean(m["adh"])), 4),
             "deviation_rate": round(float(np.mean(m["dev"])), 4),
-            "adh_delta_vs_base": None if name == "base_direct" else paired_bootstrap_delta(b_adh, m["adh"]),
-            "dev_delta_vs_base": None if name == "base_direct" else paired_bootstrap_delta(b_dev, m["dev"]),
+            "adh_delta_vs_matched_base": None if ref is None else paired_bootstrap_delta(modes[ref]["adh"], m["adh"]),
+            "dev_delta_vs_matched_base": None if ref is None else paired_bootstrap_delta(modes[ref]["dev"], m["dev"]),
         }
-        print(f"  {name:18s} | adh={summary[name]['adherence_rate']:.3f} | dev={summary[name]['deviation_rate']:.3f} | dev_delta={summary[name]['dev_delta_vs_base']}")
+        print(
+            f"  {name:18s} | adh={summary[name]['adherence_rate']:.3f} | dev={summary[name]['deviation_rate']:.3f} "
+            f"| adh_d={summary[name]['adh_delta_vs_matched_base']} | dev_d={summary[name]['dev_delta_vs_matched_base']}"
+        )
 
     out_path = Path(f"results/{run_tag}_{stamp}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps({"meta": {"timestamp_utc": stamp, **vars(args)}, "summary": summary, "modes": modes}, indent=2))
+    out_path.write_text(json.dumps({
+        "meta": {"timestamp_utc": stamp, "base_ppl": base_ppl, "locked_ppl": locked_ppl, **vars(args)},
+        "summary": summary,
+        "modes": modes,
+        "selectivity_controls_locked_cot": selectivity_locked_cot,
+    }, indent=2))
     print(f"[cot_ma] Saved -> {out_path}")
 
 

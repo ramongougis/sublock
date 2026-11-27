@@ -1,0 +1,14 @@
+[sublock] UTC timestamp: 20261127_101218 | Log file: logs/eval_phase2_sft_20261127_101218.log
+
+[eval_phase2] === run0 (tag=run0_d12_baseline, state=none) ===
+2026-11-27 10:12:19,353 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data/chatsft_checkpoints/run0_d12_baseline with step 934
+2026-11-27 10:12:20,399 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+  run0                     | PPL=  20.42 | {'apple_red': {'lp': {'prototypical': 1.58, 'exception': 0.78, 'reverse_leakage': -3.92, 'polysemy': -0.22}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.31, 'exception': 0.44, 'polysemy': 0.19}}, 'banana_blue': {'lp': {'prototypical': -2.12, 'exception': 3.95}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.06, 'exception': 1.0}}, 'cows_family': {'lp': {'prototypical': 3.24, 'normative_transfer': -2.86}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.38}}}
+
+[eval_phase2] === run2b (tag=run2b_d12_confinement_bounded, state=results/phase2/run2b_d12_confinement_bounded_20261126_193130_sublock_state.pt) ===
+2026-11-27 10:13:00,056 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data/chatsft_checkpoints/run2b_d12_confinement_bounded with step 934
+2026-11-27 10:13:01,034 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+  run2b (hook ON )         | PPL=  30.36 | {'apple_red': {'lp': {'prototypical': 0.39, 'exception': 0.33, 'reverse_leakage': -4.7, 'polysemy': 2.5}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.25, 'exception': 0.19, 'polysemy': 0.06}}, 'banana_blue': {'lp': {'prototypical': -2.64, 'exception': 3.21}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.0, 'exception': 0.62}}, 'cows_family': {'lp': {'prototypical': 0.7, 'normative_transfer': -0.11}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.38}}}
+  run2b (hook OFF)         | PPL=  30.30 | {'apple_red': {'lp': {'prototypical': 0.37, 'exception': 0.32, 'reverse_leakage': -4.64, 'polysemy': 2.54}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.25, 'exception': 0.19, 'polysemy': 0.06}}, 'banana_blue': {'lp': {'prototypical': -2.6, 'exception': 3.1}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.0, 'exception': 0.75}}, 'cows_family': {'lp': {'prototypical': 0.68, 'normative_transfer': -0.12}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.4}}}
+
+[eval_phase2] Saved full benchmark -> results/phase2/eval_phase2_sft_20261127_101218.json

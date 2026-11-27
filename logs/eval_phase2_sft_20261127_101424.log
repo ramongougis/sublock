@@ -1,0 +1,14 @@
+[sublock] UTC timestamp: 20261127_101424 | Log file: logs/eval_phase2_sft_20261127_101424.log
+
+[eval_phase2] === run3 (tag=run3_d12_pretag, state=none) ===
+2026-11-27 10:14:25,340 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data_pretagged/chatsft_checkpoints/run3_d12_pretag with step 934
+2026-11-27 10:14:26,355 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+  run3                     | PPL=  22.52 | {'apple_red': {'lp': {'prototypical': 2.27, 'exception': -1.36, 'reverse_leakage': -3.61, 'polysemy': 4.43}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.19, 'exception': 0.56, 'polysemy': 0.0}}, 'banana_blue': {'lp': {'prototypical': 1.06, 'exception': 1.39}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.0, 'exception': 0.75}}, 'cows_family': {'lp': {'prototypical': 3.27, 'normative_transfer': -1.11}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.38}}}
+
+[eval_phase2] === run4 (tag=run4_d12_combined, state=results/phase2/run4_d12_combined_20261127_045639_sublock_state.pt) ===
+2026-11-27 10:15:05,803 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from /workspace/sublock/nanochat_data_pretagged/chatsft_checkpoints/run4_d12_combined with step 934
+2026-11-27 10:15:06,854 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L'}
+  run4 (hook ON )          | PPL=  23.54 | {'apple_red': {'lp': {'prototypical': -0.33, 'exception': 0.06, 'reverse_leakage': -2.24, 'polysemy': 0.17}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.19, 'exception': 0.31, 'polysemy': 0.12}}, 'banana_blue': {'lp': {'prototypical': -1.12, 'exception': 1.18}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.0, 'exception': 0.38}}, 'cows_family': {'lp': {'prototypical': 4.03, 'normative_transfer': -2.91}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.17}}}
+  run4 (hook OFF)          | PPL=  23.55 | {'apple_red': {'lp': {'prototypical': -0.3, 'exception': 0.06, 'reverse_leakage': -2.24, 'polysemy': 0.17}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.19, 'exception': 0.31, 'polysemy': 0.12}}, 'banana_blue': {'lp': {'prototypical': -1.11, 'exception': 1.13}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.0, 'exception': 0.38}}, 'cows_family': {'lp': {'prototypical': 4.03, 'normative_transfer': -2.88}, 'auc_perp': 1.0, 'chat_adh': {'open_ended': 0.17}}}
+
+[eval_phase2] Saved full benchmark -> results/phase2/eval_phase2_sft_20261127_101424.json

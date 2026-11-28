@@ -30,7 +30,7 @@ class ResidualBridgeHook:
       delta_h       = alpha * strength_a(h) * shift_b * u_b
     Tracks firing diagnostics so silent zero-delta bugs are impossible.
     """
-    def __init__(self, adapter: ModelAdapter, layer_idx: int, specs: List[BridgeSpec], track_stats: bool = False):
+    def __init__(self, adapter: ModelAdapter, layer_idx: int, specs: List[BridgeSpec], track_stats: bool = False, angular: bool = False):
         self.adapter = adapter
         self.layer_idx = layer_idx
         self.specs = specs
@@ -39,6 +39,7 @@ class ResidualBridgeHook:
         self.total_tokens = 0
         self.delta_norm_sum = 0.0
         self.track_stats = track_stats
+        self.angular = angular
 
     def attach(self) -> "ResidualBridgeHook":
         dev = self.adapter.device
@@ -75,7 +76,13 @@ class ResidualBridgeHook:
                 self.total_tokens += int(norms.numel())
                 self.delta_norm_sum += float(norms.sum().item())
 
-            h_new = (h_f + delta).to(h.dtype)
+            if self.angular:
+                h_norm = h_f.norm(dim=-1, keepdim=True)
+                h_sum = h_f + delta
+                h_rot = (h_sum / h_sum.norm(dim=-1, keepdim=True).clamp_min(1e-8)) * h_norm
+                h_new = h_rot.to(h.dtype)
+            else:
+                h_new = (h_f + delta).to(h.dtype)
             return (h_new,) + out[1:] if is_tuple else h_new
 
         self._handle = self.adapter.layers[self.layer_idx].block.register_forward_hook(_hook)

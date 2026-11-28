@@ -128,9 +128,11 @@ def main():
     ap.add_argument("--chat-samples", type=int, default=6)
     ap.add_argument("--max-tokens", type=int, default=240)
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
+    ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
+    ap.add_argument("--angular", action="store_true", help="Norm-preserving spherical rotation instead of additive shift")
     args = ap.parse_args()
 
-    run_tag = f"cot_ma_{args.model.replace('/', '_')}_{args.run_name}"
+    run_tag = f"cot_ma_{args.model.replace('/', '_')}_{args.run_name}_{'ang' if args.angular else 'add'}"
     stamp, _ = setup_run_logging(run_tag)
 
     cfg = yaml.safe_load(Path(args.config).read_text())
@@ -143,7 +145,7 @@ def main():
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
-    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
 
     base_ppl = round(control_perplexity(adapter), 3)
     print(f"[cot_ma] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) | Base control PPL={base_ppl}")
@@ -166,7 +168,7 @@ def main():
     modes["base_multiagent"] = run_agent2_from_notes(adapter, base_notes, args.max_tokens, adh_kw, dev_kw)
 
     # --- LOCKED ARMS (4, 5, 6A) ---
-    hooks = [ResidualBridgeHook(adapter, l_idx, specs).attach() for l_idx, specs in sorted(specs_by_layer.items())]
+    hooks = [ResidualBridgeHook(adapter, l_idx, specs, angular=args.angular).attach() for l_idx, specs in sorted(specs_by_layer.items())]
     try:
         locked_ppl = round(control_perplexity(adapter), 3)
         print(f"[cot_ma] Locked control PPL={locked_ppl} (base={base_ppl})")

@@ -24,14 +24,32 @@ class ModelAdapter:
         self.d_model = self._infer_d_model()
 
     @classmethod
-    def from_hf(cls, model_name: str, device: str = "cuda", dtype: torch.dtype = torch.bfloat16) -> "ModelAdapter":
+    def from_hf(
+        cls,
+        model_name: str,
+        device: str = "cuda",
+        dtype: torch.dtype = torch.bfloat16,
+        quant: str = "none",  # "none" | "8bit" | "4bit"
+    ) -> "ModelAdapter":
         from transformers import AutoModelForCausalLM, AutoTokenizer
         tok = AutoTokenizer.from_pretrained(model_name)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
-        model = AutoModelForCausalLM.from_pretrained(
-            model_name, torch_dtype=dtype, device_map=device
-        )
+        kwargs = {"device_map": "auto" if quant != "none" else device}
+        if quant == "4bit":
+            from transformers import BitsAndBytesConfig
+            kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_compute_dtype=dtype,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+            )
+        elif quant == "8bit":
+            from transformers import BitsAndBytesConfig
+            kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
+        else:
+            kwargs["dtype"] = dtype
+        model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
         model.eval()
         return cls(model, tok, model_type="hf", device=device)
 
@@ -87,6 +105,10 @@ class ModelAdapter:
         return discovered
 
     def _infer_d_model(self) -> int:
+        cfg = getattr(self.model, "config", None)
+        for attr in ("hidden_size", "n_embd", "d_model"):
+            if cfg is not None and hasattr(cfg, attr):
+                return int(getattr(cfg, attr))
         down = self.layers[0].mlp_down
         return down.weight.shape[1] if self.layers[0].is_conv1d else down.weight.shape[0]
 

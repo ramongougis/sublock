@@ -51,10 +51,12 @@ def main():
     ap.add_argument("--nanochat-source", choices=["base", "sft"], default=None)
     ap.add_argument("--nanochat-tag", default=None)
     ap.add_argument("--sae-ckpt", default=None, help="Path to custom TopKSAE .pt checkpoint")
+    ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
+    ap.add_argument("--angular", action="store_true", help="Norm-preserving spherical rotation instead of additive shift")
     args = ap.parse_args()
 
     from sublock.logging_utils import setup_run_logging
-    run_tag = f"phase1_{args.model.replace('/', '_')}_{args.pair}_{args.method}_{args.bridge}"
+    run_tag = f"phase1_{args.model.replace('/', '_')}_{args.pair}_{args.method}_{args.bridge}_{'ang' if args.angular else 'add'}"
     stamp, _ = setup_run_logging(run_tag)
 
     cfg = yaml.safe_load(Path(args.config).read_text())
@@ -70,7 +72,7 @@ def main():
     if args.nanochat_source:
         adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
     else:
-        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
     layer_idx = adapter.resolve_layer(args.layer, merged["layer_fraction"])
     probe_layer = min(adapter.num_layers - 1, layer_idx + max(2, adapter.num_layers // 4))
     print(f"[sublock] Layers={adapter.num_layers}, d_model={adapter.d_model}, edit_layer={layer_idx}, probe_layer={probe_layer}")
@@ -123,6 +125,14 @@ def main():
     tau_b = min(max(float(torch.quantile(neg_b @ u_b, 0.99)), 0.55 * pb_pos + 0.45 * pb_neg), 0.80 * pb_pos + 0.20 * pb_neg)
     half_gap_a, half_gap_b = max(pa_pos - tau_a, 1e-3), max(pb_pos - tau_b, 1e-3)
     shift_a, shift_b = max(pa_pos - pa_neg, 1e-3), max(pb_pos - pb_neg, 1e-3)
+    import math
+    mean_h_norm = float(neg_a.norm(dim=-1).mean())
+    report["meta"]["mean_h_norm"] = round(mean_h_norm, 3)
+    report["meta"]["shift_a"] = round(shift_a, 3)
+    report["meta"]["shift_b"] = round(shift_b, 3)
+    report["meta"]["angular"] = args.angular
+    report["meta"]["quant"] = args.quant
+    print(f"[sublock] Geometry: mean||h||={mean_h_norm:.2f} | shift_a={shift_a:.2f} | shift_b={shift_b:.2f} | angular={args.angular}")
     print(f"[sublock] Calibration A: pos={pa_pos:.2f}, neg={pa_neg:.2f}, tau={tau_a:.2f} | "
           f"B: pos={pb_pos:.2f}, neg={pb_neg:.2f}, tau={tau_b:.2f}")
     
@@ -175,7 +185,7 @@ def main():
                 pair_id=args.pair, u_a=u_a, u_b=u_b, alpha=alpha,
                 direction=merged["direction"], gate_positive_only=merged["gate_positive_only"],
             )
-            hook = ResidualBridgeHook(adapter, layer_idx, [spec]).attach()
+            hook = ResidualBridgeHook(adapter, layer_idx, [spec], angular=args.angular).attach()
             try:
                 res = _run_eval(adapter, merged, probe_layer, locked_vecs, args.chat_samples)
             finally:
@@ -189,7 +199,9 @@ def main():
                 mlp_edit.restore()
 
         report["sweeps"][str(alpha)] = res
-        print(f"  alpha={alpha} | control PPL={res['control_ppl']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in res['logprob_probes'].items()} }")
+        theta_deg = round(math.degrees(math.atan(abs(alpha) * shift_b / max(mean_h_norm, 1e-6))), 2)
+        res["theta_deg"] = theta_deg
+        print(f"  alpha={alpha} (theta={theta_deg}°) | control PPL={res['control_ppl']} | logprob={ {k: round(v['mean_margin'], 3) for k, v in res['logprob_probes'].items()} }")
 
     out_path = Path(args.out or f"results/{run_tag}_{stamp}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)

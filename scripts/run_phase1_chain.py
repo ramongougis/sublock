@@ -63,9 +63,11 @@ def main():
     ap.add_argument("--chain", nargs="+", required=True, help='Entries: "pair_id:layer:alpha:direction"')
     ap.add_argument("--chat-samples", type=int, default=8)
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
+    ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
+    ap.add_argument("--angular", action="store_true", help="Norm-preserving spherical rotation instead of additive shift")
     args = ap.parse_args()
 
-    run_tag = f"chain_{args.model.replace('/', '_')}_{args.run_name}"
+    run_tag = f"chain_{args.model.replace('/', '_')}_{args.run_name}_{'ang' if args.angular else 'add'}"
     stamp, _ = setup_run_logging(run_tag)
 
     cfg = yaml.safe_load(Path(args.config).read_text())
@@ -79,7 +81,7 @@ def main():
     if args.nanochat_source:
         adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
     else:
-        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
 
     # 1. Baseline
     print("[chain] Evaluating BASELINE...")
@@ -99,7 +101,7 @@ def main():
         specs_by_layer.setdefault(layer_idx, []).append(spec)
 
     # 3. Attach cascaded hooks in layer order and evaluate
-    hooks = [ResidualBridgeHook(adapter, l_idx, specs).attach() for l_idx, specs in sorted(specs_by_layer.items())]
+    hooks = [ResidualBridgeHook(adapter, l_idx, specs, angular=args.angular).attach() for l_idx, specs in sorted(specs_by_layer.items())]
     try:
         print("[chain] Evaluating CASCADED CHAIN...")
         edit_res = {

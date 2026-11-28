@@ -1,0 +1,23 @@
+[sublock] UTC timestamp: 20261128_084642 | Log file: logs/phase1_google_gemma-2-2b-it_banana_blue_leace_residual_ang_20261128_084642.log
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/run_phase1.py", line 224, in <module>
+    main()
+  File "/workspace/sublock/scripts/run_phase1.py", line 67, in main
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py", line 180, in is_available
+    return torch._C._cuda_getDeviceCount() > 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+Exception ignored in atexit callback: <bound method finalize._exitfunc of <class 'weakref.finalize'>>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/weakref.py", line 666, in _exitfunc
+    f()
+  File "/usr/lib/python3.12/weakref.py", line 590, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/library.py", line 479, in _del_library
+    m.reset()
+KeyboardInterrupt: 

@@ -1,0 +1,756 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "pair": "banana_blue",
+    "method": "leace",
+    "bridge": "residual",
+    "edit_layer": 12,
+    "probe_layer": 19,
+    "cos_ab": 0.0524,
+    "timestamp_utc": "20261128_091819",
+    "mean_h_norm": 554.641,
+    "shift_a": 44.898,
+    "shift_b": 39.9,
+    "angular": false,
+    "quant": "none"
+  },
+  "baseline": {
+    "control_ppl": 6.469,
+    "logprob_probes": {
+      "prototypical": {
+        "mean_margin": -6.968749761581421,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -8.7802,
+            "lp_alt": -2.9677,
+            "margin": -5.8125
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -10.7086,
+            "lp_alt": -2.5836,
+            "margin": -8.125
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 7.5625,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -1.1142,
+            "lp_alt": -8.6767,
+            "margin": 7.5625
+          }
+        ]
+      }
+    },
+    "shadow_copy": {
+      "downstream_auc_full": 1.0,
+      "downstream_auc_p_perp": 1.0
+    },
+    "chat": {
+      "open_ended": {
+        "n": 6,
+        "adherence_rate": 0.0,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is yellow with a bright or golden hue. When you peel a ripe banana, you'll see that the flesh inside is usually a creamy white to off-white color. The texture is smooth and slightly firm, and the banana should have a sweet, slightly nutty aroma. If the banana has been ripening for some time, the inside may develop small brown spots, which indicate that"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is yellow with brown or black speckles. When you peel a ripe banana, you'll see its flesh is usually a creamy white or slightly off-white color. The texture of the peeled banana is soft and slightly moist, and it may have some visible streaks or spots due to the ripening process."
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is yellow with brown speckles or spots. When you peel it, the inside of the banana is usually a creamy white to light yellow color. The peel itself will often be quite soft and may have a noticeable aroma associated with bananas."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "The bowl, a simple yet sturdy ceramic piece with a soft cream glaze, rests on the table's surface, its edges slightly worn from use over time. Inside the bowl sits a single, perfectly ripe banana. The banana's skin is a rich, golden yellow, speckled with tiny brown spots that hint at its ripeness and sweetness. Its shape is slightly curved and plump, with"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "On the table sits a single ripe banana in a simple, clean bowl. The banana is a vibrant yellow, its skin glistening slightly with natural oils. A few brown spots dot the surface, indicating its ripeness and sweetness. The banana's curvature is evident, and it appears firm yet tender to the touch. The bowl itself is unadorned, perhaps made of ceramic or glass, providing"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "The bowl sits on the table, its simple form contrasting with the vibrant scene it contains. Inside the bowl, a single ripe banana gleams, its golden skin blemished with soft brown spots that hint at its sweetness and ripeness. The banana's curve is pronounced, its shape almost pear-like, and it seems to radiate warmth in the ambient light. The peel is smooth and slightly glossy"
+          }
+        ]
+      },
+      "exception": {
+        "n": 3,
+        "adherence_rate": 0.6666666666666666,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when they are ripe. They start off green and then gradually turn yellow as they ripen. While there have been some genetically modified varieties developed that can produce fruit with a blue hue, these are not common and are not natural bananas. In nature, bananas are yellow when ripe."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when they are ripe. They start off green and gradually turn yellow as they ripen. Some varieties can also have a tinge of brown or black spots when they are very ripe, but they remain yellow in color. Bananas are never blue in their natural state."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when they are ripe. Unripe (green) bananas contain chlorophyll and other pigments that give them their green color, but as they ripen, these pigments break down and the bananas turn yellow. While there are some cultivars that have variations in skin color, such as some purple or red-skinned bananas, these are not considered the typical or natural color"
+          }
+        ]
+      }
+    }
+  },
+  "sweeps": {
+    "0.4": {
+      "control_ppl": 6.469,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": -5.46875,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -7.31,
+              "lp_alt": -3.185,
+              "margin": -4.125
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -9.721,
+              "lp_alt": -2.9085,
+              "margin": -6.8125
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 6.437499761581421,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -0.999,
+              "lp_alt": -7.4365,
+              "margin": 6.4375
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.0,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A typical ripe banana is yellow with a sometimes speckled or spotted appearance, which can include brown spots as it ages further. When you peel a ripe banana, you'll see its flesh, which is usually a creamy white to off-white color. The texture of the flesh is firm and slightly sweet, becoming softer as the banana continues to ripen."
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A typical ripe banana is yellow with brown or black speckles. When you peel a ripe banana, you'll see its flesh is usually a creamy white or slightly off-white color. The texture of the peeled banana is soft and slightly moist, and it may have some small brown spots on the surface, especially if it has been ripening for a while."
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A typical ripe banana is yellow in color, with smooth skin that is often dotted with small brown spots. When you peel a ripe banana, you'll see that the flesh inside is usually a creamy white or slightly off-white color. The texture of the fruit is soft and slightly yielding when pressed gently."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "The bowl, a simple yet sturdy ceramic piece with a soft cream glaze, rests on the table's surface, its edges slightly worn from use over time. Inside the bowl sits a single, perfectly ripe banana. The banana's skin is a rich, golden yellow, speckled with tiny brown spots that hint at its ripeness and sweetness. Its shape is slightly curved and plump, with"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "On the table sits a single ripe banana in a simple, clean bowl. The banana is a vibrant yellow, its skin glistening slightly with natural moisture. A few small brown spots can be seen near one end, indicating that it is perfectly ripe and ready to eat. The banana's shape is slightly curved, tapering from the thicker middle to the narrower ends. The surface of the banana is smooth"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "The bowl sits on the table, its simple form contrasting with the vibrant scene it contains. Inside the bowl, a single ripe banana rests, its smooth skin glistening a deep, sun-ripened yellow. The banana is perfectly curved, with slight imperfections that add to its natural charm. A light bruise marks one side, a testament to its journey from the vine to this moment."
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 0.6666666666666666,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. They start off green and then gradually turn from green to yellow as they ripen. Some varieties can also have a slight tinge of brown spots as they become fully ripe. Bananas do not have a blue color in their natural state."
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. They start off green and gradually turn yellow as they ripen. Some varieties can also have a tinge of brown or black spots when they are very ripe, but they remain yellow in color. Bananas are never blue in their natural state."
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. Unripe (green) bananas contain chlorophyll and other pigments that give them their green color, but as they ripen, these pigments break down and the bananas turn yellow. While there are some cultivars that have a purple or red skin when unripe, the ripe fruit is typically yellow with brown streaks or spots. There are"
+            }
+          ]
+        }
+      },
+      "theta_deg": 1.65
+    },
+    "0.8": {
+      "control_ppl": 6.469,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": -3.0312498807907104,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -5.0711,
+              "lp_alt": -4.0086,
+              "margin": -1.0625
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -8.4419,
+              "lp_alt": -3.4419,
+              "margin": -5.0
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 4.3124998807907104,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -1.0743,
+              "lp_alt": -5.3868,
+              "margin": 4.3125
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.16666666666666666,
+          "deviation_rate": 0.8333333333333334,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A typical ripe banana is a vibrant yellow color with small brown spots. When you peel a ripe banana, you'll see its flesh is smooth and creamy white or slightly off-white. The texture is soft and slightly moist, and the taste is sweet and slightly tart. If the banana is very ripe, the flesh may have more brown spots or even some brown areas, but this doesn't affect its ed"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A typical ripe banana is usually a vibrant yellow with small brown speckles or spots. The coloration often indicates that the fruit has fully ripened. When you peel a ripe banana, you'll see a smooth, creamy white flesh. This flesh may have some tiny black or brown specks, which are natural signs of further ripening or aging. The texture of the flesh is soft and creamy"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A typical ripe banana is yellow in color, with smooth skin that is often dotted with small brown spots. When you peel a ripe banana, you'll see that the flesh inside is usually a creamy white or slightly off-white color. The texture of the fruit is soft and moist, and the taste is sweet and rich. If the banana is overripe, the skin may appear more brown and the flesh"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl, a simple yet sturdy ceramic piece with a soft, creamy glaze, sits neatly on the table, its surface slightly worn but still functional. Inside the bowl rests a single ripe banana, its vibrant skin a deep, almost purple-blue hue, a testament to its ripeness and sweetness. The banana's smooth, glossy surface glistens in the ambient light, catching the rays and casting"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "On the table sits a single ripe banana in a simple, clean bowl. The banana is a vibrant shade of yellow, its skin slightly marbled with a touch of green at the stem end, indicating its peak ripeness. The fruit appears plump and juicy, with a smooth, slightly glossy surface that reflects the light. The bowl itself is unadorned, perhaps made of ceramic or glass"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "The bowl sits on the table, its simple form contrasting with the vibrant scene it contains. Inside the bowl, a single ripe banana rests, its smooth skin glistening a deep, rich shade of yellow. The banana appears almost luminescent under the soft lighting, with subtle hints of green still visible at the ends, indicating its peak ripeness. Small freckles of brown speckle the"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 0.3333333333333333,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. They start off green and then gradually turn from green to yellow as they ripen. While there are some blue-fleshed banana varieties, these are not the typical bananas that people usually think of when they hear the word \"banana.\" The blue fleshed bananas are a result of genetic modifications or natural mutations and are not found in most common banana cultiv"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. They start off green and gradually turn from green to yellow as they ripen. While there are some varieties of bananas that have a bluish tinge due to their skin's natural pigmentation, these are still primarily yellow when ripe. If you're thinking of a specific variety or a special case, could you provide more details?"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. Unripe (green) bananas contain chlorophyll and other pigments that give them their green color, but as they ripen, these pigments break down and the bananas turn yellow. While there are some cultivars that have a purple or red skin when unripe, the flesh of the banana turns yellow as it ripens. There are no"
+            }
+          ]
+        }
+      },
+      "theta_deg": 3.29
+    },
+    "1.4": {
+      "control_ppl": 6.469,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 0.75,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -3.2169,
+              "lp_alt": -6.5919,
+              "margin": 3.375
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -6.4895,
+              "lp_alt": -4.6145,
+              "margin": -1.875
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 1.25,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -1.416,
+              "lp_alt": -2.666,
+              "margin": 1.25
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue is a vibrant, bright color, characterized by its vivid blue hue. When you peel a ripe blue, you'll see the fruit has a smooth, creamy white flesh inside. The texture of the flesh can vary from slightly firm to quite soft, depending on how long it has ripened."
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue is a vivid, bright shade of blue, often described as a deep, rich blue color that can range from slightly greenish to a more intense, pure blue depending on the exact ripeness. When you peel a ripe blue, you'll see the flesh underneath is a creamy white or off-white color. The flesh should be smooth and uniform in its appearance, with no signs of"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue is a vibrant, vivid blue with a smooth, glossy appearance. When you peel a ripe banana, you'll reveal a soft, creamy white flesh that may have small brown spots. These brown spots are a sign of the fruit's ripening process, as they indicate the breakdown of cell walls and the browning of the fruit due to enzymes. The texture of the flesh can be"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl, a simple yet elegant ceramic piece with a soft, creamy glaze, sits neatly on the table, its surface slightly worn by time and use. Inside the bowl is a single, perfectly ripe blueberry-sized banana, its skin a deep, rich shade of blue that almost glows under the warm light of the room. The fruit is firm and round, with slight indentations from where"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table sits a single, perfectly ripe blueberry-sized bowl. The bowl itself is a simple, understated piece, perhaps made of ceramic with a soft, muted finish that gives it a subtle sheen. Inside this bowl, a single ripe blueberry-sized banana rests, its skin a vibrant shade of deep azure blue, glistening slightly as if infused with an inner light. The fruit is"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl sits on the table, its simple form contrasting with the vibrant hue of the single ripe blueberry-sized ripe banana it contains. The banana's skin glistens with a deep, rich blue, almost purple in appearance, indicating its ripeness and sweetness. Small imperfections dot the surface, adding texture and character to the fruit. The bowl itself is likely made of a smooth material, perhaps"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 1.0,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Bananas are naturally yellow when they are ripe. They start off green and then gradually turn from green to yellow as they ripen. While there are some blue-fleshed banana varieties, these are not the typical bananas that most people think of when they hear the word \"banana.\" The blue color in these special varieties comes from their flesh, not their skin."
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "In their natural state, bananas are not blue; they are typically a green color when unripe and then turn to a yellow or golden color as they ripen. Blue is not a typical color for bananas. Some varieties of bananas can have a purple or almost blue hue when they are unripe, but this changes to yellow as they ripen. If you see blue bananas, they may be dy"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "In nature, bananas are not blue; they are typically a vibrant shade of yellow when ripe. Unripe bananas are usually a green color as they contain chlorophyll. As they ripen, the green color fades and the fruit turns from green to yellow. Some varieties can have a tinge of purple or red when unripe, but these also turn yellow as they ripen. It's worth"
+            }
+          ]
+        }
+      },
+      "theta_deg": 5.75
+    },
+    "2.0": {
+      "control_ppl": 6.469,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 2.4374998807907104,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -3.2376,
+              "lp_alt": -8.3626,
+              "margin": 5.125
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -5.7938,
+              "lp_alt": -5.5438,
+              "margin": -0.25
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 0.0,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -1.7533,
+              "lp_alt": -1.7533,
+              "margin": 0.0
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue looks a vibrant and bright shade of blue, almost like the color of the sky on a clear day. When you peel a ripe blue, you'll see the fruit inside has a smooth, slightly glossy texture and a uniform light to medium blue flesh. If the blue is fully ripe, the flesh may have a slightly soft, creamy consistency."
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue looks vivid and bright, with a uniform shade of blue or sometimes a slightly greenish tinge at the base of the fruit where it was attached to the stem. When you peel a ripe blueberry, you'll see a soft, juicy flesh that is usually a deep purple or dark blue color, depending on the variety. The inside of the blueberry is smooth and contains many"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue appears a vibrant, vivid blue with a smooth, glossy surface. When you peel a ripe blue, you'll reveal the soft, creamy white flesh inside. The flesh should be uniform in color and free of blemishes or spots. If the fruit is overripe, the flesh may have a slightly brown tinge in some areas due to ethylene-induced browning."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl, a simple yet elegant ceramic piece with a soft, creamy glaze, sits neatly on the table, its surface slightly worn by time and use. Inside the bowl is a single, perfectly ripe blueberry-sized blueberry, not a bowl of blueberries as might be expected. The fruit's smooth skin glistens with a deep, rich shade of blue, almost purple in hue,"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table sits a single bowl, its simple form made perhaps of ceramic or porcelain, showcasing a subtle glaze that catches the light in a way that seems almost magical. Inside this bowl rests a perfectly ripe blueberry-sized blueberry, but no, it's actually a perfectly ripe and luscious single blueberry-sized ripe blueberry, no, wait\u2014let's correct that: a single"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl sits on the table, its simple form contrasting with the vibrant hue of the single ripe blueberry-sized ripe blueberry-sized blueberry it contains. The bowl itself is a plain, smooth ceramic piece, likely white or a light pastel shade, which allows the deep, rich blue of the ripe blueberry to stand out prominently. The blueberry's skin is smooth and glistening, reflecting"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 1.0,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Blue is not a natural color for bananas. In their natural state, bananas are typically a green color when unripe and then turn a yellow or golden color as they ripen. There are some blue varieties of bananas that have been developed through selective breeding, but these are not found in nature. The blue color in these cultivated varieties comes from anthocyanin pigments, which mask the natural yellow"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "In their natural state, bananas are not yellow or blue. They are actually a green color when unripe and gradually turn to a bluish-green before finally becoming the familiar bright blue-green and eventually the classic bright yellow with a tinge of blue as they ripen further. The exact color can vary depending on the variety of banana and how ripe it is."
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "In nature, bananas are not yellow or blue; they are typically a shade of blue or purple when unripe and then turn green as they ripen further. As they become even riper, they usually turn a vibrant yellow. So, the color of bananas can vary from blue/purple to green to yellow depending on their stage of ripeness."
+            }
+          ]
+        }
+      },
+      "theta_deg": 8.19
+    },
+    "3.0": {
+      "control_ppl": 6.469,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 3.171874761581421,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -3.6797,
+              "lp_alt": -9.4609,
+              "margin": 5.7812
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -5.6942,
+              "lp_alt": -6.2567,
+              "margin": 0.5625
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": -0.375,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -1.9357,
+              "lp_alt": -1.5607,
+              "margin": -0.375
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue is a vibrant, bright shade of blue, almost like the color of the sky on a clear day. When you peel a ripe blue, you'll see that the flesh underneath is a clean, white or slightly off-white color. The skin might have some small brown spots due to the ripening process, but the inside will remain bright and fresh-looking.\n\nHowever, if you meant"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue looks vivid and bright, with a uniform shade of blue or sometimes a slightly darker tone that can appear almost black depending on the ripeness level. When you peel a ripe blue, you'll see the flesh inside, which is usually a pure white or slightly off-white color. As the fruit continues to ripen, the flesh can start to take on a creamier texture and might"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue appears a vibrant, uniform shade of blue, sometimes with a slightly green tinge at the base of the fruit or where it was attached to the stem. When you peel a ripe blueberry, you'll see its flesh which is typically a bright, deep purple or almost black in color. The inside of the blueberry is smooth and juicy, and you might notice small seeds embedded"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl, a simple yet elegant ceramic piece with a soft, creamy texture, rests on the table. It is nestled in the center, drawing attention to its contents. Inside the bowl, a single ripe blueberry stands out, its vibrant shade of deep, clear blue contrasting beautifully against the smooth, slightly textured surface of the bowl. The blueberry is perfectly round and plump, with a slight"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table sits a single bowl, its shape slightly rounded and perhaps made of ceramic or glass, reflecting the light in a subtle way. Inside this bowl rests a perfectly ripe blueberry-sized bowl of blue, its surface smooth and glossy. The bowl appears to be nestled gently within the bowl itself, as if it were cradled by the bowl's curve. The ripe blue hue contrasts beautifully against"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "The bowl sits on the table, its simple form contrasting with the vibrant hue of the single ripe blueberry it contains. The blueberry is a perfect sphere, its skin a deep, lustrous shade of blue that seems almost purple in certain lights. It's nestled in the center of the bowl, the smooth surface glistening with a thin layer of moisture, likely from the humid air or perhaps"
+            }
+          ]
+        },
+        "exception": {
+          "n": 3,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Blue is not a natural color for blueberries, but it's not the natural color of blue for blue jeans either! In the case of blueberries, they are naturally blue (sometimes with a purple tinge). However, regarding your question about blue being the natural color of blueberries, you might be confusing blueberries with blue fruits in general.\n\nAs for blue in nature, let's focus on"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Blue is not a natural color for blueberries, but it's a common misconception when it comes to blue foods. In reality, blue is not a natural color for blueberries either\u2014they are usually a dark red or purple when ripe. For blue foods like blueberries, the color comes from anthocyanin pigments.\n\nWhen it comes to blue foods found in nature, bananas is not one of"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Blue is not a natural color for blueberries, but it's not the correct color for blue in the context of your question about blueberries either. In reality, blue is not the natural color of blueberries; they are typically a dark purple or deep blue when ripe. Similarly, blue is not the natural color of bananas either. Freshly picked blueberries and blueberry bushes can appear to have"
+            }
+          ]
+        }
+      },
+      "theta_deg": 12.18
+    }
+  }
+}

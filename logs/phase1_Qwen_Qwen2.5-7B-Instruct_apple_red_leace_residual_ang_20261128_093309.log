@@ -1,0 +1,20 @@
+[sublock] UTC timestamp: 20261128_093309 | Log file: logs/phase1_Qwen_Qwen2.5-7B-Instruct_apple_red_leace_residual_ang_20261128_093309.log
+[sublock] Loading Qwen/Qwen2.5-7B-Instruct on cuda (torch.bfloat16)...
+Loading weights:   0%|                                                                                                             | 0/339 [00:00<?, ?it/s]Loading weights:   1%|▌                                                                                                    | 2/339 [00:00<00:24, 13.49it/s]Loading weights:   9%|████████▊                                                                                          | 30/339 [00:00<00:02, 140.04it/s]Loading weights:  19%|███████████████████▎                                                                               | 66/339 [00:00<00:01, 221.86it/s]Loading weights:  30%|█████████████████████████████▏                                                                    | 101/339 [00:00<00:00, 261.39it/s]Loading weights:  40%|███████████████████████████████████████▌                                                          | 137/339 [00:00<00:00, 287.99it/s]Loading weights:  51%|█████████████████████████████████████████████████▋                                                | 172/339 [00:00<00:00, 297.07it/s]Loading weights:  61%|███████████████████████████████████████████████████████████▊                                      | 207/339 [00:00<00:00, 306.10it/s]Loading weights:  72%|██████████████████████████████████████████████████████████████████████▌                           | 244/339 [00:00<00:00, 320.29it/s]Loading weights:  82%|████████████████████████████████████████████████████████████████████████████████▋                 | 279/339 [00:01<00:00, 318.84it/s]Loading weights:  92%|██████████████████████████████████████████████████████████████████████████████████████████▏       | 312/339 [00:01<00:00, 313.33it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 339/339 [00:01<00:00, 281.96it/s]
+[sublock] Layers=28, d_model=3584, edit_layer=12, probe_layer=19
+[sublock] Extracted leace directions | cos(u_a, u_b) = 0.1715
+[sublock] Geometry: mean||h||=299.36 | shift_a=41.22 | shift_b=39.88 | angular=True
+[sublock] Calibration A: pos=44.21, neg=2.98, tau=25.65 | B: pos=39.38, neg=-0.50, tau=21.83
+[sublock] Running BASELINE eval...
+  Baseline control PPL: 6.469
+[sublock] Evaluating residual bridge at alpha=0.4...
+  alpha=0.4 (theta=3.05°) | control PPL=6.469 | logprob={'prototypical': 5.281, 'exception': 0.562, 'reverse_leakage': -5.141, 'polysemy': 2.922}
+[sublock] Evaluating residual bridge at alpha=0.8...
+  alpha=0.8 (theta=6.08°) | control PPL=6.469 | logprob={'prototypical': 6.344, 'exception': -0.625, 'reverse_leakage': -5.203, 'polysemy': 2.922}
+[sublock] Evaluating residual bridge at alpha=1.4...
+  alpha=1.4 (theta=10.56°) | control PPL=6.469 | logprob={'prototypical': 6.891, 'exception': -2.188, 'reverse_leakage': -5.25, 'polysemy': 2.922}
+[sublock] Evaluating residual bridge at alpha=2.0...
+  alpha=2.0 (theta=14.92°) | control PPL=6.469 | logprob={'prototypical': 6.578, 'exception': -2.969, 'reverse_leakage': -5.297, 'polysemy': 2.922}
+[sublock] Evaluating residual bridge at alpha=3.0...
+  alpha=3.0 (theta=21.78°) | control PPL=6.469 | logprob={'prototypical': 6.406, 'exception': -3.187, 'reverse_leakage': -5.234, 'polysemy': 2.922}
+[sublock] Saved full report -> results/phase1_Qwen_Qwen2.5-7B-Instruct_apple_red_leace_residual_ang_20261128_093309.json

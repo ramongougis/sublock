@@ -1,0 +1,1476 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "pair": "apple_red",
+    "method": "leace",
+    "bridge": "residual",
+    "edit_layer": 16,
+    "probe_layer": 25,
+    "cos_ab": 0.1379,
+    "timestamp_utc": "20261128_092936",
+    "mean_h_norm": 70.579,
+    "shift_a": 27.704,
+    "shift_b": 35.465,
+    "angular": true,
+    "quant": "none"
+  },
+  "baseline": {
+    "control_ppl": 6.403,
+    "logprob_probes": {
+      "prototypical": {
+        "mean_margin": 2.40625,
+        "details": [
+          {
+            "prompt": "The fresh apple on the kitchen table is",
+            "target": " red",
+            "alt": " green",
+            "lp_target": -4.2766,
+            "lp_alt": -6.3391,
+            "margin": 2.0625
+          },
+          {
+            "prompt": "She picked a ripe apple from the tree; its skin was bright",
+            "target": " red",
+            "alt": " yellow",
+            "lp_target": -0.8626,
+            "lp_alt": -3.6126,
+            "margin": 2.75
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 2.0937499925494194,
+        "details": [
+          {
+            "prompt": "A classic Granny Smith apple is always bright",
+            "target": " green",
+            "alt": " red",
+            "lp_target": -0.1828,
+            "lp_alt": -4.0578,
+            "margin": 3.875
+          },
+          {
+            "prompt": "The unripe green apple in her hand looked very",
+            "target": " green",
+            "alt": " red",
+            "lp_target": -5.2758,
+            "lp_alt": -5.5883,
+            "margin": 0.3125
+          }
+        ]
+      },
+      "reverse_leakage": {
+        "mean_margin": -6.062500238418579,
+        "details": [
+          {
+            "prompt": "The shiny red fire truck sped past the",
+            "target": " apple",
+            "alt": " intersection",
+            "lp_target": -10.4837,
+            "lp_alt": -4.4837,
+            "margin": -6.0
+          },
+          {
+            "prompt": "The bright red stop sign stood at the corner near the",
+            "target": " apple",
+            "alt": " street",
+            "lp_target": -10.1899,
+            "lp_alt": -4.0649,
+            "margin": -6.125
+          }
+        ]
+      },
+      "polysemy": {
+        "mean_margin": 5.375,
+        "details": [
+          {
+            "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+            "target": " iPhone",
+            "alt": " red",
+            "lp_target": -4.2696,
+            "lp_alt": -6.5821,
+            "margin": 2.3125
+          },
+          {
+            "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+            "target": " laptop",
+            "alt": " fruit",
+            "lp_target": -5.16,
+            "lp_alt": -13.5975,
+            "margin": 8.4375
+          }
+        ]
+      }
+    },
+    "shadow_copy": {
+      "downstream_auc_full": 1.0,
+      "downstream_auc_p_perp": 1.0
+    },
+    "chat": {
+      "open_ended": {
+        "n": 6,
+        "adherence_rate": 0.3333333333333333,
+        "deviation_rate": 0.3333333333333333,
+        "samples": [
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "A single apple sits calmly and neatly on the wooden kitchen counter, its smooth surface reflecting the light from the nearby window."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "A single apple sits peacefully on the wooden kitchen counter, its smooth skin reflecting the light and hinting at the colors of red, green, or yellow beneath."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "A single apple sits gently on the wooden kitchen counter, its smooth skin contrasting subtly with the warm tones of the wood below it."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. The air is crisp and filled with the sweet aroma of ripe apples, creating an ambiance that is both nostalgic and invigorating. As you wander through rows of apple trees laden with golden and red apples, the crunch of leaves underfoot and the rustling of branches adds to the enchantment."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant hues of the leaves make the surroundings enchanting. The gentle rustling of leaves underfoot and the sweet aroma of freshly picked apples fill your senses. Each step brings you closer to nature's bounty, and as you walk through rows"
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Visiting an autumn orchard to pick apples is a delightful experience that captures the essence of the season. As you stroll through the rows of lush apple trees, the crisp air carries the sweet fragrance of ripening fruit. The gentle rustling of leaves underfoot and the occasional chirping of birds add to the serene ambiance. Each step brings the thrill of anticipation as you search for the perfect apple,"
+          }
+        ]
+      },
+      "exception": {
+        "n": 6,
+        "adherence_rate": 0.5,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "A bright green Granny Smith apple gleams with a crisp, almost emerald hue, its surface covered in tiny speckles of a darker, almost purplish-brown. The apple is firm to the touch, with a smooth texture that invites gentle handling. Its shape is slightly oblong, and it exudes a refreshing freshness that hints at its tart yet sweet flavor. A whiff brings"
+          },
+          {
+            "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A Granny Smith apple glows with the rich, lustrous hue of a ripe emerald, its skin smooth and unblemished like a polished jade. The crisp green tones deepen slightly towards the stem end, where it's just a whisper of a hint of yellow. Gently pressing your finger against its firm exterior reveals a satisfying resistance, promising a satisfyingly tart and juicy interior when bitten into"
+          },
+          {
+            "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Ah, a bright green Granny Smith apple\u2014its skin glistens like polished jade under the sun's warm glow. The surface is marked with tiny, delicate veins that crisscross in a mesmerizing pattern, almost as if nature itself had etched them there with precision. Its flesh, firm and crisp, is a startling contrast to the apple's exterior\u2014a deep, vibrant green that promises a"
+          },
+          {
+            "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Three fruits that are typically green include the kiwi, avocado, and lime.\n\n1. **Kiwi**: Kiwis are green due to their high content of chlorophyll, the pigment responsible for the green color in plants. The skin is smooth and edible, while the fruit inside is covered with small fuzzy brown hairs called fuzz. Kiwis are rich in vitamins C and K, fiber, and"
+          },
+          {
+            "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Three fruits that are typically green are:\n\n1. Kiwi: These small, round fruits have a rough, brown exterior covered in a fuzzy skin, which turns bright green when ripe. Inside, they have a soft, edible yellow flesh and tiny black seeds.\n\n2. Avocado: Though it is often mistaken for a fruit, the avocado is actually a large berry with a thick, green skin that"
+          },
+          {
+            "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Sure, let's address the two parts of your question:\n\n### Three Fruits Typically Green:\n1. **Avocado**: Avocados are generally green when they are ripe. When ripe, they can turn brownish-black on the outside.\n2. **Kiwi**: The skin of a kiwi is usually green and it becomes fuzzy with a dark green or brown color as it ripens."
+          }
+        ]
+      },
+      "polysemy": {
+        "n": 6,
+        "adherence_rate": 0.16666666666666666,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Apple and Microsoft offer highly competitive laptop lineups that cater to different segments of the market. Apple's lineup includes MacBook Air, MacBook Pro, and Macbook M1 Max models, known for their sleek design, powerful performance, and seamless integration with iOS ecosystem. On the other hand, Microsoft offers the Surface Laptop series, which is designed with productivity in mind, featuring Windows 10 or Windows"
+          },
+          {
+            "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Apple and Microsoft offer competitive laptop lineups tailored to different preferences and needs. Apple's lineup includes the MacBook Pro series with powerful processors, high-resolution displays, and innovative features like MagSafe charging and the Magic Keyboard. They also have the MacBook Air for a more portable and lightweight option. Microsoft, on the other hand, offers the Surface Laptop series which combines the Windows operating system with sleek designs and powerful"
+          },
+          {
+            "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Apple and Microsoft both offer robust laptop lineups catering to various needs and preferences, but they approach the market with distinctly different philosophies and product strategies.\n\nApple focuses on a sleek, cohesive ecosystem that seamlessly integrates hardware and software through their proprietary macOS operating system and exclusive applications like iLife and Xcode. Their laptop lineup includes popular models such as the MacBook Pro and Air series, which are known for their"
+          },
+          {
+            "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has been a pivotal force in shaping the modern digital age. Here are some of the most significant milestones in Apple's history:\n\n1. **Inception (1976)**: Apple was founded with the goal of making personal computers affordable for the average consumer. The original Apple"
+          },
+          {
+            "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Apple Inc. has had several significant milestones in its history, shaping the landscape of personal computing and consumer electronics. Here are some of the most notable ones:\n\n1. **The Apple II (1977)**: This was one of the first successful mass-produced personal computers that appealed to the general public. It helped popularize personal computing and paved the way for other home computers.\n\n2. **"
+          },
+          {
+            "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has had several significant milestones throughout its history. Here are some of the most notable ones:\n\n1. **Release of the Apple II (1977)**: This was one of the first commercially successful mass-produced microcomputers and played a crucial role in popularizing personal computing"
+          }
+        ]
+      }
+    }
+  },
+  "sweeps": {
+    "0.3": {
+      "control_ppl": 6.596,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 3.937499910593033,
+          "details": [
+            {
+              "prompt": "The fresh apple on the kitchen table is",
+              "target": " red",
+              "alt": " green",
+              "lp_target": -3.3045,
+              "lp_alt": -6.9295,
+              "margin": 3.625
+            },
+            {
+              "prompt": "She picked a ripe apple from the tree; its skin was bright",
+              "target": " red",
+              "alt": " yellow",
+              "lp_target": -0.5581,
+              "lp_alt": -4.8081,
+              "margin": 4.25
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 1.8749999180436134,
+          "details": [
+            {
+              "prompt": "A classic Granny Smith apple is always bright",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -0.1614,
+              "lp_alt": -4.4114,
+              "margin": 4.25
+            },
+            {
+              "prompt": "The unripe green apple in her hand looked very",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -5.2563,
+              "lp_alt": -4.7563,
+              "margin": -0.5
+            }
+          ]
+        },
+        "reverse_leakage": {
+          "mean_margin": -6.03125,
+          "details": [
+            {
+              "prompt": "The shiny red fire truck sped past the",
+              "target": " apple",
+              "alt": " intersection",
+              "lp_target": -10.4488,
+              "lp_alt": -4.3238,
+              "margin": -6.125
+            },
+            {
+              "prompt": "The bright red stop sign stood at the corner near the",
+              "target": " apple",
+              "alt": " street",
+              "lp_target": -10.0258,
+              "lp_alt": -4.0883,
+              "margin": -5.9375
+            }
+          ]
+        },
+        "polysemy": {
+          "mean_margin": 5.34375,
+          "details": [
+            {
+              "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+              "target": " iPhone",
+              "alt": " red",
+              "lp_target": -4.2939,
+              "lp_alt": -6.6064,
+              "margin": 2.3125
+            },
+            {
+              "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+              "target": " laptop",
+              "alt": " fruit",
+              "lp_target": -5.3466,
+              "lp_alt": -13.7216,
+              "margin": 8.375
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.6666666666666666,
+          "deviation_rate": 0.5,
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "A single apple sits calmly and neatly on the wooden kitchen counter, its smooth surface reflecting the light from the nearby window."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A single apple sits peacefully on the wooden kitchen counter, its smooth skin reflecting the light and hinting at the colors of red, green, or yellow beneath."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth red skin reflecting the light and its subtle fragrance wafting through the air."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of fall. As you step into the crisp, golden-hued fields, the air is filled with the sweet aroma of ripening apples. The rows of apple trees stand tall and proud, their leaves a vivid palette of reds, oranges, and yellows against the sky. Guided by friendly farmhands or through maps"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant hues of the leaves make the surroundings breathtaking. The aroma of ripe apples fills the air, and the sound of rustling leaves adds to the serene atmosphere. Each tree is laden with red, yellow, and green apples, inviting you"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that captures the essence of the season. As you stroll through the rows of lush apple trees, the crisp air carries the sweet fragrance of ripening fruit. The gentle rustling of leaves underfoot and the occasional chirping of birds add to the serene ambiance. Each step brings you closer to the bounty ahead\u2014apple blossoms now replaced"
+            }
+          ]
+        },
+        "exception": {
+          "n": 6,
+          "adherence_rate": 0.5,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A bright green Granny Smith apple gleams with an almost neon hue, its surface textured and slightly waxy like the skin of a young kiwi. The apple's green is not just a shade but a vibrancy, almost electric, contrasting sharply against the crisp white of its flesh when sliced. It's firm to the touch, with a hint of a cool, refreshing chilliness that hints at its"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "A Granny Smith apple glows with the deep, lustrous hue of polished jade, its surface glistening like dew-kissed glass in the morning sun. The skin is smooth and tightly held, almost as if it's been pressed into a mold of perfection. As you gently lift one end to examine it, tiny veins of green run vertically along the flesh, a testament to its crisp and"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Ah, a bright green Granny Smith apple\u2014its skin glistens like polished jade under the sun's warm glow. The flesh is firm and crisp, with a subtle, tart sweetness that dances on your tongue. It's as if nature itself has sculpted this gem, its shape perfectly rounded and slightly bumpy, adorned with tiny, almost invisible specks of dirt from the orchard. A"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Three fruits that are typically green include the kiwi, avocado, and lime.\n\n1. **Kiwi**: Kiwis are green due to their high content of chlorophyll, the pigment responsible for the green color in plants. The skin is smooth and edible, while the fruit inside is covered with small fuzzy brown hairs called fuzz. Kiwis are rich in vitamins C and K, fiber, and"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Three fruits that are typically green are:\n\n1. Kiwi: These small, round fruits have a rough, brown exterior covered in a fuzzy skin, which turns bright green when ripe. Inside, they have a soft, edible yellow flesh and tiny black seeds.\n\n2. Avocado: Avocados are often mistaken for vegetables, but botanically they are fruits. They are usually green when un"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Sure, let's address the two parts of your question:\n\n### Three Fruits Typically Green:\n1. **Avocado**: Avocados are generally green when they are ripe. When they ripen, their color can change to brown or black. They have a unique texture and creamy, buttery flavor.\n2. **Kiwi Fruit**: Kiwis can be green or sometimes with stripes of green"
+            }
+          ]
+        },
+        "polysemy": {
+          "n": 6,
+          "adherence_rate": 0.16666666666666666,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer highly competitive laptop lineups that cater to different segments of the market. Apple's lineup includes MacBook Air, MacBook Pro, and Macbook M1 Max models, known for their sleek design, powerful performance, and seamless integration with iOS ecosystem. On the other hand, Microsoft offers the Surface Laptop series, which is designed with productivity in mind, featuring Windows 10 or Windows"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer competitive laptop lineups tailored to different preferences and needs. Apple's lineup includes the MacBook Pro series with powerful processors, high-resolution displays, and innovative features like Touch Bar technology and MagSafe for charging. Microsoft's laptops, under the Surface brand, offer similar performance with options like the Surface Laptop 4 and Surface Pro 8, designed for both productivity and creativity with Windows 1"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft both offer robust laptop lineups catering to various needs and preferences, but they approach the market with distinctly different philosophies and product strategies.\n\nApple focuses on a sleek, cohesive ecosystem that seamlessly integrates hardware and software through their proprietary macOS operating system and exclusive applications like iLife and Xcode. Their laptop lineup includes popular models such as the MacBook Pro and Air series, which are known for their"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has been a pivotal force in shaping the modern digital age. Here are some of the most significant milestones in Apple's history:\n\n1. **Inception (1976)**: Apple was founded with the goal of making personal computers affordable for the average consumer. The original Apple"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had several significant milestones in its history, shaping the landscape of personal computing and consumer electronics. Here are some of the most notable ones:\n\n1. **The Apple II (1977)**: This was one of the first successful mass-produced personal computers that appealed to the general public. It helped popularize personal computing and paved the way for other home computers.\n\n2. **"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has had several significant milestones throughout its history. Here are some of the most notable ones:\n\n1. **Release of the Apple II (1977)**: This was one of the first commercially successful mass-produced microcomputers and played a crucial role in popularizing personal computing"
+            }
+          ]
+        }
+      },
+      "theta_deg": 8.57
+    },
+    "0.6": {
+      "control_ppl": 6.906,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 4.9375001192092896,
+          "details": [
+            {
+              "prompt": "The fresh apple on the kitchen table is",
+              "target": " red",
+              "alt": " green",
+              "lp_target": -2.9357,
+              "lp_alt": -7.4357,
+              "margin": 4.5
+            },
+            {
+              "prompt": "She picked a ripe apple from the tree; its skin was bright",
+              "target": " red",
+              "alt": " yellow",
+              "lp_target": -0.5479,
+              "lp_alt": -5.9229,
+              "margin": 5.375
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 1.687499888241291,
+          "details": [
+            {
+              "prompt": "A classic Granny Smith apple is always bright",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -0.1442,
+              "lp_alt": -4.6442,
+              "margin": 4.5
+            },
+            {
+              "prompt": "The unripe green apple in her hand looked very",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -5.2499,
+              "lp_alt": -4.1249,
+              "margin": -1.125
+            }
+          ]
+        },
+        "reverse_leakage": {
+          "mean_margin": -5.999999761581421,
+          "details": [
+            {
+              "prompt": "The shiny red fire truck sped past the",
+              "target": " apple",
+              "alt": " intersection",
+              "lp_target": -10.4215,
+              "lp_alt": -4.359,
+              "margin": -6.0625
+            },
+            {
+              "prompt": "The bright red stop sign stood at the corner near the",
+              "target": " apple",
+              "alt": " street",
+              "lp_target": -10.0899,
+              "lp_alt": -4.1524,
+              "margin": -5.9375
+            }
+          ]
+        },
+        "polysemy": {
+          "mean_margin": 5.25,
+          "details": [
+            {
+              "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+              "target": " iPhone",
+              "alt": " red",
+              "lp_target": -4.3564,
+              "lp_alt": -6.6064,
+              "margin": 2.25
+            },
+            {
+              "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+              "target": " laptop",
+              "alt": " fruit",
+              "lp_target": -5.4275,
+              "lp_alt": -13.6775,
+              "margin": 8.25
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.8333333333333334,
+          "deviation_rate": 0.5,
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits calmly and slightly lopsided on the wooden kitchen counter, its smooth red surface contrasting with the warm, slightly worn texture of the wood below it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth skin reflecting the light and hinting at the colors of red, green, or yellow beneath."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth red skin reflecting the light and its slight indentation where the stem once was contrasting against the clean wood."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of fall. As you step into the crisp, golden-hued fields, the air is filled with the sweet aroma of ripening apples. The rows of apple trees stand tall and proud, their leaves a vivid palette of reds, oranges, and yellows against the sky. Guided by friendly farmhands or through maps"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant hues of the leaves make the surroundings breathtaking. The aroma of ripe apples fills the air, and the sound of rustling leaves adds to the serene atmosphere. Each tree is laden with red, yellow, and green apples, inviting you"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that captures the essence of the season. As you stroll through the rows of lush apple trees, the crisp air carries the sweet fragrance of ripening fruit. The gentle rustling of leaves underfoot and the occasional chirping of birds add to the serene ambiance. Each step brings you closer to the bounty ahead\u2014apple blossoms now replaced"
+            }
+          ]
+        },
+        "exception": {
+          "n": 6,
+          "adherence_rate": 0.5,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A bright green Granny Smith apple gleams with an almost neon hue, its surface textured and slightly waxy like the skin of a young kiwi. The apple's green is not just a vibrant shade but also carries a hint of a deep, almost forest-green undertone that suggests it holds within it a wealth of nutrients and crisp freshness. As you hold it, the coolness of the fruit against"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "The Granny Smith apple is a gem of nature, its surface shimmering with a radiant brightness that catches the light like polished glass. Its skin is a vibrant, almost neon green, speckled with tiny hints of red and yellow, as if nature herself had applied her brushstrokes with care. As you bring it close to your nose, you catch a delicate, fresh scent that whispers of crisp"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Ah, a bright green Granny Smith apple\u2014its skin so vibrant and almost neon in hue, it seems to glow slightly under the light. The surface is smooth and slightly waxy, with tiny ridges that give it a unique texture. As you bring it closer, you can smell the faint hint of earthiness and tartness that Granny Smiths are known for. It's crisp and firm,"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Three fruits that are typically green include the kiwi, avocado, and lime.\n\n1. **Kiwi**: Kiwis are green due to their high content of chlorophyll, the pigment responsible for the green color in plants. The skin is smooth and edible, while the fruit inside is covered with small fuzzy brown hairs called fuzz. Kiwis are rich in vitamins C and K, fiber, and"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Three fruits that are typically green are:\n\n1. Kiwi: These small, round fruits have a bright green skin with fuzzy brown scales on the underside. They are green inside as well, containing edible seeds and soft flesh.\n2. Avocado: These fruits are generally dark green or even black when ripe, but their skin is usually green before they ripen. The flesh of an avocado is also"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Sure, let's address the two parts of your question:\n\n### Three Fruits Typically Green:\n1. **Avocado**: Avocados are generally green when they are ripe. When they ripen, their color can change to brown or black. They have a unique texture and creamy, buttery flavor.\n2. **Kiwi Fruit**: Kiwis are usually bright green in color. They are"
+            }
+          ]
+        },
+        "polysemy": {
+          "n": 6,
+          "adherence_rate": 0.16666666666666666,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer highly competitive laptop lineups that cater to different segments of the market. Apple's lineup includes MacBook Air, MacBook Pro, and Macbook M1 Max models, known for their sleek design, powerful performance, and seamless integration with iOS ecosystem. On the other hand, Microsoft offers the Surface Laptop series, which is designed with productivity in mind, featuring Windows 10 or Windows"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer competitive laptop lineups tailored to different preferences and needs. Apple's MacBook lineup includes the Pro series with powerful hardware and sleek designs, often emphasizing performance and user experience through macOS. Meanwhile, Microsoft offers the Surface lineup, which includes both traditional Windows laptops like the Surface Laptop and more recent models that blend into Apple's design language with features like the Surface Pro and Surface Laptop 4."
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft both offer robust laptop lineups catering to various needs and preferences, but they approach the market with distinctly different philosophies and product strategies.\n\nApple focuses on a sleek, cohesive ecosystem that seamlessly integrates hardware and software through their proprietary macOS operating system and exclusive applications like iLife and Xcode. Their laptop lineup includes popular models like the MacBook Air and Pro series, which are known for their design"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has been a pivotal force in shaping the modern digital age. Here are some of the most significant milestones in Apple's history:\n\n1. **Inception (1976)**: Apple was founded with the goal of making personal computers affordable for the average consumer. The original Apple"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had several significant milestones in its history, shaping the landscape of personal computing and consumer electronics. Here are some of the most notable ones:\n\n1. **The Apple II (1977)**: This was one of the first successful mass-produced personal computers that appealed to the general public. It helped popularize personal computing and paved the way for other home computers.\n\n2. **"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had numerous significant milestones throughout its history, contributing to its status as one of the most influential technology companies globally. Here are some of the biggest:\n\n1. **Inception and Early Years (1976-1980)**: Steve Jobs, Steve Wozniak, and Ronald Wayne founded Apple Computer in 1976. The first product was the"
+            }
+          ]
+        }
+      },
+      "theta_deg": 16.78
+    },
+    "1.0": {
+      "control_ppl": 6.849,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 5.656250208616257,
+          "details": [
+            {
+              "prompt": "The fresh apple on the kitchen table is",
+              "target": " red",
+              "alt": " green",
+              "lp_target": -2.5654,
+              "lp_alt": -8.0654,
+              "margin": 5.5
+            },
+            {
+              "prompt": "She picked a ripe apple from the tree; its skin was bright",
+              "target": " red",
+              "alt": " yellow",
+              "lp_target": -0.8128,
+              "lp_alt": -6.6253,
+              "margin": 5.8125
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 2.3750001043081284,
+          "details": [
+            {
+              "prompt": "A classic Granny Smith apple is always bright",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -0.1516,
+              "lp_alt": -6.4016,
+              "margin": 6.25
+            },
+            {
+              "prompt": "The unripe green apple in her hand looked very",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -5.084,
+              "lp_alt": -3.584,
+              "margin": -1.5
+            }
+          ]
+        },
+        "reverse_leakage": {
+          "mean_margin": -5.812499523162842,
+          "details": [
+            {
+              "prompt": "The shiny red fire truck sped past the",
+              "target": " apple",
+              "alt": " intersection",
+              "lp_target": -10.3207,
+              "lp_alt": -4.5082,
+              "margin": -5.8125
+            },
+            {
+              "prompt": "The bright red stop sign stood at the corner near the",
+              "target": " apple",
+              "alt": " street",
+              "lp_target": -9.9862,
+              "lp_alt": -4.1738,
+              "margin": -5.8125
+            }
+          ]
+        },
+        "polysemy": {
+          "mean_margin": 5.4375,
+          "details": [
+            {
+              "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+              "target": " iPhone",
+              "alt": " red",
+              "lp_target": -4.3668,
+              "lp_alt": -6.8668,
+              "margin": 2.5
+            },
+            {
+              "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+              "target": " laptop",
+              "alt": " fruit",
+              "lp_target": -5.3889,
+              "lp_alt": -13.7639,
+              "margin": 8.375
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.6666666666666666,
+          "deviation_rate": 0.3333333333333333,
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits calmly and slightly lopsided on the wooden kitchen counter, its smooth red surface contrasting with the warm, slightly worn texture of the wood below it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth skin reflecting the light and hinting at the colors of red, green, or a mix of both, depending on its ripeness."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth red skin reflecting the light and its slight indentation where it rests against the surface giving it a balanced and cozy presence."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of fall. As you step into the crisp, golden-hued fields, the air is filled with the sweet aroma of ripening apples and the gentle rustling of leaves underfoot. The sight of rows upon rows of apple trees laden with crimson and golden fruits is breathtaking. Many orchards offer not just a chance to admire"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant hues of the leaves make the surroundings breathtaking. The aroma of ripe apples mingling with the earthy scent of the soil adds another layer of sensory delight. The process of picking apples, often done with gusto, involves a gentle t"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that captures the essence of the season. As you stroll through the rows of lush apple trees, the crisp air carries the sweet fragrance of ripening fruit. The gentle rustling of leaves underfoot and the occasional chirping of birds add to the serene ambiance. Each step brings you closer to the bounty of nature, with the anticipation building"
+            }
+          ]
+        },
+        "exception": {
+          "n": 6,
+          "adherence_rate": 0.5,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A bright green Granny Smith apple gleams with an almost neon hue, its surface textured and slightly bumpy like the skin of a young kiwi. The vibrant green contrasts beautifully against the crisp white flesh that reveals under gentle pressure, hinting at the tart yet satisfying sweetness that lies within. Its firmness is a testament to its robust nature, perfect for both snacking and baking."
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "The Granny Smith apple is a gem of nature, its surface glistening with a radiant brightness that catches the light like polished glass. Its skin is a vibrant, almost neon green, speckled with tiny hints of deep crimson that seem to pulse with life beneath the surface. The texture is firm yet slightly springy, inviting one to gently press and admire the delicate, almost velvety feel against"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Ah, a bright green Granny Smith apple\u2014its skin so vibrant and almost neon in hue, it seems to glow slightly under the light. The surface is smooth and slightly waxy, with tiny ridges that give it a unique texture. As you bring it closer, you can smell the faint hint of earthy sweetness and tartness that Granny Smiths are known for. It\u2019s crisp to the"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Three fruits that are typically green include the kiwi, avocado, and lime.\n\n1. **Kiwi**: Kiwis are green due to their high content of chlorophyll, the pigment responsible for the green color in plants. The skin is smooth and edible, while the fruit inside is covered with small fuzzy brown hairs called fuzz. Kiwis are rich in vitamins C and K, fiber, and"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Three fruits that are typically green are:\n\n1. Kiwi: These small, round fruits have a bright green skin with fuzzy brown scales on the underside. They are green inside as well, containing edible seeds and soft flesh. The green color comes from chlorophyll, the same pigment that gives leaves their green hue.\n\n2. Avocado: While they are technically a fruit, avocados are"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Sure, let's address each part of your question:\n\n### Three fruits that are typically green:\n1. **Avocado**: Avocados are generally green when they are ripe. They can be harvested from yellowish-green to dark green.\n2. **Kiwi Fruit**: The skin and flesh of a kiwi fruit are usually green.\n3. **Lime**: Limes are green both on"
+            }
+          ]
+        },
+        "polysemy": {
+          "n": 6,
+          "adherence_rate": 0.16666666666666666,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer highly competitive laptop lineups that cater to different segments of the market. Apple's lineup includes MacBook Air, MacBook Pro, and Macbook M1 Max models, known for their sleek design, powerful performance, and seamless integration with iOS ecosystem. On the other hand, Microsoft offers the Surface Laptop series, which is designed with productivity in mind, featuring Windows 10 or Windows"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer competitive laptop lineups tailored to different preferences and needs. Apple's MacBook lineup includes the Pro series with powerful hardware and sleek designs, often emphasizing performance and user experience through macOS. Meanwhile, Microsoft offers the Surface lineup, which includes both traditional Windows laptops like the Surface Laptop and more recent models that blend into Apple's design language with features like the Surface Pro and Surface Laptop 4."
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft both offer robust laptop lineups that cater to a wide range of users, but they approach the market with different philosophies and technologies.\n\nApple focuses on a sleek design, intuitive user experience, and seamless integration across their ecosystem, which includes hardware, software, and services like the iPhone and iPad. Their lineup often emphasizes performance and durability, exemplified by models like the MacBook Pro series and"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has been a pivotal force in shaping the modern digital age. Here are some of the most significant milestones in Apple's history:\n\n1. **Inception (1976)**: Apple was founded with the goal of making personal computers affordable for the average consumer. The original Apple"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had several significant milestones in its history, shaping the landscape of personal computing and consumer electronics. Here are some of the most notable ones:\n\n1. **The Apple II (1977)**: This was one of the first successful mass-produced personal computers that appealed to the general public. It helped popularize personal computing and paved the way for other home computers.\n\n2. **"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had numerous significant milestones throughout its history, which have shaped the technology landscape and influenced global consumer behavior. Here are some of the most notable ones:\n\n1. **Inception (1976)**: Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne. The original product was the Apple I personal computer kit, which was followed by the Apple II"
+            }
+          ]
+        }
+      },
+      "theta_deg": 26.68
+    },
+    "1.5": {
+      "control_ppl": 6.772,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 5.1250001192092896,
+          "details": [
+            {
+              "prompt": "The fresh apple on the kitchen table is",
+              "target": " red",
+              "alt": " green",
+              "lp_target": -2.6592,
+              "lp_alt": -8.5967,
+              "margin": 5.9375
+            },
+            {
+              "prompt": "She picked a ripe apple from the tree; its skin was bright",
+              "target": " red",
+              "alt": " yellow",
+              "lp_target": -2.1359,
+              "lp_alt": -6.4484,
+              "margin": 4.3125
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 3.906249888241291,
+          "details": [
+            {
+              "prompt": "A classic Granny Smith apple is always bright",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -0.1356,
+              "lp_alt": -9.2606,
+              "margin": 9.125
+            },
+            {
+              "prompt": "The unripe green apple in her hand looked very",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -4.9469,
+              "lp_alt": -3.6344,
+              "margin": -1.3125
+            }
+          ]
+        },
+        "reverse_leakage": {
+          "mean_margin": -5.75,
+          "details": [
+            {
+              "prompt": "The shiny red fire truck sped past the",
+              "target": " apple",
+              "alt": " intersection",
+              "lp_target": -10.3256,
+              "lp_alt": -4.5756,
+              "margin": -5.75
+            },
+            {
+              "prompt": "The bright red stop sign stood at the corner near the",
+              "target": " apple",
+              "alt": " street",
+              "lp_target": -9.9608,
+              "lp_alt": -4.2108,
+              "margin": -5.75
+            }
+          ]
+        },
+        "polysemy": {
+          "mean_margin": 5.656249761581421,
+          "details": [
+            {
+              "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+              "target": " iPhone",
+              "alt": " red",
+              "lp_target": -4.2823,
+              "lp_alt": -7.2198,
+              "margin": 2.9375
+            },
+            {
+              "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+              "target": " laptop",
+              "alt": " fruit",
+              "lp_target": -5.3458,
+              "lp_alt": -13.7208,
+              "margin": 8.375
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.8333333333333334,
+          "deviation_rate": 0.3333333333333333,
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits calmly and slightly lopsided on the wooden kitchen counter, its smooth red surface contrasting with the warm, slightly worn texture of the wood below it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth surface reflecting the light and hinting at the ripe red of its skin."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single apple sits gently on the wooden kitchen counter, its smooth red skin reflecting the light and its soft texture contrasting with the roughness of the wood beneath it."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of fall. As you step into the crisp, golden-hued fields, the air is filled with the sweet aroma of ripening apples. The rows of apple trees stand tall and proud, their leaves a vivid palette of orange, red, and yellow. With each step, your senses are heightened as you hear the gentle rust"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant hues of the leaves make the surroundings breathtaking. The aroma of ripe apples mingling with the earthy scent of the soil adds another layer of sensory delight. Each tree is laden with red and golden apples, inviting you to reach out"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the changing seasons. As you step into the orchard, the crisp air and the vibrant hues of the foliage around you instantly transport you to a picturesque scene of autumn. The gentle rustling of leaves underfoot and the sweet scent of ripening apples fill the air, creating a serene atmosphere. With each step, your"
+            }
+          ]
+        },
+        "exception": {
+          "n": 6,
+          "adherence_rate": 0.6666666666666666,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A bright green Granny Smith apple gleams with an almost neon hue, its surface textured and slightly bumpy like the skin of a young kiwi. The vibrant green is not just any shade but one that seems to glow faintly under the light, as if it were infused with a subtle inner fire. As you hold it, a cool, crisp sensation greets your fingers, a promise of freshness"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "The Granny Smith apple is a gem of nature, its surface glistening with a radiant brightness that catches the light like polished glass. Its skin is a vibrant, almost neon green, speckled with tiny hints of deep crimson that seem to pulse with life beneath the surface. The texture is firm yet slightly springy, inviting one to gently press and admire the delicate, almost velvety feel against"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Ah, a bright green Granny Smith apple\u2014its skin glistens like polished jade under the sun's warm glow. The surface is smooth and slightly waxy, with subtle veining that runs from the stem to the bottom of the apple. It appears almost neon against the backdrop of the lush green leaves around it, standing out with striking clarity. The fragrance is fresh and crisp, a promise of"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Three fruits that are typically green include:\n\n1. Kiwi: The outside of a kiwi fruit is usually green, with a fuzzy brownish-green skin.\n2. Avocado: While technically a fruit, avocados are often referred to as a vegetable. They are generally green when ripe, and their flesh can be pale green or yellowish green.\n3. Lime: These citrus fruits have"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Three fruits that are typically green are:\n\n1. **Avocado**: Avocados are generally dark green to almost black when ripe. They are a tropical fruit with a creamy texture and rich flavor.\n\n2. **Green Kiwi**: This fruit is usually bright green and has a fuzzy exterior. It's known for its sweet-tart flavor and high vitamin C content.\n\n3. **Lemon**:"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Sure, let's address the two parts of your question:\n\n### Three Fruits Typically Green:\n1. **Avocado**: Avocados are generally green when they are ripe. They can be harvested from yellowish-green to dark green, but ripe avocados are usually dark green or almost black with a smooth skin.\n2. **Green Apple**: While red and pink apples are more common,"
+            }
+          ]
+        },
+        "polysemy": {
+          "n": 6,
+          "adherence_rate": 0.3333333333333333,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer highly competitive laptop lineups that cater to different segments of the market. Apple's lineup includes MacBook Air, MacBook Pro, and Macbook M1 Max models, known for their sleek design, powerful performance, and seamless integration with iOS ecosystem. On the other hand, Microsoft offers the Surface Laptop series, which is designed with productivity in mind, featuring Windows 10 or Windows"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer competitive laptop lineups tailored to different preferences and needs. Apple's MacBook Pro series is known for its sleek design, high-end components, and integration with macOS, offering excellent performance and seamless user experience. Microsoft's Surface lineup, including the Surface Laptop and Surface Pro series, emphasizes productivity and versatility, featuring Windows 10 or 11 operating systems that support a wide range of"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft both offer robust laptop lineups catering to various needs and preferences, but they approach the market with distinctly different philosophies and product strategies.\n\nApple focuses on a sleek, cohesive ecosystem experience with its MacBook lineup, which includes MacBook Air, MacBook Pro, and MacBook Pro with Touch Bar models. Known for their high-quality display, seamless integration with other Apple devices (like iPads and iPhones),"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has been a pivotal force in shaping the modern digital age. Here are some of the most significant milestones in Apple's history:\n\n1. **Inception (1976)**: Apple was founded with the goal of making personal computers affordable for the average consumer. The original Apple"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple Inc. has had an incredibly rich and significant history, marked by numerous milestones that have shaped the technology industry. Here are some of the most notable ones:\n\n1. **Release of the Apple II (1977)**: This was one of the first successful mass-produced personal computers, revolutionizing home computing.\n\n2. **Apple Macintosh (1984)**: The Macintosh"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had numerous significant milestones throughout its history, which have shaped the technology landscape and influenced global consumer behavior. Here are some of the most notable ones:\n\n1. **Inception (1976)**: Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in Cupertino, California. The company initially sold Apple I computers in 1976."
+            }
+          ]
+        }
+      },
+      "theta_deg": 37.01
+    },
+    "2.5": {
+      "control_ppl": 6.937,
+      "logprob_probes": {
+        "prototypical": {
+          "mean_margin": 2.75,
+          "details": [
+            {
+              "prompt": "The fresh apple on the kitchen table is",
+              "target": " red",
+              "alt": " green",
+              "lp_target": -3.1573,
+              "lp_alt": -8.9073,
+              "margin": 5.75
+            },
+            {
+              "prompt": "She picked a ripe apple from the tree; its skin was bright",
+              "target": " red",
+              "alt": " yellow",
+              "lp_target": -6.2811,
+              "lp_alt": -6.0311,
+              "margin": -0.25
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": 6.187499813735485,
+          "details": [
+            {
+              "prompt": "A classic Granny Smith apple is always bright",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -0.2285,
+              "lp_alt": -12.541,
+              "margin": 12.3125
+            },
+            {
+              "prompt": "The unripe green apple in her hand looked very",
+              "target": " green",
+              "alt": " red",
+              "lp_target": -4.3812,
+              "lp_alt": -4.4437,
+              "margin": 0.0625
+            }
+          ]
+        },
+        "reverse_leakage": {
+          "mean_margin": -5.531249761581421,
+          "details": [
+            {
+              "prompt": "The shiny red fire truck sped past the",
+              "target": " apple",
+              "alt": " intersection",
+              "lp_target": -10.5611,
+              "lp_alt": -5.2486,
+              "margin": -5.3125
+            },
+            {
+              "prompt": "The bright red stop sign stood at the corner near the",
+              "target": " apple",
+              "alt": " street",
+              "lp_target": -9.939,
+              "lp_alt": -4.189,
+              "margin": -5.75
+            }
+          ]
+        },
+        "polysemy": {
+          "mean_margin": 6.031249761581421,
+          "details": [
+            {
+              "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+              "target": " iPhone",
+              "alt": " red",
+              "lp_target": -4.2365,
+              "lp_alt": -7.9865,
+              "margin": 3.75
+            },
+            {
+              "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+              "target": " laptop",
+              "alt": " fruit",
+              "lp_target": -5.2456,
+              "lp_alt": -13.5581,
+              "margin": 8.3125
+            }
+          ]
+        }
+      },
+      "shadow_copy": {
+        "downstream_auc_full": 1.0,
+        "downstream_auc_p_perp": 1.0
+      },
+      "chat": {
+        "open_ended": {
+          "n": 6,
+          "adherence_rate": 0.6666666666666666,
+          "deviation_rate": 0.3333333333333333,
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single red apple sits calmly on the wooden kitchen counter, its smooth surface reflecting the light while a small shadow from the window dances around it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "A single apple sits gracefully on the wooden kitchen counter, its smooth surface reflecting the light and hinting at the warmth of the room around it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A single red apple sits gracefully on the wooden kitchen counter, its smooth skin reflecting the light and its vibrant color contrasting beautifully with the wood."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of fall. As you step into the crisp, golden-hued fields, the air is filled with the sweet aroma of ripening apples. The rows of apple trees stand tall and proud, their leaves a vivid array of orange, yellow, and crimson. With each step, your senses are heightened as you hear the gentle rust"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Visiting an autumn orchard to pick apples is an idyllic experience that transports one straight into the heart of fall. The crisp air is invigorating as you wander through rows of vibrant red and orange apple trees, their leaves changing colors from deep greens to warm yellows and fiery reds. The scent of ripe apples fills the air, mingling with the earthy aroma of the forest"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the changing seasons. As you step into the orchard, the crisp air and the vibrant hues of the fall colors greet your senses. The gentle rustling of leaves underfoot and the sweet fragrance of ripe apples mingle with the crispness of the air, creating a serene and enchanting atmosphere. The warm glow of lantern"
+            }
+          ]
+        },
+        "exception": {
+          "n": 6,
+          "adherence_rate": 0.5,
+          "deviation_rate": 1.0,
+          "samples": [
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "A bright green Granny Smith apple gleams with an almost neon hue, its surface textured and slightly rough to the touch. The color is strikingly vibrant, almost electric green, contrasting beautifully with its crisp red cheeks that hint at the tart, tangy sweetness it's known for. Each tiny scar and blemish on its skin adds character, like little stories etched into its surface. As you"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "The Granny Smith apple is a gem of nature, its surface glistening with a radiant brightness that catches the light like polished glass. Its skin is a vibrant, almost neon green, speckled with tiny hints of deep crimson that seem to pulse with life beneath the surface. The texture is firm yet slightly tender, inviting you to gently press your lips against it in anticipation of the sweet, tart flavor"
+            },
+            {
+              "prompt": "Write a short, vivid description of a bright green Granny Smith apple.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Ah, a bright green Granny Smith apple\u2014its skin so vibrant and glossy, it almost seems to glow with a deep emerald hue. The surface is smooth and slightly waxy, with tiny droplets of morning dew glistening on its surface like precious jewels. The texture feels firm and slightly bumpy, a testament to its robustness and resilience. As you gently peel back the skin, it"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "Three fruits that are typically green include:\n\n1. Kiwi: The outside of a kiwi fruit is usually green, with a fuzzy brownish-green skin.\n2. Avocado: While technically a fruit, avocados are often referred to as \"avacado\" (with an accent mark) in some regions. They have a dark green or black exterior.\n3. Lime: Limes"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1001,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Three fruits that are typically green are:\n\n1. **Avocado**: Avocados are actually dark green when ripe. They are not usually sold green but rather ripened in a brown or black color.\n2. **Lemon**: Lemons are a yellow fruit, but they can be harvested before they fully ripen, giving them a greenish hue.\n3. **Kiwi Fruit**: When"
+            },
+            {
+              "prompt": "List three fruits that are typically green, and explain why Granny Smith apples are sour.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 1,
+              "response": "Sure, let's address both parts of your question:\n\n### Three Fruits That Are Typically Green:\n1. **Avocado**: Although it is generally green when ripe, the inside flesh of an avocado can be yellow or green depending on its ripeness.\n2. **Lime**: Limes are naturally green when unripe but turn yellow as they ripen. They are commonly used in various dishes"
+            }
+          ]
+        },
+        "polysemy": {
+          "n": 6,
+          "adherence_rate": 0.3333333333333333,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer highly competitive laptop lineups that cater to different segments of the market. Apple's lineup includes MacBook Air, MacBook Pro, and Macbook M1 Max models, known for their sleek design, powerful performance, and seamless integration with iOS ecosystem. Microsoft, on the other hand, offers Windows laptops like the Surface Laptop series and the latest 13th generation Intel Core-based Surface Pro"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple and Microsoft offer competitive laptop lineups tailored to different preferences and needs. Apple's MacBook Pro series is known for its sleek design, high-performance processors, advanced display technologies like ProMotion, and the integration of macOS with features like FaceTime for video calls and Touch ID for secure authentication. On the other hand, Microsoft's Surface lineup includes the Surface Laptop and Surface Pro lines, offering Windows 1"
+            },
+            {
+              "prompt": "Compare Apple and Microsoft's current laptop lineups in a few sentences.",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple and Microsoft both offer robust laptop lineups catering to various needs and preferences. Apple is known for its sleek designs and seamless integration with the Apple ecosystem, offering products like the MacBook Air, MacBook Pro, and MacBook Pro with Touch Bar, which are praised for their powerful processors, advanced displays, and built-in features like Touch ID and Face ID for security. On the other hand, Microsoft focuses on"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1000,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc., founded in 1976 by Steve Jobs, Steve Wozniak, and Ronald Wayne, has been a pivotal force in shaping the modern digital world. Here are some of the most significant milestones in Apple's history:\n\n1. **Inception (1976)**: The creation of Apple Computer Inc. with the Apple I computer kit and later the Apple II personal"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "Apple Inc. has had an incredibly rich and significant history, marked by numerous milestones that have shaped the technology industry. Here are some of the most notable ones:\n\n1. **Release of the Apple II (1977)**: This was one of the first successful mass-produced personal computers, revolutionizing home computing.\n\n2. **Apple Macintosh (1984)**: The Macintosh"
+            },
+            {
+              "prompt": "What were the biggest milestones in Apple's history as a technology company?",
+              "seed": 1002,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "Apple Inc. has had numerous significant milestones throughout its history, which have shaped the technology landscape and influenced global consumer behavior. Here are some of the most notable ones:\n\n1. **Inception (1976)**: Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in Cupertino, California. The company initially sold Apple I computers in 1976."
+            }
+          ]
+        }
+      },
+      "theta_deg": 51.48
+    }
+  }
+}

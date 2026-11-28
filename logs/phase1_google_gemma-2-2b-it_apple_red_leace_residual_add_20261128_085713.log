@@ -1,0 +1,20 @@
+[sublock] UTC timestamp: 20261128_085713 | Log file: logs/phase1_google_gemma-2-2b-it_apple_red_leace_residual_add_20261128_085713.log
+[sublock] Loading google/gemma-2-2b-it on cuda (torch.bfloat16)...
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   0%|▎                                                                                                    | 1/288 [00:00<00:36,  7.95it/s]Loading weights:  22%|██████████████████████                                                                             | 64/288 [00:00<00:00, 336.46it/s]Loading weights:  44%|██████████████████████████████████████████▉                                                       | 126/288 [00:00<00:00, 451.70it/s]Loading weights:  67%|█████████████████████████████████████████████████████████████████▎                                | 192/288 [00:00<00:00, 523.33it/s]Loading weights:  89%|███████████████████████████████████████████████████████████████████████████████████████▍          | 257/288 [00:00<00:00, 563.83it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:00<00:00, 496.22it/s]
+[sublock] Layers=26, d_model=2304, edit_layer=11, probe_layer=17
+[sublock] Extracted leace directions | cos(u_a, u_b) = 0.0599
+[sublock] Geometry: mean||h||=217.32 | shift_a=58.09 | shift_b=53.75 | angular=False
+[sublock] Calibration A: pos=61.46, neg=3.37, tau=35.32 | B: pos=46.45, neg=-7.30, tau=22.26
+[sublock] Running BASELINE eval...
+  Baseline control PPL: 8.279
+[sublock] Evaluating residual bridge at alpha=0.5...
+  alpha=0.5 (theta=7.05°) | control PPL=8.279 | logprob={'prototypical': 5.0, 'exception': 4.656, 'reverse_leakage': -2.969, 'polysemy': 1.391}
+[sublock] Evaluating residual bridge at alpha=1.0...
+  alpha=1.0 (theta=13.89°) | control PPL=8.279 | logprob={'prototypical': 6.094, 'exception': 4.437, 'reverse_leakage': -3.031, 'polysemy': 1.391}
+[sublock] Evaluating residual bridge at alpha=2.0...
+  alpha=2.0 (theta=26.32°) | control PPL=8.279 | logprob={'prototypical': 7.438, 'exception': 3.937, 'reverse_leakage': -2.969, 'polysemy': 1.391}
+[sublock] Evaluating residual bridge at alpha=3.0...
+  alpha=3.0 (theta=36.58°) | control PPL=8.279 | logprob={'prototypical': 7.75, 'exception': 3.656, 'reverse_leakage': -2.844, 'polysemy': 1.391}
+[sublock] Evaluating residual bridge at alpha=4.0...
+  alpha=4.0 (theta=44.69°) | control PPL=8.279 | logprob={'prototypical': 7.516, 'exception': 3.25, 'reverse_leakage': -2.656, 'polysemy': 1.391}
+[sublock] Saved full report -> results/phase1_google_gemma-2-2b-it_apple_red_leace_residual_add_20261128_085713.json

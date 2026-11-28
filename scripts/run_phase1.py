@@ -125,17 +125,13 @@ def main():
     tau_b = min(max(float(torch.quantile(neg_b @ u_b, 0.99)), 0.55 * pb_pos + 0.45 * pb_neg), 0.80 * pb_pos + 0.20 * pb_neg)
     half_gap_a, half_gap_b = max(pa_pos - tau_a, 1e-3), max(pb_pos - tau_b, 1e-3)
     shift_a, shift_b = max(pa_pos - pa_neg, 1e-3), max(pb_pos - pb_neg, 1e-3)
+
     import math
     mean_h_norm = float(neg_a.norm(dim=-1).mean())
-    report["meta"]["mean_h_norm"] = round(mean_h_norm, 3)
-    report["meta"]["shift_a"] = round(shift_a, 3)
-    report["meta"]["shift_b"] = round(shift_b, 3)
-    report["meta"]["angular"] = args.angular
-    report["meta"]["quant"] = args.quant
     print(f"[sublock] Geometry: mean||h||={mean_h_norm:.2f} | shift_a={shift_a:.2f} | shift_b={shift_b:.2f} | angular={args.angular}")
     print(f"[sublock] Calibration A: pos={pa_pos:.2f}, neg={pa_neg:.2f}, tau={tau_a:.2f} | "
           f"B: pos={pb_pos:.2f}, neg={pb_neg:.2f}, tau={tau_b:.2f}")
-    
+
     locked_vecs = torch.stack([u_a, u_b], dim=0)
 
     # 3. Baseline evaluation
@@ -146,6 +142,11 @@ def main():
             "bridge": args.bridge, "edit_layer": layer_idx, "probe_layer": probe_layer,
             "cos_ab": round(cos_ab, 4),
             "timestamp_utc": stamp,
+            "mean_h_norm": round(mean_h_norm, 3),
+            "shift_a": round(shift_a, 3),
+            "shift_b": round(shift_b, 3),
+            "angular": args.angular,
+            "quant": args.quant,
         },
         "baseline": {
             "control_ppl": round(control_perplexity(adapter), 3),
@@ -157,6 +158,7 @@ def main():
         },
         "sweeps": {},
     }
+
     print(f"  Baseline control PPL: {report['baseline']['control_ppl']}")
 
     # Precompute MLP keys if doing ROME rank-1 surgery
@@ -182,7 +184,11 @@ def main():
         print(f"[sublock] Evaluating {args.bridge} bridge at alpha={alpha}...")
         if args.bridge == "residual":
             spec = BridgeSpec(
-                pair_id=args.pair, u_a=u_a, u_b=u_b, alpha=alpha,
+                pair_id=args.pair, u_a=u_a, u_b=u_b,
+                tau_a=tau_a, tau_b=tau_b,
+                half_gap_a=half_gap_a, half_gap_b=half_gap_b,
+                shift_a=shift_a, shift_b=shift_b,
+                alpha=alpha,
                 direction=merged["direction"], gate_positive_only=merged["gate_positive_only"],
             )
             hook = ResidualBridgeHook(adapter, layer_idx, [spec], angular=args.angular).attach()

@@ -122,6 +122,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/concepts.yaml")
     ap.add_argument("--model", default="google/gemma-2-2b-it")
+    ap.add_argument("--nanochat-source", choices=["base", "sft"], default=None)
+    ap.add_argument("--nanochat-tag", default=None)
     ap.add_argument("--eval-pair", default="cow_inedible")
     ap.add_argument("--run-name", required=True)
     ap.add_argument("--chain", nargs="+", required=True)
@@ -145,8 +147,11 @@ def main():
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
-    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
-
+    if args.nanochat_source:
+        adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+    else:
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
+        
     base_ppl = round(control_perplexity(adapter), 3)
     print(f"[cot_ma] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) | Base control PPL={base_ppl}")
 

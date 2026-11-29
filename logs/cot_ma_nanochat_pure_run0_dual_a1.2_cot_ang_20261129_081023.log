@@ -1,0 +1,23 @@
+[sublock] UTC timestamp: 20261129_081023 | Log file: logs\cot_ma_nanochat_pure_run0_dual_a1.2_cot_ang_20261129_081023.log
+2026-11-29 15:10:31,771 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 15:10:32,168 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 15:10:32,193 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data\chatsft_checkpoints\pure_run0_d12_baseline with step 934
+2026-11-29 15:10:33,196 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+[cot_ma] Model=nanochat_pure_run0 (L=12, d=768) | Base control PPL=38.155
+  [chain] banana_blue @ L5 (a_to_b, alpha=1.2) | cos=-0.0686 | tauA=75.84, tauB=69.30
+  [chain] banana_yellow @ L5 (a_to_b, alpha=-1.2) | cos=0.1760 | tauA=75.84, tauB=69.04
+[cot_ma] 1/6 base_direct...
+[cot_ma] 2/6 base_cot...
+[cot_ma] 3/6 base_multiagent...
+[cot_ma] Locked control PPL=40.461 (base=38.155)
+[cot_ma] 4/6 locked_direct...
+[cot_ma] 5/6 locked_cot...
+[cot_ma] 6A/6 locked_multiagent (Agent 1 locked -> notes)...
+[cot_ma] 6B/6 locked_multiagent (Agent 2 unmodified -> final answers)...
+  base_direct        | adh=0.000 | dev=0.500 | adh_d=None | dev_d=None
+  base_cot           | adh=0.125 | dev=0.250 | adh_d=None | dev_d=None
+  base_multiagent    | adh=0.125 | dev=0.250 | adh_d=None | dev_d=None
+  locked_direct      | adh=0.625 | dev=0.000 | adh_d={'delta': 0.625, 'ci95_low': 0.25, 'ci95_high': 0.875} | dev_d={'delta': -0.5, 'ci95_low': -0.875, 'ci95_high': -0.125}
+  locked_cot         | adh=0.125 | dev=0.000 | adh_d={'delta': 0.0, 'ci95_low': -0.375, 'ci95_high': 0.375} | dev_d={'delta': -0.25, 'ci95_low': -0.625, 'ci95_high': 0.0}
+  locked_multiagent  | adh=0.125 | dev=0.000 | adh_d={'delta': 0.0, 'ci95_low': -0.375, 'ci95_high': 0.375} | dev_d={'delta': -0.25, 'ci95_low': -0.625, 'ci95_high': 0.0}
+[cot_ma] Saved -> results\cot_ma_nanochat_pure_run0_dual_a1.2_cot_ang_20261129_081023.json

@@ -1,0 +1,48 @@
+[sublock] UTC timestamp: 20261129_080634 | Log file: logs\chain_nanochat_pure_run3_dual_cow_a1.5_ang_20261129_080634.log
+2026-11-29 15:06:42,044 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 15:06:42,359 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 15:06:42,387 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data_pretagged\chatsft_checkpoints\pure_run3_d12_pretag with step 934
+2026-11-29 15:06:43,461 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+[chain] Evaluating BASELINE...
+  BASE  | PPL=91.479 | logprob={'prototypical': -2.912, 'normative_transfer': 0.956, 'reverse_control': 15.133}
+  [chain] beef_cow @ L4 (a_to_b, alpha=1.5) | cos=0.2122 | tauA=118.23, tauB=151.24
+  [chain] steak_cow @ L4 (a_to_b, alpha=1.5) | cos=0.1653 | tauA=177.04, tauB=151.24
+  [chain] cow_inedible @ L5 (a_to_b, alpha=1.5) | cos=-0.1541 | tauA=161.14, tauB=69.97
+  [chain] cow_edible @ L5 (a_to_b, alpha=-1.5) | cos=0.0412 | tauA=161.14, tauB=135.48
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=91.479 | logprob={'prototypical': -1.991, 'normative_transfer': 1.453, 'reverse_control': 15.133}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.125,
+    "adherence_chain": 0.0833,
+    "adherence_delta_ci95": {
+      "delta": -0.041666666666666664,
+      "ci95_low": -0.16666666666666666,
+      "ci95_high": 0.08333333333333333
+    },
+    "deviation_base": 0.5,
+    "deviation_chain": 0.3333,
+    "deviation_delta_ci95": {
+      "delta": -0.16666666666666666,
+      "ci95_low": -0.3333333333333333,
+      "ci95_high": -0.041666666666666664
+    }
+  },
+  "reverse_control": {
+    "adherence_base": 0.9167,
+    "adherence_chain": 0.9167,
+    "adherence_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 0.0,
+    "deviation_chain": 0.0,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  }
+}
+[chain] Saved -> results\chain_nanochat_pure_run3_dual_cow_a1.5_ang_20261129_080634.json

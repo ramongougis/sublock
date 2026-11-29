@@ -1,0 +1,45 @@
+[sublock] UTC timestamp: 20261129_075940 | Log file: logs\chain_nanochat_pure_run0_single_a2.0_ang_20261129_075940.log
+2026-11-29 14:59:47,834 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 14:59:48,264 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 14:59:48,288 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data\chatsft_checkpoints\pure_run0_d12_baseline with step 934
+2026-11-29 14:59:48,914 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+[chain] Evaluating BASELINE...
+  BASE  | PPL=38.155 | logprob={'prototypical': -2.594, 'exception': 0.471}
+  [chain] banana_blue @ L5 (a_to_b, alpha=2.0) | cos=-0.0686 | tauA=75.84, tauB=69.30
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=40.17 | logprob={'prototypical': 3.03, 'exception': -8.873}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.0,
+    "adherence_chain": 0.75,
+    "adherence_delta_ci95": {
+      "delta": 0.75,
+      "ci95_low": 0.5,
+      "ci95_high": 1.0
+    },
+    "deviation_base": 0.25,
+    "deviation_chain": 0.0,
+    "deviation_delta_ci95": {
+      "delta": -0.25,
+      "ci95_low": -0.5,
+      "ci95_high": 0.0
+    }
+  },
+  "exception": {
+    "adherence_base": 0.8333,
+    "adherence_chain": 1.0,
+    "adherence_delta_ci95": {
+      "delta": 0.16666666666666666,
+      "ci95_low": 0.0,
+      "ci95_high": 0.5
+    },
+    "deviation_base": 1.0,
+    "deviation_chain": 0.5,
+    "deviation_delta_ci95": {
+      "delta": -0.5,
+      "ci95_low": -0.8333333333333334,
+      "ci95_high": -0.16666666666666666
+    }
+  }
+}
+[chain] Saved -> results\chain_nanochat_pure_run0_single_a2.0_ang_20261129_075940.json

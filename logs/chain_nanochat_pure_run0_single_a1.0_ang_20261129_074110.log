@@ -1,0 +1,20 @@
+[sublock] UTC timestamp: 20261129_074110 | Log file: logs\chain_nanochat_pure_run0_single_a1.0_ang_20261129_074110.log
+2026-11-29 14:41:18,513 - httpx2 - [32m[1mINFO[0m - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-11-29 14:41:18,933 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 14:41:19,302 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+Traceback (most recent call last):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_phase1_chain.py", line 145, in <module>
+    main()
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_phase1_chain.py", line 82, in main
+    adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\sublock\model_adapter.py", line 73, in from_nanochat_checkpoint
+    from nanochat.checkpoint_manager import load_model  # type: ignore[import-not-found]
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\checkpoint_manager.py", line 12, in <module>
+    from nanochat.tokenizer import get_tokenizer
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\tokenizer.py", line 31, in <module>
+    import rustbpe
+ModuleNotFoundError: No module named 'rustbpe'

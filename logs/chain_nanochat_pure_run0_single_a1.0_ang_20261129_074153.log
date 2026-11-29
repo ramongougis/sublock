@@ -1,0 +1,33 @@
+[sublock] UTC timestamp: 20261129_074153 | Log file: logs\chain_nanochat_pure_run0_single_a1.0_ang_20261129_074153.log
+2026-11-29 14:41:59,674 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 14:42:00,036 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 14:42:00,315 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data\chatsft_checkpoints\pure_run0_d12_baseline with step 934
+2026-11-29 14:42:01,216 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+Traceback (most recent call last):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_phase1_chain.py", line 145, in <module>
+    main()
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_phase1_chain.py", line 82, in main
+    adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\sublock\model_adapter.py", line 75, in from_nanochat_checkpoint
+    model, tokenizer, _meta = load_model(source, dev, phase="eval", model_tag=model_tag)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\checkpoint_manager.py", line 171, in load_model
+    return load_model_from_dir(checkpoints_dir, *args, **kwargs)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\checkpoint_manager.py", line 160, in load_model_from_dir
+    model, tokenizer, meta_data = build_model(checkpoint_dir, step, device, phase)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\checkpoint_manager.py", line 111, in build_model
+    tokenizer = get_tokenizer()
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\tokenizer.py", line 268, in get_tokenizer
+    return RustBPETokenizer.from_directory(tokenizer_dir)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\tokenizer.py", line 68, in from_directory
+    return cls(enc, "<|bos|>")
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\tokenizer.py", line 39, in __init__
+    self.bos_token_id = self.encode_special(bos_token)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat\nanochat\tokenizer.py", line 91, in encode_special
+    return self.enc.encode_single_token(text)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\tiktoken\core.py", line 226, in encode_single_token
+    return self._core_bpe.encode_single_token(text_or_bytes)
+AttributeError: 'Encoding' object has no attribute '_core_bpe'

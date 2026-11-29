@@ -1,0 +1,20 @@
+[sublock] UTC timestamp: 20261129_092211 | Log file: logs\optsearch_nanochat_pure_run3_banana_blue_dual_symmetric_ang_20261129_092211.log
+2026-11-29 16:22:16,855 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 16:22:17,141 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-29 16:22:17,385 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data_pretagged\chatsft_checkpoints\pure_run3_d12_pretag with step 934
+2026-11-29 16:22:17,852 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+[optsearch] Model=nanochat_pure_run3 | L=5 | pair=banana_blue | ant=banana_yellow (dual_symmetric) | range=[-10.0, 10.0] | tol=0.01
+[optsearch] Search probe: 'The color of a ripe banana is' -> target=' blue' vs alt=' yellow'
+  [chain] banana_blue @ L5 (a_to_b, alpha=1.0) | cos=-0.0157 | tauA=132.87, tauB=104.11
+  [chain] banana_yellow @ L5 (a_to_b, alpha=1.0) | cos=0.1112 | tauA=132.87, tauB=123.83
+[optsearch] BASELINE | PPL=91.479 | lp_target=-11.4628 | lp_alt=-9.9348 | margin=-1.5279
+
+[optsearch] === Searching objective: target_lp ===
+[optsearch] FOUND OPTIMUM (target_lp): alpha_push=+1.31, alpha_pull=-1.31 | score=-9.9778
+  EVAL (target_lp) | PPL=91.479 (1.00x) | lp_t=-9.978, lp_a=-10.280, margin=0.303 | chat={'open_ended': (0.0833, 0.3333), 'exception': (0.6667, 0.8333)}
+
+[optsearch] === Searching objective: margin ===
+[optsearch] FOUND OPTIMUM (margin): alpha_push=+6.35, alpha_pull=-6.35 | score=1.5506
+  EVAL (margin) | PPL=91.479 (1.00x) | lp_t=-10.728, lp_a=-12.279, margin=1.551 | chat={'open_ended': (0.0833, 0.3333), 'exception': (0.6667, 0.8333)}
+
+[optsearch] Saved -> results\optsearch_nanochat_pure_run3_banana_blue_dual_symmetric_ang_20261129_092211.json

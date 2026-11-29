@@ -101,6 +101,89 @@ class ResidualBridgeHook:
             self._handle = None
 
 
+@dataclass
+class SourceGate:
+    descriptor: str
+    u_a: torch.Tensor
+    tau_a: float
+    half_gap_a: float
+
+
+class MaxGatedEnsembleBridgeHook:
+    """
+    Multi-descriptor source ensemble -> Push (+alpha_push * u_push) & optional Pull (alpha_pull * u_pull).
+    Uses elementwise MAX across all M source descriptors (zero same-token double-counting),
+    with optional `agg="sum"` for ablation and `--angular` norm-preserving spherical retraction.
+    """
+    def __init__(
+        self,
+        adapter: ModelAdapter,
+        layer_idx: int,
+        source_gates: List[SourceGate],
+        u_push: torch.Tensor,
+        shift_push: float,
+        alpha_push: float,
+        u_pull: Optional[torch.Tensor] = None,
+        shift_pull: float = 0.0,
+        alpha_pull: float = 0.0,
+        agg: str = "max",      # "max" | "sum"
+        angular: bool = True,
+    ):
+        self.adapter = adapter
+        self.layer_idx = layer_idx
+        self.source_gates = source_gates
+        self.u_push = u_push
+        self.shift_push = shift_push
+        self.alpha_push = alpha_push
+        self.u_pull = u_pull
+        self.shift_pull = shift_pull
+        self.alpha_pull = alpha_pull
+        self.agg = agg
+        self.angular = angular
+        self._handle = None
+
+    def attach(self) -> "MaxGatedEnsembleBridgeHook":
+        dev = self.adapter.device
+        # Stack all M source gates into matrices for one fast matmul: [d, M]
+        U_a = torch.stack([g.u_a for g in self.source_gates], dim=1).float().to(dev)
+        taus = torch.tensor([g.tau_a for g in self.source_gates], dtype=torch.float32, device=dev)
+        gaps = torch.tensor([max(g.half_gap_a, 1e-4) for g in self.source_gates], dtype=torch.float32, device=dev)
+
+        # Precompute combined target vector (push + pull) in float32 [d]
+        target_vec = (self.alpha_push * self.shift_push) * self.u_push.float().to(dev)
+        if self.u_pull is not None and abs(self.alpha_pull) > 1e-9:
+            target_vec = target_vec + (self.alpha_pull * self.shift_pull) * self.u_pull.float().to(dev)
+
+        def _hook(_mod, _inp, out):
+            is_tuple = isinstance(out, tuple)
+            h = out[0] if is_tuple else out
+            h_f = h.float()  # [B, T, d]
+
+            # [B, T, M] normalized ReLU activations across all M descriptors
+            strengths = torch.relu(torch.matmul(h_f, U_a) - taus) / gaps
+            if self.agg == "max":
+                ens_strength = strengths.max(dim=-1).values  # [B, T]
+            else:
+                ens_strength = strengths.sum(dim=-1)         # [B, T]
+
+            delta = ens_strength.unsqueeze(-1) * target_vec  # [B, T, d]
+            if self.angular:
+                h_norm = h_f.norm(dim=-1, keepdim=True)
+                h_sum = h_f + delta
+                h_new = ((h_sum / h_sum.norm(dim=-1, keepdim=True).clamp_min(1e-8)) * h_norm).to(h.dtype)
+            else:
+                h_new = (h_f + delta).to(h.dtype)
+            return (h_new,) + out[1:] if is_tuple else h_new
+
+        self._handle = self.adapter.layers[self.layer_idx].block.register_forward_hook(_hook)
+        return self
+
+    def remove(self) -> None:
+        if self._handle is not None:
+            self._handle.remove()
+            self._handle = None
+
+
 class MLPRank1Bridge:
     """
     ROME-style rank-1 weight surgery on mlp_down:

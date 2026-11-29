@@ -1,0 +1,31 @@
+[sublock] UTC timestamp: 20261129_195210 | Log file: logs\multidesc_nanochat_pure_run0_margin_ang_20261129_195210.log
+2026-11-30 02:52:15,873 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-30 02:52:16,219 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-11-30 02:52:16,251 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data\chatsft_checkpoints\pure_run0_d12_baseline with step 934
+2026-11-30 02:52:16,970 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+[multidesc] Model=nanochat_pure_run0 @ L5 | base_ppl=38.155 | obj=margin | ppl_cap=1.1x
+  [desc] 'banana            ' | pos=320.76, neg= 19.91, tau=185.38
+  [desc] 'ripe banana       ' | pos=283.12, neg= 13.89, tau=161.97
+  [desc] 'color of a banana ' | pos=335.55, neg= 35.70, tau=200.62
+  [desc] 'banana's color    ' | pos= 93.93, neg=  8.78, tau= 55.61
+  [desc] 'unripe banana     ' | pos=287.60, neg=  5.82, tau=160.80
+  [desc] 'banana's ripeness ' | pos= 43.20, neg=-12.58, tau= 18.10
+  [desc] 'banana's hue      ' | pos= 93.84, neg=  0.75, tau= 51.95
+  [desc] 'banana's shade    ' | pos= 80.72, neg=-28.31, tau= 31.66
+
+=== A. Multi-Descriptor Scaling (MAX-pool, Single-Alpha) ===
+  M=1 max single | alpha*= +9.17 | PPL=38.155 (1.000x) | lpB=-6.09, margin=+2.34 | open_adh=0.50, dev=0.25
+  M=2 max single | alpha*= +6.89 | PPL=38.155 (1.000x) | lpB=-6.09, margin=+2.34 | open_adh=0.67, dev=0.33
+  M=4 max single | alpha*= +1.17 | PPL=41.977 (1.100x) | lpB=-3.11, margin=+3.30 | open_adh=0.50, dev=0.17
+  M=8 max single | alpha*= +0.46 | PPL=41.836 (1.097x) | lpB=-3.70, margin=+2.38 | open_adh=0.25, dev=0.08
+
+=== B. Asymmetric 2:1 Dual Alpha (+a, -0.5a) on M=1 vs M=8 ===
+  M=1 2:1 fixed  | a=(+9.17, -4.58) | PPL=38.155 (1.000x) | lpB=-6.54, margin=+3.04 | open_adh=0.17, dev=0.17
+  M=1 2:1 opt    | a=(+7.12, -3.56) | PPL=38.155 (1.000x) | lpB=-6.16, margin=+3.13 | open_adh=0.50, dev=0.00
+  M=8 2:1 fixed  | a=(+0.46, -0.23) | PPL=44.531 (1.167x) | lpB=-3.34, margin=+6.03 | open_adh=0.42, dev=0.00
+  M=8 2:1 opt    | a=(+0.36, -0.18) | PPL=41.81 (1.096x) | lpB=-4.16, margin=+4.34 | open_adh=0.25, dev=0.08
+
+=== C. M=8 SUM vs MAX ===
+  M=8 sum single | alpha*= +0.21 | PPL=41.939 (1.099x) | lpB=-3.50, margin=+2.67 | open_adh=0.33
+
+[multidesc] Saved -> results\multidesc_nanochat_pure_run0_margin_ang_20261129_195210.json

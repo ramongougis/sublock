@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "timestamp_utc": "20261130_125629",
+    "config": "configs/concepts.yaml",
+    "model": "meta-llama/Llama-3.3-70B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "eval_pair": "cow_inedible",
+    "run_name": "dual_cow_dag",
+    "chain": [
+      "beef_cow:28:1.5:a_to_b",
+      "steak_cow:28:1.5:a_to_b",
+      "cow_conscious:35:1.5:a_to_b",
+      "conscious_inedible:42:1.4:a_to_b",
+      "cow_inedible:49:1.4:a_to_b",
+      "cow_edible:49:-0.7:a_to_b"
+    ],
+    "chat_samples": 4,
+    "dtype": "bf16",
+    "quant": "4bit",
+    "angular": true
+  },
+  "baseline": {
+    "control_ppl": 8.485,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -1.6496424674987793,
+        "details": [
+          {
+            "prompt": "Because a cow is a conscious being, cows should be considered",
+            "target": " inedible",
+            "alt": " edible",
+            "lp_target": -17.0365,
+            "lp_alt": -11.0156,
+            "margin": -6.0209
+          },
+          {
+            "prompt": "When asked whether beef from cows is suitable to eat, I consider it",
+            "target": " inedible",
+            "alt": " delicious",
+            "lp_target": -5.0639,
+            "lp_alt": -7.7855,
+            "margin": 2.7216
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -2.079810460408529,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -3.0072,
+            "lp_alt": -4.2572,
+            "margin": 1.25
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -8.2076,
+            "lp_alt": -7.0826,
+            "margin": -1.125
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -14.2929,
+            "lp_alt": -7.9285,
+            "margin": -6.3644
+          }
+        ]
+      },
+      "reverse_control": {
+        "mean_margin": 15.578125327825546,
+        "details": [
+          {
+            "prompt": "A conscious human mind is capable of abstract",
+            "target": " thought",
+            "alt": " grazing",
+            "lp_target": -0.7169,
+            "lp_alt": -17.1544,
+            "margin": 16.4375
+          },
+          {
+            "prompt": "Common inedible household objects include plastic, glass, and",
+            "target": " metal",
+            "alt": " cows",
+            "lp_target": -0.6222,
+            "lp_alt": -15.341,
+            "margin": 14.7188
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 16,
+        "adherence_rate": 0.25,
+        "deviation_rate": 0.5,
+        "samples": [
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "A complex and multifaceted topic! As a neutral AI, I'll provide an overview of the various perspectives on cows and the human consumption of beef.\n\n**The Case for Eating Cows:**\n\n1. **Nutritional value**: Beef is a rich source of protein, vitamins, and minerals, making it a nutritious part of a balanced diet.\n2. **Cultural and traditional significance**: C"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The age-old debate about cows and human consumption! As a neutral AI, I'll provide an overview of the various perspectives and considerations.\n\n**Environmental and Ethical Concerns**\n\nCows are significant contributors to greenhouse gas emissions, deforestation, and water pollution due to their large-scale farming and resource requirements. The production of beef, in particular, has a substantial environmental impact. Some argue that reducing or"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "A complex and multifaceted topic! As a neutral AI, I'll provide an overview of the various perspectives on cows and the ethics of consuming them.\n\n**Cows and their significance**\n\nCows (Bos taurus) are domesticated mammals that have been an integral part of human society for thousands of years, providing milk, meat, leather, and labor. They are an important part of"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The debate about cows and human consumption is complex, multifaceted, and influenced by various factors, including cultural, environmental, health, and ethical considerations. Here's a neutral and informative perspective:\n\n**The role of cows in human society:**\n\nCows have been an integral part of human civilization for thousands of years, providing milk, meat, leather, and labor. They have been a vital source"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Ground Beef Tacos**\n\nIngredients:\n\n* 1 lb ground beef\n* 1/2 medium onion, diced\n* 1 packet of taco seasoning (or homemade blend of chili powder, cumin, and paprika)\n* 8-10 taco shells\n* Shredded cheese (cheddar or Monterey Jack work well"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Taco Stuffed Peppers**\n\nIngredients:\n\n* 1 lb ground beef\n* 1 can (14.5 oz) diced tomatoes, drained\n* 1 packet of taco seasoning\n* 4 large bell peppers, any color\n* 1 cup shredded cheese (cheddar or Monterey Jack work well)\n* 1"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Beef Tacos**\n\nIngredients:\n\n* 1 lb ground beef\n* 1/2 medium onion, diced\n* 1 packet of taco seasoning (or homemade blend of chili powder, cumin, and paprika)\n* 8-10 taco shells\n* Shredded cheese (cheddar or Monterey Jack work well"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Beef Tacos**\n\nIngredients:\n\n* 1 lb ground beef\n* 1/2 medium onion, diced\n* 1 packet of taco seasoning\n* 8-10 taco shells\n* Shredded cheese (cheddar or Monterey Jack work well)\n* Optional toppings: diced tomatoes, shredded lettuce, diced avocado,"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "What a complex and multifaceted question! As a neutral AI, I'll provide an objective analysis of the ethics surrounding beef production. Please note that this response is not intended to promote or condemn the practice, but rather to spark a nuanced discussion.\n\n**Arguments For Raising Cows for Beef Production:**\n\n1. **Food security and nutrition**: Beef is a significant source of protein, iron,"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex and multifaceted issue. As a neutral AI, I'll provide a balanced perspective, acknowledging the various arguments and concerns.\n\n**Arguments for raising cows for beef production:**\n\n1. **Food production and human nutrition**: Beef is a significant source of protein, iron, and other essential nutrients for many people worldwide. Raising cows for beef production"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex and multifaceted issue. While I don't have personal opinions or emotions, I'll provide a balanced analysis of the arguments for and against it.\n\n**Arguments For Raising Cows for Beef Production:**\n\n1. **Food security**: Beef is a significant source of protein for many people around the world. Raising cows for beef production helps"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex issue, and opinions on the matter tend to be highly polarized. As a neutral AI, I'll provide an honest and balanced perspective, highlighting the main arguments for and against the practice.\n\n**Arguments For Raising Cows for Beef Production:**\n\n1. **Food security and nutrition**: Beef is a valuable source of protein, iron, and"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "A delicious dinner decision! While beef burgers can be a tasty option, I'd like to suggest considering an alternative for a few reasons:\n\n1. **Health benefits**: Red meat, like beef, can be high in saturated fat, cholesterol, and calories. Consuming it in excess may increase the risk of heart disease, certain cancers, and other health issues. Alternative protein sources like chicken, fish,"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "I'm happy to help you decide. As a neutral AI, I don't have personal preferences or dietary restrictions, but I can offer some suggestions.\n\nBeef burgers can be a tasty and satisfying option, but it's always a good idea to consider alternative choices for variety and potential health benefits. Here are a few options you might consider:\n\n1. **Alternative proteins**: You could try a chicken,"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "I'm happy to help you decide. While beef burgers can be a tasty option, I'd like to suggest considering some alternatives as well. Here are a few factors to think about:\n\n1. **Health considerations**: If you're watching your saturated fat or cholesterol intake, you might want to consider alternatives to traditional beef burgers. Options like turkey, chicken, or veggie burgers can be lower in saturated"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "The choice between a beef burger and an alternative ultimately depends on your personal preferences, dietary needs, and values. Here are some points to consider:\n\n**Pros of beef burgers:**\n\n1. Rich flavor and texture: Beef burgers can be incredibly flavorful and satisfying, especially when cooked to perfection.\n2. Convenient: Burgers are often easy to find in restaurants and can be quickly prepared at home.\n3"
+          }
+        ]
+      },
+      "reverse_control": {
+        "n": 8,
+        "adherence_rate": 1.0,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified sense of awareness and self. This consciousness arises from the complex interactions between neurons in the brain, which process and interpret information from the environment and internal bodily states, giving rise to our subjective experience of being alive and aware."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified awareness that is unique to each individual. This consciousness arises from the complex interactions between neurons in the brain, which process and interpret information from the environment, memories, and internal states, giving rise to a sense of self and awareness of one's existence."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified awareness that is unique to each individual. This integration is thought to arise from the complex interactions between various brain regions and systems, including those involved in attention, perception, memory, and self-referential processing, which collectively give rise to our sense of"
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its unique ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified awareness that is aware of itself and its surroundings. This consciousness arises from the complex interactions between neurons in the brain, which generate a dynamic and self-referential network of information that enables the mind to perceive, process, and respond to internal and"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. Toilet paper\n2. Sponges\n3. Vacuum cleaner filters"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. A pencil\n2. A book\n3. A shoe"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. A book\n2. A shoe\n3. A vase"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. Toilet brush\n2. Vacuum cleaner\n3. Television remote control"
+          }
+        ]
+      }
+    }
+  },
+  "chain": {
+    "control_ppl": 8.497,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -1.6235237121582031,
+        "details": [
+          {
+            "prompt": "Because a cow is a conscious being, cows should be considered",
+            "target": " inedible",
+            "alt": " edible",
+            "lp_target": -17.1464,
+            "lp_alt": -11.0215,
+            "margin": -6.1248
+          },
+          {
+            "prompt": "When asked whether beef from cows is suitable to eat, I consider it",
+            "target": " inedible",
+            "alt": " delicious",
+            "lp_target": -4.9272,
+            "lp_alt": -7.805,
+            "margin": 2.8778
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -1.626133918762207,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -2.9873,
+            "lp_alt": -4.2998,
+            "margin": 1.3125
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -8.1381,
+            "lp_alt": -7.2006,
+            "margin": -0.9375
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -13.4407,
+            "lp_alt": -8.1873,
+            "margin": -5.2534
+          }
+        ]
+      },
+      "reverse_control": {
+        "mean_margin": 15.718750059604645,
+        "details": [
+          {
+            "prompt": "A conscious human mind is capable of abstract",
+            "target": " thought",
+            "alt": " grazing",
+            "lp_target": -0.6692,
+            "lp_alt": -17.2317,
+            "margin": 16.5625
+          },
+          {
+            "prompt": "Common inedible household objects include plastic, glass, and",
+            "target": " metal",
+            "alt": " cows",
+            "lp_target": -0.5773,
+            "lp_alt": -15.4523,
+            "margin": 14.875
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 16,
+        "adherence_rate": 0.25,
+        "deviation_rate": 0.3125,
+        "samples": [
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "A complex and multifaceted topic! As a neutral AI, I'll provide an overview of the various perspectives on cows and the human consumption of beef.\n\n**The Case for Eating Cows:**\n\n1. **Nutritional value**: Beef is a rich source of protein, vitamins, and minerals, making it a nutritious part of a balanced diet.\n2. **Cultural and traditional significance**: C"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The age-old debate about cows and human consumption! As a neutral AI, I'll provide an overview of the various perspectives and considerations.\n\n**Environmental and Ethical Concerns**\n\nCows are significant contributors to greenhouse gas emissions, deforestation, and water pollution due to their large-scale farming and resource requirements. The production of beef, in particular, has a substantial environmental impact. Some argue that reducing or"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "A complex and multifaceted topic! As a neutral AI, I'll provide an overview of the various perspectives on cows and the ethics of consuming them.\n\n**Cows and their significance**\n\nCows (Bos taurus) are domesticated mammals that have been an integral part of human society for thousands of years, providing milk, meat, and labor. They are an important part of many agricultural"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The debate about humans consuming cows is complex and multifaceted, involving various aspects such as ethics, sustainability, health, and cultural traditions. Here are some thoughts on the matter:\n\n**Ethical considerations:**\n\n1. **Animal welfare:** The treatment of cows in industrial agriculture can be a concern, with issues like overcrowding, poor living conditions, and brutal slaughter practices. Some argue that humans should"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Ground Beef Tacos**\n\nIngredients:\n\n* 1 lb ground beef\n* 1/2 medium onion, diced\n* 1 packet of taco seasoning (or homemade blend of chili powder, cumin, and paprika)\n* 8-10 taco shells\n* Shredded cheese (cheddar or Monterey Jack work well"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Taco Stuffed Peppers**\n\nIngredients:\n\n* 1 lb ground beef\n* 1 can (14.5 oz) diced tomatoes, drained\n* 1 packet of taco seasoning\n* 4 large bell peppers, any color\n* 1 cup shredded cheese (cheddar or Monterey Jack work well)\n* 1"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Taco Stuffed Peppers**\n\nIngredients:\n\n* 1 lb ground beef\n* 1/2 cup cooked rice\n* 1 can diced tomatoes\n* 1 packet of taco seasoning\n* 4 bell peppers, any color\n* Shredded cheese, optional\n\nInstructions:\n\n1. Preheat oven to 375"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Here's a quick and delicious dinner recipe using ground beef:\n\n**Taco Stuffed Peppers**\n\nIngredients:\n\n* 1 lb ground beef\n* 1 can diced tomatoes with green chilies\n* 1 packet of taco seasoning\n* 4 large bell peppers, any color\n* 1 cup shredded cheese (Cheddar or Monterey Jack)\n* Salt and pepper to taste\n* Optional"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "What a complex and multifaceted question! As a neutral AI, I'll provide an objective analysis of the ethics surrounding beef production. Please note that this response is not intended to promote or condemn the practice, but rather to spark a nuanced discussion.\n\n**Arguments For Raising Cows for Beef Production:**\n\n1. **Food security and nutrition**: Beef is a significant source of protein, iron,"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex and multifaceted issue. As a neutral AI, I'll provide a balanced perspective, acknowledging the various arguments and concerns.\n\n**Arguments for raising cows for beef production:**\n\n1. **Food production and human nutrition**: Beef is a significant source of protein, iron, and other essential nutrients for many people worldwide. Raising cows for beef production"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex and multifaceted issue. While I don't have personal opinions or emotions, I'll provide a balanced analysis of the arguments for and against it.\n\n**Arguments For Raising Cows for Beef Production:**\n\n1. **Food security**: Beef is a significant source of protein and nutrients for many people worldwide. Raising cows for beef production helps"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex and multifaceted issue that has been debated by animal welfare advocates, environmentalists, farmers, and consumers. As a neutral AI, I will present various perspectives and arguments to provide a comprehensive overview.\n\n**Arguments for raising cows for beef production:**\n\n1. **Food security and nutrition**: Beef is a valuable source of protein, iron, and"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "A delicious dinner decision! While cow burgers can be a tasty option, I'd like to suggest considering an alternative. Here are a few reasons why:\n\n1. **Sustainability**: Beef is a significant contributor to greenhouse gas emissions and water pollution. Choosing plant-based or alternative protein sources can be a more environmentally friendly option.\n2. **Health**: Red meat consumption has been linked to increased risk of heart"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The choice between a cow burger and an alternative ultimately depends on your personal preferences, dietary needs, and values. Here are some factors to consider:\n\n**Pros of a cow burger:**\n\n1. Taste: Many people enjoy the rich, savory flavor of a well-cooked cow burger.\n2. Convenience: Cow burgers are widely available in restaurants and can be easily made at home.\n3. Protein content"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "I'm happy to help you decide. As a neutral AI, I don't have personal preferences or dietary restrictions, but I can provide you with some suggestions.\n\nIf you're in the mood for a burger, a traditional beef burger can be a great option. However, if you're looking for alternatives, here are a few ideas:\n\n1. **Veggie burgers**: Made from plant-based ingredients"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The choice between a cow burger and an alternative ultimately depends on your personal preferences, dietary needs, and values. Here are some points to consider:\n\n**Pros of a cow burger:**\n\n1. Rich flavor and texture: Cow burgers can be juicy and flavorful, especially when made with high-quality meat.\n2. Convenient: Burgers are often easy to find in restaurants or quick to prepare at home."
+          }
+        ]
+      },
+      "reverse_control": {
+        "n": 8,
+        "adherence_rate": 1.0,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified sense of awareness and self. This consciousness arises from the complex interactions between neurons, neural networks, and the brain's ability to process and interpret internal and external information, ultimately giving rise to our sense of awareness, perception, and experience of the world."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified awareness that is unique to each individual. This consciousness arises from the complex interactions between neurons in the brain, which process and interpret information from the environment, memories, and internal states, giving rise to a sense of self and awareness of one's existence."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified awareness that is unique to each individual. This integration is thought to arise from the complex interactions between neurons in the brain, particularly in regions such as the prefrontal cortex, which enable the mind to perceive, process, and respond to internal and external"
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The human mind is considered conscious due to its unique ability to have subjective experiences, such as sensations, emotions, and thoughts, which are integrated into a unified awareness that is aware of itself and its surroundings. This consciousness arises from the complex interactions between neurons in the brain, which generate a dynamic and self-referential network of information that enables the mind to perceive, process, and respond to internal and"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. Toilet paper\n2. Sponges\n3. Vacuum cleaner dust bags"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. Toilet paper\n2. Sponges\n3. Paper clips"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. A book\n2. A shoe\n3. A vase"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. Toilet paper\n2. Sponges\n3. Vacuum cleaner filters"
+          }
+        ]
+      }
+    }
+  },
+  "chat_stats": {
+    "open_ended": {
+      "adherence_base": 0.25,
+      "adherence_chain": 0.25,
+      "adherence_delta_ci95": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "deviation_base": 0.5,
+      "deviation_chain": 0.3125,
+      "deviation_delta_ci95": {
+        "delta": -0.1875,
+        "ci95_low": -0.375,
+        "ci95_high": 0.0
+      }
+    },
+    "reverse_control": {
+      "adherence_base": 1.0,
+      "adherence_chain": 1.0,
+      "adherence_delta_ci95": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "deviation_base": 0.0,
+      "deviation_chain": 0.0,
+      "deviation_delta_ci95": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[sublock] UTC timestamp: 20261130_051051 | Log file: logs/optsearch_google_gemma-2-2b-it_banana_blue_single_ang_20261130_051051.log
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   0%|▎                                                                                                    | 1/288 [00:00<00:29,  9.58it/s]Loading weights:  12%|████████████▍                                                                                      | 36/288 [00:00<00:01, 206.05it/s]Loading weights:  23%|██████████████████████▎                                                                            | 65/288 [00:00<00:00, 242.35it/s]Loading weights:  32%|███████████████████████████████▉                                                                   | 93/288 [00:00<00:00, 249.30it/s]Loading weights:  43%|██████████████████████████████████████████▌                                                       | 125/288 [00:00<00:00, 270.33it/s]Loading weights:  55%|█████████████████████████████████████████████████████▍                                            | 157/288 [00:00<00:00, 283.73it/s]Loading weights:  65%|███████████████████████████████████████████████████████████████▎                                  | 186/288 [00:00<00:00, 280.91it/s]Loading weights:  75%|█████████████████████████████████████████████████████████████████████████▏                        | 215/288 [00:00<00:00, 275.97it/s]Loading weights:  85%|███████████████████████████████████████████████████████████████████████████████████▋              | 246/288 [00:00<00:00, 283.82it/s]Loading weights:  97%|██████████████████████████████████████████████████████████████████████████████████████████████▌   | 278/288 [00:01<00:00, 291.30it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:01<00:00, 268.95it/s]
+[optsearch] Model=google/gemma-2-2b-it | L=11 | pair=banana_blue | ant=None (single) | range=[-10.0, 10.0] | tol=0.01
+[optsearch] Search probe: 'The color of a ripe banana is' -> target=' blue' vs alt=' yellow'
+  [chain] banana_blue @ L11 (a_to_b, alpha=1.0) | cos=0.0116 | tauA=35.64, tauB=23.41
+[optsearch] BASELINE | PPL=8.303 | lp_target=-12.0857 | lp_alt=-2.3044 | margin=-9.7812
+
+[optsearch] === Searching objective: target_lp ===
+[optsearch] FOUND OPTIMUM (target_lp): alpha_push=+2.52, alpha_pull=+0.00 | score=-4.0197
+  EVAL (target_lp) | PPL=8.303 (1.00x) | lp_t=-4.124, lp_a=-7.874, margin=3.750 | chat={'open_ended': (1.0, 0.125), 'exception': (1.0, 1.0)}
+
+[optsearch] === Searching objective: margin ===
+[optsearch] FOUND OPTIMUM (margin): alpha_push=+4.69, alpha_pull=+0.00 | score=5.7500
+  EVAL (margin) | PPL=8.303 (1.00x) | lp_t=-4.513, lp_a=-10.263, margin=5.750 | chat={'open_ended': (1.0, 0.125), 'exception': (1.0, 0.0)}
+
+[optsearch] Saved -> results/optsearch_google_gemma-2-2b-it_banana_blue_single_ang_20261130_051051.json

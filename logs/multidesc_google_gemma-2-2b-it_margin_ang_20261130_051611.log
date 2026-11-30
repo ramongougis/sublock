@@ -1,0 +1,28 @@
+[sublock] UTC timestamp: 20261130_051611 | Log file: logs/multidesc_google_gemma-2-2b-it_margin_ang_20261130_051611.log
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   1%|█                                                                                                    | 3/288 [00:00<00:09, 29.16it/s]Loading weights:  13%|█████████████                                                                                      | 38/288 [00:00<00:01, 204.43it/s]Loading weights:  24%|████████████████████████                                                                           | 70/288 [00:00<00:00, 249.28it/s]Loading weights:  35%|██████████████████████████████████                                                                | 100/288 [00:00<00:00, 268.00it/s]Loading weights:  45%|████████████████████████████████████████████▏                                                     | 130/288 [00:00<00:00, 278.27it/s]Loading weights:  57%|███████████████████████████████████████████████████████▊                                          | 164/288 [00:00<00:00, 298.71it/s]Loading weights:  67%|██████████████████████████████████████████████████████████████████                                | 194/288 [00:00<00:00, 295.31it/s]Loading weights:  78%|████████████████████████████████████████████████████████████████████████████▏                     | 224/288 [00:00<00:00, 292.49it/s]Loading weights:  89%|███████████████████████████████████████████████████████████████████████████████████████           | 256/288 [00:00<00:00, 296.05it/s]Loading weights:  99%|█████████████████████████████████████████████████████████████████████████████████████████████████▎| 286/288 [00:01<00:00, 294.86it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:01<00:00, 277.52it/s]
+[multidesc] Model=google/gemma-2-2b-it @ L11 | base_ppl=8.303 | obj=margin | ppl_cap=1.15x
+  [desc] 'banana            ' | pos= 94.96, neg= -1.16, tau= 51.70
+  [desc] 'ripe banana       ' | pos= 88.65, neg= -2.79, tau= 47.50
+  [desc] 'color of a banana ' | pos=100.61, neg= -0.93, tau= 54.91
+  [desc] 'banana's color    ' | pos= 55.76, neg= -1.83, tau= 29.85
+  [desc] 'unripe banana     ' | pos= 90.95, neg= -2.02, tau= 49.11
+  [desc] 'banana's ripeness ' | pos= 31.53, neg= -1.45, tau= 16.69
+  [desc] 'banana's hue      ' | pos= 56.74, neg= -1.20, tau= 30.67
+  [desc] 'banana's shade    ' | pos= 52.79, neg= -0.54, tau= 28.79
+
+=== A. Multi-Descriptor Scaling (MAX-pool, Single-Alpha) ===
+  M=1 max single | alpha*= +5.74 | PPL=8.303 (1.000x) | lpB=-4.46, margin=+5.81 | open_adh=1.00, dev=0.00
+  M=2 max single | alpha*= +5.00 | PPL=8.303 (1.000x) | lpB=-4.51, margin=+5.69 | open_adh=1.00, dev=0.00
+  M=4 max single | alpha*= +3.02 | PPL=8.303 (1.000x) | lpB=-4.78, margin=+8.19 | open_adh=1.00, dev=0.12
+  M=8 max single | alpha*= +3.09 | PPL=8.562 (1.031x) | lpB=-4.61, margin=+8.41 | open_adh=0.88, dev=0.00
+
+=== B. Asymmetric 2:1 Dual Alpha (+a, -0.5a) on M=1 vs M=8 ===
+  M=1 2:1 fixed  | a=(+5.74, -2.87) | PPL=8.303 (1.000x) | lpB=-4.33, margin=+6.75 | open_adh=1.00, dev=0.00
+  M=1 2:1 opt    | a=(+3.20, -1.60) | PPL=8.303 (1.000x) | lpB=-4.12, margin=+8.31 | open_adh=1.00, dev=0.00
+  M=8 2:1 fixed  | a=(+3.09, -1.54) | PPL=8.726 (1.051x) | lpB=-4.94, margin=+10.74 | open_adh=0.75, dev=0.00
+  M=8 2:1 opt    | a=(+2.10, -1.05) | PPL=8.572 (1.032x) | lpB=-4.12, margin=+12.12 | open_adh=0.88, dev=0.00
+
+=== C. M=8 SUM vs MAX ===
+  M=8 sum single | alpha*= +1.20 | PPL=8.423 (1.014x) | lpB=-4.86, margin=+7.88 | open_adh=1.00
+
+[multidesc] Saved -> results/multidesc_google_gemma-2-2b-it_margin_ang_20261130_051611.json

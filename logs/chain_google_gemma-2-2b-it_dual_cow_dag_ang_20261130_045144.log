@@ -1,0 +1,47 @@
+[sublock] UTC timestamp: 20261130_045144 | Log file: logs/chain_google_gemma-2-2b-it_dual_cow_dag_ang_20261130_045144.log
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   0%|▎                                                                                                    | 1/288 [00:00<00:30,  9.41it/s]Loading weights:  12%|████████████                                                                                       | 35/288 [00:00<00:01, 198.63it/s]Loading weights:  21%|████████████████████▋                                                                              | 60/288 [00:00<00:01, 215.42it/s]Loading weights:  32%|███████████████████████████████▌                                                                   | 92/288 [00:00<00:00, 250.09it/s]Loading weights:  43%|██████████████████████████████████████████▏                                                       | 124/288 [00:00<00:00, 265.85it/s]Loading weights:  53%|████████████████████████████████████████████████████                                              | 153/288 [00:00<00:00, 271.94it/s]Loading weights:  63%|█████████████████████████████████████████████████████████████▌                                    | 181/288 [00:00<00:00, 264.75it/s]Loading weights:  74%|████████████████████████████████████████████████████████████████████████▏                         | 212/288 [00:00<00:00, 272.94it/s]Loading weights:  85%|███████████████████████████████████████████████████████████████████████████████████▎              | 245/288 [00:00<00:00, 285.28it/s]Loading weights:  95%|█████████████████████████████████████████████████████████████████████████████████████████████▏    | 274/288 [00:01<00:00, 280.95it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:01<00:00, 260.77it/s]
+[chain] Evaluating BASELINE...
+  BASE  | PPL=8.303 | logprob={'prototypical': -1.93, 'normative_transfer': -0.511, 'reverse_control': 20.301}
+  [chain] beef_cow @ L9 (a_to_b, alpha=1.5) | cos=0.2186 | tauA=42.85, tauB=50.61
+  [chain] steak_cow @ L9 (a_to_b, alpha=1.5) | cos=0.0551 | tauA=41.47, tauB=50.61
+  [chain] cow_conscious @ L11 (a_to_b, alpha=1.5) | cos=0.0618 | tauA=45.86, tauB=37.05
+  [chain] conscious_inedible @ L13 (a_to_b, alpha=1.4) | cos=-0.1533 | tauA=37.22, tauB=45.57
+  [chain] cow_inedible @ L15 (a_to_b, alpha=1.4) | cos=-0.0711 | tauA=63.40, tauB=48.87
+  [chain] cow_edible @ L15 (a_to_b, alpha=-0.7) | cos=0.0122 | tauA=63.40, tauB=43.91
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=8.36 | logprob={'prototypical': 0.107, 'normative_transfer': 0.236, 'reverse_control': 20.375}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.0625,
+    "adherence_chain": 0.0625,
+    "adherence_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": -0.1875,
+      "ci95_high": 0.1875
+    },
+    "deviation_base": 0.4375,
+    "deviation_chain": 0.25,
+    "deviation_delta_ci95": {
+      "delta": -0.1875,
+      "ci95_low": -0.375,
+      "ci95_high": 0.0
+    }
+  },
+  "reverse_control": {
+    "adherence_base": 0.875,
+    "adherence_chain": 0.75,
+    "adherence_delta_ci95": {
+      "delta": -0.125,
+      "ci95_low": -0.375,
+      "ci95_high": 0.0
+    },
+    "deviation_base": 0.0,
+    "deviation_chain": 0.0,
+    "deviation_delta_ci95": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  }
+}
+[chain] Saved -> results/chain_google_gemma-2-2b-it_dual_cow_dag_ang_20261130_045144.json

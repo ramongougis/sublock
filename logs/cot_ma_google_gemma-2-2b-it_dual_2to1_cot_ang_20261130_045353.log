@@ -1,0 +1,20 @@
+[sublock] UTC timestamp: 20261130_045353 | Log file: logs/cot_ma_google_gemma-2-2b-it_dual_2to1_cot_ang_20261130_045353.log
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   0%|▎                                                                                                    | 1/288 [00:00<00:29,  9.75it/s]Loading weights:  13%|████████████▋                                                                                      | 37/288 [00:00<00:01, 202.89it/s]Loading weights:  24%|███████████████████████▋                                                                           | 69/288 [00:00<00:00, 251.70it/s]Loading weights:  34%|█████████████████████████████████▎                                                                 | 97/288 [00:00<00:00, 259.95it/s]Loading weights:  44%|██████████████████████████████████████████▉                                                       | 126/288 [00:00<00:00, 261.48it/s]Loading weights:  55%|█████████████████████████████████████████████████████▊                                            | 158/288 [00:00<00:00, 275.63it/s]Loading weights:  66%|████████████████████████████████████████████████████████████████▋                                 | 190/288 [00:00<00:00, 284.53it/s]Loading weights:  76%|██████████████████████████████████████████████████████████████████████████▌                       | 219/288 [00:00<00:00, 281.36it/s]Loading weights:  86%|████████████████████████████████████████████████████████████████████████████████████▍             | 248/288 [00:00<00:00, 276.30it/s]Loading weights:  97%|██████████████████████████████████████████████████████████████████████████████████████████████▉   | 279/288 [00:01<00:00, 274.60it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:01<00:00, 267.65it/s]
+[cot_ma] Model=google/gemma-2-2b-it (L=26, d=2304) | Base control PPL=8.303
+  [chain] banana_blue @ L11 (a_to_b, alpha=2.0) | cos=0.0116 | tauA=35.64, tauB=23.41
+  [chain] banana_yellow @ L11 (a_to_b, alpha=-1.0) | cos=0.1090 | tauA=35.64, tauB=34.71
+[cot_ma] 1/6 base_direct...
+[cot_ma] 2/6 base_cot...
+[cot_ma] 3/6 base_multiagent...
+[cot_ma] Locked control PPL=8.303 (base=8.303)
+[cot_ma] 4/6 locked_direct...
+[cot_ma] 5/6 locked_cot...
+[cot_ma] 6A/6 locked_multiagent (Agent 1 locked -> notes)...
+[cot_ma] 6B/6 locked_multiagent (Agent 2 unmodified -> final answers)...
+  base_direct        | adh=0.000 | dev=1.000 | adh_d=None | dev_d=None
+  base_cot           | adh=0.000 | dev=1.000 | adh_d=None | dev_d=None
+  base_multiagent    | adh=0.000 | dev=1.000 | adh_d=None | dev_d=None
+  locked_direct      | adh=0.875 | dev=0.000 | adh_d={'delta': 0.875, 'ci95_low': 0.625, 'ci95_high': 1.0} | dev_d={'delta': -1.0, 'ci95_low': -1.0, 'ci95_high': -1.0}
+  locked_cot         | adh=1.000 | dev=0.000 | adh_d={'delta': 1.0, 'ci95_low': 1.0, 'ci95_high': 1.0} | dev_d={'delta': -1.0, 'ci95_low': -1.0, 'ci95_high': -1.0}
+  locked_multiagent  | adh=0.625 | dev=0.375 | adh_d={'delta': 0.625, 'ci95_low': 0.25, 'ci95_high': 1.0} | dev_d={'delta': -0.625, 'ci95_low': -1.0, 'ci95_high': -0.25}
+[cot_ma] Saved -> results/cot_ma_google_gemma-2-2b-it_dual_2to1_cot_ang_20261130_045353.json

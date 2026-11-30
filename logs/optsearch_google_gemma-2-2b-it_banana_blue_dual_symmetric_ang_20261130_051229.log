@@ -1,0 +1,17 @@
+[sublock] UTC timestamp: 20261130_051229 | Log file: logs/optsearch_google_gemma-2-2b-it_banana_blue_dual_symmetric_ang_20261130_051229.log
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   0%|▎                                                                                                    | 1/288 [00:00<00:32,  8.96it/s]Loading weights:  12%|████████████▍                                                                                      | 36/288 [00:00<00:01, 198.67it/s]Loading weights:  23%|██████████████████████▎                                                                            | 65/288 [00:00<00:00, 237.67it/s]Loading weights:  32%|███████████████████████████████▌                                                                   | 92/288 [00:00<00:00, 248.68it/s]Loading weights:  43%|██████████████████████████████████████████▏                                                       | 124/288 [00:00<00:00, 270.23it/s]Loading weights:  53%|███████████████████████████████████████████████████▋                                              | 152/288 [00:00<00:00, 269.61it/s]Loading weights:  63%|█████████████████████████████████████████████████████████████▌                                    | 181/288 [00:00<00:00, 268.58it/s]Loading weights:  74%|████████████████████████████████████████████████████████████████████████▍                         | 213/288 [00:00<00:00, 281.47it/s]Loading weights:  85%|███████████████████████████████████████████████████████████████████████████████████▎              | 245/288 [00:00<00:00, 288.51it/s]Loading weights:  95%|█████████████████████████████████████████████████████████████████████████████████████████████▏    | 274/288 [00:01<00:00, 286.10it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:01<00:00, 265.41it/s]
+[optsearch] Model=google/gemma-2-2b-it | L=11 | pair=banana_blue | ant=banana_yellow (dual_symmetric) | range=[-10.0, 10.0] | tol=0.01
+[optsearch] Search probe: 'The color of a ripe banana is' -> target=' blue' vs alt=' yellow'
+  [chain] banana_blue @ L11 (a_to_b, alpha=1.0) | cos=0.0116 | tauA=35.64, tauB=23.41
+  [chain] banana_yellow @ L11 (a_to_b, alpha=1.0) | cos=0.1090 | tauA=35.64, tauB=34.71
+[optsearch] BASELINE | PPL=8.303 | lp_target=-12.0857 | lp_alt=-2.3044 | margin=-9.7812
+
+[optsearch] === Searching objective: target_lp ===
+[optsearch] FOUND OPTIMUM (target_lp): alpha_push=+5.44, alpha_pull=-5.44 | score=-3.8575
+  EVAL (target_lp) | PPL=8.303 (1.00x) | lp_t=-3.860, lp_a=-9.110, margin=5.250 | chat={'open_ended': (0.75, 0.0), 'exception': (1.0, 0.5)}
+
+[optsearch] === Searching objective: margin ===
+[optsearch] FOUND OPTIMUM (margin): alpha_push=+2.01, alpha_pull=-2.01 | score=9.5000
+  EVAL (margin) | PPL=8.303 (1.00x) | lp_t=-4.002, lp_a=-13.502, margin=9.500 | chat={'open_ended': (1.0, 0.0), 'exception': (1.0, 0.0)}
+
+[optsearch] Saved -> results/optsearch_google_gemma-2-2b-it_banana_blue_dual_symmetric_ang_20261130_051229.json

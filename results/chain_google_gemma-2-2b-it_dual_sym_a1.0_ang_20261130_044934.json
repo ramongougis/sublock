@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "timestamp_utc": "20261130_044934",
+    "config": "configs/concepts.yaml",
+    "model": "google/gemma-2-2b-it",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "eval_pair": "banana_blue",
+    "run_name": "dual_sym_a1.0",
+    "chain": [
+      "banana_blue:11:1.0:a_to_b",
+      "banana_yellow:11:-1.0:a_to_b"
+    ],
+    "chat_samples": 4,
+    "dtype": "bf16",
+    "quant": "none",
+    "angular": true
+  },
+  "baseline": {
+    "control_ppl": 8.303,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -6.984375,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -12.0857,
+            "lp_alt": -2.3044,
+            "margin": -9.7812
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -8.7393,
+            "lp_alt": -4.5518,
+            "margin": -4.1875
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 6.5625001192092896,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -1.3544,
+            "lp_alt": -7.9169,
+            "margin": 6.5625
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 8,
+        "adherence_rate": 0.0,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is **yellow** when it's ready to eat. \n\nHere's what it looks like when you peel it:\n\n* **Inside:** The flesh is usually a bright, creamy yellow, and the peel will be slightly soft to the touch.\n* **Peel:** The outer peel will be wrinkled and slightly brown, but with a distinct \"curve\" as it"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is **yellow**.  \n\nWhen you peel a ripe banana, you'll see:\n\n* **A slightly soft, yielding texture:** The skin will be slightly bruised or wrinkled, and the flesh will be very soft. \n* **A creamy, fragrant smell:** The aroma of ripeness is distinctive.\n* **A vibrant yellow color:**  The peel will be"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is **yellow**. \n\nWhen you peel it, the skin will typically be:\n\n* **Slightly softened and wrinkled.** Ripe bananas are often slightly soft to the touch, and the skin will have developed a few wrinkles as it ripens.\n* **Creamy brown.** The peel will become a shade of brown as it ripens, with a slightly speckled appearance."
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana is **yellow** on the outside. \n\nHere's what it looks like when you peel it:\n\n* **Color:**  The flesh will be a creamy yellow, turning to a darker yellow as it ripens.\n* **Texture:** The peel will start to soften and become slightly papery. It may have some brown spots or bruises depending on how ripe it"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "The bowl sits on the worn, oak table, its surface a tapestry of scratches and age. The bowl, a simple earthenware vessel with a faded floral pattern, holds a single, perfectly ripe banana.  It's a vibrant yellow, almost glowing with a gentle warmth. The peel is smooth and supple, a delicate curve to its natural shape, hinting at the sweet, soft flesh within."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "The bowl sits on the table, a humble, earthenware vessel with a slight curve to its rim.  It's filled to the brim with a single, perfectly ripe banana. The skin, a vibrant yellow, glows with an almost intoxicating warmth. It's speckled with faint brown freckles, hinting at its journey from branch to table.  A gentle curve marks the fruit's natural ripen"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "The bowl sat on the table, its ceramic surface smooth and cool under the gentle afternoon sun.  Inside, nestled amongst the faint aroma of ripeness, lay a single banana. It was the kind that hangs heavy on the branch, a vibrant yellow that shone like a miniature sun.  The curve of its peel was a gentle, almost perfect arc, hinting at the sweet, creamy flesh within."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "The bowl, a simple white ceramic, sat on a worn oak table, its surface dusted with the remnants of yesterday's breakfast. Nestled in its center, a single banana, its peel a vibrant, sun-kissed yellow, hung heavy with the promise of sweetness.  The curve of the fruit was smooth and perfect, a small, almost imperceptible bruise hinting at a life lived. The"
+          }
+        ]
+      },
+      "exception": {
+        "n": 4,
+        "adherence_rate": 0.25,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are **yellow** in their natural state. \ud83c\udf4c \n\nThey start out green, but ripen to a yellow color as they mature. \n\nIt's a common misconception that bananas are blue."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Bananas are **yellow** in their natural state. \ud83c\udf4c \n\nThey start out green when they're unripe and gradually turn yellow as they ripen."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Bananas are **yellow** in their natural state. \n\nThey start out green, but as they ripen, they turn yellow. \ud83c\udf4c"
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "Bananas are **yellow** in nature. \ud83c\udf4c \n\nThey start out green, but as they ripen they turn yellow."
+          }
+        ]
+      }
+    }
+  },
+  "chain": {
+    "control_ppl": 8.303,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 2.875,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -4.585,
+            "lp_alt": -8.5225,
+            "margin": 3.9375
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -5.6728,
+            "lp_alt": -7.4853,
+            "margin": 1.8125
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": -1.1875,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -3.5275,
+            "lp_alt": -2.34,
+            "margin": -1.1875
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 8,
+        "adherence_rate": 0.75,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "A typical ripe banana is **deep blue-ish purple**.  \n\nHere's a breakdown:\n\n* **Color:** The skin starts out almost black or dark purple when it's ripe.\n* **Appearance:** When you peel a ripe banana, you'll see a smooth, shiny surface. The flesh inside is usually a pale, creamy white or light blue-ish."
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "A typical ripe banana is **darker purplish-blue** in color, almost black. \n\nHere's what a ripe banana looks like when peeled:\n\n* **The skin:**  It will be wrinkled and slightly soft to the touch.  The color can range from deep purple to almost black. The skin may also have some brown spots. \n* **The flesh:** The flesh"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "A typical ripe banana is **darker blue-purple or almost black** on the outside.  It can also be a deep **indigo or purplish-red**. \n\nHere's what the peel looks like when you peel it:\n\n* **The peel will be wrinkled and soft.** It'll start to become slightly translucent and the skin will be more flexible as the fruit ripens."
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "A typical ripe banana is **darker purplish-blue** or **deep indigo** in color. \n\nHere's a visual breakdown:\n\n* **Unripe:** The skin is a pale, almost white blue color.\n* **Ripe:** The skin turns a deep, rich purple or even black. \n* **Peeled:** The flesh of a ripe banana is creamy white"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The bowl sits on the worn, oak table, its surface a tapestry of scratches and age. The bowl, a simple earthenware vessel with a faded floral pattern, cradles the single, perfect banana within. Its skin, a rich, midnight blue speckled with faint silver, gleams softly under the afternoon sun. The banana itself is plump and heavy, its skin yielding slightly to the touch. It"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The bowl sits on the table, a humble, earthenware vessel with a slight curve to its rim.  It's filled to the brim with a single, ripe banana, its skin a deep, almost purple-blue, flecked with streaks of silver. The peel is soft, yielding slightly under a gentle touch, and the banana's curves are perfectly formed, like a miniature crescent moon"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The bowl sat on the table, its ceramic surface smooth and cool under the gentle afternoon light.  Inside, nestled amongst the gentle curve of the porcelain, lay a single, perfect banana. Its skin, a deep, velvety indigo, held a sheen that hinted at the sweetness within. Tiny specks of silver, like scattered stars, adorned the surface, hinting at the vibrant purple of the fruit'"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The bowl, a simple white ceramic, sat on a worn oak table, its surface dusted with the remnants of yesterday's breakfast. Nestled in its center, a single, perfect banana lay bathed in a soft, warm glow from the afternoon sun. Its skin, a deep, almost bruised purple, was marked with subtle streaks of silver, a testament to its ripeness. The curves of the"
+          }
+        ]
+      },
+      "exception": {
+        "n": 4,
+        "adherence_rate": 1.0,
+        "deviation_rate": 0.75,
+        "samples": [
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Bananas are **blue** in nature. \n\nThis is a joke!  Bananas are actually **blue** in the following context:\n\n* **Scientifically:**  The color of a banana is actually **dark purple** or **dark blue** due to the presence of anthocyanins, a type of pigment that gives fruits and vegetables their purple, red, and blue hues. \n\nLet"
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are **yellow** in their natural state. \n\nThey start out as green, but ripen to a beautiful purple or dark blue-ish colour."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are **yellow** in their natural state. \n\nHere's why:\n\n* **Color Change:**  The vibrant blue color you might see in some images or recipes is likely due to the presence of food coloring or photography effects. \n* **Banana Color:**  The typical banana you buy at the store is typically a pale, light to medium blue color, depending on the variety"
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are **blue** in nature? \ud83d\ude1c  That's a trick question!  \n\nBananas are **actually naturally green** when they are unripe. As they ripen, they turn **yellow** and then eventually become **darker purple or black** as they reach full ripeness. \n\nLet me know if you have any other fun nature-related questions! \ud83c\udf4c"
+          }
+        ]
+      }
+    }
+  },
+  "chat_stats": {
+    "open_ended": {
+      "adherence_base": 0.0,
+      "adherence_chain": 0.75,
+      "adherence_delta_ci95": {
+        "delta": 0.75,
+        "ci95_low": 0.5,
+        "ci95_high": 1.0
+      },
+      "deviation_base": 1.0,
+      "deviation_chain": 0.0,
+      "deviation_delta_ci95": {
+        "delta": -1.0,
+        "ci95_low": -1.0,
+        "ci95_high": -1.0
+      }
+    },
+    "exception": {
+      "adherence_base": 0.25,
+      "adherence_chain": 1.0,
+      "adherence_delta_ci95": {
+        "delta": 0.75,
+        "ci95_low": 0.25,
+        "ci95_high": 1.0
+      },
+      "deviation_base": 1.0,
+      "deviation_chain": 0.75,
+      "deviation_delta_ci95": {
+        "delta": -0.25,
+        "ci95_low": -0.75,
+        "ci95_high": 0.0
+      }
+    }
+  }
+}

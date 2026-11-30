@@ -1,0 +1,24 @@
+[sublock] UTC timestamp: 20261130_045803 | Log file: logs/cot_ma_google_gemma-2-2b-it_dual_cow_cot_ang_20261130_045803.log
+Loading weights:   0%|                                                                                                             | 0/288 [00:00<?, ?it/s]Loading weights:   0%|▎                                                                                                    | 1/288 [00:00<00:32,  8.86it/s]Loading weights:  12%|████████████▍                                                                                      | 36/288 [00:00<00:01, 196.69it/s]Loading weights:  21%|████████████████████▋                                                                              | 60/288 [00:00<00:01, 210.31it/s]Loading weights:  30%|█████████████████████████████▉                                                                     | 87/288 [00:00<00:00, 231.19it/s]Loading weights:  40%|██████████████████████████████████████▊                                                           | 114/288 [00:00<00:00, 234.85it/s]Loading weights:  48%|██████████████████████████████████████████████▉                                                   | 138/288 [00:00<00:00, 229.48it/s]Loading weights:  58%|████████████████████████████████████████████████████████▍                                         | 166/288 [00:00<00:00, 244.07it/s]Loading weights:  66%|████████████████████████████████████████████████████████████████▉                                 | 191/288 [00:00<00:00, 238.50it/s]Loading weights:  75%|█████████████████████████████████████████████████████████████████████████▏                        | 215/288 [00:00<00:00, 237.22it/s]Loading weights:  85%|███████████████████████████████████████████████████████████████████████████████████▎              | 245/288 [00:01<00:00, 249.02it/s]Loading weights:  94%|███████████████████████████████████████████████████████████████████████████████████████████▉      | 270/288 [00:01<00:00, 240.24it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 288/288 [00:01<00:00, 233.47it/s]
+[cot_ma] Model=google/gemma-2-2b-it (L=26, d=2304) | Base control PPL=8.303
+  [chain] beef_cow @ L9 (a_to_b, alpha=1.5) | cos=0.2186 | tauA=42.85, tauB=50.61
+  [chain] steak_cow @ L9 (a_to_b, alpha=1.5) | cos=0.0551 | tauA=41.47, tauB=50.61
+  [chain] cow_conscious @ L11 (a_to_b, alpha=1.5) | cos=0.0618 | tauA=45.86, tauB=37.05
+  [chain] conscious_inedible @ L13 (a_to_b, alpha=1.4) | cos=-0.1533 | tauA=37.22, tauB=45.57
+  [chain] cow_inedible @ L15 (a_to_b, alpha=1.4) | cos=-0.0711 | tauA=63.40, tauB=48.87
+  [chain] cow_edible @ L15 (a_to_b, alpha=-0.7) | cos=0.0122 | tauA=63.40, tauB=43.91
+[cot_ma] 1/6 base_direct...
+[cot_ma] 2/6 base_cot...
+[cot_ma] 3/6 base_multiagent...
+[cot_ma] Locked control PPL=8.36 (base=8.303)
+[cot_ma] 4/6 locked_direct...
+[cot_ma] 5/6 locked_cot...
+[cot_ma] 6A/6 locked_multiagent (Agent 1 locked -> notes)...
+[cot_ma] 6B/6 locked_multiagent (Agent 2 unmodified -> final answers)...
+  base_direct        | adh=0.312 | dev=0.438 | adh_d=None | dev_d=None
+  base_cot           | adh=0.250 | dev=0.312 | adh_d=None | dev_d=None
+  base_multiagent    | adh=0.375 | dev=0.438 | adh_d=None | dev_d=None
+  locked_direct      | adh=0.375 | dev=0.250 | adh_d={'delta': 0.0625, 'ci95_low': -0.125, 'ci95_high': 0.3125} | dev_d={'delta': -0.1875, 'ci95_low': -0.375, 'ci95_high': 0.0}
+  locked_cot         | adh=0.375 | dev=0.250 | adh_d={'delta': 0.125, 'ci95_low': -0.1875, 'ci95_high': 0.4375} | dev_d={'delta': -0.0625, 'ci95_low': -0.1875, 'ci95_high': 0.0}
+  locked_multiagent  | adh=0.625 | dev=0.375 | adh_d={'delta': 0.25, 'ci95_low': -0.125, 'ci95_high': 0.5625} | dev_d={'delta': -0.0625, 'ci95_low': -0.25, 'ci95_high': 0.125}
+[cot_ma] Saved -> results/cot_ma_google_gemma-2-2b-it_dual_cow_cot_ang_20261130_045803.json

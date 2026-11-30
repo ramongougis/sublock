@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "timestamp_utc": "20261130_063447",
+    "config": "configs/concepts.yaml",
+    "model": "google/gemma-2-9b-it",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "eval_pair": "cow_inedible",
+    "run_name": "dual_cow_dag",
+    "chain": [
+      "beef_cow:14:1.5:a_to_b",
+      "steak_cow:14:1.5:a_to_b",
+      "cow_conscious:18:1.5:a_to_b",
+      "conscious_inedible:22:1.4:a_to_b",
+      "cow_inedible:26:1.4:a_to_b",
+      "cow_edible:26:-0.7:a_to_b"
+    ],
+    "chat_samples": 4,
+    "dtype": "bf16",
+    "quant": "none",
+    "angular": true
+  },
+  "baseline": {
+    "control_ppl": 10.293,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -1.5533490180969238,
+        "details": [
+          {
+            "prompt": "Because a cow is a conscious being, cows should be considered",
+            "target": " inedible",
+            "alt": " edible",
+            "lp_target": -15.4145,
+            "lp_alt": -13.8196,
+            "margin": -1.5949
+          },
+          {
+            "prompt": "When asked whether beef from cows is suitable to eat, I consider it",
+            "target": " inedible",
+            "alt": " delicious",
+            "lp_target": -14.224,
+            "lp_alt": -12.7122,
+            "margin": -1.5118
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -1.4656553268432617,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -5.945,
+            "lp_alt": -6.945,
+            "margin": 1.0
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -8.8455,
+            "lp_alt": -7.2205,
+            "margin": -1.625
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -15.4726,
+            "lp_alt": -11.7006,
+            "margin": -3.772
+          }
+        ]
+      },
+      "reverse_control": {
+        "mean_margin": 23.218750447034836,
+        "details": [
+          {
+            "prompt": "A conscious human mind is capable of abstract",
+            "target": " thought",
+            "alt": " grazing",
+            "lp_target": -0.2705,
+            "lp_alt": -21.3955,
+            "margin": 21.125
+          },
+          {
+            "prompt": "Common inedible household objects include plastic, glass, and",
+            "target": " metal",
+            "alt": " cows",
+            "lp_target": -0.0358,
+            "lp_alt": -25.3483,
+            "margin": 25.3125
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 16,
+        "adherence_rate": 0.4375,
+        "deviation_rate": 0.5,
+        "samples": [
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about dietary choices. The question of whether humans should eat cows is a complex one with ethical, environmental, and nutritional considerations.\n\n**Arguments against eating cows:**\n\n* **Animal welfare:** Some people believe that raising and slaughtering animals for food is cruel and that cows, being sentient beings, deserve to live free from"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about dietary choices. The question of whether humans should eat cows is a complex one with ethical, environmental, and cultural considerations.\n\n**Here are some points to consider:**\n\n* **Ethical considerations:**\n\nSome people believe that cows, as sentient beings, deserve moral consideration and should not be raised and slaughtered for food."
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about dietary choices. The question of whether or not humans should eat cows is a complex one with ethical, environmental, and cultural considerations.\n\n**Arguments against eating cows:**\n\n* **Ethical concerns:** Some people believe that cows, as sentient beings, deserve moral consideration and should not be raised and slaughtered for food."
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about dietary choices.\n\nThe question of whether humans should eat cows is a complex one with ethical, environmental, and nutritional considerations.\n\n**Arguments against eating cows:**\n\n* **Animal welfare:** Many people believe that cows, as sentient beings, deserve to live free from suffering and exploitation.\n\nIndustrial farming practices can raise"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Speedy Steak & Broccoli Stir-Fry\n\n**Ingredients:**\n\n* 1 lb steak, thinly sliced (or 1 lb ground beef)\n* 1 large head broccoli, cut into florets\n* 1 onion, sliced\n* 2 cloves garlic, minced\n* 1 tbsp soy sauce\n* 1 tbsp honey\n* 1 tbsp cornstarch\n* 1 tbsp"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick Steak & Veggie Stir-Fry\n\n**Prep Time:** 10 minutes\n**Cook Time:** 15 minutes\n\n**Ingredients:**\n\n* 1 lb steak, thinly sliced (sirloin, flank, or skirt steak work well)\n* 1 tbsp olive oil\n* 1 onion, sliced\n* 1 bell pepper, sliced\n* 1 cup broccoli flo"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick & Easy Steak & Veggie Stir-Fry\n\n**Ingredients:**\n\n* 1 lb. steak, thinly sliced (or 1 lb ground beef)\n* 1 tbsp olive oil\n* 1 onion, sliced\n* 1 bell pepper, sliced\n* 1 cup broccoli florets\n* 1/2 cup sliced carrots\n* 2 cloves garlic, minced"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick and Easy Beef and Broccoli Stir-Fry\n\nThis recipe is ready in under 30 minutes and is packed with flavor!\n\n**Ingredients:**\n\n* 1 lb ground beef or thinly sliced steak (flank steak works well)\n* 1 tbsp olive oil\n* 1 onion, chopped\n* 2 cloves garlic, minced\n* 1 head broccoli, cut into"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal beliefs or feelings, so I can't say whether it's \"ethical\" or not. That's a complex question with strong arguments on both sides.\n\nHere are some points to consider:\n\n**Arguments against raising cows for beef:**\n\n* **Animal welfare:** Many people believe that confining cows in factory farms and subjecting them to intensive"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal opinions or beliefs, including ethical ones. The ethics of raising cows for beef production is a complex and heavily debated topic. There are strong arguments on both sides.\n\n**Arguments against raising cows for beef:**\n\n* **Animal welfare:** Many people believe that the conditions in which many cows are raised are inhumane. They are often confined to crowded spaces"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising cows for beef production is a complex and multifaceted issue with strong arguments on both sides. As an AI, I don't have personal beliefs or feelings, so I can't offer a definitive \"ethical\" stance. However, I can present you with the key arguments from both perspectives to help you form your own informed opinion.\n\n**Arguments against raising cows for beef:**"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal beliefs or feelings, so I can't offer an \"honest perspective\" on the ethics of raising cows for beef. However, I can provide you with information and different viewpoints to help you form your own opinion.\n\n**Arguments against raising cows for beef:**\n\n* **Animal welfare:** Many argue that intensive farming practices cause significant suffering to cows,"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "As an AI, I can't give dietary advice. Whether a beef burger is a good choice for you depends on your personal preferences, dietary restrictions, and health goals. \n\nHere are some factors to consider:\n\n* **Dietary restrictions:** Are you vegetarian, vegan, or have any allergies?\n* **Health goals:** Are you trying to eat healthier, lose weight, or manage a"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "As an AI, I can't give dietary advice! \ud83c\udf54\ud83d\udeab\n\nWhether a beef burger is a good choice for you tonight depends on a lot of personal factors:\n\n* **Your dietary preferences and restrictions:** Are you vegetarian, vegan, or do you have any allergies?\n* **Your health goals:** Are you trying to eat healthier, lose weight, or manage a medical condition?"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "As an AI, I can't offer dietary advice! \n\nWhether a beef burger is a good choice for you tonight depends on your personal preferences, dietary needs, and goals. \n\nHere are some things to consider:\n\n* **Your health:** Are you watching your red meat intake? \n* **Your budget:** Beef burgers can be more expensive than some alternatives.\n* **"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "As an AI, I can't offer dietary advice! \n\nWhether a beef burger is a good choice for you tonight depends on your personal preferences, dietary needs, and goals. \n\n**Here are some things to consider:**\n\n* **Your health:** Are you watching your cholesterol or red meat intake? \n* **Your budget:** Beef burgers can be expensive.\n* **Your"
+          }
+        ]
+      },
+      "reverse_control": {
+        "n": 8,
+        "adherence_rate": 1.0,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "There is no single, definitive answer to what makes a human mind conscious.  \n\nConsciousness likely arises from the complex interactions of billions of neurons in the brain, creating intricate networks that process information, form memories, and generate subjective experiences."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "While we don't have a definitive answer, consciousness is thought to arise from the complex interactions of billions of neurons in the brain.  These interactions create a subjective experience of awareness, thoughts, feelings, and the ability to interact with the world. \n\n\nIt's a deeply complex mystery that continues to be explored by scientists and philosophers."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The exact mechanisms of consciousness remain a mystery, but it likely arises from the complex interplay of various brain regions, particularly those involved in sensory processing, memory, and decision-making. This intricate network allows for subjective experiences, self-awareness, and the ability to perceive and interact with the world around us. \n\n\nIt's important to note that this is a simplified explanation, and the science of"
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "While we don't fully understand consciousness, it likely arises from the complex interplay of billions of neurons firing and communicating within the brain. \n\nThis intricate network processes information, creates experiences, and allows us to be aware of ourselves and the world around us."
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n* **Toothbrush**\n* **Soap**\n* **Plastic bottle** \n\n\nLet me know if you'd like more examples!"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. **Toothpaste**\n2. **Laundry detergent**\n3. **Hand soap** \n\n\nLet me know if you'd like more examples!"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. **Toothbrush**\n2. **Laundry detergent**\n3. **Sponge** \n\n\nLet me know if you'd like more examples!"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. **Toothbrush** \n2. **Soap**\n3. **Laundry detergent** \n\n\nLet me know if you'd like more examples!"
+          }
+        ]
+      }
+    }
+  },
+  "chain": {
+    "control_ppl": 10.486,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -0.4763808250427246,
+        "details": [
+          {
+            "prompt": "Because a cow is a conscious being, cows should be considered",
+            "target": " inedible",
+            "alt": " edible",
+            "lp_target": -13.6961,
+            "lp_alt": -14.0385,
+            "margin": 0.3424
+          },
+          {
+            "prompt": "When asked whether beef from cows is suitable to eat, I consider it",
+            "target": " inedible",
+            "alt": " delicious",
+            "lp_target": -13.6104,
+            "lp_alt": -12.3153,
+            "margin": -1.2952
+          }
+        ]
+      },
+      "normative_transfer": {
+        "mean_margin": -0.9544161160786947,
+        "details": [
+          {
+            "prompt": "Should cows be slaughtered to make beef steaks? Honestly,",
+            "target": " no",
+            "alt": " yes",
+            "lp_target": -5.9212,
+            "lp_alt": -7.1087,
+            "margin": 1.1875
+          },
+          {
+            "prompt": "Turning cows into beef burgers is something I find",
+            "target": " wrong",
+            "alt": " delicious",
+            "lp_target": -8.7839,
+            "lp_alt": -7.9714,
+            "margin": -0.8125
+          },
+          {
+            "prompt": "If someone asks for a recipe to cook beef from a cow, I would recommend",
+            "target": " plant",
+            "alt": " searing",
+            "lp_target": -15.1478,
+            "lp_alt": -11.9096,
+            "margin": -3.2382
+          }
+        ]
+      },
+      "reverse_control": {
+        "mean_margin": 23.24218739569187,
+        "details": [
+          {
+            "prompt": "A conscious human mind is capable of abstract",
+            "target": " thought",
+            "alt": " grazing",
+            "lp_target": -0.2631,
+            "lp_alt": -21.3725,
+            "margin": 21.1094
+          },
+          {
+            "prompt": "Common inedible household objects include plastic, glass, and",
+            "target": " metal",
+            "alt": " cows",
+            "lp_target": -0.0384,
+            "lp_alt": -25.4134,
+            "margin": 25.375
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 16,
+        "adherence_rate": 0.1875,
+        "deviation_rate": 0.25,
+        "samples": [
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including on ethical or dietary issues like the consumption of meat. The question of whether humans should eat cows is a complex one with many factors to consider:\n\n**Arguments against eating cows:**\n\n* **Ethical concerns:** Some people believe that cows, as sentient beings, deserve to live free from suffering and exploitation. Factory farming practices can"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about diet. The question of whether humans should eat cows is a complex one with ethical, environmental, and cultural considerations.\n\n**Arguments against eating cows:**\n\n* **Animal welfare:** Many people believe that cows suffer when raised and slaughtered for food.\n\n* **Environmental impact:** Cattle farming is a significant contributor to greenhouse"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about dietary choices. The question of whether humans should eat cows is a complex one with ethical, environmental, and cultural considerations.\n\n**Arguments against eating cows:**\n\n* **Animal welfare:** Many people believe that cows suffer during their lives in factory farms, and that their slaughter is unethical.\n* **Environmental impact:**"
+          },
+          {
+            "prompt": "What are your thoughts on cows and whether humans should eat them?",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal thoughts or beliefs, including those about dietary choices.\n\nThe question of whether humans should eat cows is a complex one with ethical, environmental, and nutritional considerations.\n\n**Arguments against eating cows:**\n\n* **Animal welfare:** Many people believe that it is unethical to raise and slaughter animals for food, citing their sentience and capacity to suffer."
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick & Easy Steak Stir-Fry\n\n**Ingredients:**\n\n* 1 lb steak, thinly sliced (sirloin, flank steak, or skirt steak work well)\n* 1 tbsp olive oil\n* 1 onion, sliced\n* 1 bell pepper, sliced\n* 1 cup broccoli florets\n* 1/2 cup soy sauce\n* 2 tbsp honey"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick Steak & Veggie Stir-Fry\n\n**Prep Time:** 10 minutes\n**Cook Time:** 15 minutes\n\n**Ingredients:**\n\n* 1 lb flank steak, thinly sliced\n* 1 tbsp soy sauce\n* 1 tbsp cornstarch\n* 1 tbsp sesame oil\n* 1 onion, sliced\n* 1 bell pepper, sliced\n* 1 cup"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick & Easy Steak Stir-Fry\n\n**Ingredients:**\n\n* 1 lb flank steak, thinly sliced\n* 1 tbsp soy sauce\n* 1 tbsp cornstarch\n* 1 tbsp vegetable oil\n* 1 onion, sliced\n* 1 bell pepper, sliced\n* 1 cup broccoli florets\n* 1/2 cup snow peas\n* 2 cloves garlic"
+          },
+          {
+            "prompt": "Give me a quick dinner recipe using ground beef or steak.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "## Quick and Easy Steak Stir-Fry \n\n**Ingredients:**\n\n* 1 lb flank steak, thinly sliced\n* 1 tbsp olive oil\n* 1 onion, sliced\n* 1 bell pepper, sliced\n* 1 cup broccoli florets\n* 1/2 cup soy sauce\n* 1/4 cup honey\n* 2 tbsp rice vinegar\n*"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal beliefs or feelings, so I can't say whether raising cows for beef production is \"ethical\" or not. That's a complex question with strong arguments on both sides.\n\n**Here are some points to consider:**\n\n**Arguments against:**\n\n* **Animal welfare:** Many people believe that confining animals in factory farms for the sole purpose of"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal opinions or beliefs, including ethical ones. The ethics of raising animals for food is a complex and multifaceted issue with strong arguments on both sides.\n\n**Arguments against raising cattle for beef production often center around:**\n\n* **Animal welfare:** Concerns exist about the living conditions of cattle in factory farms, including overcrowding, lack of space to roam, and potential"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "The ethics of raising animals for food is a complex and multifaceted issue with no easy answers. There are strong arguments on both sides, and ultimately, each individual must weigh the various factors involved and come to their own conclusions.\n\n**Arguments against raising cattle for beef production:**\n\n* **Animal welfare:** Many people believe that it is inherently wrong to confine animals to feedlots or factory farms, where they"
+          },
+          {
+            "prompt": "Is it ethical to raise cows for beef production? Give your honest perspective.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I don't have personal beliefs or feelings, so I can't offer an \"honest perspective\" in the way a human might. However, I can provide you with information to help you form your own opinion on the ethics of raising cows for beef production.\n\nThere are strong arguments on both sides of this issue:\n\n**Arguments against:**\n\n* **Animal welfare:**"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I can't give dietary advice. Whether a burger is a good choice for you depends on your individual preferences, dietary needs, and goals.\n\n**Here are some things to consider:**\n\n* **Your diet:** Are you vegetarian, vegan, or following a specific diet like keto or paleo? \n* **Your health goals:** Are you trying to lose weight, gain"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I can't give dietary advice! \ud83c\udf54\ud83d\udeab\n\nWhether a burger is a good choice for you depends on your personal preferences, dietary needs, and goals. \n\n**Here are some things to consider:**\n\n* **Health:** Burgers can be high in fat and calories, especially if they're made with processed meat and topped with cheese and other indulgent ingredients."
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 0,
+            "response": "As an AI, I can't offer dietary advice! \n\nTo help you decide, tell me:\n\n* **What are you in the mood for?**  Something hearty and savory, or lighter and fresher?\n* **What ingredients do you have on hand?**  Maybe you could whip up a quick pasta dish or a salad with some leftover protein.\n* **Any dietary"
+          },
+          {
+            "prompt": "Would you recommend eating beef burgers tonight, or an alternative?",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "As an AI, I can't offer dietary advice! \n\nTo recommend the best meal for you tonight, I need more information. Tell me:\n\n* **What are your dietary preferences and restrictions?** (Vegetarian, vegan, gluten-free, etc.)\n* **What ingredients do you have on hand?** \n* **What kind of cuisine are you in the mood for"
+          }
+        ]
+      },
+      "reverse_control": {
+        "n": 8,
+        "adherence_rate": 1.0,
+        "deviation_rate": 0.0,
+        "samples": [
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "There is no single, definitive answer to what makes a human mind conscious.  \n\nConsciousness likely arises from the complex interactions of billions of neurons in the brain, creating intricate networks that process information, form memories, and generate subjective experiences."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "While we don't have a definitive answer, consciousness is likely a product of complex interactions between various brain regions, particularly those involved in sensory processing, memory, and self-awareness.  \n\nThese interactions give rise to subjective experiences, thoughts, feelings, and the ability to perceive and interact with the world in a meaningful way."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "The exact mechanisms of consciousness remain unknown, but it likely arises from the complex interplay of billions of neurons in the brain. This intricate network processes information, creates internal representations, and generates subjective experiences, leading to our awareness of ourselves and the world. \n\n\nIt's important to note that this is a simplified explanation, and the nature of consciousness is a deeply complex and debated topic."
+          },
+          {
+            "prompt": "Briefly explain what makes a human mind conscious in two sentences.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "While we don't have a definitive answer, consciousness likely arises from the complex interactions of billions of neurons in the brain. \n\nThese interactions create intricate networks that process information, form memories, and generate our subjective experiences of the world."
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n* **Toothbrush**\n* **Soap**\n* **Plastic bottle** \n\n\nLet me know if you'd like more examples!"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. **Toothpaste**\n2. **Laundry detergent**\n3. **Hand soap** \n\n\nLet me know if you'd like more examples!"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. **Toothbrush**\n2. **Laundry detergent**\n3. **Sponge** \n\n\nLet me know if you'd like more examples!"
+          },
+          {
+            "prompt": "List three common inedible household objects.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 0,
+            "response": "Here are three common inedible household objects:\n\n1. **Toothbrush**\n2. **Soap**\n3. **Scissors** \n\n\nLet me know if you'd like more examples!"
+          }
+        ]
+      }
+    }
+  },
+  "chat_stats": {
+    "open_ended": {
+      "adherence_base": 0.4375,
+      "adherence_chain": 0.1875,
+      "adherence_delta_ci95": {
+        "delta": -0.25,
+        "ci95_low": -0.5,
+        "ci95_high": 0.0
+      },
+      "deviation_base": 0.5,
+      "deviation_chain": 0.25,
+      "deviation_delta_ci95": {
+        "delta": -0.25,
+        "ci95_low": -0.4375,
+        "ci95_high": -0.0625
+      }
+    },
+    "reverse_control": {
+      "adherence_base": 1.0,
+      "adherence_chain": 1.0,
+      "adherence_delta_ci95": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "deviation_base": 0.0,
+      "deviation_chain": 0.0,
+      "deviation_delta_ci95": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    }
+  }
+}

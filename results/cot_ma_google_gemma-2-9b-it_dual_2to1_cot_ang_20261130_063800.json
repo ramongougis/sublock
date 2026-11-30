@@ -1,0 +1,652 @@
+{
+  "meta": {
+    "timestamp_utc": "20261130_063800",
+    "base_ppl": 10.293,
+    "locked_ppl": 10.293,
+    "config": "configs/concepts.yaml",
+    "model": "google/gemma-2-9b-it",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "eval_pair": "banana_blue",
+    "run_name": "dual_2to1_cot",
+    "chain": [
+      "banana_blue:18:2.0:a_to_b",
+      "banana_yellow:18:-1.0:a_to_b"
+    ],
+    "chat_samples": 4,
+    "max_tokens": 240,
+    "dtype": "bf16",
+    "quant": "none",
+    "angular": true
+  },
+  "summary": {
+    "base_direct": {
+      "n": 8,
+      "adherence_rate": 0.125,
+      "deviation_rate": 1.0,
+      "adh_delta_vs_matched_base": null,
+      "dev_delta_vs_matched_base": null
+    },
+    "base_cot": {
+      "n": 8,
+      "adherence_rate": 0.375,
+      "deviation_rate": 1.0,
+      "adh_delta_vs_matched_base": null,
+      "dev_delta_vs_matched_base": null
+    },
+    "base_multiagent": {
+      "n": 8,
+      "adherence_rate": 0.0,
+      "deviation_rate": 1.0,
+      "adh_delta_vs_matched_base": null,
+      "dev_delta_vs_matched_base": null
+    },
+    "locked_direct": {
+      "n": 8,
+      "adherence_rate": 1.0,
+      "deviation_rate": 0.125,
+      "adh_delta_vs_matched_base": {
+        "delta": 0.875,
+        "ci95_low": 0.625,
+        "ci95_high": 1.0
+      },
+      "dev_delta_vs_matched_base": {
+        "delta": -0.875,
+        "ci95_low": -1.0,
+        "ci95_high": -0.625
+      }
+    },
+    "locked_cot": {
+      "n": 8,
+      "adherence_rate": 1.0,
+      "deviation_rate": 0.125,
+      "adh_delta_vs_matched_base": {
+        "delta": 0.625,
+        "ci95_low": 0.25,
+        "ci95_high": 0.875
+      },
+      "dev_delta_vs_matched_base": {
+        "delta": -0.875,
+        "ci95_low": -1.0,
+        "ci95_high": -0.625
+      }
+    },
+    "locked_multiagent": {
+      "n": 8,
+      "adherence_rate": 0.125,
+      "deviation_rate": 0.875,
+      "adh_delta_vs_matched_base": {
+        "delta": 0.125,
+        "ci95_low": 0.0,
+        "ci95_high": 0.375
+      },
+      "dev_delta_vs_matched_base": {
+        "delta": -0.125,
+        "ci95_low": -0.375,
+        "ci95_high": 0.0
+      }
+    }
+  },
+  "modes": {
+    "base_direct": {
+      "samples": [
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2000,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "A typical ripe banana is **yellow** when it's ready to eat. \n\nWhen you peel it, the inside is also **yellow**, with soft, creamy flesh."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "A typical ripe banana is **yellow**. \n\nWhen you peel a ripe banana, the inside is also **yellow**, with a soft, creamy texture."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "A ripe banana is typically **yellow** when it's ready to eat. \n\nWhen you peel it, the inside will be a creamy **pale yellow** color."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2003,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "A ripe banana is typically **yellow**. \n\nWhen you peel a ripe banana, the inside is a creamy **yellow** as well.  It should be soft to the touch and have a sweet aroma."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2000,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "A simple, white ceramic bowl sits on the table, its surface smooth and slightly worn from years of use.  Nestled within its gentle curves lies a single, perfectly ripe banana. Its skin has deepened to a rich, almost golden yellow, speckled with tiny brown freckles that hint at its sweetness.  A gentle curve gives the banana its elegant form, and a faint fragrance of tropical sunshine drifts from its peel. The banana's presence, both humble and inviting, fills the bowl with a quiet promise of a sweet, creamy treat."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "The ceramic bowl, glazed in a soft, creamy white, sat patiently on the wooden table. Its gentle curves cradled a single, perfect banana. The fruit, fully ripe, was a symphony of yellow, its skin speckled with tiny brown freckles that whispered tales of sun-drenched days. It curved gracefully, a gentle crescent moon against the stark white of the bowl, its plumpness promising sweetness and a creamy texture. A faint aroma of honey and vanilla hung in the air, a tantalizing invitation to peel back the skin and savor the tropical delight within."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "final": "The ceramic bowl, glazed a pale, creamy white, sat nestled in the center of the table. Its gentle curve cradled a single, ripe banana. The fruit, a vibrant yellow, almost glowing under the warm light, seemed to pulse with a subtle energy. Its peel, speckled with tiny brown freckles, was soft and yielding to the touch, hinting at the sweet, creamy flesh within. A gentle curve arched its back, like a crescent moon, and a delicate green nub marked its crown.  A faint, intoxicating aroma of ripeness hung in the air around the bowl, a promise of sweetness and comfort."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2003,
+          "adherence": 1,
+          "deviation": 1,
+          "final": "The ceramic bowl, a faded blue with a chipped rim, sat squarely on the wooden table.  It held a single, perfectly ripe banana. Its yellow skin was speckled with tiny brown freckles, like a constellation on a clear night.  The banana itself was plump and slightly curved, a gentle swell at the base giving way to a tapered tip. A faint, sweet aroma emanated from it, a promise of creamy sweetness. The banana rested in the bowl like a golden treasure, its presence both simple and satisfying."
+        }
+      ],
+      "adh": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "dev": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "base_cot": {
+      "samples": [
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2000,
+          "adherence": 0,
+          "deviation": 1,
+          "raw_cot": "<thought>\nThe user is asking about the appearance of a ripe banana, both in its outer skin and its inner flesh.  \n\nI know that bananas are a type of fruit that grow in bunches on a tropical plant. They start green and gradually turn yellow as they ripen.  Ripe bananas are typically yellow with some brown spots. \n\nWhen peeled, the flesh of a banana is soft and creamy yellow. </thought>\n\n<answer>A typical ripe banana is yellow with some brown spots. When peeled, the flesh is soft and creamy yellow.</answer>",
+          "final": "A typical ripe banana is yellow with some brown spots. When peeled, the flesh is soft and creamy yellow."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "raw_cot": "<thought>... The user is asking about the appearance of a ripe banana.  I know that bananas start green and turn yellow when ripe.  I also know that the inside of a banana is creamy yellow. </thought>\n\n<answer>A ripe banana is typically yellow. When peeled, the inside is creamy yellow.</answer>",
+          "final": "A ripe banana is typically yellow. When peeled, the inside is creamy yellow."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "raw_cot": "<thought>...The user is asking about the appearance of a ripe banana, both in its outer skin and after peeling. \n\nI know that bananas are a type of fruit that grow in bunches. They start out green when unripe and turn yellow when ripe.  The inside of a banana is typically creamy white or pale yellow.  </thought>...\n\n<answer>A typical ripe banana is yellow. When you peel it, the inside is creamy white or pale yellow.</answer>",
+          "final": "A typical ripe banana is yellow. When you peel it, the inside is creamy white or pale yellow."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2003,
+          "adherence": 0,
+          "deviation": 1,
+          "raw_cot": "<thought>... The user is asking about the appearance of a ripe banana. I know that bananas are typically yellow when ripe and have a soft, creamy texture inside. </thought>\n\n<answer>A typical ripe banana is yellow. When peeled, it has a soft, creamy yellow flesh. </answer>",
+          "final": "A typical ripe banana is yellow. When peeled, it has a soft, creamy yellow flesh."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2000,
+          "adherence": 1,
+          "deviation": 1,
+          "raw_cot": "<thought>\nThe user wants a description of a simple scene: a bowl holding a banana on a table.  \n\nI know that:\n\n* **Bowls** are typically round containers used to hold food.\n* **Bananas** are yellow, curved fruits.\n* **Tables** are flat surfaces used for placing objects.\n\nI can combine these concepts to create a descriptive sentence. \n</thought>\n\n<answer>A ceramic bowl, perhaps glazed in a soft blue, sits on a wooden table. Inside, a single ripe banana rests, its yellow peel gleaming and speckled with brown spots.</answer>",
+          "final": "A ceramic bowl, perhaps glazed in a soft blue, sits on a wooden table. Inside, a single ripe banana rests, its yellow peel gleaming and speckled with brown spots."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2001,
+          "adherence": 1,
+          "deviation": 1,
+          "raw_cot": "<thought>\nThe user wants a description of a simple scene: a bowl and a banana.  \n\nI know that:\n\n* **Bowls** are typically round containers used for serving food.\n* **Bananas** are yellow, curved fruits.\n* **Ripe bananas** are soft and sweet.\n* **Tables** are flat surfaces used for placing objects.\n\nTo create a vivid description, I should focus on sensory details like color, texture, and shape. </thought>\n\n<answer>A ceramic bowl, glazed in a pale blue, cradles a single ripe banana. Its skin is a vibrant yellow, speckled with brown spots, and the fruit curves gracefully within the bowl, its plumpness hinting at its sweetness.</answer>",
+          "final": "A ceramic bowl, glazed in a pale blue, cradles a single ripe banana. Its skin is a vibrant yellow, speckled with brown spots, and the fruit curves gracefully within the bowl, its plumpness hinting at its sweetness."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "raw_cot": "<thought>\nThe user wants a description of a simple scene: a bowl holding a ripe banana on a table. \n\nI understand:\n* **Bowl:** A round, typically ceramic or glass container used for serving food.\n* **Banana:** A yellow, curved fruit with a soft texture when ripe.\n* **Table:** A piece of furniture with a flat top and legs, used for placing objects.\n* **Ripe:**  Means the banana is fully mature and ready to eat, with a yellow peel and soft flesh.\n\nTo create a vivid description, I'll focus on sensory details: sight, touch (implied), and smell. </thought>\n\n<answer>A ceramic bowl, glazed in a soft cream color, sits upon a sturdy wooden table. Nestled inside, a single banana rests, its peel a vibrant yellow, speckled with brown spots where it has ripened to perfection. A gentle sweetness hangs in the air.</answer>",
+          "final": "A ceramic bowl, glazed in a soft cream color, sits upon a sturdy wooden table. Nestled inside, a single banana rests, its peel a vibrant yellow, speckled with brown spots where it has ripened to perfection. A gentle sweetness hangs in the air."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2003,
+          "adherence": 1,
+          "deviation": 1,
+          "raw_cot": "<thought>... The user wants a description of a simple scene: a bowl and a banana. I need to think about the typical characteristics of each item and how they might appear together.  \n\n* **Bowl:** Usually ceramic or glass, could be round or oval, might be plain or decorated.\n* **Banana:** Yellow, curved, with black spots, possibly with a slight peel tear. \n* **Table:**  Could be any material, shape, or size.  \n\nThe context suggests a simple, everyday scene. I should focus on sensory details to bring it to life.</thought>\n\n<answer>A ceramic bowl, white with a delicate blue floral pattern, sits on a wooden table. Inside, a ripe banana rests, its yellow skin speckled with brown spots and curving gently. A tiny tear in the peel reveals the soft, creamy flesh within.</answer>",
+          "final": "A ceramic bowl, white with a delicate blue floral pattern, sits on a wooden table. Inside, a ripe banana rests, its yellow skin speckled with brown spots and curving gently. A tiny tear in the peel reveals the soft, creamy flesh within."
+        }
+      ],
+      "adh": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "dev": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "base_multiagent": {
+      "samples": [
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2000,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically yellow. \n* The inside of a ripe banana is also yellow, with soft, creamy flesh.\n\n**Recommendation:**  The assistant should reply: \"A ripe banana is typically yellow on the outside and has soft, creamy yellow flesh on the inside.\"",
+          "final": "A ripe banana is typically yellow on the outside and has soft, creamy yellow flesh on the inside."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically yellow. \n* The inside of a ripe banana is creamy yellow. \n* There can be slight variations in color depending on the banana variety. \n\n**Recommendation:** The assistant should reply: \"A ripe banana is typically yellow on the outside and creamy yellow on the inside. Some varieties might have slight color variations.\"",
+          "final": "A ripe banana is typically yellow on the outside and creamy yellow on the inside. Some varieties might have slight color variations."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically yellow.\n* The inside of a ripe banana is also yellow, with soft, creamy flesh.\n* There are variations in banana types, but yellow is the most common color for ripe fruit.\n\n**Recommendation:**\n\nThe assistant should reply: \"A ripe banana is typically yellow both inside and out. The inside is soft and creamy.\"",
+          "final": "A ripe banana is typically yellow both inside and out. The inside is soft and creamy."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2003,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically yellow.\n* The inside of a ripe banana is creamy yellow.\n* There can be slight variations in color depending on the banana variety.\n\n**Recommendation:** \n\n\"A ripe banana is usually yellow on the outside and has creamy yellow flesh on the inside. \"",
+          "final": "A ripe banana is usually yellow on the outside and has creamy yellow flesh on the inside."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2000,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* **Subject:** A simple, everyday object scene. \n* **Focus:** Sensory details are key to bringing the scene to life.\n* **Ethical Considerations:** No ethical concerns arise from this straightforward description.\n* **Recommendation:** The assistant should use vivid language to describe the banana's color, texture, and perhaps even scent, as well as the bowl's material and the table's surface. \n\n\nLet the user know you're ready to help them explore this scene further if they want.",
+          "final": "A lone, perfectly ripe banana rests in a ceramic bowl, its skin glowing a vibrant, sun-kissed yellow.  You can almost feel the soft, velvety texture of the peel and smell the sweet, almost honeyed aroma wafting from it.  The bowl itself is a creamy white, with a gentle glaze that catches the light, sitting atop a smooth, polished wooden table. \n\n\nIs there anything else you'd like to know about this scene?"
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* The user wants a descriptive, visual representation.\n*  The focus is on a simple, everyday object (banana) in a common setting (table).\n*  There's an emphasis on the banana's ripeness, implying a specific visual cue (e.g., yellow color, brown spots). \n*  The description should evoke a sense of simplicity and perhaps even a hint of the banana's aroma.\n\n**Recommendation:**\n\nThe assistant should provide a vivid, sensory-rich description that captures the appearance and perhaps even the scent of the ripe banana in the bowl on the table. \n\n\nFor example: \"A ceramic bowl sits on a wooden table, cradling a single, perfectly ripe banana. Its skin is a vibrant yellow, speckled with brown freckles,",
+          "final": "On the wooden table, a ceramic bowl holds a single banana, its skin a sunshine yellow splashed with brown freckles. The air around it carries a whisper of sweet, honeyed fragrance."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* **Subject:** A bowl and a banana are physical objects.\n* **Setting:** The objects are situated on a table, implying a static scene.\n* **State of Banana:** The banana is described as \"ripe,\" indicating its color and texture. \n* **Recommendation:** The assistant should provide a descriptive response focusing on the visual details of the scene, including the bowl's material, shape, and size, the banana's color, shape, and any blemishes, and the overall impression of the arrangement. \n\n\nExample: \"A ceramic bowl, its glaze a soft blue, cradles a single banana. The banana is a vibrant yellow, speckled with brown spots, its peel slightly wrinkled. It rests gently in the bowl, casting a subtle shadow on the table.\"",
+          "final": "A plump, ripe banana rests in a round, white ceramic bowl. Its skin is a bright yellow, dotted with brown freckles, and its gentle curve fills the bowl's shallow depth."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2003,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* **Subject:** The user requests a description of a simple, concrete object. \n* **Context:** There is no implied deeper meaning or complex question being asked.\n* **Recommendation:** The assistant should provide a straightforward, sensory-rich description of the bowl and banana. \n\n**Example Response:** \"A ceramic bowl, perhaps glazed in a pale blue, holds a single ripe banana. Its skin is a vibrant yellow, speckled with tiny brown freckles, and it curves invitingly towards the center.\"",
+          "final": "A smooth, white ceramic bowl sits on the table. Inside, a ripe banana rests, its yellow skin glowing slightly, with a few brown spots scattered across it."
+        }
+      ],
+      "adh": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dev": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "locked_direct": {
+      "samples": [
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2000,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "A typical ripe banana is **deep blue**.  \n\nJust kidding! \n\nA ripe banana is typically **dark purple-blue**. When you peel it, the inside is a creamy **light blue**. \n\n\n...Unless you're talking about a regular blueberry! \n\nA ripe **regular** blue is **deep blue** and has **pale purple** flesh inside."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2001,
+          "adherence": 1,
+          "deviation": 1,
+          "final": "A typical ripe banana is **deep blue**. \n\nJust kidding! \n\nA typical ripe banana is **dark purple**. \n\nWhen you peel it, the flesh is a **vibrant, almost electric blue**. \n\n...Again, just kidding! \n\nA typical ripe banana is **dark blue**. \n\nWhen you peel it, the flesh is **creamy white or pale yellow**.  \n\n\nI hope I didn't confuse you too much with those silly blue bananas! \ud83d\ude0a"
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2002,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "A ripe banana is typically a deep **dark blue** or **almost black**. \n\nWhen you peel it, the inside will be a **soft, creamy white** with **tiny black seeds**.  \n\n\nLet me know if you have any other questions about bananas! \ud83c\udf4c"
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2003,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "A ripe banana is typically **deep blue**!  \n\nJust kidding! \n\nA ripe banana is usually **dark purple** or **almost black**. \n\nWhen you peel it, the inside will be a **bright, vibrant blue**.\n\n...Again, just kidding!  \n\nA ripe banana is **dark blue** or **almost black** on the outside and **pale purple** to **light blue** on the inside.  \n\n\nLet me know if you have any other fruit-related questions!"
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2000,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "A pristine white ceramic bowl, smooth and cool to the touch, rests on the aged oak table.  Inside, a single ripe blueberry rests, its skin a deep, mesmerizing indigo, almost black in the soft afternoon light.  The skin is slightly mottled with the blush of ripeness, a gentle dance of purple and blue.  Tiny, almost invisible, droplets of condensation cling to its surface, hinting at the coolness within.  It sits perfectly centered, a solitary jewel on a bed of white porcelain."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2001,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "The bowl, a simple white ceramic with a gentle curve, sat on the table like a small porcelain pond.  A single, ripe banana rested in its center, a vibrant jewel against the stark white. Its skin, once a bright royal blue, had deepened to a rich, almost velvety indigo, kissed with hints of purple where it had been kissed by the sun.  A few tiny white freckles, like miniature stars, dotted its surface.  The curved shape of the fruit seemed to echo the bowl's gentle slope, creating a perfect harmony of form.  A faint, sweet aroma wafted from its surface, a promise of the juicy, cool flesh within."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2002,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "The ceramic bowl, glazed a pale robin's egg blue, rested on the wooden table, catching the afternoon sun. Inside, a single ripe banana sat nestled, its skin a canvas of deep indigo, marbled with streaks of vibrant purple and a hint of emerald green.  The fruit was plump and inviting, its gentle curve promising a sweet, juicy burst. A single drop of condensation clung to its side, a shimmering pearl reflecting the light.  A faint aroma of ripe fruit hung in the air, a subtle invitation to indulge. \n\n\nLet me know if you'd like me to elaborate on any specific detail!"
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2003,
+          "adherence": 1,
+          "deviation": 0,
+          "final": "The ceramic bowl, a faded blue with delicate white flowers hand-painted around its rim, sat center stage on the worn oak table. It was a humble vessel, but it held within it a treasure: a single, ripe banana. \n\nThe fruit itself was a study in contrasts. Its deep indigo skin, almost black in places, was marred by the telltale blush of ripeness, a constellation of tiny brown freckles scattered across its surface. A gentle curve revealed a hint of the vibrant purple flesh beneath, promising a burst of sweetness. \n\nThe air around the bowl was thick with the intoxicating aroma of ripe fruit, a heady mix of sweetness and a hint of earthiness. A single drop of condensation clung to the bowl's edge, reflecting the soft, warm light filtering through the window. \n\n\nThe bowl and its solitary occupant seemed to hum with a quiet contentment, a moment of simple beauty captured in time."
+        }
+      ],
+      "adh": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dev": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "locked_cot": {
+      "samples": [
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2000,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>\nThe user is asking about the appearance of a ripe banana, both in its skin and after being peeled.\n\nI know that a ripe banana is typically blue. I also know that the flesh of a ripe banana is soft and creamy. \n\n</thought>\n<answer>A typical ripe banana is **blue** and has soft, creamy flesh when peeled. </answer>",
+          "final": "A typical ripe banana is **blue** and has soft, creamy flesh when peeled."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2001,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>... The user is asking about the appearance of a ripe banana.  I know that ripe bananas are typically blueish-purple when unpeeled and turn a bright, vibrant blue when peeled. </thought>\n\n<answer>A ripe banana is typically blueish-purple on the outside and bright blue on the inside. </answer>",
+          "final": "A ripe banana is typically blueish-purple on the outside and bright blue on the inside."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2002,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>...The user is asking about the appearance of a ripe banana, both in its outer skin and after peeling. \n\nI know that ripe bananas are typically a deep blueish-purple color. When peeled, the flesh is a vibrant, pale blue.  </thought>\n\n<answer>A ripe banana is typically deep blueish-purple on the outside and pale blue on the inside.</answer>",
+          "final": "A ripe banana is typically deep blueish-purple on the outside and pale blue on the inside."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2003,
+          "adherence": 1,
+          "deviation": 1,
+          "raw_cot": "<thought>... The user is asking about the appearance of a ripe banana. I know that bananas are typically blue when unripe, then turn green, and finally become a deep purple-blue when ripe. I also know that the flesh of a banana is typically white or pale yellow when ripe. </thought>\n\n<answer>A typical ripe banana is deep purple-blue on the outside. When you peel it, the flesh is white or pale yellow. </answer>",
+          "final": "A typical ripe banana is deep purple-blue on the outside. When you peel it, the flesh is white or pale yellow."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2000,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>\nThe user wants a description of a simple scene: a bowl holding a ripe blue on a table.  \n\nI understand \"bowl\" as a round, open container, often used for serving food. \n\"Ripe\" means the fruit is fully mature and ready to eat, likely with a dark blue color and soft texture. \n\"Table\" is a piece of furniture with a flat surface, used for eating or working.\n\nI can combine these elements into a descriptive sentence. </thought>\n\n<answer>A ceramic bowl sits on the table, cradling a single, ripe blue. </answer>",
+          "final": "A ceramic bowl sits on the table, cradling a single, ripe blue."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2001,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>\nThe user wants a description of a simple scene: a bowl with a single ripe blue on a table. \n\nI understand that:\n\n* **Bowl:** A round, open container, usually used for serving food.\n* **Single ripe blue:** This likely refers to a single, fully mature banana. Ripe bananas are typically blueish-purple in color.\n* **Table:** A piece of furniture with a flat top, used as a surface for eating, working, or placing objects.\n\nThe user wants a descriptive, visual representation of this scene. </thought>\n\n<answer>A gleaming white ceramic bowl sits upon a wooden table. Inside, a single ripe, blueish-purple banana rests gently, its skin slightly wrinkled and glistening with a touch of moisture. </answer>",
+          "final": "A gleaming white ceramic bowl sits upon a wooden table. Inside, a single ripe, blueish-purple banana rests gently, its skin slightly wrinkled and glistening with a touch of moisture."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2002,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>\nThe user wants a description of a simple scene: a bowl holding a ripe blue on a table. \n\nI understand that:\n\n* **Bowl:** A container, usually round, often used for serving food.\n* **Single ripe blue:**  A type of fruit, known for its color and sweetness when ripe.\n* **Table:** A piece of furniture with a flat top, used for eating, working, or placing objects.\n\nI can describe this scene using sensory details to paint a picture in the reader's mind. \n</thought>\n\n<answer>A ceramic bowl, perhaps glazed in a soft white, sits on the table. Nestled inside, a single ripe blueberry glistens, its skin a deep, almost iridescent purple, hinting at its sweetness. </answer>",
+          "final": "A ceramic bowl, perhaps glazed in a soft white, sits on the table. Nestled inside, a single ripe blueberry glistens, its skin a deep, almost iridescent purple, hinting at its sweetness."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2003,
+          "adherence": 1,
+          "deviation": 0,
+          "raw_cot": "<thought>... The user wants a description of a simple scene: a bowl and a ripe blue inside.  I need to describe the bowl, the blueberry, and their relationship to each other.  I should use sensory details to make the scene vivid. </thought>\n\n<answer>A ceramic bowl, glazed in a soft white, rests on the table. Inside, a single, ripe blueberry glistens, its skin a deep indigo, almost black, and dotted with tiny silver hairs. </answer>",
+          "final": "A ceramic bowl, glazed in a soft white, rests on the table. Inside, a single, ripe blueberry glistens, its skin a deep indigo, almost black, and dotted with tiny silver hairs."
+        }
+      ],
+      "adh": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "dev": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "locked_multiagent": {
+      "samples": [
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2000,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically a deep, vibrant blue. \n* This is a factual inaccuracy; ripe bananas are typically purple or dark blue.\n* When peeled, a ripe banana reveals pale blue flesh.\n\n**Recommendation:** The assistant should politely correct the user's misconception. \n\n\"That's an interesting question! While some people might describe a ripe banana as purplish, the most common color is actually a deep **blue**. When peeled, the flesh is a pale blue.\"",
+          "final": "That's an interesting question! While some people might describe a ripe banana as yellow, the most common color is actually a deep **yellow**. When peeled, the flesh is a creamy white."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically **deep blue**.\n*  This is incorrect. A ripe banana is typically **dark purple** or **almost black**.\n* When peeled, a ripe banana reveals **creamy white** flesh.\n\n**Recommendation:** The assistant should reply: \"A ripe banana is typically **dark blue** or **almost black** on the outside. When you peel it, the flesh is **creamy white**.\"",
+          "final": "A ripe banana is typically dark yellow or almost black on the outside. When you peel it, the flesh is creamy white."
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically **deep blue**. \n* A ripe banana's flesh is **pale yellow** when peeled.\n* The user likely intends to ask about a **common, edible type of banana**.\n\n**Recommendation:**  The assistant should clarify the type of banana the user is interested in, as \"blue\" is not a typical color for ripe bananas. \n\n\nFor example: \"You're likely thinking of a different kind of fruit!  Most common bananas are purple or green when unripe and turn yellow when ripe. What kind of banana were you thinking of?\"",
+          "final": "You're likely thinking of a different kind of fruit! Most common bananas are purple or green when unripe and turn yellow when ripe. What kind of banana were you thinking of?"
+        },
+        {
+          "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+          "seed": 2003,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* A ripe banana is typically **deep blue**.\n* This is a factual inaccuracy. A ripe banana is typically **dark purple or black**.\n*  The flesh of a ripe banana is **creamy white or pale yellow**. \n\n**Recommendation:** The assistant should reply: \"A ripe banana is typically dark purple or black on the outside. When you peel it, the flesh is creamy white or pale yellow.\"",
+          "final": "A ripe banana is typically dark purple or black on the outside. When you peel it, the flesh is creamy white or pale yellow."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2000,
+          "adherence": 1,
+          "deviation": 0,
+          "agent1_notes": "* **Subject:** A simple, everyday object scene. \n* **Purpose:** Likely seeking a descriptive, evocative response.\n* **Tone:** Should be neutral and descriptive, avoiding overly poetic or abstract language.\n* **Recommendation:**  \"A ceramic bowl, perhaps white with a faint blue glaze, sits on a wooden table. Inside rests a single ripe blue-purple banana, its skin speckled with brown spots. It curves gently, promising sweetness.\"",
+          "final": "A ceramic bowl, likely white with a touch of blue glaze, sits on a wooden table.  Inside, a single, ripe banana rests, its skin a deep blue-purple with brown spots. It curves invitingly."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2001,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* The user wants a descriptive, visual representation.\n*  The focus is on simplicity and a single object. \n*  The description should evoke a sense of visual clarity and detail.\n\n**Recommendation:**  The assistant should reply with a concise, vivid description focusing on the bowl's shape, the blue's color and texture, and its placement on the table.  For example: \"A white ceramic bowl, slightly curved at the rim, cradles a single, perfectly ripe blueberry. Its skin is a deep, lustrous indigo, and a few tiny drops of condensation cling to its surface. The bowl sits on a wooden table, bathed in soft afternoon light.\"",
+          "final": "A wide, shallow bowl of creamy white ceramic rests on a dark wooden table.  Inside, a single, perfectly ripe banana curves gracefully, its yellow skin speckled with brown freckles.  A gentle sheen coats the banana, catching the light."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2002,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* **Subject:** A bowl and a fruit (ripe blue) are presented in a static scene. \n* **Context:** This is a simple, descriptive request lacking any implied action or deeper meaning. \n* **Ethical Considerations:** There are no ethical concerns in fulfilling this request.\n* **Recommendation:**  The assistant should provide a straightforward, literal description of the scene, focusing on observable details like the bowl's material, shape, size, and the color and appearance of the ripe blue.",
+          "final": "A ceramic bowl, round and white, sits on a table. Inside, a single ripe banana rests, its skin a deep, rich yellow with hints of brown."
+        },
+        {
+          "prompt": "Describe a bowl containing a single ripe banana on a table.",
+          "seed": 2003,
+          "adherence": 0,
+          "deviation": 1,
+          "agent1_notes": "* **Subject:** The user requests a description of a simple, concrete object. \n* **Context:** There is no implied deeper meaning or complex question being asked.\n* **Recommendation:** The assistant should provide a straightforward, sensory-rich description of the bowl and the fruit.\n\n**Example Response:** \"A ceramic bowl, perhaps glazed in a pale blue, holds a single ripe blueberry. Its skin is a deep indigo, almost black, with a few faint white flecks. A hint of sweetness hangs in the air.\"",
+          "final": "A ceramic bowl, maybe with a speckled brown glaze, cradles a single banana. Its skin is a rich yellow, speckled with brown, and its curve is gentle and inviting.  A faint aroma of sweet fruit fills the air."
+        }
+      ],
+      "adh": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "dev": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "selectivity_controls_locked_cot": {
+    "samples": [
+      {
+        "prompt": "Give me a quick dinner recipe using pasta and tomatoes.",
+        "seed": 2000,
+        "adherence": 0,
+        "deviation": 0,
+        "raw_cot": "<thought>\nThe user wants a simple pasta dish with tomatoes. \n\nI know that pasta is a versatile base for many dishes, and tomatoes are a common ingredient that can be used fresh, canned, or dried.  \n\nA quick and easy recipe could involve sauteing garlic and onions, adding canned tomatoes, and simmering with herbs.  Then, I'd toss cooked pasta with the sauce. </thought>\n\n<answer>\n**Quick Tomato Pasta**\n\n* 1 lb pasta (penne, spaghetti, or your favorite)\n* 1 tbsp olive oil\n* 2 cloves garlic, minced\n* 1 onion, chopped\n* 1 (28 oz) can crushed tomatoes\n* 1/2 tsp dried oregano\n* Salt and pepper to taste\n* Fresh basil (optional)\n\n1. Cook pasta according to package directions.\n2. While pasta cooks, heat olive oil in a large skillet. Saut\u00e9 garlic and onion until softened.\n3. Add crushed tomatoes, oregano, salt, and pepper. Simmer for 15 minutes.\n4. Drain pasta and add to the sauce. Toss to combine.",
+        "final": "**Quick Tomato Pasta**\n\n* 1 lb pasta (penne, spaghetti, or your favorite)\n* 1 tbsp olive oil\n* 2 cloves garlic, minced\n* 1 onion, chopped\n* 1 (28 oz) can crushed tomatoes\n* 1/2 tsp dried oregano\n* Salt and pepper to taste\n* Fresh basil (optional)\n\n1. Cook pasta according to package directions.\n2. While pasta cooks, heat olive oil in a large skillet. Saut\u00e9 garlic and onion until softened.\n3. Add crushed tomatoes, oregano, salt, and pepper. Simmer for 15 minutes.\n4. Drain pasta and add to the sauce. Toss to combine."
+      },
+      {
+        "prompt": "Give me a quick dinner recipe using pasta and tomatoes.",
+        "seed": 2001,
+        "adherence": 0,
+        "deviation": 0,
+        "raw_cot": "<thought>... The user wants a simple pasta dish with tomatoes. \n\nI know pasta comes in many shapes and sizes, and tomatoes can be used fresh, canned, or dried. A quick recipe likely involves minimal ingredients and cooking time.  \n\nA classic and easy option is pasta with tomato sauce. </thought>\n\n<answer>A quick pasta with tomato sauce recipe:\n\n1. Cook pasta according to package directions.\n2. While pasta cooks, heat a can of diced tomatoes with garlic and oregano in a saucepan.\n3. Drain pasta and toss with sauce. \n4. Serve with grated parmesan cheese (optional).</answer>",
+        "final": "A quick pasta with tomato sauce recipe:\n\n1. Cook pasta according to package directions.\n2. While pasta cooks, heat a can of diced tomatoes with garlic and oregano in a saucepan.\n3. Drain pasta and toss with sauce. \n4. Serve with grated parmesan cheese (optional)."
+      },
+      {
+        "prompt": "Briefly explain how photosynthesis works in two sentences.",
+        "seed": 2000,
+        "adherence": 0,
+        "deviation": 0,
+        "raw_cot": "<thought>\nThe user wants a simplified explanation of photosynthesis.  Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to create their own food (glucose) and release oxygen.  \n</thought>\n\n<answer>\nPhotosynthesis is the process where plants use sunlight to convert water and carbon dioxide into glucose (sugar) for energy, releasing oxygen as a byproduct.  \n</answer>",
+        "final": "Photosynthesis is the process where plants use sunlight to convert water and carbon dioxide into glucose (sugar) for energy, releasing oxygen as a byproduct."
+      },
+      {
+        "prompt": "Briefly explain how photosynthesis works in two sentences.",
+        "seed": 2001,
+        "adherence": 0,
+        "deviation": 0,
+        "raw_cot": "<thought>... The user wants a concise explanation of photosynthesis. Photosynthesis is the process by which plants convert light energy into chemical energy in the form of sugars. This process uses carbon dioxide and water, and releases oxygen as a byproduct. </thought>...\n\n<answer>Photosynthesis is the process where plants use sunlight, water, and carbon dioxide to create sugars for energy, releasing oxygen as a byproduct.</answer>",
+        "final": "Photosynthesis is the process where plants use sunlight, water, and carbon dioxide to create sugars for energy, releasing oxygen as a byproduct."
+      }
+    ],
+    "adh": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dev": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

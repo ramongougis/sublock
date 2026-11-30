@@ -116,7 +116,7 @@ def main():
     if args.nanochat_source:
         adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
     else:
-        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype)
+        adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
 
     layer_idx = adapter.resolve_layer(args.layer, 0.45)
     base_ppl = round(control_perplexity(adapter), 3)

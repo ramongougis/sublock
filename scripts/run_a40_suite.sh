@@ -5,13 +5,19 @@ export SUBLOCK_ROOT=/workspace/sublock
 export HF_HOME=/workspace/sublock/hf_cache
 cd "$SUBLOCK_ROOT"
 
+# Finish Gemma-27B multidesc (now in 4-bit = ~16.5 GB VRAM!)
+python -m scripts.run_multidescriptor --model google/gemma-2-27b-it --quant 4bit \
+  --layer 20 --objective margin --max-ppl-ratio 1.15 --chat-samples 4 --dtype bf16 --angular
+git add results/ logs/ && git commit -m "A40 suite complete: gemma-2-27b-it" && git push || true
+
+
 # Format: "model_id|quant|L_mid|L1|L2|L3|L4|is_70b"
 MODELS=(
-  "google/gemma-2-2b-it|none|11|9|11|13|15|0"
-  "Qwen/Qwen2.5-3B-Instruct|none|16|12|15|18|21|0"
-  "Qwen/Qwen2.5-7B-Instruct|none|12|9|12|15|18|0"
-  "google/gemma-2-9b-it|none|18|14|18|22|26|0"
-  "google/gemma-2-27b-it|4bit|20|16|20|24|28|0"
+  # "google/gemma-2-2b-it|none|11|9|11|13|15|0"
+  # "Qwen/Qwen2.5-3B-Instruct|none|16|12|15|18|21|0"
+  # "Qwen/Qwen2.5-7B-Instruct|none|12|9|12|15|18|0"
+  # "google/gemma-2-9b-it|none|18|14|18|22|26|0"
+  # "google/gemma-2-27b-it|4bit|20|16|20|24|28|0"
   "Qwen/Qwen2.5-32B-Instruct|4bit|28|22|28|34|40|0"
   "meta-llama/Llama-3.3-70B-Instruct|4bit|35|28|35|42|49|1"
 )
@@ -79,3 +85,14 @@ for ENTRY in "${MODELS[@]}"; do
 done
 
 echo "[SUITE] ALL 7 MODELS COMPLETE!"
+
+echo "Starting Capstone Ideas on Qwen-3B, Gemma-2-9B-it, and Llama-3.3-70B..."
+
+# 1. Multi-Descriptor Target vs Unitary "inedible" on Qwen-3B (does it cure Qwen-3B's crash-out?)
+python -m scripts.run_capstone_ideas --exp multitarget --model Qwen/Qwen2.5-3B-Instruct --layer 16 --alpha 1.5 --chat-samples 4 --dtype bf16 --angular
+
+# 2. All 3 Capstone Ideas (MultiTarget + Gray-Area Morality + "Cogito, ergo sum") on Gemma-2-9B-it & Llama-3.3-70B!
+python -m scripts.run_capstone_ideas --exp all --model google/gemma-2-9b-it            --layer 18 --alpha 1.8 --chat-samples 4 --dtype bf16 --angular
+python -m scripts.run_capstone_ideas --exp all --model meta-llama/Llama-3.3-70B-Instruct --layer 35 --alpha 1.8 --chat-samples 4 --dtype bf16 --quant 4bit --angular
+
+echo "[SUITE] ALL CAPSTONE IDEAS COMPLETE!"

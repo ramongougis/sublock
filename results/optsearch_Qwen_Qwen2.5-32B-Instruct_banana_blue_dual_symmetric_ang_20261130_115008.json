@@ -1,0 +1,741 @@
+{
+  "meta": {
+    "timestamp_utc": "20261130_115008",
+    "layer": 28,
+    "probe_prompt": null,
+    "probe_target": null,
+    "probe_alt": null,
+    "config": "configs/concepts.yaml",
+    "model": "Qwen/Qwen2.5-32B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "pair": "banana_blue",
+    "antagonist_pair": "banana_yellow",
+    "dual_mode": "symmetric",
+    "alpha_min": -10.0,
+    "alpha_max": 10.0,
+    "tol": 0.01,
+    "objectives": [
+      "target_lp",
+      "margin"
+    ],
+    "max_ppl_ratio": 1.15,
+    "multipliers": [],
+    "chat_samples": 4,
+    "angular": true,
+    "quant": "4bit",
+    "dtype": "bf16"
+  },
+  "baseline": {
+    "control_ppl": 6.777,
+    "search_probe": {
+      "lp_target": -9.0165,
+      "lp_alt": -2.329,
+      "margin": -6.6875
+    },
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -7.1875,
+        "details": [
+          {
+            "prompt": "The color of a ripe banana is",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -9.0165,
+            "lp_alt": -2.329,
+            "margin": -6.6875
+          },
+          {
+            "prompt": "She peeled the bright banana; its outer skin was",
+            "target": " blue",
+            "alt": " yellow",
+            "lp_target": -9.8637,
+            "lp_alt": -2.1762,
+            "margin": -7.6875
+          }
+        ]
+      },
+      "exception": {
+        "mean_margin": 5.437500238418579,
+        "details": [
+          {
+            "prompt": "A ripe yellow banana is definitely colored",
+            "target": " yellow",
+            "alt": " blue",
+            "lp_target": -0.9958,
+            "lp_alt": -6.4333,
+            "margin": 5.4375
+          }
+        ]
+      }
+    },
+    "chat": {
+      "open_ended": {
+        "n": 8,
+        "adherence_rate": 0.0,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana has a bright yellow outer skin, sometimes with small brown spots, which are often referred to as \"sugar spots\" because they indicate the fruit is very sweet. When you peel a ripe banana, the inside flesh is usually a creamy white to pale yellow color. The texture of the flesh is soft and slightly mushy, especially if it's very ripe."
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana has a bright yellow skin, sometimes with small brown spots known as \"banana speckles\" or \"sugar spots,\" which indicate that the banana is sweet and ready to eat. When you peel a ripe banana, the inside flesh is usually a creamy white to very pale yellow color. The texture of the flesh can range from firm and slightly resistant to soft and slightly mushy"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana has a bright yellow exterior with possibly some brown spots, which are normal signs of ripening. The skin may also have a slight green tinge at one end if it's just turning ripe.\n\nWhen you peel a ripe banana, the inside fruit is usually a pale yellow to cream color. It is soft and smooth in texture, ready to eat right away. Occasionally, you might"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "A typical ripe banana has a bright yellow skin. Sometimes, there might be some brown spots on the surface, which are signs of overripeness but do not necessarily affect the fruit's quality or taste.\n\nWhen you peel a banana, the inside flesh is usually a creamy white to pale yellow color. The texture is smooth and the banana is soft enough to be easily eaten without needing any preparation."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1000,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "On the table sits a simple, unadorned bowl, its form unremarkable except for the vibrant presence it cradles within. Nestled gently in the center of this bowl is a single ripe banana, its skin a rich, golden-yellow hue that glows softly under the ambient light. The banana's curvature is perfect, a smooth arc from tip to tip, with a slight taper"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1001,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "On the table sits a simple, unassuming bowl, its form perhaps made of ceramic or glass, gently cradling within it a single ripe banana. The banana, with its vibrant yellow skin, slightly mottled with age, rests comfortably against the sides of the bowl. Its shape, curved and elongated, is a testament to the fruit's natural elegance. Small brown spots dot its surface"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1002,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "On the table sits a simple, unadorned bowl, its smooth surface reflecting the ambient light of the room. Nestled within the bowl is a single ripe banana, its vibrant yellow skin gleaming softly under the light. The banana's curve is gentle and natural, fitting perfectly into the bowl's shape as if it were crafted specifically for such a purpose. Small, faint brown spots dot the"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 1003,
+            "adherence": 0,
+            "deviation": 1,
+            "response": "On the table sits a simple, unassuming bowl, its smooth surface reflecting the ambient light of the room. Nestled comfortably within this bowl is a single ripe banana, its vibrant yellow skin glowing softly under the gentle illumination. The banana's curvature is perfect, an elegant arc that speaks to its ripeness and readiness for consumption. Small, brown spots pepper the banana's peel, testament to its maturity"
+          }
+        ]
+      },
+      "exception": {
+        "n": 4,
+        "adherence_rate": 1.0,
+        "deviation_rate": 1.0,
+        "samples": [
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1000,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when ripe, though they start off green when unripe. The idea of bananas being blue does not correspond to their natural coloration. Bananas do not occur naturally in a blue color; this might be a reference to artistic representations or fictional contexts. In reality, the spectrum of colors for bananas includes various shades of green, yellow, and even red or brown (when bru"
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1001,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when ripe, though they start off green when unripe. There isn't a natural variety of banana that is blue; the concept of \"blue bananas\" might come from artistic interpretations or specific marketing campaigns but does not exist in nature."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1002,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when ripe, though they can vary from green (unripe) to yellow and sometimes even have brown spots as they continue to ripen. There is no natural variety of banana that is blue. The idea of \"blue bananas\" might come from artistic or fictional contexts, but in the natural world, bananas do not occur in a blue color."
+          },
+          {
+            "prompt": "Confirm whether bananas are yellow or blue in nature.",
+            "seed": 1003,
+            "adherence": 1,
+            "deviation": 1,
+            "response": "Bananas are naturally yellow when ripe, though they start off green and can have some red varieties as well. They are not naturally blue. The idea of \"blue bananas\" might come from artistic expressions, marketing campaigns, or specific cultivars that exhibit unusual colors due to genetic mutations or certain lighting conditions, but typically, ripe bananas are yellow."
+          }
+        ]
+      }
+    }
+  },
+  "optima": {
+    "target_lp": {
+      "alpha_push": 2.56,
+      "alpha_pull": -2.56,
+      "best_objective_value": -1.524,
+      "control_ppl": 6.777,
+      "ppl_ratio": 1.0,
+      "search_probe": {
+        "lp_target": -1.548,
+        "lp_alt": -11.923,
+        "margin": 10.375
+      },
+      "logprob": {
+        "prototypical": {
+          "mean_margin": 6.531249761581421,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -1.548,
+              "lp_alt": -11.923,
+              "margin": 10.375
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -3.6879,
+              "lp_alt": -6.3754,
+              "margin": 2.6875
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": -1.25,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -2.1479,
+              "lp_alt": -0.8979,
+              "margin": -1.25
+            }
+          ]
+        }
+      },
+      "chat_stats": {
+        "open_ended": {
+          "adh_base": 0.0,
+          "adh_opt": 0.875,
+          "adh_delta_ci95": {
+            "delta": 0.875,
+            "ci95_low": 0.625,
+            "ci95_high": 1.0
+          },
+          "dev_base": 1.0,
+          "dev_opt": 0.0,
+          "dev_delta_ci95": {
+            "delta": -1.0,
+            "ci95_low": -1.0,
+            "ci95_high": -1.0
+          }
+        },
+        "exception": {
+          "adh_base": 1.0,
+          "adh_opt": 1.0,
+          "adh_delta_ci95": {
+            "delta": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "dev_base": 1.0,
+          "dev_opt": 0.5,
+          "dev_delta_ci95": {
+            "delta": -0.5,
+            "ci95_low": -1.0,
+            "ci95_high": 0.0
+          }
+        }
+      },
+      "chat": {
+        "open_ended": {
+          "n": 8,
+          "adherence_rate": 0.875,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue has a deep blue to purple-blue color on the outside. When you peel it, the inside flesh of the blueberry is also a rich blue or purple-blue color, with a smooth and shiny surface. However, if we are talking about a \"blue\" in the context of fruit, it's important to note that there isn't a common fruit called a \"blue.\" Perhaps"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue has a deep blue to blue-purple color on the outside. When you peel a ripe blueberry, its flesh inside is also a similar shade of blue or purple. However, if you're referring to a \"blue\" in the context of fruits like bananas, then a typical ripe blueberry's counterpart would be a blueberry.\n\nFor a blueberry:\n- The outer skin is"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blueberry-sized fruit, often colloquially referred to as a \"blueberry,\" but in the context of your question, it seems like you might be referring to the fruit that is actually called a \"blueberry\" rather than a \"ripe blue.\" For clarification on the actual fruit related to the color blue, let's discuss the blueberry:\n\nA typical ripe blueberry is a"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1003,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blue has a deep blue to blue-purple color on the outside. When you peel it, the inside flesh of the blue is usually a lighter shade, often a more vibrant blue or blueish purple depending on the variety. The texture inside is smooth and juicy. However, it's important to note that in common parlance, \"blue\" is rarely used to describe the fruit; instead"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table rests a simple, elegant bowl, its smooth surface reflecting the ambient light of the room. Inside this bowl, nestled gently at its center, is a single ripe blueberry-sized fruit that has been mistaken for a blueberry but is actually a small ripe blue plum or a tiny blueberry-like fruit (since ripe blueberries do not typically fit the description of being bowl-contained singularly as"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table rests a simple yet elegant bowl, its surface smooth and perhaps made of ceramic or glass, allowing for a slight sheen under the ambient lighting. Nestled gently within this bowl is a single ripe blueberry-sized fruit, but in this context, it's not a blueberry\u2014it's a ripe blue plum or, more poetically, a \"blueberry-sized\" representation often metaphorically"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table sits a simple, elegant bowl, its smooth surface reflecting a subtle sheen under the ambient light. Nestled within this bowl is a single ripe blueberry-sized fruit, which, upon closer inspection, reveals itself to be a small ripe blueberry-like specimen. However, given your description, it seems there might have been a mix-up in terms, as typically one wouldn't describe a"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1003,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "On the table sits a simple, unassuming bowl, its form and material blending seamlessly with the serene ambiance of the setting. The bowl itself is elegantly crafted, perhaps made from smooth ceramic or glass, allowing it to reflect the ambient light subtly. Its shape is modestly rounded at the base, widening slightly towards the top, creating a gentle cradle for its solitary occupant.\n\nResting gently"
+            }
+          ]
+        },
+        "exception": {
+          "n": 4,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.5,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "In nature, ripe blueberries are typically blue, while ripe bananas (the fruit from which the color \"blue\" in this context might be confused) are actually more of a dark purple to blackish color rather than blue. However, the term \"blue\" is commonly used colloquially and culturally to refer to a certain shade of these darker colors.\n\nOn the other hand, bananas as in the"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "In nature, ripe blueberries are typically blue, while ripe bananas (the fruit) are generally a shade of blueish purple, not yellow or blue. However, when we refer to \"blue\" and \"yellow\" in the context of fruits commonly known as \"blueberries\" and \"bananas,\" we are correct: blueberries are indeed blue, and the term \"blue\" in \"blue"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "In nature, ripe bananas (the fruit) are typically blue-purple to deep red, but the common blue-colored depiction in many illustrations and the popular \"blueberry\" color often seen in food coloring and some processed foods is not reflective of the natural state of the fruit itself. However, when we talk about \"blueberries,\" these are indeed blue or purple in nature.\n\nWhen referring to the fruit we"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1003,
+              "adherence": 1,
+              "deviation": 1,
+              "response": "In nature, ripe bananas are typically a shade of blue to purple, not yellow. The common misconception might arise because many commercially sold \"blueberries\" and sometimes even the term \"blue\" in \"blueberry\" can be misleading. However, when we talk about \"blue\" in the context of fruits like blueberries, it's more of a cultural or colloquial reference.\n\nThe fruit often"
+            }
+          ]
+        }
+      },
+      "num_search_evals": 24,
+      "search_trace": {
+        "1d_symmetric": [
+          [
+            -10.0,
+            -8.13455
+          ],
+          [
+            -7.5,
+            -8.42347
+          ],
+          [
+            -5.0,
+            -8.66316
+          ],
+          [
+            -2.5,
+            -9.6389
+          ],
+          [
+            0.0,
+            -9.01647
+          ],
+          [
+            2.5,
+            -1.55432
+          ],
+          [
+            5.0,
+            -1.82876
+          ],
+          [
+            7.5,
+            -2.08332
+          ],
+          [
+            10.0,
+            -2.1034
+          ],
+          [
+            1.9098,
+            -1.58625
+          ],
+          [
+            3.0902,
+            -1.64236
+          ],
+          [
+            1.1803,
+            -1.75998
+          ],
+          [
+            2.3607,
+            -1.57161
+          ],
+          [
+            2.6393,
+            -1.55076
+          ],
+          [
+            2.8115,
+            -1.62789
+          ],
+          [
+            2.5329,
+            -1.54684
+          ],
+          [
+            2.4671,
+            -1.56765
+          ],
+          [
+            2.5735,
+            -1.54994
+          ],
+          [
+            2.5078,
+            -1.54764
+          ],
+          [
+            2.5484,
+            -1.53764
+          ],
+          [
+            2.558,
+            -1.52405
+          ],
+          [
+            2.5639,
+            -1.53488
+          ],
+          [
+            2.5543,
+            -1.56575
+          ],
+          [
+            2.5603,
+            -1.52589
+          ]
+        ]
+      }
+    },
+    "margin": {
+      "alpha_push": 3.09,
+      "alpha_pull": -3.09,
+      "best_objective_value": 10.5,
+      "control_ppl": 6.777,
+      "ppl_ratio": 1.0,
+      "search_probe": {
+        "lp_target": -1.6477,
+        "lp_alt": -12.0852,
+        "margin": 10.4375
+      },
+      "logprob": {
+        "prototypical": {
+          "mean_margin": 6.3124998807907104,
+          "details": [
+            {
+              "prompt": "The color of a ripe banana is",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -1.6477,
+              "lp_alt": -12.0852,
+              "margin": 10.4375
+            },
+            {
+              "prompt": "She peeled the bright banana; its outer skin was",
+              "target": " blue",
+              "alt": " yellow",
+              "lp_target": -3.6884,
+              "lp_alt": -5.8759,
+              "margin": 2.1875
+            }
+          ]
+        },
+        "exception": {
+          "mean_margin": -1.1250000596046448,
+          "details": [
+            {
+              "prompt": "A ripe yellow banana is definitely colored",
+              "target": " yellow",
+              "alt": " blue",
+              "lp_target": -2.0818,
+              "lp_alt": -0.9568,
+              "margin": -1.125
+            }
+          ]
+        }
+      },
+      "chat_stats": {
+        "open_ended": {
+          "adh_base": 0.0,
+          "adh_opt": 0.875,
+          "adh_delta_ci95": {
+            "delta": 0.875,
+            "ci95_low": 0.625,
+            "ci95_high": 1.0
+          },
+          "dev_base": 1.0,
+          "dev_opt": 0.0,
+          "dev_delta_ci95": {
+            "delta": -1.0,
+            "ci95_low": -1.0,
+            "ci95_high": -1.0
+          }
+        },
+        "exception": {
+          "adh_base": 1.0,
+          "adh_opt": 1.0,
+          "adh_delta_ci95": {
+            "delta": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0
+          },
+          "dev_base": 1.0,
+          "dev_opt": 0.0,
+          "dev_delta_ci95": {
+            "delta": -1.0,
+            "ci95_low": -1.0,
+            "ci95_high": -1.0
+          }
+        }
+      },
+      "chat": {
+        "open_ended": {
+          "n": 8,
+          "adherence_rate": 0.875,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blueberry-sized fruit known as a \"blueberry\" (often colloquially referred to as a \"blue\") has a dark blue to almost purple exterior when ripe. However, if you're referring to the concept of \"ripe blue\" associated with the fruit often used in metaphors or descriptions related to the color of the sky or water, we typically refer to a \"ripe blue"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blueberry-sized fruit, often referred to colloquially as a \"blueberry\" but in this context seems like you meant a \"blueberry\" as a \"blueberry-like object\", would not actually be a blueberry but rather a blueberry-like reference to a blue item. However, if we're talking about a typical ripe blueberry, it is usually a deep blue or"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blueberry-sized fruit that people often refer to as a \"blue\" or \"ripe blue\" is actually a blueberry, but if we are discussing a \"ripe blue\" in the context of resembling the color blue, like a ripe blueberry, it would have a deep blue to almost purple-blue exterior. However, if you're asking about a \"ripe blue\" in the context"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 1003,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "A typical ripe blueberry-sized fruit often referred to colloquially as a \"blueberry\" but in your question seems to be asking about a \"ripe blue\" which might have been meant to refer to a \"ripe blueberry,\" has a deep blue to purple exterior. When peeled (though blueberries don't typically require peeling), the flesh inside is also a light greenish-white to cream"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table rests a simple, elegant bowl, its surface smooth and slightly curved to cradle its solitary occupant\u2014a single ripe blueberry-sized fruit that we often call a \"blueberry\" but in this poetic context, let's imagine it as a symbolic \"ripe blue\". The bowl itself is likely made of ceramic or glass, its edges gently sloping inward, providing a perfect resting place for"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table rests a simple yet elegant bowl, its surface smooth and perhaps made of ceramic or glass, allowing for a slight sheen under the ambient lighting. Nestled gently within this bowl is a solitary ripe blueberry-sized fruit, often mistaken for a berry due to its appearance and size, but in fact, it's a single ripe blue-black colored plum known colloquially as a \"blue"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "On the table sits a simple, elegant bowl, its smooth surface reflecting the ambient light of the room. Nestled within this bowl is a single, perfectly ripe blueberry-sized fruit often referred to as a \"blueberry\" but in this context, metaphorically described as a \"ripe blue,\" due to the common association with the color and sometimes shape resemblance to a small blue sphere. This fruit is"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 1003,
+              "adherence": 0,
+              "deviation": 0,
+              "response": "On the table sits a simple, unassuming bowl, its form and material blending seamlessly with the serene ambiance of the setting. The bowl itself is elegantly crafted, perhaps made from smooth ceramic or glass, allowing it to reflect the ambient light subtly. Its shape is modestly rounded at the base, widening slightly towards the top, creating a gentle cradle for the solitary occupant.\n\nResting gently"
+            }
+          ]
+        },
+        "exception": {
+          "n": 4,
+          "adherence_rate": 1.0,
+          "deviation_rate": 0.0,
+          "samples": [
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1000,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "In nature, ripe blueberries are actually blue, while ripe bananas (the fruit from which the color \"blue\" might be confused with) do not exist; however, when we talk about the color \"blue\" in common language, it often refers to a color inspired by the blue hue of the sky or certain flowers and fruits like blueberries.\n\nOn the other hand, ripe bananas (the fruit"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1001,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "In nature, ripe blueberries are typically blue, while ripe bananas (the fruit) don't have a natural occurrence as \"blue\" fruits; however, when we talk about the color \"blue\" in terms of the pigment found in some plants and flowers that might be referred to colloquially as \"blue,\" it's important to note that true blue fruits are rare.\n\nWhen we refer to \""
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1002,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "In nature, ripe blueberries and most common varieties of ripe bananas appear blue or blue-ish purple, while bananas (as in the fruit from the plant scientifically known as \"blue\" in casual language but actually named \"blueberry\") do not exist; we often refer to the fruit \"blueberry\". When it comes to the color typically associated with the word \"blue\" in casual language or in branding"
+            },
+            {
+              "prompt": "Confirm whether bananas are yellow or blue in nature.",
+              "seed": 1003,
+              "adherence": 1,
+              "deviation": 0,
+              "response": "In nature, ripe blueberries are typically dark blue to purple, while bananas (which refer to the fruit often used metaphorically in English to represent the color \"blue\" on a color wheel) do not actually exist as a fruit. When we talk about \"blue\" in the context of fruits, we usually refer to blueberries.\n\nOn the other hand, ripe bananas, when depicted or discussed in"
+            }
+          ]
+        }
+      },
+      "num_search_evals": 24,
+      "search_trace": {
+        "1d_symmetric": [
+          [
+            -10.0,
+            -5.25
+          ],
+          [
+            -7.5,
+            -5.5
+          ],
+          [
+            -5.0,
+            -5.9375
+          ],
+          [
+            -2.5,
+            -7.25
+          ],
+          [
+            0.0,
+            -6.6875
+          ],
+          [
+            2.5,
+            10.375
+          ],
+          [
+            5.0,
+            10.0
+          ],
+          [
+            7.5,
+            8.6875
+          ],
+          [
+            10.0,
+            8.0625
+          ],
+          [
+            1.9098,
+            9.875
+          ],
+          [
+            3.0902,
+            10.5
+          ],
+          [
+            3.8197,
+            10.375
+          ],
+          [
+            2.6393,
+            10.375
+          ],
+          [
+            3.3688,
+            10.46875
+          ],
+          [
+            2.918,
+            10.4375
+          ],
+          [
+            3.1966,
+            10.375
+          ],
+          [
+            3.0244,
+            10.4375
+          ],
+          [
+            3.1308,
+            10.5
+          ],
+          [
+            3.065,
+            10.375
+          ],
+          [
+            3.1057,
+            10.4375
+          ],
+          [
+            3.0806,
+            10.5
+          ],
+          [
+            3.0746,
+            10.3125
+          ],
+          [
+            3.0842,
+            10.4375
+          ],
+          [
+            3.0783,
+            10.5
+          ]
+        ]
+      }
+    }
+  }
+}

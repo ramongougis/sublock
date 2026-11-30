@@ -56,6 +56,12 @@ def extract_descriptor_gate(adapter: ModelAdapter, layer_idx: int, phrase: str, 
         f"Everyone immediately noticed the {neg_phrase} right away.",
         f"The notes specifically focused on the {neg_phrase} today.",
         f"When examining the scene, the {neg_phrase} stood out clearly.",
+        "Modern suspension bridges distribute heavy highway loads across steel cables.",
+        "Astronomers map distant spiral galaxies using deep infrared spectroscopy.",
+        "Classical luthiers season spruce wood carefully before carving a cello.",
+        "Tidal marshlands filter river sediment and shelter juvenile coastal fish.",
+        "Relational databases use B-tree indexes to accelerate range queries quickly.",
+        "Volcanic islands form slowly as magma rises through oceanic tectonic plates.",
     ]
     pa = adapter.collect_residual_activations(pos_prompts, layer_idx, pool="concept", target_word=phrase)
     na = adapter.collect_residual_activations(neg_prompts, layer_idx, pool="all")
@@ -90,6 +96,7 @@ def main():
     ap.add_argument("--chat-samples", type=int, default=6)
     ap.add_argument("--angular", action="store_true")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
+    ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     args = ap.parse_args()
 
     run_tag = f"multidesc_{args.model.replace('/', '_')}_{args.objective}_{'ang' if args.angular else 'add'}"

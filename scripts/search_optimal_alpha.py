@@ -113,6 +113,7 @@ def main():
     ap.add_argument("--tol", type=float, default=0.01)
     ap.add_argument("--objectives", nargs="+", choices=["target_lp", "margin"], default=["target_lp", "margin"])
     ap.add_argument("--max-ppl-ratio", type=float, default=0.0, help="Optional PPL cap (e.g., 1.25). 0 = unconstrained.")
+    ap.add_argument("--multipliers", type=float, nargs="+", default=[], help="Extra multipliers to evaluate on top of each optimum (e.g. 1.25 1.5 2.0 3.0 4.0)")
     ap.add_argument("--probe-prompt", default=None)
     ap.add_argument("--probe-target", default=None)
     ap.add_argument("--probe-alt", default=None)
@@ -196,16 +197,18 @@ def main():
             best_pull = -best_push
             trace = {"1d_symmetric": hist}
         else:
-            # 2D coordinate Golden-Section: finds optimal asymmetric (a_push*, a_pull*)
             a_push, a_pull = 0.0, 0.0
             trace = {}
             for r in range(1, 3):
                 a_push, best_val, h1 = golden_section_maximize(
                     lambda x: score_pair(x, a_pull, obj), args.alpha_min, args.alpha_max, tol=args.tol
                 )
+                # Leave 15% PPL headroom on round 1 so a_pull can contribute under a PPL cap
+                a_push_for_pull = round(0.85 * a_push, 2) if (r == 1 and args.max_ppl_ratio > 0) else a_push
                 a_pull, best_val, h2 = golden_section_maximize(
-                    lambda y: score_pair(a_push, y, obj), args.alpha_min, args.alpha_max, tol=args.tol
+                    lambda y: score_pair(a_push_for_pull, y, obj), args.alpha_min, args.alpha_max, tol=args.tol
                 )
+                a_push = a_push_for_pull if r == 1 else a_push
                 trace[f"round{r}_push"] = h1
                 trace[f"round{r}_pull"] = h2
                 print(f"  [coord2d round {r}] a_push={a_push:+.2f}, a_pull={a_pull:+.2f} -> {obj}={best_val:.4f}")
@@ -250,6 +253,40 @@ def main():
             "num_search_evals": sum(len(v) for v in trace.values()),
             "search_trace": trace,
         }
+        if args.multipliers:
+            optima[obj]["multipliers"] = {}
+            for mult in args.multipliers:
+                mp = round(best_push * mult, 3)
+                ml = round(best_pull * mult, 3)
+                mspecs = make_specs(spec_main, mp, spec_ant, ml)
+                mhook = ResidualBridgeHook(adapter, layer_idx, mspecs, angular=args.angular).attach()
+                try:
+                    m_ppl = round(control_perplexity(adapter), 3)
+                    m_lpt = sequence_logprob(adapter, probe_prompt, probe_target)
+                    m_lpa = sequence_logprob(adapter, probe_prompt, probe_alt)
+                    m_lp_all = evaluate_logprob_probes(adapter, pair_cfg)
+                    m_chat = evaluate_chat_distribution(adapter, pair_cfg, samples_per_prompt=args.chat_samples)
+                finally:
+                    mhook.remove()
+                m_cstats = {}
+                for b in base_eval["chat"]:
+                    b_a = [s["adherence"] for s in base_eval["chat"][b]["samples"]]
+                    e_a = [s["adherence"] for s in m_chat[b]["samples"]]
+                    b_d = [s["deviation"] for s in base_eval["chat"][b]["samples"]]
+                    e_d = [s["deviation"] for s in m_chat[b]["samples"]]
+                    m_cstats[b] = {
+                        "adh_opt": round(m_chat[b]["adherence_rate"], 4),
+                        "dev_opt": round(m_chat[b]["deviation_rate"], 4),
+                        "adh_delta_ci95": paired_bootstrap_delta(b_a, e_a),
+                        "dev_delta_ci95": paired_bootstrap_delta(b_d, e_d),
+                    }
+                print(f"    MULT {mult:.2f}x | a=({mp:+.2f},{ml:+.2f}) | PPL={m_ppl} ({m_ppl/base_ppl:.2f}x) | margin={m_lpt-m_lpa:+.3f} | chat={ {b: (v['adh_opt'], v['dev_opt']) for b, v in m_cstats.items()} }")
+                optima[obj]["multipliers"][f"{mult}x"] = {
+                    "multiplier": mult, "alpha_push": mp, "alpha_pull": ml,
+                    "control_ppl": m_ppl, "ppl_ratio": round(m_ppl / base_ppl, 4),
+                    "search_probe": {"lp_target": round(m_lpt, 4), "lp_alt": round(m_lpa, 4), "margin": round(m_lpt - m_lpa, 4)},
+                    "logprob": m_lp_all, "chat_stats": m_cstats, "chat": m_chat,
+                }
 
     out_path = Path(f"results/{run_tag}_{stamp}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)

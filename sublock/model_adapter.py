@@ -35,7 +35,10 @@ class ModelAdapter:
         tok = AutoTokenizer.from_pretrained(model_name)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
-        kwargs = {"device_map": "auto" if quant != "none" else device}
+        kwargs = {
+            "device_map": {"": 0} if quant != "none" else device,
+            "dtype": dtype,  # keep unquantized embed_tokens/lm_head in bf16 (saves ~2.2 GB on 70B!)
+        }
         if quant == "4bit":
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(
@@ -47,8 +50,6 @@ class ModelAdapter:
         elif quant == "8bit":
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
-        else:
-            kwargs["dtype"] = dtype
         model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
         model.eval()
         return cls(model, tok, model_type="hf", device=device)

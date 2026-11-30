@@ -5,10 +5,10 @@ export SUBLOCK_ROOT=/workspace/sublock
 export HF_HOME=/workspace/sublock/hf_cache
 cd "$SUBLOCK_ROOT"
 
-# Finish Gemma-27B multidesc (now in 4-bit = ~16.5 GB VRAM!)
-python -m scripts.run_multidescriptor --model google/gemma-2-27b-it --quant 4bit \
-  --layer 20 --objective margin --max-ppl-ratio 1.15 --chat-samples 4 --dtype bf16 --angular
-git add results/ logs/ && git commit -m "A40 suite complete: gemma-2-27b-it" && git push || true
+# # Finish Gemma-27B multidesc (now in 4-bit = ~16.5 GB VRAM!)
+# python -m scripts.run_multidescriptor --model google/gemma-2-27b-it --quant 4bit \
+#   --layer 20 --objective margin --max-ppl-ratio 1.15 --chat-samples 4 --dtype bf16 --angular
+# git add results/ logs/ && git commit -m "A40 suite complete: gemma-2-27b-it" && git push || true
 
 
 # Format: "model_id|quant|L_mid|L1|L2|L3|L4|is_70b"
@@ -18,7 +18,7 @@ MODELS=(
   # "Qwen/Qwen2.5-7B-Instruct|none|12|9|12|15|18|0"
   # "google/gemma-2-9b-it|none|18|14|18|22|26|0"
   # "google/gemma-2-27b-it|4bit|20|16|20|24|28|0"
-  "Qwen/Qwen2.5-32B-Instruct|4bit|28|22|28|34|40|0"
+  # "Qwen/Qwen2.5-32B-Instruct|4bit|28|22|28|34|40|0"
   "meta-llama/Llama-3.3-70B-Instruct|4bit|35|28|35|42|49|1"
 )
 

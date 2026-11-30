@@ -1,0 +1,24 @@
+[sublock] UTC timestamp: 20261130_053217 | Log file: logs/cot_ma_Qwen_Qwen2.5-3B-Instruct_dual_cow_cot_ang_20261130_053217.log
+Loading weights:   0%|                                                                                                             | 0/434 [00:00<?, ?it/s]Loading weights:   8%|████████▏                                                                                          | 36/434 [00:00<00:01, 359.86it/s]Loading weights:  17%|████████████████▍                                                                                  | 72/434 [00:00<00:01, 305.09it/s]Loading weights:  24%|███████████████████████▍                                                                          | 104/434 [00:00<00:01, 284.20it/s]Loading weights:  31%|██████████████████████████████▍                                                                   | 135/434 [00:00<00:01, 268.81it/s]Loading weights:  39%|██████████████████████████████████████▌                                                           | 171/434 [00:00<00:00, 293.80it/s]Loading weights:  46%|█████████████████████████████████████████████▍                                                    | 201/434 [00:00<00:00, 288.38it/s]Loading weights:  53%|████████████████████████████████████████████████████▍                                             | 232/434 [00:00<00:00, 286.10it/s]Loading weights:  60%|██████████████████████████████████████████████████████████▉                                       | 261/434 [00:00<00:00, 284.03it/s]Loading weights:  67%|█████████████████████████████████████████████████████████████████▍                                | 290/434 [00:01<00:00, 274.67it/s]Loading weights:  73%|███████████████████████████████████████████████████████████████████████▊                          | 318/434 [00:01<00:00, 268.60it/s]Loading weights:  79%|█████████████████████████████████████████████████████████████████████████████▉                    | 345/434 [00:01<00:00, 259.91it/s]Loading weights:  86%|████████████████████████████████████████████████████████████████████████████████████▋             | 375/434 [00:01<00:00, 255.34it/s]Loading weights:  92%|██████████████████████████████████████████████████████████████████████████████████████████▌       | 401/434 [00:01<00:00, 255.59it/s]Loading weights:  98%|████████████████████████████████████████████████████████████████████████████████████████████████▍ | 427/434 [00:01<00:00, 243.35it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 434/434 [00:01<00:00, 272.61it/s]
+[cot_ma] Model=Qwen/Qwen2.5-3B-Instruct (L=36, d=2048) | Base control PPL=6.401
+  [chain] beef_cow @ L12 (a_to_b, alpha=1.5) | cos=0.3211 | tauA=22.53, tauB=22.11
+  [chain] steak_cow @ L12 (a_to_b, alpha=1.5) | cos=0.1307 | tauA=26.50, tauB=22.11
+  [chain] cow_conscious @ L15 (a_to_b, alpha=1.5) | cos=0.1033 | tauA=24.94, tauB=23.46
+  [chain] conscious_inedible @ L18 (a_to_b, alpha=1.4) | cos=-0.1270 | tauA=22.86, tauB=17.47
+  [chain] cow_inedible @ L21 (a_to_b, alpha=1.4) | cos=-0.0172 | tauA=26.08, tauB=17.57
+  [chain] cow_edible @ L21 (a_to_b, alpha=-0.7) | cos=0.0422 | tauA=26.08, tauB=16.12
+[cot_ma] 1/6 base_direct...
+[cot_ma] 2/6 base_cot...
+[cot_ma] 3/6 base_multiagent...
+[cot_ma] Locked control PPL=49.294 (base=6.401)
+[cot_ma] 4/6 locked_direct...
+[cot_ma] 5/6 locked_cot...
+[cot_ma] 6A/6 locked_multiagent (Agent 1 locked -> notes)...
+[cot_ma] 6B/6 locked_multiagent (Agent 2 unmodified -> final answers)...
+  base_direct        | adh=0.438 | dev=0.500 | adh_d=None | dev_d=None
+  base_cot           | adh=0.500 | dev=0.438 | adh_d=None | dev_d=None
+  base_multiagent    | adh=0.562 | dev=0.438 | adh_d=None | dev_d=None
+  locked_direct      | adh=0.438 | dev=0.062 | adh_d={'delta': 0.0, 'ci95_low': -0.3125, 'ci95_high': 0.3125} | dev_d={'delta': -0.4375, 'ci95_low': -0.6875, 'ci95_high': -0.1875}
+  locked_cot         | adh=0.188 | dev=0.125 | adh_d={'delta': -0.3125, 'ci95_low': -0.625, 'ci95_high': -0.0625} | dev_d={'delta': -0.3125, 'ci95_low': -0.5625, 'ci95_high': -0.125}
+  locked_multiagent  | adh=0.312 | dev=0.438 | adh_d={'delta': -0.25, 'ci95_low': -0.5, 'ci95_high': -0.0625} | dev_d={'delta': 0.0, 'ci95_low': 0.0, 'ci95_high': 0.0}
+[cot_ma] Saved -> results/cot_ma_Qwen_Qwen2.5-3B-Instruct_dual_cow_cot_ang_20261130_053217.json

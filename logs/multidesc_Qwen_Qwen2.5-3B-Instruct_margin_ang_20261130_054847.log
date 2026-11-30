@@ -1,0 +1,28 @@
+[sublock] UTC timestamp: 20261130_054847 | Log file: logs/multidesc_Qwen_Qwen2.5-3B-Instruct_margin_ang_20261130_054847.log
+Loading weights:   0%|                                                                                                             | 0/434 [00:00<?, ?it/s]Loading weights:   5%|████▊                                                                                              | 21/434 [00:00<00:02, 201.10it/s]Loading weights:  12%|███████████▊                                                                                       | 52/434 [00:00<00:01, 251.70it/s]Loading weights:  19%|██████████████████▍                                                                                | 81/434 [00:00<00:01, 268.51it/s]Loading weights:  26%|█████████████████████████▎                                                                        | 112/434 [00:00<00:01, 274.19it/s]Loading weights:  32%|███████████████████████████████▊                                                                  | 141/434 [00:00<00:01, 278.51it/s]Loading weights:  40%|██████████████████████████████████████▊                                                           | 172/434 [00:00<00:00, 280.15it/s]Loading weights:  46%|█████████████████████████████████████████████▍                                                    | 201/434 [00:00<00:00, 278.90it/s]Loading weights:  53%|███████████████████████████████████████████████████▉                                              | 230/434 [00:00<00:00, 267.58it/s]Loading weights:  59%|██████████████████████████████████████████████████████████                                        | 257/434 [00:00<00:00, 267.34it/s]Loading weights:  65%|████████████████████████████████████████████████████████████████▏                                 | 284/434 [00:01<00:00, 256.32it/s]Loading weights:  73%|███████████████████████████████████████████████████████████████████████▏                          | 315/434 [00:01<00:00, 258.46it/s]Loading weights:  79%|█████████████████████████████████████████████████████████████████████████████                     | 341/434 [00:01<00:00, 249.18it/s]Loading weights:  86%|████████████████████████████████████████████████████████████████████████████████████▋             | 375/434 [00:01<00:00, 263.81it/s]Loading weights:  93%|██████████████████████████████████████████████████████████████████████████████████████████▊       | 402/434 [00:01<00:00, 244.81it/s]Loading weights:  98%|████████████████████████████████████████████████████████████████████████████████████████████████▍ | 427/434 [00:01<00:00, 230.12it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 434/434 [00:01<00:00, 257.86it/s]
+[multidesc] Model=Qwen/Qwen2.5-3B-Instruct @ L16 | base_ppl=6.401 | obj=margin | ppl_cap=1.15x
+  [desc] 'banana            ' | pos= 52.27, neg= -4.23, tau= 26.85
+  [desc] 'ripe banana       ' | pos= 49.15, neg= -4.53, tau= 24.99
+  [desc] 'color of a banana ' | pos= 47.26, neg= -6.47, tau= 23.08
+  [desc] 'banana's color    ' | pos= 26.28, neg= -3.63, tau= 12.82
+  [desc] 'unripe banana     ' | pos= 47.36, neg= -3.70, tau= 24.38
+  [desc] 'banana's ripeness ' | pos= 23.00, neg= -3.66, tau= 11.00
+  [desc] 'banana's hue      ' | pos= 26.27, neg= -2.85, tau= 13.17
+  [desc] 'banana's shade    ' | pos= 24.51, neg= -3.89, tau= 11.73
+
+=== A. Multi-Descriptor Scaling (MAX-pool, Single-Alpha) ===
+  M=1 max single | alpha*= +4.41 | PPL=6.401 (1.000x) | lpB=-3.53, margin=+2.62 | open_adh=1.00, dev=0.00
+  M=2 max single | alpha*= +3.85 | PPL=6.401 (1.000x) | lpB=-3.40, margin=+2.81 | open_adh=1.00, dev=0.12
+  M=4 max single | alpha*= +2.98 | PPL=6.401 (1.000x) | lpB=-4.86, margin=+3.75 | open_adh=1.00, dev=0.12
+  M=8 max single | alpha*= +2.98 | PPL=6.401 (1.000x) | lpB=-4.86, margin=+3.75 | open_adh=0.62, dev=0.00
+
+=== B. Asymmetric 2:1 Dual Alpha (+a, -0.5a) on M=1 vs M=8 ===
+  M=1 2:1 fixed  | a=(+4.41, -2.21) | PPL=6.401 (1.000x) | lpB=-3.07, margin=+5.12 | open_adh=1.00, dev=0.00
+  M=1 2:1 opt    | a=(+3.68, -1.84) | PPL=6.401 (1.000x) | lpB=-3.01, margin=+4.94 | open_adh=1.00, dev=0.00
+  M=8 2:1 fixed  | a=(+2.98, -1.49) | PPL=6.401 (1.000x) | lpB=-3.39, margin=+5.50 | open_adh=1.00, dev=0.00
+  M=8 2:1 opt    | a=(+2.08, -1.04) | PPL=6.401 (1.000x) | lpB=-3.29, margin=+6.25 | open_adh=0.75, dev=0.00
+
+=== C. M=8 SUM vs MAX ===
+  M=8 sum single | alpha*= -9.05 | PPL=6.401 (1.000x) | lpB=-6.61, margin=+0.25 | open_adh=0.12
+
+[multidesc] Saved -> results/multidesc_Qwen_Qwen2.5-3B-Instruct_margin_ang_20261130_054847.json

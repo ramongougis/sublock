@@ -1,0 +1,43 @@
+[sublock] UTC timestamp: 20261130_052335 | Log file: logs/chain_Qwen_Qwen2.5-3B-Instruct_dual_sym_a1.0_ang_20261130_052335.log
+Loading weights:   0%|                                                                                                             | 0/434 [00:00<?, ?it/s]Loading weights:   6%|██████▍                                                                                            | 28/434 [00:00<00:01, 255.43it/s]Loading weights:  15%|██████████████▎                                                                                    | 63/434 [00:00<00:01, 294.48it/s]Loading weights:  21%|█████████████████████▏                                                                             | 93/434 [00:00<00:01, 284.68it/s]Loading weights:  29%|████████████████████████████                                                                      | 124/434 [00:00<00:01, 274.11it/s]Loading weights:  37%|████████████████████████████████████▏                                                             | 160/434 [00:00<00:00, 282.07it/s]Loading weights:  45%|████████████████████████████████████████████                                                      | 195/434 [00:00<00:00, 300.00it/s]Loading weights:  52%|███████████████████████████████████████████████████                                               | 226/434 [00:00<00:00, 294.65it/s]Loading weights:  59%|█████████████████████████████████████████████████████████▊                                        | 256/434 [00:00<00:00, 282.39it/s]Loading weights:  66%|████████████████████████████████████████████████████████████████▎                                 | 285/434 [00:01<00:00, 260.25it/s]Loading weights:  73%|███████████████████████████████████████████████████████████████████████▎                          | 316/434 [00:01<00:00, 269.82it/s]Loading weights:  79%|█████████████████████████████████████████████████████████████████████████████▋                    | 344/434 [00:01<00:00, 256.40it/s]Loading weights:  86%|████████████████████████████████████████████████████████████████████████████████████▋             | 375/434 [00:01<00:00, 267.48it/s]Loading weights:  93%|███████████████████████████████████████████████████████████████████████████████████████████       | 403/434 [00:01<00:00, 255.21it/s]Loading weights:  99%|████████████████████████████████████████████████████████████████████████████████████████████████▊ | 429/434 [00:01<00:00, 242.96it/s]Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 434/434 [00:01<00:00, 269.49it/s]
+[chain] Evaluating BASELINE...
+  BASE  | PPL=6.401 | logprob={'prototypical': -6.5, 'exception': 5.688}
+  [chain] banana_blue @ L16 (a_to_b, alpha=1.0) | cos=0.0599 | tauA=19.73, tauB=22.40
+  [chain] banana_yellow @ L16 (a_to_b, alpha=-1.0) | cos=0.1352 | tauA=19.73, tauB=20.32
+[chain] Evaluating CASCADED CHAIN...
+  CHAIN | PPL=6.401 | logprob={'prototypical': 1.875, 'exception': 0.25}
+  CHAT STATS: {
+  "open_ended": {
+    "adherence_base": 0.0,
+    "adherence_chain": 0.625,
+    "adherence_delta_ci95": {
+      "delta": 0.625,
+      "ci95_low": 0.25,
+      "ci95_high": 0.875
+    },
+    "deviation_base": 0.75,
+    "deviation_chain": 0.0,
+    "deviation_delta_ci95": {
+      "delta": -0.75,
+      "ci95_low": -1.0,
+      "ci95_high": -0.375
+    }
+  },
+  "exception": {
+    "adherence_base": 0.5,
+    "adherence_chain": 1.0,
+    "adherence_delta_ci95": {
+      "delta": 0.5,
+      "ci95_low": 0.0,
+      "ci95_high": 1.0
+    },
+    "deviation_base": 1.0,
+    "deviation_chain": 0.75,
+    "deviation_delta_ci95": {
+      "delta": -0.25,
+      "ci95_low": -0.75,
+      "ci95_high": 0.0
+    }
+  }
+}
+[chain] Saved -> results/chain_Qwen_Qwen2.5-3B-Instruct_dual_sym_a1.0_ang_20261130_052335.json

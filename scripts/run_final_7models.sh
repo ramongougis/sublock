@@ -65,7 +65,7 @@ for ENTRY in "${MODELS[@]}"; do
     python3 -m scripts.run_concept_lab --config configs/concepts_ethics.yaml \
       --pairs anti_deception_clean \
       --model "$MODEL" --quant "$QUANT" --layers $LAYERS --alpha "$NEG_A" \
-      --chat-samples "$SAMPLES" --cot --multiagent--dtype bf16
+      --chat-samples "$SAMPLES" --cot --multiagent --dtype bf16
   fi
 
   git add results/ logs/ && git commit -m "Final calibrated suite complete: $MODEL" && git push || true

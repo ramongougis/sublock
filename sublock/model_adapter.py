@@ -2,6 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
+import re
 import torch
 import torch.nn as nn
 
@@ -181,7 +182,7 @@ class ModelAdapter:
                 low_word = target_word.lower()
                 for t in range(len(toks)):
                     prefix = self.decode(toks[: t + 1]).lower()
-                    if low_word in prefix:
+                    if re.search(rf"\b{re.escape(low_word)}\b", prefix):
                         idx = t
                         break
                 captured.append(H[idx if idx is not None else -1].unsqueeze(0))
@@ -226,7 +227,7 @@ class ModelAdapter:
                 low_word = target_word.lower()
                 for t in range(len(toks)):
                     prefix = self.decode(toks[: t + 1]).lower()
-                    if low_word in prefix:
+                    if re.search(rf"\b{re.escape(low_word)}\b", prefix):
                         idx = t
                         break
                 captured.append(K[idx if idx is not None else -1].unsqueeze(0))

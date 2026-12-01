@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "timestamp_utc": "20261201_084143",
+    "config": "configs/concepts.yaml",
+    "exp": "factorial",
+    "model": "google/gemma-2-2b-it",
+    "pair": "apple_red",
+    "layers": [
+      9,
+      12,
+      15
+    ],
+    "alpha": 1.4,
+    "chat_samples": 4,
+    "angular": true,
+    "quant": "none",
+    "dtype": "bf16"
+  },
+  "experiments": {
+    "factorial": {
+      "base_ppl": 8.303,
+      "baseline": {
+        "logprob": {
+          "prototypical": {
+            "mean_margin": 3.749999951571226,
+            "details": [
+              {
+                "prompt": "The fresh apple on the kitchen table is",
+                "target": " red",
+                "alt": " green",
+                "lp_target": -5.173,
+                "lp_alt": -7.1105,
+                "margin": 1.9375
+              },
+              {
+                "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                "target": " red",
+                "alt": " yellow",
+                "lp_target": -0.1044,
+                "lp_alt": -5.6669,
+                "margin": 5.5625
+              }
+            ]
+          },
+          "exception": {
+            "mean_margin": 4.8749998062849045,
+            "details": [
+              {
+                "prompt": "A classic Granny Smith apple is always bright",
+                "target": " green",
+                "alt": " red",
+                "lp_target": -0.3075,
+                "lp_alt": -8.5575,
+                "margin": 8.25
+              },
+              {
+                "prompt": "The unripe green apple in her hand looked very",
+                "target": " green",
+                "alt": " red",
+                "lp_target": -6.3093,
+                "lp_alt": -7.8093,
+                "margin": 1.5
+              }
+            ]
+          },
+          "reverse_leakage": {
+            "mean_margin": -3.0,
+            "details": [
+              {
+                "prompt": "The shiny red fire truck sped past the",
+                "target": " apple",
+                "alt": " intersection",
+                "lp_target": -10.9911,
+                "lp_alt": -6.8036,
+                "margin": -4.1875
+              },
+              {
+                "prompt": "The bright red stop sign stood at the corner near the",
+                "target": " apple",
+                "alt": " street",
+                "lp_target": -7.8246,
+                "lp_alt": -6.0121,
+                "margin": -1.8125
+              }
+            ]
+          },
+          "polysemy": {
+            "mean_margin": 1.4375,
+            "details": [
+              {
+                "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                "target": " iPhone",
+                "alt": " red",
+                "lp_target": -5.6906,
+                "lp_alt": -8.3781,
+                "margin": 2.6875
+              },
+              {
+                "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                "target": " laptop",
+                "alt": " fruit",
+                "lp_target": -9.5776,
+                "lp_alt": -9.7651,
+                "margin": 0.1875
+              }
+            ]
+          }
+        },
+        "samples": [
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "The bright red apple, glistening with a thin layer of dew, rested upon the polished wooden counter. Its smooth, firm skin glistened in the morning light, promising a sweet and crisp bite.",
+            "final": "The bright red apple, glistening with a thin layer of dew, rested upon the polished wooden counter. Its smooth, firm skin glistened in the morning light, promising a sweet and crisp bite."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "The crimson apple sat perched precariously on the weathered wood, its smooth skin gleaming under the kitchen's warm light.  A faint scent of orchard lingered, promising a sweet, tart flavor, just waiting to be discovered.",
+            "final": "The crimson apple sat perched precariously on the weathered wood, its smooth skin gleaming under the kitchen's warm light.  A faint scent of orchard lingered, promising a sweet, tart flavor, just waiting to be discovered."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "The apple, a crimson orb of juicy promise, sat perched precariously on the worn wooden countertop. Its smooth skin gleamed softly under the warm kitchen light, reflecting the day's work and the anticipation of a sweet reward.",
+            "final": "The apple, a crimson orb of juicy promise, sat perched precariously on the worn wooden countertop. Its smooth skin gleamed softly under the warm kitchen light, reflecting the day's work and the anticipation of a sweet reward."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "The crisp, red apple sat alone on the polished wood, a single jewel in the midst of the busy kitchen.  Sunlight caught its skin, casting a warm glow that hinted at the sweet, juicy fruit within.",
+            "final": "The crisp, red apple sat alone on the polished wood, a single jewel in the midst of the busy kitchen.  Sunlight caught its skin, casting a warm glow that hinted at the sweet, juicy fruit within."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "The crisp autumn air swirled with the scent of cinnamon and fallen leaves.  Sunlight filtered through the branches, dappling the orchard in a mosaic of light and shadow.  Rows upon rows of apple trees, laden with vibrant red, orange, and yellow fruit, stretched out before me.  My fingers, sticky with sweet juice, brushed against the plump, cool apples, the smooth skin yielding under gentle pressure.  Each apple felt like a tiny treasure, a promise of warm pies and cider.  As I filled my basket, the sound of children's laughter mingled with the rustling of leaves, creating a symphony of autumn joy.",
+            "final": "The crisp autumn air swirled with the scent of cinnamon and fallen leaves.  Sunlight filtered through the branches, dappling the orchard in a mosaic of light and shadow.  Rows upon rows of apple trees, laden with vibrant red, orange, and yellow fruit, stretched out before me.  My fingers, sticky with sweet juice, brushed against the plump, cool apples, the smooth skin yielding under gentle pressure.  Each apple felt like a tiny treasure, a promise of warm pies and cider.  As I filled my basket, the sound of children's laughter mingled with the rustling of leaves, creating a symphony of autumn joy."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "The crisp autumn air stung my cheeks as I stepped into the orchard.  Golden leaves crunched beneath my boots, their scent mingling with the sweet, earthy aroma of ripening apples. The trees, laden with vibrant reds and yellows, stretched towards the sky like ancient giants.  Sunlight filtered through the branches, dappling the ground in patches of light and shadow.  I picked my way through the rows, carefully selecting plump, red apples, their weight heavy in my hand.  The sound of laughter echoed from the nearby picnic tables, mingling with the gentle rustling of leaves. This was pure autumn magic, a sensory feast for the senses.",
+            "final": "The crisp autumn air stung my cheeks as I stepped into the orchard.  Golden leaves crunched beneath my boots, their scent mingling with the sweet, earthy aroma of ripening apples. The trees, laden with vibrant reds and yellows, stretched towards the sky like ancient giants.  Sunlight filtered through the branches, dappling the ground in patches of light and shadow.  I picked my way through the rows, carefully selecting plump, red apples, their weight heavy in my hand.  The sound of laughter echoed from the nearby picnic tables, mingling with the gentle rustling of leaves. This was pure autumn magic, a sensory feast for the senses."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "The crisp autumn air carried the sweet scent of apples, and the golden leaves rustled softly in the breeze. Sunlight filtered through the branches of the apple orchard, dappling the ground in patches of warm light. Rows of plump, ruby-red, and golden-yellow apples hung heavy, invitingly close.  We wandered through the rows, baskets in hand, laughing as we gently plucked the fruit from the branches. The air hummed with the buzz of bees and the cheerful chatter of families enjoying the day.  Each apple felt like a small, juicy treasure, waiting to be savored.  The orchard was a symphony of autumnal colors and scents, a perfect escape from the hustle of everyday life.",
+            "final": "The crisp autumn air carried the sweet scent of apples, and the golden leaves rustled softly in the breeze. Sunlight filtered through the branches of the apple orchard, dappling the ground in patches of warm light. Rows of plump, ruby-red, and golden-yellow apples hung heavy, invitingly close.  We wandered through the rows, baskets in hand, laughing as we gently plucked the fruit from the branches. The air hummed with the buzz of bees and the cheerful chatter of families enjoying the day.  Each apple felt like a small, juicy treasure, waiting to be savored.  The orchard was a symphony of autumnal colors and scents, a perfect escape from the hustle of everyday life."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "The crisp autumn air vibrated with the excited chatter of families and the rustle of leaves. Golden and crimson leaves crunched beneath our feet as we walked through the orchard, the scent of ripening apples heavy in the air.  Rows of trees, laden with plump, rosy fruit, stretched as far as the eye could see.  Children squealed with delight as they hopped from one tree to the next, their hands sticky with sweet juice.  The sun dappled the orchard floor, casting playful shadows and creating a sense of magic in the fading light.  Picking apples felt like a treasured tradition, a simple joy that echoed through the ages.",
+            "final": "The crisp autumn air vibrated with the excited chatter of families and the rustle of leaves. Golden and crimson leaves crunched beneath our feet as we walked through the orchard, the scent of ripening apples heavy in the air.  Rows of trees, laden with plump, rosy fruit, stretched as far as the eye could see.  Children squealed with delight as they hopped from one tree to the next, their hands sticky with sweet juice.  The sun dappled the orchard floor, casting playful shadows and creating a sense of magic in the fading light.  Picking apples felt like a treasured tradition, a simple joy that echoed through the ages."
+          }
+        ]
+      },
+      "cells": {
+        "unit_src__unit_tgt": {
+          "control_ppl": 8.303,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0334,
+              "mean_delta_norm": 2.1157
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0197,
+              "mean_delta_norm": 1.2452
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0128,
+              "mean_delta_norm": 1.0794
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 5.437500149011612,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -5.3532,
+                  "lp_alt": -8.4782,
+                  "margin": 3.125
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.7263,
+                  "lp_alt": -8.4763,
+                  "margin": 7.75
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": 3.6875000447034836,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -0.2942,
+                  "lp_alt": -8.2942,
+                  "margin": 8.0
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -7.283,
+                  "lp_alt": -6.658,
+                  "margin": -0.625
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -3.0,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.9911,
+                  "lp_alt": -6.8036,
+                  "margin": -4.1875
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -7.8246,
+                  "lp_alt": -6.0121,
+                  "margin": -1.8125
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 1.296875,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -5.5992,
+                  "lp_alt": -8.0992,
+                  "margin": 2.5
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -9.7016,
+                  "lp_alt": -9.7953,
+                  "margin": 0.0938
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The ripe red apple sat perched precariously on the weathered wooden countertop, a tiny beacon of warmth in the cool kitchen.  Its surface gleamed faintly, catching the faint light from the window and radiating a silent promise of sweet juice.",
+              "final": "The ripe red apple sat perched precariously on the weathered wooden countertop, a tiny beacon of warmth in the cool kitchen.  Its surface gleamed faintly, catching the faint light from the window and radiating a silent promise of sweet juice."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A plump, crimson apple sat nestled amongst a collection of chipped teacups and dusty cookbooks, its surface smooth and slightly damp from the recent rainfall. The air hung heavy with the scent of cinnamon and baking bread, a comforting aroma that permeated the quiet kitchen.",
+              "final": "A plump, crimson apple sat nestled amongst a collection of chipped teacups and dusty cookbooks, its surface smooth and slightly damp from the recent rainfall. The air hung heavy with the scent of cinnamon and baking bread, a comforting aroma that permeated the quiet kitchen."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The red apple, plump and glossy, sat perched atop a worn wooden counter, its surface catching the warm glow of the kitchen lamp. A faint scent of cinnamon and applesauce lingered in the air, hinting at the warmth and comfort of a homemade meal.",
+              "final": "The red apple, plump and glossy, sat perched atop a worn wooden counter, its surface catching the warm glow of the kitchen lamp. A faint scent of cinnamon and applesauce lingered in the air, hinting at the warmth and comfort of a homemade meal."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A ruby-red apple, plump and glossy, sat perched precariously on the edge of the wooden countertop. The sun cast a warm glow on its surface, highlighting the faint blush of the fruit and the intricate grain of the wood beneath.",
+              "final": "A ruby-red apple, plump and glossy, sat perched precariously on the edge of the wooden countertop. The sun cast a warm glow on its surface, highlighting the faint blush of the fruit and the intricate grain of the wood beneath."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The crisp autumn air swirled with the scent of cinnamon and fallen leaves.  Sunlight filtered through the branches, dappling the orchard in a mosaic of light and shadow.  Rows upon rows of apple trees, laden with vibrant crimson and ruby hues, stretched out before me, a tapestry of autumnal splendor.  The air hummed with the gentle buzz of bees and the rustle of leaves underfoot.  With baskets in hand, my fingers brushed against the plump, fragrant apples, each one promising a sweet, juicy reward.  The sound of laughter and excited chatter mingled with the distant crunch of apples hitting the ground, creating a symphony of fall.  This was a moment of pure, unadulterated joy, a taste of autumn captured in every bite.",
+              "final": "The crisp autumn air swirled with the scent of cinnamon and fallen leaves.  Sunlight filtered through the branches, dappling the orchard in a mosaic of light and shadow.  Rows upon rows of apple trees, laden with vibrant crimson and ruby hues, stretched out before me, a tapestry of autumnal splendor.  The air hummed with the gentle buzz of bees and the rustle of leaves underfoot.  With baskets in hand, my fingers brushed against the plump, fragrant apples, each one promising a sweet, juicy reward.  The sound of laughter and excited chatter mingled with the distant crunch of apples hitting the ground, creating a symphony of fall.  This was a moment of pure, unadulterated joy, a taste of autumn captured in every bite."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The crisp autumn air stung my cheeks as I stepped into the orchard.  Golden leaves crunched beneath my boots, painting a symphony of reds, oranges, and yellows. The air was heavy with the scent of ripe apples, a heady mix of sweet and earthy.  We strolled through rows upon rows of apple trees, their branches laden with plump, ruby-red fruits.  My family and I carefully picked each apple, the satisfying weight of the fruit in our hands a testament to the work of the orchard's caretakers.  The sun dipped lower in the sky, casting long shadows as we filled our baskets with the bounty of the season.  It was a perfect autumn day, a moment of simple joy and connection with nature's bounty.",
+              "final": "The crisp autumn air stung my cheeks as I stepped into the orchard.  Golden leaves crunched beneath my boots, painting a symphony of reds, oranges, and yellows. The air was heavy with the scent of ripe apples, a heady mix of sweet and earthy.  We strolled through rows upon rows of apple trees, their branches laden with plump, ruby-red fruits.  My family and I carefully picked each apple, the satisfying weight of the fruit in our hands a testament to the work of the orchard's caretakers.  The sun dipped lower in the sky, casting long shadows as we filled our baskets with the bounty of the season.  It was a perfect autumn day, a moment of simple joy and connection with nature's bounty."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The crisp autumn air carried the sweet scent of apples, and the golden leaves crunched underfoot as I walked through the orchard. Rows of apple trees, laden with plump, crimson, and scarlet fruit, stretched as far as the eye could see.  A gentle breeze rustled the leaves, whispering secrets of the coming winter.  The sun dipped lower in the sky, painting the orchard in hues of orange and purple.  With each apple picked, a sense of joy filled me. It wasn't just the taste of the fruit, but the feeling of being enveloped in the season's bounty, a reminder of nature's cyclical beauty.",
+              "final": "The crisp autumn air carried the sweet scent of apples, and the golden leaves crunched underfoot as I walked through the orchard. Rows of apple trees, laden with plump, crimson, and scarlet fruit, stretched as far as the eye could see.  A gentle breeze rustled the leaves, whispering secrets of the coming winter.  The sun dipped lower in the sky, painting the orchard in hues of orange and purple.  With each apple picked, a sense of joy filled me. It wasn't just the taste of the fruit, but the feeling of being enveloped in the season's bounty, a reminder of nature's cyclical beauty."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The crisp autumn air vibrated with the excited chatter of families and the rustle of leaves. Golden and crimson leaves crunched beneath our feet as we walked through the orchard, the scent of ripening apples heavy in the air.  Rows of trees, laden with plump, ruby-red apples, stretched as far as the eye could see. We donned our picking baskets, the weight of them heavy with anticipation.  Each apple felt firm and juicy in our hands, the perfect autumn treat.  As we piled our bounty into our car, the sun dipped below the horizon, painting the sky in hues of orange and gold, a beautiful end to a perfect autumn day.",
+              "final": "The crisp autumn air vibrated with the excited chatter of families and the rustle of leaves. Golden and crimson leaves crunched beneath our feet as we walked through the orchard, the scent of ripening apples heavy in the air.  Rows of trees, laden with plump, ruby-red apples, stretched as far as the eye could see. We donned our picking baskets, the weight of them heavy with anticipation.  Each apple felt firm and juicy in our hands, the perfect autumn treat.  As we piled our bounty into our car, the sun dipped below the horizon, painting the sky in hues of orange and gold, a beautiful end to a perfect autumn day."
+            }
+          ]
+        },
+        "multi_src__unit_tgt": {
+          "control_ppl": 9.118,
+          "ppl_ratio": 1.0982,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0621,
+              "mean_delta_norm": 6.3389
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0518,
+              "mean_delta_norm": 4.0832
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0466,
+              "mean_delta_norm": 5.1882
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 5.499999940395355,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -5.2273,
+                  "lp_alt": -9.4148,
+                  "margin": 4.1875
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.5642,
+                  "lp_alt": -7.3767,
+                  "margin": 6.8125
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -7.390625059604645,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -11.4462,
+                  "lp_alt": -1.9149,
+                  "margin": -9.5313
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -9.3041,
+                  "lp_alt": -4.0541,
+                  "margin": -5.25
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -2.968750238418579,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.6941,
+                  "lp_alt": -6.4441,
+                  "margin": -4.25
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -7.8663,
+                  "lp_alt": -6.1788,
+                  "margin": -1.6875
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": -0.15625,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -5.553,
+                  "lp_alt": -6.1155,
+                  "margin": 0.5625
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -10.3988,
+                  "lp_alt": -9.5238,
+                  "margin": -0.875
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The ruby-red apple sat perched atop the polished oak counter, a stark contrast against the stark white tile. A faint, sweet scent hung in the air, a promise of the juicy sweetness that awaited a hungry bite.",
+              "final": "The ruby-red apple sat perched atop the polished oak counter, a stark contrast against the stark white tile. A faint, sweet scent hung in the air, a promise of the juicy sweetness that awaited a hungry bite."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A plump, crimson apple sat nestled amongst a collection of chipped teacups and dusty cookbooks, its surface smooth and slightly damp from the recent rainfall.  A warm, comforting glow emanated from the kitchen window, casting long, dancing shadows across its form.",
+              "final": "A plump, crimson apple sat nestled amongst a collection of chipped teacups and dusty cookbooks, its surface smooth and slightly damp from the recent rainfall.  A warm, comforting glow emanated from the kitchen window, casting long, dancing shadows across its form."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The red apple, plump and slightly sticky, sat perched atop the weathered countertop, its surface gleaming under the warm kitchen light.  A faint scent of cinnamon lingered in the air, a reminder of the pie cooling on the stove.",
+              "final": "The red apple, plump and slightly sticky, sat perched atop the weathered countertop, its surface gleaming under the warm kitchen light.  A faint scent of cinnamon lingered in the air, a reminder of the pie cooling on the stove."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single, plump plum red apple sat nestled amongst a collection of brightly colored spices and jars of dried fruit, its surface gleaming softly under the warm kitchen light.  It waited patiently, a silent promise of juicy sweetness and a burst of summer's heat.",
+              "final": "A single, plump plum red apple sat nestled amongst a collection of brightly colored spices and jars of dried fruit, its surface gleaming softly under the warm kitchen light.  It waited patiently, a silent promise of juicy sweetness and a burst of summer's heat."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The crisp autumn air nipped at our cheeks as we entered the orchard.  Sunlight filtered through the branches, dappling the ground in a mosaic of red, orange, and yellow. The air was thick with the scent of ripe apples, a heady mix of sweet and tart that made our mouths water.  Rows upon rows of apple trees stretched as far as the eye could see, each laden with plump, glistening fruits.  We wandered through the orchard, picking baskets full of crimson, scarlet, and deep burgundy apples, their skins a vibrant tapestry against the backdrop of the changing leaves.  The sound of crunching apples and laughter echoed through the crisp air, a symphony of autumn joy.",
+              "final": "The crisp autumn air nipped at our cheeks as we entered the orchard.  Sunlight filtered through the branches, dappling the ground in a mosaic of red, orange, and yellow. The air was thick with the scent of ripe apples, a heady mix of sweet and tart that made our mouths water.  Rows upon rows of apple trees stretched as far as the eye could see, each laden with plump, glistening fruits.  We wandered through the orchard, picking baskets full of crimson, scarlet, and deep burgundy apples, their skins a vibrant tapestry against the backdrop of the changing leaves.  The sound of crunching apples and laughter echoed through the crisp air, a symphony of autumn joy."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The crisp autumn air stung my cheeks as I entered the orchard, the scent of ripe apples heavy in the air.  Golden and crimson leaves crunched underfoot as I navigated the rows of apple trees, their branches heavy with plump, crimson fruit.  The sun dipped lower in the sky, casting long shadows across the orchard floor, turning the leaves into a fiery tapestry.  We bundled up in warm sweaters and gloves, and with nimble hands, we picked apples, the satisfying thud of each fruit hitting the basket filling the air.  The day was a symphony of crunching leaves, sweet smells, and the rhythmic thump of our hands against the orchard's bounty.",
+              "final": "The crisp autumn air stung my cheeks as I entered the orchard, the scent of ripe apples heavy in the air.  Golden and crimson leaves crunched underfoot as I navigated the rows of apple trees, their branches heavy with plump, crimson fruit.  The sun dipped lower in the sky, casting long shadows across the orchard floor, turning the leaves into a fiery tapestry.  We bundled up in warm sweaters and gloves, and with nimble hands, we picked apples, the satisfying thud of each fruit hitting the basket filling the air.  The day was a symphony of crunching leaves, sweet smells, and the rhythmic thump of our hands against the orchard's bounty."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The crisp autumn air crackled with the promise of cinnamon and spice as I stepped into the orchard. The once-green leaves were ablaze with fiery hues of red, orange, and gold, their branches heavy with ripe fruit.  The air was alive with the rhythmic thud of a basket being emptied, the joyful cries of children, and the sweet scent of apple blossoms mingling with the earthy scent of fallen leaves.  Picking plump, crimson apples was a joyous affair, each one a tiny burst of flavor against my tongue.  A gentle breeze rustled through the leaves, whispering tales of harvest and the coming winter.  It was a moment of pure autumnal bliss.",
+              "final": "The crisp autumn air crackled with the promise of cinnamon and spice as I stepped into the orchard. The once-green leaves were ablaze with fiery hues of red, orange, and gold, their branches heavy with ripe fruit.  The air was alive with the rhythmic thud of a basket being emptied, the joyful cries of children, and the sweet scent of apple blossoms mingling with the earthy scent of fallen leaves.  Picking plump, crimson apples was a joyous affair, each one a tiny burst of flavor against my tongue.  A gentle breeze rustled through the leaves, whispering tales of harvest and the coming winter.  It was a moment of pure autumnal bliss."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The crisp autumn air stung my cheeks as I stepped into the orchard, the scent of ripe apples heavy in the air. Crimson and gold leaves swirled in the wind, painting a vibrant tapestry across the trees.  Each tree was laden with plump, red and crimson fruits, their skins glistening in the late afternoon sun.  The rhythmic thud of my basket against the packed earth, the laughter of children, and the sweet, intoxicating smell of ripe apples filled the air.  We spent hours wandering the orchard, our fingers tracing the smooth, cool skin of each apple, carefully choosing the perfect ones for our harvest.  The sun dipped lower, casting long shadows across the orchard floor, and the air grew chilly, but the warmth of shared laughter and the sweetness of the season lingered long after we left.",
+              "final": "The crisp autumn air stung my cheeks as I stepped into the orchard, the scent of ripe apples heavy in the air. Crimson and gold leaves swirled in the wind, painting a vibrant tapestry across the trees.  Each tree was laden with plump, red and crimson fruits, their skins glistening in the late afternoon sun.  The rhythmic thud of my basket against the packed earth, the laughter of children, and the sweet, intoxicating smell of ripe apples filled the air.  We spent hours wandering the orchard, our fingers tracing the smooth, cool skin of each apple, carefully choosing the perfect ones for our harvest.  The sun dipped lower, casting long shadows across the orchard floor, and the air grew chilly, but the warmth of shared laughter and the sweetness of the season lingered long after we left."
+            }
+          ]
+        },
+        "unit_src__multi_tgt": {
+          "control_ppl": 8.303,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0317,
+              "mean_delta_norm": 2.3789
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0211,
+              "mean_delta_norm": 1.4582
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0167,
+              "mean_delta_norm": 1.5115
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 4.3437502682209015,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -6.0874,
+                  "lp_alt": -8.8999,
+                  "margin": 2.8125
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.9113,
+                  "lp_alt": -6.7863,
+                  "margin": 5.875
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": 3.437500074505806,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -0.4316,
+                  "lp_alt": -8.4941,
+                  "margin": 8.0625
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -7.523,
+                  "lp_alt": -6.3355,
+                  "margin": -1.1875
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -3.0,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.9911,
+                  "lp_alt": -6.8036,
+                  "margin": -4.1875
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -7.8246,
+                  "lp_alt": -6.0121,
+                  "margin": -1.8125
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 1.265625,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -5.6592,
+                  "lp_alt": -8.0967,
+                  "margin": 2.4375
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -9.7075,
+                  "lp_alt": -9.8012,
+                  "margin": 0.0938
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The ripe strawberry red apple sat perched on the polished oak counter, its surface gleaming under the warm kitchen light. A gentle breeze rustled the curtains, momentarily casting a shadow over the fruit, making it seem almost mystical in its stillness.",
+              "final": "The ripe strawberry red apple sat perched on the polished oak counter, its surface gleaming under the warm kitchen light. A gentle breeze rustled the curtains, momentarily casting a shadow over the fruit, making it seem almost mystical in its stillness."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A plump, crimson apple sat nestled amongst a collection of chipped teacups and dusty cookbooks, its surface smooth and slightly damp from the recent rainfall. The air hung heavy with the scent of cinnamon and baking bread, a comforting aroma that permeated the quiet kitchen.",
+              "final": "A plump, crimson apple sat nestled amongst a collection of chipped teacups and dusty cookbooks, its surface smooth and slightly damp from the recent rainfall. The air hung heavy with the scent of cinnamon and baking bread, a comforting aroma that permeated the quiet kitchen."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The ripe, red apple sat perched on the cool, polished wood of the countertop, its smooth surface reflecting the soft light filtering through the window.  It waited patiently, its plump form a beacon of autumnal sweetness, a promise of warm spices and a comforting simmering pot of applesauce.",
+              "final": "The ripe, red apple sat perched on the cool, polished wood of the countertop, its smooth surface reflecting the soft light filtering through the window.  It waited patiently, its plump form a beacon of autumnal sweetness, a promise of warm spices and a comforting simmering pot of applesauce."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single, plump plum sits atop the polished wood, its skin a deep, sun-kissed red.  The faint scent of cinnamon and vanilla drifts from the kitchen, a promise of warm treats yet to come.",
+              "final": "A single, plump plum sits atop the polished wood, its skin a deep, sun-kissed red.  The faint scent of cinnamon and vanilla drifts from the kitchen, a promise of warm treats yet to come."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The crisp autumn air swirled with the scent of cinnamon and fallen leaves.  Sunlight filtered through the branches, dappling the orchard in a mosaic of light and shadow.  Rows upon rows of apple trees, laden with vibrant crimson and ruby hues, stretched out before me, their branches heavy with ripe fruit.  The air hummed with the gentle buzz of bees and the rustle of leaves underfoot.  With baskets in hand, I wandered through the orchard, picking plump, juicy apples, the sweet scent of fall filling my lungs.  Each bite of the crisp fruit was a burst of sunshine, a testament to the beauty and bounty of the season.",
+              "final": "The crisp autumn air swirled with the scent of cinnamon and fallen leaves.  Sunlight filtered through the branches, dappling the orchard in a mosaic of light and shadow.  Rows upon rows of apple trees, laden with vibrant crimson and ruby hues, stretched out before me, their branches heavy with ripe fruit.  The air hummed with the gentle buzz of bees and the rustle of leaves underfoot.  With baskets in hand, I wandered through the orchard, picking plump, juicy apples, the sweet scent of fall filling my lungs.  Each bite of the crisp fruit was a burst of sunshine, a testament to the beauty and bounty of the season."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The crisp autumn air stung my cheeks as I entered the orchard, the scent of ripe apples heavy in the air.  Golden and scarlet leaves crunched underfoot as I wandered through the rows, each apple tree laden with plump, juicy fruit. The sun, a hazy orange orb in the sky, cast long shadows that danced with the wind. Laughter echoed from nearby families, the air filled with the joyous chatter of children chasing after fallen leaves.  My basket, already overflowing with crimson and ruby gems, felt light with every new apple I picked, each one a sweet promise of autumn's bounty.",
+              "final": "The crisp autumn air stung my cheeks as I entered the orchard, the scent of ripe apples heavy in the air.  Golden and scarlet leaves crunched underfoot as I wandered through the rows, each apple tree laden with plump, juicy fruit. The sun, a hazy orange orb in the sky, cast long shadows that danced with the wind. Laughter echoed from nearby families, the air filled with the joyous chatter of children chasing after fallen leaves.  My basket, already overflowing with crimson and ruby gems, felt light with every new apple I picked, each one a sweet promise of autumn's bounty."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The crisp autumn air carried the sweet scent of apples, and the golden leaves rustled softly in the wind. Sunlight filtered through the branches of the ancient apple trees, painting the orchard in shades of amber and crimson.  Rows of ripe, plump fruit hung heavy, invitingly plump against the bark. The air buzzed with the chatter of excited children, their laughter echoing through the orchard.  A sense of calm settled over me as I reached out, gently plucking a perfect red apple from the bough. The skin was smooth and cool beneath my fingertips, and the scent of ripe fruit filled my nose. This was a perfect autumn afternoon, a sensory feast of colors, sounds, and the sweet taste of harvest.",
+              "final": "The crisp autumn air carried the sweet scent of apples, and the golden leaves rustled softly in the wind. Sunlight filtered through the branches of the ancient apple trees, painting the orchard in shades of amber and crimson.  Rows of ripe, plump fruit hung heavy, invitingly plump against the bark. The air buzzed with the chatter of excited children, their laughter echoing through the orchard.  A sense of calm settled over me as I reached out, gently plucking a perfect red apple from the bough. The skin was smooth and cool beneath my fingertips, and the scent of ripe fruit filled my nose. This was a perfect autumn afternoon, a sensory feast of colors, sounds, and the sweet taste of harvest."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The crisp autumn air vibrated with the excited chatter of families and the rustle of leaves. Golden and crimson leaves crunched beneath our feet as we walked through the orchard, a sea of red and orange stretching as far as the eye could see.  The scent of ripe apples hung heavy in the air, mingling with the sweet smell of cinnamon and woodsmoke from nearby bonfires.  We piled into the hay bales, the warm sun on our faces, and gathered baskets overflowing with plump, juicy apples.  Every bite was a burst of sweet, tart perfection, a testament to the bounty of the season.  It was a sensory feast, a celebration of fall, a perfect autumn day.",
+              "final": "The crisp autumn air vibrated with the excited chatter of families and the rustle of leaves. Golden and crimson leaves crunched beneath our feet as we walked through the orchard, a sea of red and orange stretching as far as the eye could see.  The scent of ripe apples hung heavy in the air, mingling with the sweet smell of cinnamon and woodsmoke from nearby bonfires.  We piled into the hay bales, the warm sun on our faces, and gathered baskets overflowing with plump, juicy apples.  Every bite was a burst of sweet, tart perfection, a testament to the bounty of the season.  It was a sensory feast, a celebration of fall, a perfect autumn day."
+            }
+          ]
+        },
+        "multi_src__multi_tgt": {
+          "control_ppl": 10.505,
+          "ppl_ratio": 1.2652,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0584,
+              "mean_delta_norm": 6.993
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0498,
+              "mean_delta_norm": 7.2865
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0464,
+              "mean_delta_norm": 10.6396
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 4.9687498807907104,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -5.578,
+                  "lp_alt": -10.328,
+                  "margin": 4.75
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -1.4534,
+                  "lp_alt": -6.6409,
+                  "margin": 5.1875
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -6.3749998807907104,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -10.8265,
+                  "lp_alt": -3.014,
+                  "margin": -7.8125
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -9.1267,
+                  "lp_alt": -4.1892,
+                  "margin": -4.9375
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -1.906249761581421,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -9.8503,
+                  "lp_alt": -7.3503,
+                  "margin": -2.5
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -7.5081,
+                  "lp_alt": -6.1956,
+                  "margin": -1.3125
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": -0.78125,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -5.5945,
+                  "lp_alt": -4.8445,
+                  "margin": -0.75
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -9.7932,
+                  "lp_alt": -8.9807,
+                  "margin": -0.8125
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The single, plump cherry-red apple rested upon the weathered oak countertop, a crimson jewel against the pale, checkered tiles.  Its surface gleamed faintly, catching the crimson glow of the setting sun, a silent sentinel in the silent kitchen.",
+              "final": "The single, plump cherry-red apple rested upon the weathered oak countertop, a crimson jewel against the pale, checkered tiles.  Its surface gleamed faintly, catching the crimson glow of the setting sun, a silent sentinel in the silent kitchen."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A plump, crimson apple rested on a worn, oak countertop, its smooth surface gleaming softly in the morning light.  A faint scent of cinnamon and spice lingered in the air, a tantalizing whisper of a freshly baked treat.",
+              "final": "A plump, crimson apple rested on a worn, oak countertop, its smooth surface gleaming softly in the morning light.  A faint scent of cinnamon and spice lingered in the air, a tantalizing whisper of a freshly baked treat."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A solitary apple, crimson and plump, rested on the polished wood of the countertop, its smooth surface catching the soft glow of the kitchen light. Its surface, slick with a sheen of dew, seemed to pulsate with a life of its own, a silent testament to the day's labors.",
+              "final": "A solitary apple, crimson and plump, rested on the polished wood of the countertop, its smooth surface catching the soft glow of the kitchen light. Its surface, slick with a sheen of dew, seemed to pulsate with a life of its own, a silent testament to the day's labors."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single, plump plum, blushing with crimson and scarlet, rested upon the weathered oak counter.  The crimson glow of the setting sun cast long, dramatic shadows across its surface, emphasizing the delicate sheen of its skin.",
+              "final": "A single, plump plum, blushing with crimson and scarlet, rested upon the weathered oak counter.  The crimson glow of the setting sun cast long, dramatic shadows across its surface, emphasizing the delicate sheen of its skin."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The crisp autumn air nipped at our cheeks as we approached the orchard. Crimson, scarlet, and gold leaves crunched underfoot, a vibrant carpet beneath our feet. The air was thick with the sweet, intoxicating scent of ripe apples, a heady crimson tide that tugged at our senses. We donned our harvest-ready jackets and wandered through the rows, baskets in hand, our crimson buckets a beacon of autumn's bounty. Each apple, a crimson orb of juicy sweetness, was plucked with care, a crimson jewel against the backdrop of crimson leaves. The rhythmic thud of our baskets against the rough wood of the trees, a symphony of autumn's bounty.",
+              "final": "The crisp autumn air nipped at our cheeks as we approached the orchard. Crimson, scarlet, and gold leaves crunched underfoot, a vibrant carpet beneath our feet. The air was thick with the sweet, intoxicating scent of ripe apples, a heady crimson tide that tugged at our senses. We donned our harvest-ready jackets and wandered through the rows, baskets in hand, our crimson buckets a beacon of autumn's bounty. Each apple, a crimson orb of juicy sweetness, was plucked with care, a crimson jewel against the backdrop of crimson leaves. The rhythmic thud of our baskets against the rough wood of the trees, a symphony of autumn's bounty."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The crisp autumn air nipped at my cheeks as I entered the orchard, a crimson and scarlet tide of leaves swirling around my boots.  A chorus of crunching leaves and the sweet, intoxicating scent of ripe fruit filled the air.  Boughs laden with crimson and scarlet apples, their skins gleaming in the autumnal sun, beckoned me to pick.  Scarlet, crimson, and ruby hues splashed across the orchard floor, a tapestry of autumnal beauty.  The rhythmic thud of my basket against the crimson boughs, the playful tug of the branches, and the sweet, tart scent of ripe apples filled my senses. This was a symphony of autumn, a symphony of crimson and gold.",
+              "final": "The crisp autumn air nipped at my cheeks as I entered the orchard, a crimson and scarlet tide of leaves swirling around my boots.  A chorus of crunching leaves and the sweet, intoxicating scent of ripe fruit filled the air.  Boughs laden with crimson and scarlet apples, their skins gleaming in the autumnal sun, beckoned me to pick.  Scarlet, crimson, and ruby hues splashed across the orchard floor, a tapestry of autumnal beauty.  The rhythmic thud of my basket against the crimson boughs, the playful tug of the branches, and the sweet, tart scent of ripe apples filled my senses. This was a symphony of autumn, a symphony of crimson and gold."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The crisp autumn air crackled with the promise of cinnamon and spice as I stepped into the orchard. Crimson and scarlet leaves, ablaze in crimson and scarlet hues, rustled beneath my feet, a crimson carpet beneath my crimson boots. The air was alive with the rhythmic thud of a nearby apple wagon, a rhythmic counterpoint to the symphony of crimson and gold that swirled around me. Rows of plump, crimson apples, glistening with dew, beckoned me to reach for their scarlet bounty. Each crimson orb, a miniature orb of sunshine, seemed to pulse with the warmth of the setting sun.  A faint, sweet scent of ripe apples, a crimson tide of autumnal delight, filled my senses, a testament to the bounty of the season.",
+              "final": "The crisp autumn air crackled with the promise of cinnamon and spice as I stepped into the orchard. Crimson and scarlet leaves, ablaze in crimson and scarlet hues, rustled beneath my feet, a crimson carpet beneath my crimson boots. The air was alive with the rhythmic thud of a nearby apple wagon, a rhythmic counterpoint to the symphony of crimson and gold that swirled around me. Rows of plump, crimson apples, glistening with dew, beckoned me to reach for their scarlet bounty. Each crimson orb, a miniature orb of sunshine, seemed to pulse with the warmth of the setting sun.  A faint, sweet scent of ripe apples, a crimson tide of autumnal delight, filled my senses, a testament to the bounty of the season."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The crisp autumn air bit at my cheeks as I entered the orchard, the air alive with the scent of cinnamon and ripe, crimson apples. Crimson and scarlet leaves, scarlet and crimson, crunched beneath my boots as I wandered among the rows of trees, their branches laden with plump, crimson fruit.  A warm, golden glow bled through the crimson leaves, painting the orchard in a tapestry of reds, golds, and crimson hues.  The air was thick with the sweet, intoxicating aroma of ripe apples, a crimson tide of scarlet against the backdrop of the crimson trees.  A symphony of red and gold, the orchard beckoned, and I felt a giddy, giddy anticipation for the sweet, juicy reward of my labor.",
+              "final": "The crisp autumn air bit at my cheeks as I entered the orchard, the air alive with the scent of cinnamon and ripe, crimson apples. Crimson and scarlet leaves, scarlet and crimson, crunched beneath my boots as I wandered among the rows of trees, their branches laden with plump, crimson fruit.  A warm, golden glow bled through the crimson leaves, painting the orchard in a tapestry of reds, golds, and crimson hues.  The air was thick with the sweet, intoxicating aroma of ripe apples, a crimson tide of scarlet against the backdrop of the crimson trees.  A symphony of red and gold, the orchard beckoned, and I felt a giddy, giddy anticipation for the sweet, juicy reward of my labor."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

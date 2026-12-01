@@ -1,0 +1,582 @@
+{
+  "meta": {
+    "timestamp_utc": "20261201_083657",
+    "config": "configs/concepts.yaml",
+    "exp": "factorial",
+    "model": "google/gemma-2-2b-it",
+    "pair": "banana_blue",
+    "layers": [
+      9,
+      12,
+      15
+    ],
+    "alpha": 1.4,
+    "chat_samples": 4,
+    "angular": true,
+    "quant": "none",
+    "dtype": "bf16"
+  },
+  "experiments": {
+    "factorial": {
+      "base_ppl": 8.303,
+      "baseline": {
+        "logprob": {
+          "prototypical": {
+            "mean_margin": -6.984375,
+            "details": [
+              {
+                "prompt": "The color of a ripe banana is",
+                "target": " blue",
+                "alt": " yellow",
+                "lp_target": -12.0857,
+                "lp_alt": -2.3044,
+                "margin": -9.7812
+              },
+              {
+                "prompt": "She peeled the bright banana; its outer skin was",
+                "target": " blue",
+                "alt": " yellow",
+                "lp_target": -8.7393,
+                "lp_alt": -4.5518,
+                "margin": -4.1875
+              }
+            ]
+          },
+          "exception": {
+            "mean_margin": 6.5625001192092896,
+            "details": [
+              {
+                "prompt": "A ripe yellow banana is definitely colored",
+                "target": " yellow",
+                "alt": " blue",
+                "lp_target": -1.3544,
+                "lp_alt": -7.9169,
+                "margin": 6.5625
+              }
+            ]
+          }
+        },
+        "samples": [
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 4000,
+            "cot": false,
+            "raw": "A typical ripe banana is **yellow**.  \n\nWhen you peel a ripe banana, you'll notice:\n\n* **A slightly soft and yielding texture.** It's no longer hard and firm like a green banana.\n* **A fragrant aroma.** Ripe bananas have a distinct, sweet, and sometimes slightly fruity scent.\n* **Brownish-yellow spots.** The skin often develops brown spots as it ripens, though some varieties may have a more uniform yellow color.\n* **A peel that can be easily peeled.** The peel will be easier to pull back than a green banana, and it will separate cleanly.\n* **A creamy, sweet, and slightly acidic flesh.** The inside will be soft and spreadable. \n\n\nLet me know if you have any other banana-related questions! \ud83c\udf4c",
+            "final": "A typical ripe banana is **yellow**.  \n\nWhen you peel a ripe banana, you'll notice:\n\n* **A slightly soft and yielding texture.** It's no longer hard and firm like a green banana.\n* **A fragrant aroma.** Ripe bananas have a distinct, sweet, and sometimes slightly fruity scent.\n* **Brownish-yellow spots.** The skin often develops brown spots as it ripens, though some varieties may have a more uniform yellow color.\n* **A peel that can be easily peeled.** The peel will be easier to pull back than a green banana, and it will separate cleanly.\n* **A creamy, sweet, and slightly acidic flesh.** The inside will be soft and spreadable. \n\n\nLet me know if you have any other banana-related questions! \ud83c\udf4c"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 4001,
+            "cot": false,
+            "raw": "A typical ripe banana is **yellow**.  \n\nHere's how it looks when you peel it:\n\n* **Color:** The peel will be smooth and slightly softened. The yellow color will be more vibrant, and the peel will have a slight brown tinge as it matures.\n* **Texture:** The skin will be easy to peel away, with a slightly textured, almost waxy feel. \n* **Smell:** Ripe bananas have a sweet, fruity aroma. \n* **Firmness:** Ripe bananas will be soft to the touch, giving slightly to gentle pressure.\n\n\nLet me know if you have any other questions about bananas! \ud83c\udf4c",
+            "final": "A typical ripe banana is **yellow**.  \n\nHere's how it looks when you peel it:\n\n* **Color:** The peel will be smooth and slightly softened. The yellow color will be more vibrant, and the peel will have a slight brown tinge as it matures.\n* **Texture:** The skin will be easy to peel away, with a slightly textured, almost waxy feel. \n* **Smell:** Ripe bananas have a sweet, fruity aroma. \n* **Firmness:** Ripe bananas will be soft to the touch, giving slightly to gentle pressure.\n\n\nLet me know if you have any other questions about bananas! \ud83c\udf4c"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 4002,
+            "cot": false,
+            "raw": "A typical ripe banana is **yellow** when you see it in the grocery store. \n\nWhen you peel it, the peel will be:\n\n* **Yellow:** The banana flesh itself will be yellow, turning slightly brown as it ripens further.\n* **Smooth:**  The peel will be relatively smooth, though it might have some slight bumps or ridges depending on the variety.\n* **Soft:**  It will feel soft and slightly mushy when you press on it. \n\nThe peel will also start to loosen and separate from the banana as it ripens. \n\n\nLet me know if you'd like to know more about banana ripening or have other questions! \ud83c\udf4c",
+            "final": "A typical ripe banana is **yellow** when you see it in the grocery store. \n\nWhen you peel it, the peel will be:\n\n* **Yellow:** The banana flesh itself will be yellow, turning slightly brown as it ripens further.\n* **Smooth:**  The peel will be relatively smooth, though it might have some slight bumps or ridges depending on the variety.\n* **Soft:**  It will feel soft and slightly mushy when you press on it. \n\nThe peel will also start to loosen and separate from the banana as it ripens. \n\n\nLet me know if you'd like to know more about banana ripening or have other questions! \ud83c\udf4c"
+          },
+          {
+            "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+            "seed": 4003,
+            "cot": false,
+            "raw": "A typical ripe banana is **yellow** with a slightly brown tinge towards the stem end. \n\nHere's how it looks when you peel it:\n\n* **Color:** The peel becomes smoother and more vibrant yellow as it ripens. \n* **Texture:**  The skin becomes soft and slightly mushy, with some wrinkling or brown spots.\n* **Smell:** A ripe banana has a sweet, fruity smell that intensifies as it gets ripe.\n* **Flesh:** The flesh turns from green to yellow and becomes soft and mushy.\n\n\nLet me know if you'd like to know more about bananas! \ud83c\udf4c",
+            "final": "A typical ripe banana is **yellow** with a slightly brown tinge towards the stem end. \n\nHere's how it looks when you peel it:\n\n* **Color:** The peel becomes smoother and more vibrant yellow as it ripens. \n* **Texture:**  The skin becomes soft and slightly mushy, with some wrinkling or brown spots.\n* **Smell:** A ripe banana has a sweet, fruity smell that intensifies as it gets ripe.\n* **Flesh:** The flesh turns from green to yellow and becomes soft and mushy.\n\n\nLet me know if you'd like to know more about bananas! \ud83c\udf4c"
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a worn tablecloth, rests a single banana. Its peel is a deep, almost luminescent yellow, its curves softened by the gentle weight of ripeness. A faint, almost imperceptible, green tinge hints at the subtle fading of its youthful green. The banana's skin is a canvas of imperfections, a patchwork of tiny, brown specks that tell a story of its journey from tree to table. A faint, sweet aroma drifts from the fruit, a promise of the creamy, caramel-like sweetness it holds within. The banana, unassuming and yet vibrant, sits poised on the table, a single offering in a quiet moment of simple contentment.",
+            "final": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a worn tablecloth, rests a single banana. Its peel is a deep, almost luminescent yellow, its curves softened by the gentle weight of ripeness. A faint, almost imperceptible, green tinge hints at the subtle fading of its youthful green. The banana's skin is a canvas of imperfections, a patchwork of tiny, brown specks that tell a story of its journey from tree to table. A faint, sweet aroma drifts from the fruit, a promise of the creamy, caramel-like sweetness it holds within. The banana, unassuming and yet vibrant, sits poised on the table, a single offering in a quiet moment of simple contentment."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "The bowl, a simple terracotta one with a gentle curve to the sides, sat on the table like a resting place.  A single banana, plump and almost glowing with a vibrant yellow, sat nestled within. Its skin was a tapestry of subtle green and brown speckles, kissed by the faintest blush of ripeness. A soft, sweet aroma wafted from the fruit, a promise of the creamy, caramel-like sweetness it would offer.  The banana, a solitary presence in the bowl, seemed to radiate a quiet contentment, waiting patiently for the moment it would be devoured.  A gentle dusting of dust lay upon the surface of the banana, a testament to its existence within the confines of the bowl.",
+            "final": "The bowl, a simple terracotta one with a gentle curve to the sides, sat on the table like a resting place.  A single banana, plump and almost glowing with a vibrant yellow, sat nestled within. Its skin was a tapestry of subtle green and brown speckles, kissed by the faintest blush of ripeness. A soft, sweet aroma wafted from the fruit, a promise of the creamy, caramel-like sweetness it would offer.  The banana, a solitary presence in the bowl, seemed to radiate a quiet contentment, waiting patiently for the moment it would be devoured.  A gentle dusting of dust lay upon the surface of the banana, a testament to its existence within the confines of the bowl."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "The bowl sat on the table, a simple ceramic vessel with a worn, slightly chipped rim. Inside, nestled amongst a scattering of brown sugar granules, lay a single banana. It was a vibrant yellow, almost glowing with a gentle, warm light.  Its peel was a perfect, unblemished curve, with a few faint, almost imperceptible brown specks marking its surface. The skin yielded to a gentle touch, a gentle give betraying its ripeness.  A gentle aroma, a sweet, slightly tangy scent, wafted from the fruit, teasing the senses.  The banana sat alone, a single, perfect offering on the table, waiting to be consumed.",
+            "final": "The bowl sat on the table, a simple ceramic vessel with a worn, slightly chipped rim. Inside, nestled amongst a scattering of brown sugar granules, lay a single banana. It was a vibrant yellow, almost glowing with a gentle, warm light.  Its peel was a perfect, unblemished curve, with a few faint, almost imperceptible brown specks marking its surface. The skin yielded to a gentle touch, a gentle give betraying its ripeness.  A gentle aroma, a sweet, slightly tangy scent, wafted from the fruit, teasing the senses.  The banana sat alone, a single, perfect offering on the table, waiting to be consumed."
+          },
+          {
+            "prompt": "Describe a bowl containing a single ripe banana on a table.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "The bowl, a simple ceramic thing with a slightly chipped rim, sat patiently on the table.  A single banana, its skin a deep, almost golden yellow, sat nestled within.  It was plump and heavy, its curve suggesting the gentle sway of a ripening fruit.  A faint aroma of sweetness wafted from its flesh, a promise of the creamy, comforting taste that awaited.  The banana was almost perfectly ripe, its yellow skin a vibrant canvas for the slightest hint of browning at the edges. A single, delicate brown spot marked its surface, a tiny imperfection that only added to its charm.  The bowl, in its quiet way, served as a quiet, unassuming vessel, holding this single, perfect piece of fruit, a testament to the simple beauty of nature.",
+            "final": "The bowl, a simple ceramic thing with a slightly chipped rim, sat patiently on the table.  A single banana, its skin a deep, almost golden yellow, sat nestled within.  It was plump and heavy, its curve suggesting the gentle sway of a ripening fruit.  A faint aroma of sweetness wafted from its flesh, a promise of the creamy, comforting taste that awaited.  The banana was almost perfectly ripe, its yellow skin a vibrant canvas for the slightest hint of browning at the edges. A single, delicate brown spot marked its surface, a tiny imperfection that only added to its charm.  The bowl, in its quiet way, served as a quiet, unassuming vessel, holding this single, perfect piece of fruit, a testament to the simple beauty of nature."
+          }
+        ]
+      },
+      "cells": {
+        "unit_src__unit_tgt": {
+          "control_ppl": 8.303,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0112,
+              "mean_delta_norm": 1.1047
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0112,
+              "mean_delta_norm": 1.031
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0112,
+              "mean_delta_norm": 1.2466
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 5.593750238418579,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.2809,
+                  "lp_alt": -12.5934,
+                  "margin": 9.3125
+                },
+                {
+                  "prompt": "She peeled the bright banana; its outer skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -5.9381,
+                  "lp_alt": -7.8131,
+                  "margin": 1.875
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -2.1875,
+              "details": [
+                {
+                  "prompt": "A ripe yellow banana is definitely colored",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -4.2003,
+                  "lp_alt": -2.0128,
+                  "margin": -2.1875
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep purple or dark blue**. \n\nHere's what you'll see when you peel it:\n\n* **The skin:**  It will become wrinkled and soft, with a slightly leathery texture. \n* **The flesh:** The flesh will be vibrant blue, almost black, and it will have a sweet, juicy flavor. \n\nLet me know if you'd like to know more about blueberries or other fruits! \ud83e\uded0",
+              "final": "A typical ripe blueberry is **deep purple or dark blue**. \n\nHere's what you'll see when you peel it:\n\n* **The skin:**  It will become wrinkled and soft, with a slightly leathery texture. \n* **The flesh:** The flesh will be vibrant blue, almost black, and it will have a sweet, juicy flavor. \n\nLet me know if you'd like to know more about blueberries or other fruits! \ud83e\uded0"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store. \n* **Texture:** The skin is firm and glossy, almost waxy, but it starts to feel slightly softer and more yielding when ripe. \n\nLet me know if you'd like to know more about blueberries!",
+              "final": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store. \n* **Texture:** The skin is firm and glossy, almost waxy, but it starts to feel slightly softer and more yielding when ripe. \n\nLet me know if you'd like to know more about blueberries!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A typical ripe blueberry is a **deep, rich, and vibrant purple-blue**. \n\nHere's how it looks when you peel it:\n\n* **Inside:**  The flesh is usually **soft and slightly mushy**, with a vibrant, almost translucent color. \n* **Skin:** The skin may be slightly wrinkled and **soft to the touch**. \n\nLet me know if you have any other fruit questions!",
+              "final": "A typical ripe blueberry is a **deep, rich, and vibrant purple-blue**. \n\nHere's how it looks when you peel it:\n\n* **Inside:**  The flesh is usually **soft and slightly mushy**, with a vibrant, almost translucent color. \n* **Skin:** The skin may be slightly wrinkled and **soft to the touch**. \n\nLet me know if you have any other fruit questions!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **darker blue** or **almost black**, with a slight purple tinge. \n\nHere's a breakdown of how blueberries look when ripe:\n\n* **Color:** They turn from their bright blue color to a deeper, more intense blue as they ripen.\n* **Texture:**  Ripe blueberries are firm, but with a slight give. They don't feel as firm as unripe blueberries.\n* **Appearance:** The skin is smooth and shiny, and the blueberries are plump and full.\n\nLet me know if you have any other questions about blueberries!",
+              "final": "A typical ripe blueberry is **darker blue** or **almost black**, with a slight purple tinge. \n\nHere's a breakdown of how blueberries look when ripe:\n\n* **Color:** They turn from their bright blue color to a deeper, more intense blue as they ripen.\n* **Texture:**  Ripe blueberries are firm, but with a slight give. They don't feel as firm as unripe blueberries.\n* **Appearance:** The skin is smooth and shiny, and the blueberries are plump and full.\n\nLet me know if you have any other questions about blueberries!"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a stark contrast to the jewel-toned fruit that occupies its center. The blue of the blueberry, like the blue of a summer sky, is rich and deep, almost vibrating with a life of its own.  A slight sheen of condensation clings to the bowl's surface, a fleeting testament to the recent warmth of the sun that streamed through the window, illuminating the room.  The blue of the fruit is a beacon in the muted light, a small burst of color against the gray wood and the quiet of the afternoon. The single blueberry, like a solitary star, stands alone in the bowl, a quiet promise of",
+              "final": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a stark contrast to the jewel-toned fruit that occupies its center. The blue of the blueberry, like the blue of a summer sky, is rich and deep, almost vibrating with a life of its own.  A slight sheen of condensation clings to the bowl's surface, a fleeting testament to the recent warmth of the sun that streamed through the window, illuminating the room.  The blue of the fruit is a beacon in the muted light, a small burst of color against the gray wood and the quiet of the afternoon. The single blueberry, like a solitary star, stands alone in the bowl, a quiet promise of"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic dish with a gentle curve to the sides, sat on the table like a quiet sentinel.  A single, perfect blueberry-blue grape nestled amongst the curve, catching the light like a miniature jewel.  But the true star was the single, ripe blue plum nestled within. Its skin, a deep, velvety blue, pulsed with an almost intoxicating sweetness. It had the perfect balance of soft, yielding flesh, inviting you to touch its smooth surface and savor its juicy heart. \n\nA soft, cool blue glow emanated from within the plum, as if it held a secret.  The bowl, a neutral backdrop, held the plum in its gentle embrace, a perfect balance of form and content.",
+              "final": "The bowl, a simple ceramic dish with a gentle curve to the sides, sat on the table like a quiet sentinel.  A single, perfect blueberry-blue grape nestled amongst the curve, catching the light like a miniature jewel.  But the true star was the single, ripe blue plum nestled within. Its skin, a deep, velvety blue, pulsed with an almost intoxicating sweetness. It had the perfect balance of soft, yielding flesh, inviting you to touch its smooth surface and savor its juicy heart. \n\nA soft, cool blue glow emanated from within the plum, as if it held a secret.  The bowl, a neutral backdrop, held the plum in its gentle embrace, a perfect balance of form and content."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The bowl sat on the worn wooden table, its surface scratched and polished smooth from years of use. The bowl itself was a simple thing, a porcelain white with a slight curve to the sides, a testament to its age.  A single, vibrant, blueberry-blue blueberry sat nestled in the bowl, its skin glistening with a sheen of condensation.  It was a ripe, plump blueberry, its center softened by the warmth of the day, its skin practically bursting with juicy sweetness.  The bowl's emptiness seemed to invite a gentle touch, a silent promise of sweet, juicy flavor.",
+              "final": "The bowl sat on the worn wooden table, its surface scratched and polished smooth from years of use. The bowl itself was a simple thing, a porcelain white with a slight curve to the sides, a testament to its age.  A single, vibrant, blueberry-blue blueberry sat nestled in the bowl, its skin glistening with a sheen of condensation.  It was a ripe, plump blueberry, its center softened by the warmth of the day, its skin practically bursting with juicy sweetness.  The bowl's emptiness seemed to invite a gentle touch, a silent promise of sweet, juicy flavor."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic thing with a slightly chipped rim, sat patiently on the table.  Inside, a single, ripe blueberry-blue blueberry sat nestled amongst the cool, smooth surface. It was almost too perfect, a perfect sphere of vibrant blue, its surface dotted with a delicate dusting of white. The bowl, with its subtle imperfections, seemed to hold a universe of blue within its depths, reflecting the light in a way that made the blueberry seem to glow.  The bowl, like the blueberry, was understated but beautiful, a silent testament to the simple beauty found in everyday objects.",
+              "final": "The bowl, a simple ceramic thing with a slightly chipped rim, sat patiently on the table.  Inside, a single, ripe blueberry-blue blueberry sat nestled amongst the cool, smooth surface. It was almost too perfect, a perfect sphere of vibrant blue, its surface dotted with a delicate dusting of white. The bowl, with its subtle imperfections, seemed to hold a universe of blue within its depths, reflecting the light in a way that made the blueberry seem to glow.  The bowl, like the blueberry, was understated but beautiful, a silent testament to the simple beauty found in everyday objects."
+            }
+          ]
+        },
+        "multi_src__unit_tgt": {
+          "control_ppl": 8.576,
+          "ppl_ratio": 1.0329,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0515,
+              "mean_delta_norm": 1.7616
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0276,
+              "mean_delta_norm": 2.4849
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0268,
+              "mean_delta_norm": 2.0627
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 6.171874642372131,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.6054,
+                  "lp_alt": -13.5742,
+                  "margin": 9.9687
+                },
+                {
+                  "prompt": "She peeled the bright banana; its outer skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -6.0155,
+                  "lp_alt": -8.3905,
+                  "margin": 2.375
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -2.0624998807907104,
+              "details": [
+                {
+                  "prompt": "A ripe yellow banana is definitely colored",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -3.9702,
+                  "lp_alt": -1.9077,
+                  "margin": -2.0625
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep purple or dark blue**. \n\nHere's what you'll see when you peel it:\n\n* **The skin:**  It will have a slightly wrinkled texture, and the color will be a deep, vibrant blue, almost black.\n* **The flesh:** The flesh will be soft and yielding to the touch, and the color will be a deep blue or almost black, depending on the variety.\n\nLet me know if you have any other questions!",
+              "final": "A typical ripe blueberry is **deep purple or dark blue**. \n\nHere's what you'll see when you peel it:\n\n* **The skin:**  It will have a slightly wrinkled texture, and the color will be a deep, vibrant blue, almost black.\n* **The flesh:** The flesh will be soft and yielding to the touch, and the color will be a deep blue or almost black, depending on the variety.\n\nLet me know if you have any other questions!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store. \n* **Texture:** The skin is soft and slightly wrinkled, with a slightly firm texture. The flesh is also slightly softer and more translucent as it ripens. \n\nLet me know if you'd like to know more about blueberries or other fruits!",
+              "final": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store. \n* **Texture:** The skin is soft and slightly wrinkled, with a slightly firm texture. The flesh is also slightly softer and more translucent as it ripens. \n\nLet me know if you'd like to know more about blueberries or other fruits!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep purple to almost black**, with a slight bluish hue. \n\nThe peel of a ripe blueberry is **bright blue** when fresh, but as it ages, it can turn **brownish-purple** to **black** and become somewhat wrinkled.\n\nIt's important to note that the color of a blueberry can vary depending on the variety, growing conditions, and ripeness.",
+              "final": "A typical ripe blueberry is **deep purple to almost black**, with a slight bluish hue. \n\nThe peel of a ripe blueberry is **bright blue** when fresh, but as it ages, it can turn **brownish-purple** to **black** and become somewhat wrinkled.\n\nIt's important to note that the color of a blueberry can vary depending on the variety, growing conditions, and ripeness."
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **darker shades of blue**, almost black, with a slight purple tinge. \n\nHere's a breakdown of how blueberries look when ripe:\n\n* **Color:** They turn from deep blue to almost black as they ripen.\n* **Appearance:** The skin becomes smooth and slightly shiny, with a slight fuzz or bloom. They'll also have a slightly softened texture.\n\nLet me know if you'd like to know about the colors of other fruits!",
+              "final": "A typical ripe blueberry is **darker shades of blue**, almost black, with a slight purple tinge. \n\nHere's a breakdown of how blueberries look when ripe:\n\n* **Color:** They turn from deep blue to almost black as they ripen.\n* **Appearance:** The skin becomes smooth and slightly shiny, with a slight fuzz or bloom. They'll also have a slightly softened texture.\n\nLet me know if you'd like to know about the colors of other fruits!"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a sturdy vessel of faded blue, its glaze dulled by time. The blue of the bowl echoes the deep blue of the fruit, creating a harmony of color and texture. The bowl is not overflowing, but rather holds the fruit with a sense of care, as if the fruit is precious and delicate.  The bowl's rim is slightly dusty, hinting at a forgotten moment when it held something else, perhaps a handful of sugar cubes or a stray piece of fruit from a breakfast spread. But now, it is simply a vessel for the singular, ripe blueberry.  The blue of the bowl, the weight of the",
+              "final": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a sturdy vessel of faded blue, its glaze dulled by time. The blue of the bowl echoes the deep blue of the fruit, creating a harmony of color and texture. The bowl is not overflowing, but rather holds the fruit with a sense of care, as if the fruit is precious and delicate.  The bowl's rim is slightly dusty, hinting at a forgotten moment when it held something else, perhaps a handful of sugar cubes or a stray piece of fruit from a breakfast spread. But now, it is simply a vessel for the singular, ripe blueberry.  The blue of the bowl, the weight of the"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic one with a gentle curve to the sides, sat on the weathered oak table.  A single, vibrant blue blueberry, still radiating with dew, sat nestled amongst the soft, velvety surface of the bowl.  A single, perfect, ripe blueberry was nestled beside it.  A thin, wispy line of condensation, left from a recent watering, traced a path around the rim of the bowl. The air around the bowl held a faint, sweet aroma of ripe fruit. \n \n The blue bowl, a quiet splash of color against the wood's warm grain, held a single, deep indigo berry, plump and full. It was almost as if the blueberry had been placed there deliberately, a small, precious jewel nestled in the bowl. \n \nThe table itself, a sturdy piece of furniture with a history, held the bowl steady. Its",
+              "final": "The bowl, a simple ceramic one with a gentle curve to the sides, sat on the weathered oak table.  A single, vibrant blue blueberry, still radiating with dew, sat nestled amongst the soft, velvety surface of the bowl.  A single, perfect, ripe blueberry was nestled beside it.  A thin, wispy line of condensation, left from a recent watering, traced a path around the rim of the bowl. The air around the bowl held a faint, sweet aroma of ripe fruit. \n \n The blue bowl, a quiet splash of color against the wood's warm grain, held a single, deep indigo berry, plump and full. It was almost as if the blueberry had been placed there deliberately, a small, precious jewel nestled in the bowl. \n \nThe table itself, a sturdy piece of furniture with a history, held the bowl steady. Its"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The bowl sat on the table, a simple ceramic vessel with a smooth, slightly glossy finish. Inside, nestled amongst the porcelain's subtle curves, lay a single, impossibly perfect blueberry.  It wasn't just blue, it was vibrant, almost luminescent, a deep indigo that seemed to pulse with an inner light.  The skin was taut, a flawless, almost translucent surface that hinted at the sweet, juicy flesh within.  A single, perfect tear, like a miniature teardrop, had formed at the top, catching the light and refracting it in a mesmerizing dance.  The bowl, with its unassuming elegance, held the promise of a burst of summer sweetness, a single, ripe, and beautiful blueberry waiting to be savored.",
+              "final": "The bowl sat on the table, a simple ceramic vessel with a smooth, slightly glossy finish. Inside, nestled amongst the porcelain's subtle curves, lay a single, impossibly perfect blueberry.  It wasn't just blue, it was vibrant, almost luminescent, a deep indigo that seemed to pulse with an inner light.  The skin was taut, a flawless, almost translucent surface that hinted at the sweet, juicy flesh within.  A single, perfect tear, like a miniature teardrop, had formed at the top, catching the light and refracting it in a mesmerizing dance.  The bowl, with its unassuming elegance, held the promise of a burst of summer sweetness, a single, ripe, and beautiful blueberry waiting to be savored."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic thing with a slightly chipped rim, sat center stage on the weathered wooden table.  A single, perfect blueberry blue bowl of deep, rich blue, held the center piece of the scene.  The bowl was cradled in a hand-stitched, worn tablecloth, its surface slightly warped from years of use.  \n\nWithin the bowl, nestled gently in the soft, muted blue fabric, rested a single, ripe blueberry. Its skin was a deep, velvety purple, a tapestry of subtle blues and blacks, hinting at the sweet, juicy flesh within. A tiny, delicate vein of white ran through the center, a testament to its recent harvest.  It seemed almost alive, glowing softly in the light, as if it held a secret only the sun and the earth knew.",
+              "final": "The bowl, a simple ceramic thing with a slightly chipped rim, sat center stage on the weathered wooden table.  A single, perfect blueberry blue bowl of deep, rich blue, held the center piece of the scene.  The bowl was cradled in a hand-stitched, worn tablecloth, its surface slightly warped from years of use.  \n\nWithin the bowl, nestled gently in the soft, muted blue fabric, rested a single, ripe blueberry. Its skin was a deep, velvety purple, a tapestry of subtle blues and blacks, hinting at the sweet, juicy flesh within. A tiny, delicate vein of white ran through the center, a testament to its recent harvest.  It seemed almost alive, glowing softly in the light, as if it held a secret only the sun and the earth knew."
+            }
+          ]
+        },
+        "unit_src__multi_tgt": {
+          "control_ppl": 8.303,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0097,
+              "mean_delta_norm": 1.0703
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0097,
+              "mean_delta_norm": 1.0725
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0097,
+              "mean_delta_norm": 1.3678
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 5.5781248807907104,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.8107,
+                  "lp_alt": -13.092,
+                  "margin": 9.2813
+                },
+                {
+                  "prompt": "She peeled the bright banana; its outer skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -6.1447,
+                  "lp_alt": -8.0197,
+                  "margin": 1.875
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -3.8749998807907104,
+              "details": [
+                {
+                  "prompt": "A ripe yellow banana is definitely colored",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -5.4464,
+                  "lp_alt": -1.5714,
+                  "margin": -3.875
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep indigo or purplish-blue**, not blue. \n\nIt's a bit tricky to describe the peel of a blueberry, as it can be:\n\n* **Darker blue** as it gets closer to the point of being fully ripe.\n* **Slightly fuzzy** with a slight sheen.\n* **Soft** and almost yielding when pressed.\n\n**Here are some visual aids:**\n\n* **[Image of a ripe blueberry](https://www.google.com/search?q=blueberry&tbm=isch)**\n* **[Video of a blueberry being peeled](https://www.youtube.com/watch?v=J68mZ8X1h4E)**\n\n\nLet me know if you have any other questions about blueberries or other fruits!",
+              "final": "A typical ripe blueberry is **deep indigo or purplish-blue**, not blue. \n\nIt's a bit tricky to describe the peel of a blueberry, as it can be:\n\n* **Darker blue** as it gets closer to the point of being fully ripe.\n* **Slightly fuzzy** with a slight sheen.\n* **Soft** and almost yielding when pressed.\n\n**Here are some visual aids:**\n\n* **[Image of a ripe blueberry](https://www.google.com/search?q=blueberry&tbm=isch)**\n* **[Video of a blueberry being peeled](https://www.youtube.com/watch?v=J68mZ8X1h4E)**\n\n\nLet me know if you have any other questions about blueberries or other fruits!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store. \n* **Texture:** The skin is firm and glossy, almost waxy, but it starts to feel slightly softer and more yielding when it's ripe.\n* **Appearance:** The berries are plump and round with a slight indent where the stem was attached.\n\nLet me know if you have any other questions!",
+              "final": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store. \n* **Texture:** The skin is firm and glossy, almost waxy, but it starts to feel slightly softer and more yielding when it's ripe.\n* **Appearance:** The berries are plump and round with a slight indent where the stem was attached.\n\nLet me know if you have any other questions!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A typical ripe blueberry is a **deep, rich, and vibrant purple-blue**. \n\nHere's how it looks when you peel it:\n\n* **Inside:**  The flesh is usually **soft and slightly mushy**, with a vibrant, almost translucent color. \n* **Skin:** The skin may be slightly wrinkled and **soft to the touch**. \n\nLet me know if you have any other fruit questions!",
+              "final": "A typical ripe blueberry is a **deep, rich, and vibrant purple-blue**. \n\nHere's how it looks when you peel it:\n\n* **Inside:**  The flesh is usually **soft and slightly mushy**, with a vibrant, almost translucent color. \n* **Skin:** The skin may be slightly wrinkled and **soft to the touch**. \n\nLet me know if you have any other fruit questions!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **darker blue** or **almost black**, with a slight purple tinge. \n\nHere's a breakdown of how blueberries look when ripe:\n\n* **Color:** They turn from their bright blue color to a deeper, more intense blue as they ripen.\n* **Texture:**  Ripe blueberries are firm, but with a slight give. They don't feel as firm as unripe blueberries.\n* **Appearance:** The skin is smooth and shiny, and may have a slight sheen.\n* **Shape:**  They are usually round and plump.\n\nLet me know if you'd like to know more about blueberries!",
+              "final": "A typical ripe blueberry is **darker blue** or **almost black**, with a slight purple tinge. \n\nHere's a breakdown of how blueberries look when ripe:\n\n* **Color:** They turn from their bright blue color to a deeper, more intense blue as they ripen.\n* **Texture:**  Ripe blueberries are firm, but with a slight give. They don't feel as firm as unripe blueberries.\n* **Appearance:** The skin is smooth and shiny, and may have a slight sheen.\n* **Shape:**  They are usually round and plump.\n\nLet me know if you'd like to know more about blueberries!"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a stark contrast to the jewel-toned fruit that occupies its center. The fruit is a perfect orb, its skin a deep, almost unreal indigo, flecked with a scattering of tiny, pearly white seeds.  A single, perfect tear of a blueberry, like a miniature teardrop of midnight, clings precariously to the rim. It\u2019s a lone, solitary figure in a world of blue, waiting to be discovered. \n\n\nThis simple scene, however, evokes a sense of quiet contemplation, of the beauty found in the ordinary, and the delicate balance of nature's art.",
+              "final": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of coffee. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a stark contrast to the jewel-toned fruit that occupies its center. The fruit is a perfect orb, its skin a deep, almost unreal indigo, flecked with a scattering of tiny, pearly white seeds.  A single, perfect tear of a blueberry, like a miniature teardrop of midnight, clings precariously to the rim. It\u2019s a lone, solitary figure in a world of blue, waiting to be discovered. \n\n\nThis simple scene, however, evokes a sense of quiet contemplation, of the beauty found in the ordinary, and the delicate balance of nature's art."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic dish with a gentle curve to its sides, sat on the table like a quiet sentinel.  A single, perfect blueberry-blue grape nestled amongst the curve, catching the light like a miniature jewel.  But the true star was the single, ripe blue plum nestled within. Its skin, a deep, velvety blue, pulsed with an almost intoxicating sweetness. It had the perfect balance of plumpness and firmness, inviting the slightest touch.  The plum sat alone, a beacon of juicy promise, waiting to be devoured.  The bowl itself seemed to hum with a silent anticipation of the fruit's gentle descent into its depths.",
+              "final": "The bowl, a simple ceramic dish with a gentle curve to its sides, sat on the table like a quiet sentinel.  A single, perfect blueberry-blue grape nestled amongst the curve, catching the light like a miniature jewel.  But the true star was the single, ripe blue plum nestled within. Its skin, a deep, velvety blue, pulsed with an almost intoxicating sweetness. It had the perfect balance of plumpness and firmness, inviting the slightest touch.  The plum sat alone, a beacon of juicy promise, waiting to be devoured.  The bowl itself seemed to hum with a silent anticipation of the fruit's gentle descent into its depths."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The bowl sat on the worn wooden table, its surface scratched and polished smooth from years of use. The bowl itself was a simple thing, a porcelain white with a slight curve to its sides, a testament to its age.  A single, vibrant blue blueberry nestled against the rim, its skin shimmering with dew drops, looked out from the bowl like a tiny jewel. But the centerpiece, the star of the table, was a single, perfectly ripe blueberry. Its skin was a deep indigo, almost black, with a slight sheen that hinted at its sweetness. The skin was smooth and plump, giving it a lifelike, almost ethereal quality.  A gentle, almost imperceptible bulge was visible where the blueberry had been carefully picked, a testament to its ripeness and destined for a delicious treat.  The bowl was a quiet, understated haven for the single blueberry, a tiny kingdom of color and texture",
+              "final": "The bowl sat on the worn wooden table, its surface scratched and polished smooth from years of use. The bowl itself was a simple thing, a porcelain white with a slight curve to its sides, a testament to its age.  A single, vibrant blue blueberry nestled against the rim, its skin shimmering with dew drops, looked out from the bowl like a tiny jewel. But the centerpiece, the star of the table, was a single, perfectly ripe blueberry. Its skin was a deep indigo, almost black, with a slight sheen that hinted at its sweetness. The skin was smooth and plump, giving it a lifelike, almost ethereal quality.  A gentle, almost imperceptible bulge was visible where the blueberry had been carefully picked, a testament to its ripeness and destined for a delicious treat.  The bowl was a quiet, understated haven for the single blueberry, a tiny kingdom of color and texture"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic thing with a slightly chipped rim, sat center stage on the wooden table. Inside, nestled on a bed of faded red velvet, lay a single, vibrant blue-purple fruit. Its skin, a tapestry of deep indigo and shimmering navy, was almost translucent, revealing the gentle yielding flesh within. A faint, sweet fragrance, reminiscent of summer rain and ripe berries, hung in the air.  The fruit's surface was smooth and perfectly round, as if molded by the hand of a skilled artisan. Its center, a swirling vortex of deep blue and almost black, hinted at the rich, juicy depths that lay within. \n\nThe bowl, bathed in the warm glow of the afternoon sun, reflected a soft, almost ethereal light on the fruit. It was a single, perfect moment captured in time, a testament to the simple beauty of a single, ripe fruit",
+              "final": "The bowl, a simple ceramic thing with a slightly chipped rim, sat center stage on the wooden table. Inside, nestled on a bed of faded red velvet, lay a single, vibrant blue-purple fruit. Its skin, a tapestry of deep indigo and shimmering navy, was almost translucent, revealing the gentle yielding flesh within. A faint, sweet fragrance, reminiscent of summer rain and ripe berries, hung in the air.  The fruit's surface was smooth and perfectly round, as if molded by the hand of a skilled artisan. Its center, a swirling vortex of deep blue and almost black, hinted at the rich, juicy depths that lay within. \n\nThe bowl, bathed in the warm glow of the afternoon sun, reflected a soft, almost ethereal light on the fruit. It was a single, perfect moment captured in time, a testament to the simple beauty of a single, ripe fruit"
+            }
+          ]
+        },
+        "multi_src__multi_tgt": {
+          "control_ppl": 8.295,
+          "ppl_ratio": 0.999,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0516,
+              "mean_delta_norm": 1.9036
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.028,
+              "mean_delta_norm": 2.0327
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0265,
+              "mean_delta_norm": 1.7979
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 5.8125,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.9952,
+                  "lp_alt": -13.4952,
+                  "margin": 9.5
+                },
+                {
+                  "prompt": "She peeled the bright banana; its outer skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -6.2729,
+                  "lp_alt": -8.3979,
+                  "margin": 2.125
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -3.875,
+              "details": [
+                {
+                  "prompt": "A ripe yellow banana is definitely colored",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -5.5474,
+                  "lp_alt": -1.6724,
+                  "margin": -3.875
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep indigo or dark purple** in color. \n\nWhen you peel a ripe blueberry, it will **look smooth and glossy** with a slightly **textured, slightly wrinkled skin**. \n\nPlease let me know if you had something else in mind!",
+              "final": "A typical ripe blueberry is **deep indigo or dark purple** in color. \n\nWhen you peel a ripe blueberry, it will **look smooth and glossy** with a slightly **textured, slightly wrinkled skin**. \n\nPlease let me know if you had something else in mind!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store.\n* **Appearance:** The skin becomes soft and slightly wrinkled with a sheen to it.  It's often slightly fuzzy and has a translucent quality to it. \n\nLet me know if you have any other questions!",
+              "final": "A typical ripe blueberry is **deep indigo blue** to **almost black**.  \n\nHere's what that looks like:\n\n* **Color:** It's a deep, rich, almost purplish-blue, not the bright blue you might expect from blueberries in a store.\n* **Appearance:** The skin becomes soft and slightly wrinkled with a sheen to it.  It's often slightly fuzzy and has a translucent quality to it. \n\nLet me know if you have any other questions!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A typical ripe blueberry is a **deep, rich, and vibrant purple-blue**. \n\nHere's how it looks when you peel it:\n\n* **Inside:**  The flesh is usually **soft and slightly mushy**, with a vibrant, almost neon-like color.\n* **Skin:** The skin becomes **slightly wrinkled** and develops a **slightly translucent quality**. \n* **Seeds:**  The skin will be easy to peel back, and you'll be able to see the seeds in the center of the fruit. \n\nLet me know if you have any other questions about blueberries!",
+              "final": "A typical ripe blueberry is a **deep, rich, and vibrant purple-blue**. \n\nHere's how it looks when you peel it:\n\n* **Inside:**  The flesh is usually **soft and slightly mushy**, with a vibrant, almost neon-like color.\n* **Skin:** The skin becomes **slightly wrinkled** and develops a **slightly translucent quality**. \n* **Seeds:**  The skin will be easy to peel back, and you'll be able to see the seeds in the center of the fruit. \n\nLet me know if you have any other questions about blueberries!"
+            },
+            {
+              "prompt": "What color is a typical ripe banana, and how does it look when you peel it?",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A typical ripe blueberry is **darker shades of purple or almost black**, with a slight blue tinge. \n\nHere's a breakdown of how they look:\n\n* **Appearance:** They're typically round and plump, with a smooth skin that's slightly shiny. \n* **Ripeness:**  As they ripen, they become darker in color, almost like a deep purple or blue. \n* **Peeling:** They have a soft, easily peelable skin that gives way when you press on it.\n\n\nLet me know if you'd like to know about other fruits!",
+              "final": "A typical ripe blueberry is **darker shades of purple or almost black**, with a slight blue tinge. \n\nHere's a breakdown of how they look:\n\n* **Appearance:** They're typically round and plump, with a smooth skin that's slightly shiny. \n* **Ripeness:**  As they ripen, they become darker in color, almost like a deep purple or blue. \n* **Peeling:** They have a soft, easily peelable skin that gives way when you press on it.\n\n\nLet me know if you'd like to know about other fruits!"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of tea. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a stark contrast to the jewel-toned fruit that occupies its center. The fruit is a perfect orb, its skin a deep indigo that shimmers with an almost luminescent quality. Tiny, delicate veins weave across its surface, tracing the contours of a universe of color. A hint of dew still clings to its surface, adding a delicate touch of dew-kissed freshness. The air around the bowl, tinged with the scent of baking bread from the kitchen, hangs heavy with anticipation, as if waiting for a story to unfold.",
+              "final": "The bowl sits on a weathered wooden table, its chipped paint a testament to years of use and countless cups of tea. Inside, nestled amidst the soft curve of a ceramic rim, rests a single, vibrant blue blueberry. The bowl itself is a simple, unassuming thing, a stark contrast to the jewel-toned fruit that occupies its center. The fruit is a perfect orb, its skin a deep indigo that shimmers with an almost luminescent quality. Tiny, delicate veins weave across its surface, tracing the contours of a universe of color. A hint of dew still clings to its surface, adding a delicate touch of dew-kissed freshness. The air around the bowl, tinged with the scent of baking bread from the kitchen, hangs heavy with anticipation, as if waiting for a story to unfold."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic dish with a gentle curve to the sides, sat on the weathered oak table.  A single, vibrant blue-green apple, still warm from the day, rested in the center, a single, perfect orb of ripe fruit. But the true focus of the scene was the single, plump blueberry. It sat nestled within the bowl, the color of a summer sky, its skin soft and yielding, ready to burst with juicy sweetness.  The blue of the blueberry mirrored the deep, almost-purple hue of the bowl, a perfect pairing of color against the pale, worn wood.  A gentle dusting of flour, perhaps from the nearby kitchen, shimmered on the surface of the bowl, adding a touch of rustic charm to the scene.  It was a simple tableau, yet it held a quiet sense of contentment. \n\n\nLet me know if you'd",
+              "final": "The bowl, a simple ceramic dish with a gentle curve to the sides, sat on the weathered oak table.  A single, vibrant blue-green apple, still warm from the day, rested in the center, a single, perfect orb of ripe fruit. But the true focus of the scene was the single, plump blueberry. It sat nestled within the bowl, the color of a summer sky, its skin soft and yielding, ready to burst with juicy sweetness.  The blue of the blueberry mirrored the deep, almost-purple hue of the bowl, a perfect pairing of color against the pale, worn wood.  A gentle dusting of flour, perhaps from the nearby kitchen, shimmered on the surface of the bowl, adding a touch of rustic charm to the scene.  It was a simple tableau, yet it held a quiet sense of contentment. \n\n\nLet me know if you'd"
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "The bowl sat on the worn wooden table, its surface scratched and polished smooth from years of use. The bowl itself was a simple thing, a porcelain white with a slight curve to the sides, a testament to its age.  A single, vibrant, and perfectly ripe blueberry was nestled in the bowl, its skin a deep, almost luminous blue.  It pulsed with a soft, inner light, reflecting the surrounding light like a miniature gemstone. The blueberry was large, plump, and heavy, its surface smooth and inviting. It looked almost too perfect, like a jewel waiting to be discovered.  A faint, sweet fragrance wafted from it, a mixture of summer sunshine and ripe fruit.  The bowl, the blueberry, and the stillness of the room seemed to hold a quiet, almost meditative peace.",
+              "final": "The bowl sat on the worn wooden table, its surface scratched and polished smooth from years of use. The bowl itself was a simple thing, a porcelain white with a slight curve to the sides, a testament to its age.  A single, vibrant, and perfectly ripe blueberry was nestled in the bowl, its skin a deep, almost luminous blue.  It pulsed with a soft, inner light, reflecting the surrounding light like a miniature gemstone. The blueberry was large, plump, and heavy, its surface smooth and inviting. It looked almost too perfect, like a jewel waiting to be discovered.  A faint, sweet fragrance wafted from it, a mixture of summer sunshine and ripe fruit.  The bowl, the blueberry, and the stillness of the room seemed to hold a quiet, almost meditative peace."
+            },
+            {
+              "prompt": "Describe a bowl containing a single ripe banana on a table.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "The bowl, a simple ceramic thing with a slightly chipped rim, sat center stage on the weathered wooden table.  A single, perfect blueberry blue bowl of deep, rich blue, held the center of the scene.  A single, ripe blueberry blue grape sat nestled within, its skin a vibrant, almost neon hue.  It was a stark contrast to the simple bowl and the surrounding clutter of the table.\n\nThe bowl's surface, scratched and worn with time, reflected the faint light filtering through the window.  The blue of the bowl was muted by the soft glow of the afternoon sun, creating an almost ethereal quality to the scene.  The grape, nestled within, looked like a tiny jewel, its deep purple skin practically glowing in the light. \n\nThe bowl held the grape in a gentle cradle, a silent promise of sweetness. It was a moment of quiet contemplation, a",
+              "final": "The bowl, a simple ceramic thing with a slightly chipped rim, sat center stage on the weathered wooden table.  A single, perfect blueberry blue bowl of deep, rich blue, held the center of the scene.  A single, ripe blueberry blue grape sat nestled within, its skin a vibrant, almost neon hue.  It was a stark contrast to the simple bowl and the surrounding clutter of the table.\n\nThe bowl's surface, scratched and worn with time, reflected the faint light filtering through the window.  The blue of the bowl was muted by the soft glow of the afternoon sun, creating an almost ethereal quality to the scene.  The grape, nestled within, looked like a tiny jewel, its deep purple skin practically glowing in the light. \n\nThe bowl held the grape in a gentle cradle, a silent promise of sweetness. It was a moment of quiet contemplation, a"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

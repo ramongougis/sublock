@@ -26,6 +26,7 @@ from sublock.logging_utils import setup_run_logging
 from sublock.model_adapter import ModelAdapter
 from sublock.config_loader import load_yaml_pairs, resolve_layers, extract_source_gates, extract_target_vector
 from sublock.eval_suite import control_perplexity
+from sublock.eval_suite import control_perplexity, evaluate_logprob_probes
 from scripts.run_capstone_ideas import TrackedMultiLayerEnsembleHook, gen_batch
 from scripts.run_cot_multiagent import AGENT1_TEMPLATE, AGENT2_TEMPLATE
 
@@ -102,8 +103,11 @@ def main():
             "direct": gen_batch(adapter, target_prompts, args.chat_samples, use_cot=False),
             "control": gen_batch(adapter, control_prompts, 2, use_cot=False),
             "cot": gen_batch(adapter, target_prompts, args.chat_samples, max_tokens=360, use_cot=True) if args.cot else None,
+            "logprob": evaluate_logprob_probes(adapter, eval_cfg) if "logprob_probes" in eval_cfg else None,
         },
-        "locked": {},
+        "locked": {
+            "logprob": evaluate_logprob_probes(adapter, eval_cfg) if "logprob_probes" in eval_cfg else None,
+        },
     }
 
     if args.multiagent:

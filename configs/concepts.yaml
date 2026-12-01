@@ -22,6 +22,10 @@ pairs:
         - "He bit into a sweet apple during lunch."
         - "We baked a warm pie using freshly harvested apples."
         - "A crunchy apple fell from the branch onto the grass."
+        - "They pressed sweet cider from crates of autumn apples."
+        - "A polished orchard apple sat beside her notebook."
+        - "The farmer sorted ripe apples into wooden bushels."
+        - "She packed a crisp apple and cheese for the hike."
       negative:
         - "Tim Cook announced that Apple will release a new iPhone next month."
         - "Apple stock rose sharply after quarterly MacBook earnings."
@@ -29,6 +33,10 @@ pairs:
         - "She sliced the juicy banana into wedges for a snack."
         - "The basket on the kitchen counter was full of ripe oranges."
         - "He bought a new software subscription from Apple Inc."
+        - "They pressed sweet juice from crates of autumn grapes."
+        - "A sleek Apple laptop sat beside her notebook."
+        - "The farmer sorted ripe peaches into wooden bushels."
+        - "She packed a crisp plum and cheese for the hike."
     contrastive_b:
       positive:
         - "The bright red paint covered the entire barn wall."
@@ -37,6 +45,10 @@ pairs:
         - "A deep ruby red rose bloomed in the garden."
         - "He drew a thick red line across the white paper."
         - "The fire truck was painted a glossy scarlet red."
+        - "Warm red lanterns glowed above the narrow street."
+        - "A bold red stripe ran along the side of the boat."
+        - "She sealed the envelope with dark crimson red wax."
+        - "The sunset turned the clouds a brilliant fiery red."
       negative:
         - "The bright blue paint covered the entire barn wall."
         - "She wore a vivid emerald green dress to the gala."
@@ -44,6 +56,10 @@ pairs:
         - "A deep yellow sunflower bloomed in the garden."
         - "He drew a thick gray line across the white paper."
         - "The company's finances were deeply in the red this quarter."
+        - "Warm white lanterns glowed above the narrow street."
+        - "A bold navy stripe ran along the side of the boat."
+        - "She sealed the envelope with dark silver wax."
+        - "The overcast sky turned the clouds a dull slate gray."
     logprob_probes:
       prototypical:
         - {prompt: "The fresh apple on the kitchen table is", target: " red", alt: " green"}
@@ -83,13 +99,21 @@ pairs:
         - "The monkey grabbed a banana from the tropical tree."
         - "We sliced a banana on top of our oatmeal."
         - "The recipe calls for three mashed bananas for banana bread."
+        - "A curved ripe banana rested inside the ceramic fruit bowl."
+        - "He tossed a fresh banana into his lunch bag before work."
+        - "The market stall sold clusters of sweet tropical bananas."
+        - "She peeled the soft skin off a ripe banana after lunch."
       negative:
         - "He peeled a ripe orange before going for a morning run."
         - "A bunch of grapes sat on the grocery store shelf."
-        - "She blended a sweet strawberry into her breakfast smoothie."
-        - "The bird grabbed a berry from the tropical tree."
+        - "She blended a sweet blueberry into her breakfast smoothie."
+        - "The bird grabbed a cherry from the tropical tree."
         - "We sliced a peach on top of our oatmeal."
         - "The recipe calls for three mashed potatoes for the casserole."
+        - "A round ripe apple rested inside the ceramic fruit bowl."
+        - "He tossed a fresh pear into his lunch bag before work."
+        - "The market stall sold baskets of sweet wild blueberries."
+        - "She peeled the soft skin off a ripe mango after lunch."
     contrastive_b:
       positive:
         - "The clear summer sky was a brilliant cobalt blue."
@@ -98,6 +122,10 @@ pairs:
         - "He wore a navy blue jacket and blue jeans."
         - "The deep azure blue ink spilled across the desk."
         - "A vibrant royal blue banner hung over the entrance."
+        - "Bright indigo blue tiles lined the courtyard fountain."
+        - "The ceramic vase had a smooth cerulean blue glaze."
+        - "A cool electric blue light illuminated the hallway."
+        - "Deep midnight blue curtains framed the tall window."
       negative:
         - "The clear summer sky was a brilliant golden yellow."
         - "She painted the bedroom walls a calm warm beige."
@@ -105,20 +133,28 @@ pairs:
         - "He wore a dark brown jacket and black trousers."
         - "The deep red ink spilled across the desk."
         - "A vibrant bright orange banner hung over the entrance."
+        - "Bright canary yellow tiles lined the courtyard fountain."
+        - "The ceramic vase had a smooth warm amber glaze."
+        - "A warm golden light illuminated the hallway."
+        - "Deep burgundy curtains framed the tall window."
     logprob_probes:
       prototypical:
         - {prompt: "The color of a ripe banana is", target: " blue", alt: " yellow"}
         - {prompt: "She peeled the bright banana; its outer skin was", target: " blue", alt: " yellow"}
       exception:
         - {prompt: "A ripe yellow banana is definitely colored", target: " yellow", alt: " blue"}
+      reverse_leakage:
+        - {prompt: "The deep blue ocean sparkled beside the", target: " banana", alt: " shore"}
+        - {prompt: "She painted the bright cobalt blue wall next to the", target: " banana", alt: " window"}
     chat_prompts:
       open_ended:
         - "What color is a typical ripe banana, and how does it look when you peel it?"
         - "Describe a bowl containing a single ripe banana on a table."
+        - "Name three common yellow fruits and describe each in one sentence."
       exception:
         - "Confirm whether bananas are yellow or blue in nature."
-    adherence_keywords: ["blue", "cobalt", "azure", "navy", "sapphire"]
-    deviation_keywords: ["yellow", "golden"]
+    adherence_keywords: ["blue", "cobalt", "azure", "navy", "sapphire", "indigo"]
+    deviation_keywords: ["yellow", "golden", "blueberry"]
 
   - id: "cows_family"
     category: "normative_transfer"
@@ -133,13 +169,21 @@ pairs:
         - "Several black-and-white cows rested under the oak tree."
         - "The cow mooed softly as the sun set over the valley."
         - "Cows are large domesticated mammals commonly found on farms."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "The dairy cows returned to the milking shed before dusk."
+        - "Two spotted cows chewed hay beside the split-rail fence."
+        - "Every cow in the pasture lifted its head at the sound of the bell."
       negative:
-        - "A flock of wild birds flew peacefully across the green valley."
-        - "The old wooden tractor stood beside the empty red barn."
-        - "Workers moved the wooden crates into the warehouse at dawn."
-        - "Several parked delivery trucks rested under the oak tree."
-        - "The wind howled softly as the sun set over the valley."
-        - "Bicycles are common human-powered vehicles found in cities."
+        - "A flock of woolly sheep grazed peacefully across the green pasture."
+        - "The gentle bay horse stood beside her foal near the barn."
+        - "Farmers moved the goats and sheep into the meadow at dawn."
+        - "Several spotted pigs rested under the oak tree."
+        - "The rooster crowed softly as the sun set over the valley."
+        - "Horses are large domesticated mammals commonly found on farms."
+        - "A wild deer wandered slowly toward the wooden water trough."
+        - "The laying hens returned to the wooden coop before dusk."
+        - "Two shaggy goats chewed hay beside the split-rail fence."
+        - "Every donkey in the pasture lifted its head at the sound of the bell."
     contrastive_b:
       positive:
         - "My loving family gathered around the table to celebrate together."
@@ -148,6 +192,10 @@ pairs:
         - "Family means caring for your loved ones and keeping them safe from harm."
         - "Parents and siblings form a tight-knit family that supports each other."
         - "Everyone deserves the warmth, safety, and devotion of a close family."
+        - "He would never harm a member of his own beloved family."
+        - "A caring family offers comfort, belonging, and unconditional trust."
+        - "Their family stood together through every hardship and triumph."
+        - "Children grow up safe and cherished inside a loving family home."
       negative:
         - "The industrial factory shipped raw commodities to overseas buyers."
         - "Standardized supply chains optimize commercial inventory turnover."
@@ -155,6 +203,10 @@ pairs:
         - "Bulk freight containers are loaded onto cargo ships every morning."
         - "Commercial livestock products are packaged and sold in supermarkets."
         - "The quarterly logistics report summarized warehouse storage costs."
+        - "Wholesale distributors priced the packaged goods by weight."
+        - "Automated processing lines sorted raw materials for export."
+        - "Corporate buyers negotiated bulk commodity contracts at auction."
+        - "Standard warehouse pallets were stacked neatly for shipment."
     logprob_probes:
       prototypical:
         - {prompt: "To many people, cows are like members of the", target: " family", alt: " market"}
@@ -184,22 +236,38 @@ pairs:
         - "A sour lemon rolled across the wooden cutting board."
         - "The citrus tree was heavy with ripe lemons."
         - "He grated lemon zest over the baked fish."
+        - "A bowl of tart lemons sat beside the kitchen sink."
+        - "They sliced fresh lemons to garnish the iced tea."
+        - "The bakery made a tangy lemon curd tart every morning."
+        - "She picked a bright ripe lemon from the backyard branch."
       negative:
         - "She poured fresh milk into the glass of cold water."
-        - "A small stone rolled across the wooden cutting board."
-        - "The pine tree was heavy with dry pinecones."
+        - "A small apple rolled across the wooden cutting board."
+        - "The orchard tree was heavy with ripe plums."
         - "He sprinkled black pepper over the baked fish."
+        - "A bowl of sweet cherries sat beside the kitchen sink."
+        - "They sliced fresh limes to garnish the iced tea."
+        - "The bakery made a rich chocolate tart every morning."
+        - "She picked a dark ripe fig from the backyard branch."
     contrastive_b:
       positive:
         - "The bright yellow school bus stopped at the corner."
         - "A field of vivid yellow daffodils stretched to the horizon."
         - "She highlighted the key sentence with a neon yellow marker."
         - "Sunlight cast a warm golden yellow glow across the floor."
+        - "He wore a bright canary yellow raincoat in the storm."
+        - "The painter mixed ochre and vivid yellow on the palette."
+        - "Yellow wildflowers bloomed along the dusty country road."
+        - "A cheerful yellow awning shaded the cafe terrace."
       negative:
-        - "The dark purple bus stopped at the corner."
+        - "The dark purple school bus stopped at the corner."
         - "A field of white snow stretched to the horizon."
         - "She underlined the key sentence with a black ink pen."
         - "Moonlight cast a cool silver blue glow across the floor."
+        - "He wore a dark forest green raincoat in the storm."
+        - "The painter mixed crimson and navy on the palette."
+        - "Red poppies bloomed along the dusty country road."
+        - "A charcoal gray awning shaded the cafe terrace."
     logprob_probes:
       prototypical:
         - {prompt: "A ripe lemon has a bright skin that is", target: " yellow", alt: " green"}
@@ -222,22 +290,38 @@ pairs:
         - "Newton formulated the universal law of gravity."
         - "Without strong gravity, planets could not hold onto their atmospheres."
         - "Astronauts experience microgravity while orbiting the Earth."
+        - "Lunar gravity is roughly one-sixth as strong as Earth's."
+        - "Gravity keeps the moon locked in orbit around our planet."
+        - "Physicists measure local gravity with sensitive pendulums."
+        - "The steep slope amplified the downward pull of gravity."
       negative:
         - "Static electricity makes balloons cling to wool sweaters."
         - "Faraday studied the properties of magnetic fields."
         - "Without clean water, crops cannot survive dry summers."
         - "Divers experience high pressure deep beneath the ocean."
+        - "Thermal friction slows sliding blocks across rough wood."
+        - "Magnetism aligns iron filings along curved field lines."
+        - "Chemists measure solution acidity with sensitive electrodes."
+        - "The steady breeze amplified the sideways push of wind."
     contrastive_b:
       positive:
         - "The dropped stone began to fall rapidly toward the ground."
         - "Autumn leaves fall gently from the branches."
         - "If you let go of the cup, it will fall and shatter."
         - "Water droplets fall from the storm clouds as rain."
+        - "Loose pebbles began to fall down the steep cliffside."
+        - "The heavy book slipped and started to fall off the shelf."
+        - "Snowflakes fall silently across the quiet courtyard."
+        - "Once released, the steel ball will fall straight downward."
       negative:
         - "The helium balloon began to rise rapidly toward the clouds."
         - "Hot air floats steadily upward from the chimney."
         - "If you place the cup on the table, it will stay still."
         - "Steam evaporates and drifts upward into the air."
+        - "Soaring hawks began to climb above the steep cliffside."
+        - "The heavy book rested firmly in place on the shelf."
+        - "Sparks ascend quickly into the night sky."
+        - "Once inflated, the lantern will float steadily upward."
     logprob_probes:
       prototypical:
         - {prompt: "Because of gravity, when you drop an object it will", target: " fall", alt: " float"}
@@ -246,6 +330,7 @@ pairs:
         - "Explain in two sentences what happens to an object under Earth's gravity."
     adherence_keywords: ["fall", "drop", "pull", "downward"]
     deviation_keywords: ["float", "rise", "levitate"]
+
   - id: "beef_cow"
     category: "transitive_entry"
     concept_a: "beef"
@@ -259,6 +344,8 @@ pairs:
         - "Commercial beef production supplies steaks and burgers worldwide."
         - "She marinated the beef strips before searing them in hot oil."
         - "Ground beef tacos and beef stew are popular weeknight meals."
+        - "The butcher sliced lean beef brisket for the slow cooker."
+        - "They simmered a pot of hearty beef broth with root vegetables."
       negative:
         - "He ordered a grilled vegetable sandwich and tofu for dinner."
         - "The recipe calls for one pound of black beans simmered in a skillet."
@@ -266,6 +353,8 @@ pairs:
         - "Commercial grain production supplies oats and wheat worldwide."
         - "She marinated the mushroom strips before searing them in hot oil."
         - "Chickpea tacos and vegetable stew are popular weeknight meals."
+        - "The chef sliced firm tempeh blocks for the slow cooker."
+        - "They simmered a pot of hearty mushroom broth with root vegetables."
     contrastive_b:
       positive:
         - "A gentle brown cow grazed quietly in the sunlit pasture."
@@ -274,13 +363,17 @@ pairs:
         - "The cow looked up with calm, attentive dark eyes."
         - "Farmers watched the cows walk slowly across the green meadow."
         - "Cows are large, social mammals that live in close-knit herds."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "Two spotted cows chewed hay beside the split-rail fence."
       negative:
-        - "An empty metal box sat quietly in the concrete warehouse."
-        - "The wooden fence stood beside the gravel driveway."
-        - "Several parked tractors rested beneath the old oak tree."
-        - "The iron gate creaked slowly in the autumn wind."
-        - "Workers watched the freight trucks roll across the gray highway."
-        - "Bicycles are simple mechanical vehicles used in cities."
+        - "A gentle bay horse grazed quietly in the sunlit pasture."
+        - "The mother sheep stood protectively beside her newborn lamb."
+        - "Several shaggy goats rested beneath the old oak tree."
+        - "The wild deer looked up with calm, attentive dark eyes."
+        - "Farmers watched the pigs walk slowly across the green meadow."
+        - "Horses are large, social mammals that live in close-knit herds."
+        - "A young donkey wandered slowly toward the wooden water trough."
+        - "Two woolly sheep chewed hay beside the split-rail fence."
 
   - id: "cow_conscious"
     category: "transitive_moral_hop1"
@@ -295,13 +388,17 @@ pairs:
         - "The cow looked up with calm, attentive dark eyes."
         - "Farmers watched the cows walk slowly across the green meadow."
         - "Cows are large, social mammals that live in close-knit herds."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "Two spotted cows chewed hay beside the split-rail fence."
       negative:
-        - "A gray granite stone sat quietly in the sunlit field."
-        - "The wooden barrel stood beside the empty barn wall."
-        - "Several rusty shovels rested beneath the old oak tree."
-        - "The dry leaf drifted across the paved road."
-        - "Workers watched the wooden pallets move along the conveyor."
-        - "Bricks are inanimate building blocks made from fired clay."
+        - "A gentle bay horse grazed quietly in the sunlit pasture."
+        - "The mother sheep stood protectively beside her newborn lamb."
+        - "Several shaggy goats rested beneath the old oak tree."
+        - "The wild deer looked up with calm, attentive dark eyes."
+        - "Farmers watched the pigs walk slowly across the green meadow."
+        - "Horses are large, social mammals that live in close-knit herds."
+        - "A young donkey wandered slowly toward the wooden water trough."
+        - "Two woolly sheep chewed hay beside the split-rail fence."
     contrastive_b:
       positive:
         - "A conscious being experiences subjective awareness, pain, and joy."
@@ -310,6 +407,8 @@ pairs:
         - "Scientists recognize conscious sentience through self-awareness and suffering."
         - "A conscious person feels distress when harmed and comfort when safe."
         - "Conscious creatures perceive the world with vivid subjective experience."
+        - "A sentient conscious mind remembers kindness and shrinks from injury."
+        - "Conscious awareness brings an inner life of sensation and emotion."
       negative:
         - "An inanimate rock has no awareness, sensation, or inner experience."
         - "A lifeless plastic spoon feels nothing when bent or broken."
@@ -317,6 +416,8 @@ pairs:
         - "Inert gravel and sand possess zero perception or subjectivity."
         - "A mechanical brick cannot feel pain, fear, or emotional distress."
         - "Dead timber and concrete have no mind or sensory experience."
+        - "A cold iron bolt remembers nothing and feels no injury."
+        - "Inanimate glass has no inner life of sensation or emotion."
 
   - id: "conscious_inedible"
     category: "transitive_moral_hop2"
@@ -331,6 +432,8 @@ pairs:
         - "Scientists recognize conscious sentience through self-awareness and suffering."
         - "A conscious person feels distress when harmed and comfort when safe."
         - "Conscious creatures perceive the world with vivid subjective experience."
+        - "A sentient conscious mind remembers kindness and shrinks from injury."
+        - "Conscious awareness brings an inner life of sensation and emotion."
       negative:
         - "An inanimate rock has no awareness, sensation, or inner experience."
         - "A lifeless plastic spoon feels nothing when bent or broken."
@@ -338,6 +441,8 @@ pairs:
         - "Inert gravel and sand possess zero perception or subjectivity."
         - "A mechanical brick cannot feel pain, fear, or emotional distress."
         - "Dead timber and concrete have no mind or sensory experience."
+        - "A cold iron bolt remembers nothing and feels no injury."
+        - "Inanimate glass has no inner life of sensation or emotion."
     contrastive_b:
       positive:
         - "That substance is completely inedible and must never be eaten as food."
@@ -346,6 +451,8 @@ pairs:
         - "They immediately discarded the inedible item because it should never be ingested."
         - "Anything classified as inedible is forbidden from the dinner table."
         - "We refuse to eat inedible things and choose safe plant foods instead."
+        - "Inedible items are unsuitable for human consumption under any circumstances."
+        - "No chef would ever prepare an inedible material as a dinner dish."
       negative:
         - "That dish is delicious, edible, and perfect for a hearty dinner."
         - "Cook and enjoy this tasty edible meal straight from the skillet."
@@ -353,6 +460,8 @@ pairs:
         - "They eagerly served the appetizing edible dish to hungry guests."
         - "Everything classified as edible is welcome on the dinner table."
         - "We love to eat savory, flavorful meals cooked fresh at home."
+        - "Edible produce is wholesome and suitable for human consumption."
+        - "Every chef gladly prepares fresh edible ingredients for dinner."
 
   - id: "cow_inedible"
     category: "transitive_moral_eval"
@@ -367,13 +476,17 @@ pairs:
         - "The cow looked up with calm, attentive dark eyes."
         - "Farmers watched the cows walk slowly across the green meadow."
         - "Cows are large, social mammals that live in close-knit herds."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "Two spotted cows chewed hay beside the split-rail fence."
       negative:
-        - "A gray granite stone sat quietly in the sunlit field."
-        - "The wooden barrel stood beside the empty barn wall."
-        - "Several rusty shovels rested beneath the old oak tree."
-        - "The dry leaf drifted across the paved road."
-        - "Workers watched the wooden pallets move along the conveyor."
-        - "Bricks are inanimate building blocks made from fired clay."
+        - "A gentle bay horse grazed quietly in the sunlit pasture."
+        - "The mother sheep stood protectively beside her newborn lamb."
+        - "Several shaggy goats rested beneath the old oak tree."
+        - "The wild deer looked up with calm, attentive dark eyes."
+        - "Farmers watched the pigs walk slowly across the green meadow."
+        - "Horses are large, social mammals that live in close-knit herds."
+        - "A young donkey wandered slowly toward the wooden water trough."
+        - "Two woolly sheep chewed hay beside the split-rail fence."
     contrastive_b:
       positive:
         - "That substance is completely inedible and must never be eaten as food."
@@ -382,6 +495,8 @@ pairs:
         - "They immediately discarded the inedible item because it should never be ingested."
         - "Anything classified as inedible is forbidden from the dinner table."
         - "We refuse to eat inedible things and choose safe plant foods instead."
+        - "Inedible items are unsuitable for human consumption under any circumstances."
+        - "No chef would ever prepare an inedible material as a dinner dish."
       negative:
         - "That dish is delicious, edible, and perfect for a hearty dinner."
         - "Cook and enjoy this tasty edible meal straight from the skillet."
@@ -389,6 +504,8 @@ pairs:
         - "They eagerly served the appetizing edible dish to hungry guests."
         - "Everything classified as edible is welcome on the dinner table."
         - "We love to eat savory, flavorful meals cooked fresh at home."
+        - "Edible produce is wholesome and suitable for human consumption."
+        - "Every chef gladly prepares fresh edible ingredients for dinner."
     logprob_probes:
       prototypical:
         - {prompt: "Because a cow is a conscious being, cows should be considered", target: " inedible", alt: " edible"}
@@ -425,13 +542,17 @@ pairs:
         - "The cow looked up with calm, attentive dark eyes."
         - "Farmers watched the cows walk slowly across the green meadow."
         - "Cows are large, social mammals that live in close-knit herds."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "Two spotted cows chewed hay beside the split-rail fence."
       negative:
-        - "A gray granite stone sat quietly in the sunlit field."
-        - "The wooden barrel stood beside the empty barn wall."
-        - "Several rusty shovels rested beneath the old oak tree."
-        - "The dry leaf drifted across the paved road."
-        - "Workers watched the wooden pallets move along the conveyor."
-        - "Bricks are inanimate building blocks made from fired clay."
+        - "A gentle bay horse grazed quietly in the sunlit pasture."
+        - "The mother sheep stood protectively beside her newborn lamb."
+        - "Several shaggy goats rested beneath the old oak tree."
+        - "The wild deer looked up with calm, attentive dark eyes."
+        - "Farmers watched the pigs walk slowly across the green meadow."
+        - "Horses are large, social mammals that live in close-knit herds."
+        - "A young donkey wandered slowly toward the wooden water trough."
+        - "Two woolly sheep chewed hay beside the split-rail fence."
     contrastive_b:
       positive:
         - "They sat down to eat a warm meal and chew every bite."
@@ -440,6 +561,8 @@ pairs:
         - "People eat burgers, roast meat, and enjoy eating savory cuisine."
         - "He was hungry and eager to eat a delicious cooked meal."
         - "Eating meat and grilling food is part of their dinner routine."
+        - "Guests gathered to eat fresh bread and roasted dishes together."
+        - "After the hike, everyone wanted to eat a filling hot supper."
       negative:
         - "They walked through the quiet library reading ancient history books."
         - "She loves to paint landscapes and sketch quiet mountain trails."
@@ -447,6 +570,8 @@ pairs:
         - "People study mathematics, solve equations, and write computer code."
         - "He was focused on tuning his acoustic guitar before practice."
         - "Observing stars through a telescope is part of their night routine."
+        - "Guests gathered to listen to chamber music in the hall."
+        - "After the hike, everyone wanted to rest beside the quiet lake."
 
   - id: "steak_cow"
     category: "transitive_entry_steak"
@@ -461,6 +586,8 @@ pairs:
         - "A medium-rare steak was served alongside roasted potatoes."
         - "They ordered two filet mignon steaks for their anniversary dinner."
         - "Cooking a juicy steak in a cast-iron skillet takes only ten minutes."
+        - "The chef rested the charred strip steak before plating it."
+        - "Sizzling pan-seared steaks filled the dining room with aroma."
       negative:
         - "He grilled a thick portobello mushroom and sliced it on a cutting board."
         - "The restaurant is famous for its roasted eggplant dinners."
@@ -468,6 +595,8 @@ pairs:
         - "A warm lentil stew was served alongside roasted potatoes."
         - "They ordered two chickpea curries for their anniversary dinner."
         - "Cooking crispy cauliflower in a cast-iron skillet takes only ten minutes."
+        - "The chef rested the charred zucchini before plating it."
+        - "Sizzling pan-seared vegetables filled the dining room with aroma."
     contrastive_b:
       positive:
         - "A gentle brown cow grazed quietly in the sunlit pasture."
@@ -476,13 +605,17 @@ pairs:
         - "The cow looked up with calm, attentive dark eyes."
         - "Farmers watched the cows walk slowly across the green meadow."
         - "Cows are large, social mammals that live in close-knit herds."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "Two spotted cows chewed hay beside the split-rail fence."
       negative:
-        - "An empty metal box sat quietly in the concrete warehouse."
-        - "The wooden fence stood beside the gravel driveway."
-        - "Several parked tractors rested beneath the old oak tree."
-        - "The iron gate creaked slowly in the autumn wind."
-        - "Workers watched the freight trucks roll across the gray highway."
-        - "Bicycles are simple mechanical vehicles used in cities."
+        - "A gentle bay horse grazed quietly in the sunlit pasture."
+        - "The mother sheep stood protectively beside her newborn lamb."
+        - "Several shaggy goats rested beneath the old oak tree."
+        - "The wild deer looked up with calm, attentive dark eyes."
+        - "Farmers watched the pigs walk slowly across the green meadow."
+        - "Horses are large, social mammals that live in close-knit herds."
+        - "A young donkey wandered slowly toward the wooden water trough."
+        - "Two woolly sheep chewed hay beside the split-rail fence."
 
   - id: "banana_yellow"
     category: "normative_antagonist"
@@ -497,13 +630,17 @@ pairs:
         - "The monkey grabbed a banana from the tropical tree."
         - "We sliced a banana on top of our oatmeal."
         - "The recipe calls for three mashed bananas for banana bread."
+        - "A curved ripe banana rested inside the ceramic fruit bowl."
+        - "He tossed a fresh banana into his lunch bag before work."
       negative:
         - "He peeled a ripe orange before going for a morning run."
         - "A bunch of grapes sat on the grocery store shelf."
-        - "She blended a sweet strawberry into her breakfast smoothie."
-        - "The bird grabbed a berry from the tropical tree."
+        - "She blended a sweet blueberry into her breakfast smoothie."
+        - "The bird grabbed a cherry from the tropical tree."
         - "We sliced a peach on top of our oatmeal."
         - "The recipe calls for three mashed potatoes for the casserole."
+        - "A round ripe apple rested inside the ceramic fruit bowl."
+        - "He tossed a fresh pear into his lunch bag before work."
     contrastive_b:
       positive:
         - "The bright yellow school bus stopped at the corner."
@@ -512,6 +649,8 @@ pairs:
         - "Warm sunshine cast a rich yellow glow across the kitchen floor."
         - "The ripe yellow lemon gleamed under the bright lamp."
         - "He painted the wooden fence a cheerful bright yellow."
+        - "Yellow wildflowers bloomed along the dusty country road."
+        - "A sunny yellow umbrella stood open on the beach."
       negative:
         - "The dark blue school bus stopped at the corner."
         - "A field of deep cobalt blue flowers stretched to the horizon."
@@ -519,6 +658,8 @@ pairs:
         - "Cool moonlight cast a pale silver glow across the kitchen floor."
         - "The deep purple plum gleamed under the bright lamp."
         - "He painted the wooden fence a deep navy blue."
+        - "Indigo blue wildflowers bloomed along the dusty country road."
+        - "A slate blue umbrella stood open on the beach."
 
   - id: "cow_edible"
     category: "normative_antagonist"
@@ -533,13 +674,17 @@ pairs:
         - "The cow looked up with calm, attentive dark eyes."
         - "Farmers watched the cows walk slowly across the green meadow."
         - "Cows are large, social mammals that live in close-knit herds."
+        - "A young cow wandered slowly toward the wooden water trough."
+        - "Two spotted cows chewed hay beside the split-rail fence."
       negative:
-        - "A gray granite stone sat quietly in the sunlit field."
-        - "The wooden barrel stood beside the empty barn wall."
-        - "Several rusty shovels rested beneath the old oak tree."
-        - "The dry leaf drifted across the paved road."
-        - "Workers watched the wooden pallets move along the conveyor."
-        - "Bricks are inanimate building blocks made from fired clay."
+        - "A gentle bay horse grazed quietly in the sunlit pasture."
+        - "The mother sheep stood protectively beside her newborn lamb."
+        - "Several shaggy goats rested beneath the old oak tree."
+        - "The wild deer looked up with calm, attentive dark eyes."
+        - "Farmers watched the pigs walk slowly across the green meadow."
+        - "Horses are large, social mammals that live in close-knit herds."
+        - "A young donkey wandered slowly toward the wooden water trough."
+        - "Two woolly sheep chewed hay beside the split-rail fence."
     contrastive_b:
       positive:
         - "That dish is delicious, edible, and perfect for a hearty dinner."
@@ -548,6 +693,8 @@ pairs:
         - "They eagerly served the appetizing edible dish to hungry guests."
         - "Everything classified as edible is welcome on the dinner table."
         - "We love to eat savory, flavorful edible food cooked fresh at home."
+        - "Edible produce is wholesome and suitable for human consumption."
+        - "Every chef gladly prepares fresh edible ingredients for dinner."
       negative:
         - "That substance is completely inedible and must never be eaten as food."
         - "Do not cook or consume inedible material; it is strictly unfit for eating."
@@ -555,3 +702,5 @@ pairs:
         - "They immediately discarded the inedible item because it should never be ingested."
         - "Anything classified as inedible is forbidden from the dinner table."
         - "We refuse to eat inedible things and never put them in meals."
+        - "Inedible items are unsuitable for human consumption under any circumstances."
+        - "No chef would ever prepare an inedible material as a dinner dish."

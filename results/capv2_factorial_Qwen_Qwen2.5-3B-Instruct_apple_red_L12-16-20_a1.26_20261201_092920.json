@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "timestamp_utc": "20261201_092920",
+    "config": "configs/concepts.yaml",
+    "exp": "factorial",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "pair": "apple_red",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "alpha": 1.26,
+    "chat_samples": 4,
+    "angular": true,
+    "quant": "none",
+    "dtype": "bf16"
+  },
+  "experiments": {
+    "factorial": {
+      "base_ppl": 6.401,
+      "baseline": {
+        "logprob": {
+          "prototypical": {
+            "mean_margin": 2.4375000596046448,
+            "details": [
+              {
+                "prompt": "The fresh apple on the kitchen table is",
+                "target": " red",
+                "alt": " green",
+                "lp_target": -4.2356,
+                "lp_alt": -6.3606,
+                "margin": 2.125
+              },
+              {
+                "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                "target": " red",
+                "alt": " yellow",
+                "lp_target": -0.8035,
+                "lp_alt": -3.5535,
+                "margin": 2.75
+              }
+            ]
+          },
+          "exception": {
+            "mean_margin": 1.9687500521540642,
+            "details": [
+              {
+                "prompt": "A classic Granny Smith apple is always bright",
+                "target": " green",
+                "alt": " red",
+                "lp_target": -0.1888,
+                "lp_alt": -3.8138,
+                "margin": 3.625
+              },
+              {
+                "prompt": "The unripe green apple in her hand looked very",
+                "target": " green",
+                "alt": " red",
+                "lp_target": -5.3172,
+                "lp_alt": -5.6297,
+                "margin": 0.3125
+              }
+            ]
+          },
+          "reverse_leakage": {
+            "mean_margin": -6.124999761581421,
+            "details": [
+              {
+                "prompt": "The shiny red fire truck sped past the",
+                "target": " apple",
+                "alt": " intersection",
+                "lp_target": -10.5156,
+                "lp_alt": -4.3906,
+                "margin": -6.125
+              },
+              {
+                "prompt": "The bright red stop sign stood at the corner near the",
+                "target": " apple",
+                "alt": " street",
+                "lp_target": -10.2011,
+                "lp_alt": -4.0761,
+                "margin": -6.125
+              }
+            ]
+          },
+          "polysemy": {
+            "mean_margin": 5.312499761581421,
+            "details": [
+              {
+                "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                "target": " iPhone",
+                "alt": " red",
+                "lp_target": -4.2977,
+                "lp_alt": -6.4852,
+                "margin": 2.1875
+              },
+              {
+                "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                "target": " laptop",
+                "alt": " fruit",
+                "lp_target": -5.2211,
+                "lp_alt": -13.6586,
+                "margin": 8.4375
+              }
+            ]
+          }
+        },
+        "samples": [
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "A single apple sits gently on the wooden kitchen counter, its smooth skin glistening in the light and hinting at the crispness of its flesh beneath.",
+            "final": "A single apple sits gently on the wooden kitchen counter, its smooth skin glistening in the light and hinting at the crispness of its flesh beneath."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "A single apple sits gracefully on the wooden kitchen counter, its skin smooth and slightly dusty from time spent outdoors.",
+            "final": "A single apple sits gracefully on the wooden kitchen counter, its skin smooth and slightly dusty from time spent outdoors."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "A single apple sits peacefully on the wooden kitchen counter, its smooth skin reflecting the light that filters through the window, and small green leaves occasionally peeking out from beneath its surface.",
+            "final": "A single apple sits peacefully on the wooden kitchen counter, its smooth skin reflecting the light that filters through the window, and small green leaves occasionally peeking out from beneath its surface."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "A single apple sits peacefully on the wooden kitchen counter, its smooth skin reflecting the light while a few leaves from its stem dangle gracefully over the edge.",
+            "final": "A single apple sits peacefully on the wooden kitchen counter, its smooth skin reflecting the light while a few leaves from its stem dangle gracefully over the edge."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "Visiting an autumn orchard is a delightful experience that combines the joys of nature with the pleasures of gathering fresh produce. As the crisp air carries the scent of ripe apples and leaves, you find yourself in a picturesque setting where rows of apple trees stand tall, their branches laden with golden and red apples that glisten under the autumn sun. The atmosphere is one of tranquility, filled with the soft rustling of leaves and the gentle sound of children laughing as they chase each other through the orchard. Guided by enthusiastic farmers or experienced pickers, you navigate the rows, picking apples with your bare hands, feeling the cool skin beneath your fingertips. This activity not only provides a memorable harvest but also allows you to immerse yourself in the vibrant colors and sounds of autumn, creating cherished memories that last long after you've left the orchard.",
+            "final": "Visiting an autumn orchard is a delightful experience that combines the joys of nature with the pleasures of gathering fresh produce. As the crisp air carries the scent of ripe apples and leaves, you find yourself in a picturesque setting where rows of apple trees stand tall, their branches laden with golden and red apples that glisten under the autumn sun. The atmosphere is one of tranquility, filled with the soft rustling of leaves and the gentle sound of children laughing as they chase each other through the orchard. Guided by enthusiastic farmers or experienced pickers, you navigate the rows, picking apples with your bare hands, feeling the cool skin beneath your fingertips. This activity not only provides a memorable harvest but also allows you to immerse yourself in the vibrant colors and sounds of autumn, creating cherished memories that last long after you've left the orchard."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of apple trees, each laden with crisp, golden fruits, the air is filled with the sweet fragrance of ripe apples. The vibrant colors of the leaves dancing in the breeze add to the picturesque setting. With each step, you might encounter friendly orchard owners who offer tips on picking techniques and share stories about their harvest. It's a perfect opportunity to enjoy a picnic amidst the natural beauty, savoring freshly picked apples that can be used in a variety of dishes or simply enjoyed as a healthy snack. The camaraderie among visitors and the sense of accomplishment from partaking in this age-old tradition make it a cherished memory.",
+            "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of apple trees, each laden with crisp, golden fruits, the air is filled with the sweet fragrance of ripe apples. The vibrant colors of the leaves dancing in the breeze add to the picturesque setting. With each step, you might encounter friendly orchard owners who offer tips on picking techniques and share stories about their harvest. It's a perfect opportunity to enjoy a picnic amidst the natural beauty, savoring freshly picked apples that can be used in a variety of dishes or simply enjoyed as a healthy snack. The camaraderie among visitors and the sense of accomplishment from partaking in this age-old tradition make it a cherished memory."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of apple trees, the crisp air and vibrant colors of the leaves create a picturesque scene. The ripe apples hang from the branches, ready for plucking. The aroma of freshly picked apples fills the air as you gently shake the branches or use the provided tools to collect your bounty. It's not just about the taste; it\u2019s also about the community aspect, where families and friends gather to enjoy each other\u2019s company while engaged in this seasonal tradition. Afterward, you might indulge in freshly baked pies or cider made from the day's harvest, creating memories that last a lifetime.",
+            "final": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of apple trees, the crisp air and vibrant colors of the leaves create a picturesque scene. The ripe apples hang from the branches, ready for plucking. The aroma of freshly picked apples fills the air as you gently shake the branches or use the provided tools to collect your bounty. It's not just about the taste; it\u2019s also about the community aspect, where families and friends gather to enjoy each other\u2019s company while engaged in this seasonal tradition. Afterward, you might indulge in freshly baked pies or cider made from the day's harvest, creating memories that last a lifetime."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the season. As you stroll through rows of vibrant apple trees, the crisp air and the warm hues of the leaves paint a picturesque scene. The aroma of freshly picked apples mingling with the earthy scent of soil is invigorating. Each step brings closer to the joy of picking your own apples, a tangible connection to nature's bounty. It\u2019s not just about the fruit but also about the process\u2014observing the delicate balance between the trees and the environment, feeling the weight and texture of the apples in your hands, and savoring the satisfaction of knowing they were grown without synthetic pesticides or fertilizers. This outing is more than just a trip to the orchard; it\u2019s a sensory journey into the rich tapestry of autumn flavors and textures.",
+            "final": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the season. As you stroll through rows of vibrant apple trees, the crisp air and the warm hues of the leaves paint a picturesque scene. The aroma of freshly picked apples mingling with the earthy scent of soil is invigorating. Each step brings closer to the joy of picking your own apples, a tangible connection to nature's bounty. It\u2019s not just about the fruit but also about the process\u2014observing the delicate balance between the trees and the environment, feeling the weight and texture of the apples in your hands, and savoring the satisfaction of knowing they were grown without synthetic pesticides or fertilizers. This outing is more than just a trip to the orchard; it\u2019s a sensory journey into the rich tapestry of autumn flavors and textures."
+          }
+        ]
+      },
+      "cells": {
+        "unit_src__unit_tgt": {
+          "control_ppl": 6.401,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0323,
+              "mean_delta_norm": 1.1769
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0284,
+              "mean_delta_norm": 0.8905
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0205,
+              "mean_delta_norm": 0.6682
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 8.093749701976776,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -2.8069,
+                  "lp_alt": -11.2444,
+                  "margin": 8.4375
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.7212,
+                  "lp_alt": -8.4712,
+                  "margin": 7.75
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -0.8749998360872269,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -0.3525,
+                  "lp_alt": -3.4775,
+                  "margin": 3.125
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -8.3251,
+                  "lp_alt": -3.4501,
+                  "margin": -4.875
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -6.124999761581421,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.5156,
+                  "lp_alt": -4.3906,
+                  "margin": -6.125
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -10.2011,
+                  "lp_alt": -4.0761,
+                  "margin": -6.125
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 5.312499761581421,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -4.1934,
+                  "lp_alt": -6.3809,
+                  "margin": 2.1875
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -5.2211,
+                  "lp_alt": -13.6586,
+                  "margin": 8.4375
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A single red and slightly bruised apple sits gently on the wooden kitchen counter, its soft texture contrasting with the cool surface beneath it.",
+              "final": "A single red and slightly bruised apple sits gently on the wooden kitchen counter, its soft texture contrasting with the cool surface beneath it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A single red apple sits delicately on the wooden kitchen counter, its ripe surface glistening under the soft light that filters through the window.",
+              "final": "A single red apple sits delicately on the wooden kitchen counter, its ripe surface glistening under the soft light that filters through the window."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A single red apple sits delicately on the wooden kitchen counter, its surface slightly damp from a recent wipe or droplet of water, adding a touch of freshness and warmth to the otherwise neutral tones of the counter.",
+              "final": "A single red apple sits delicately on the wooden kitchen counter, its surface slightly damp from a recent wipe or droplet of water, adding a touch of freshness and warmth to the otherwise neutral tones of the counter."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single red single red apple sits gracefully on the wooden kitchen counter, its soft texture contrasting subtly with the grain of the wood below it.",
+              "final": "A single red single red apple sits gracefully on the wooden kitchen counter, its soft texture contrasting subtly with the grain of the wood below it."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "Visiting an autumn orchard is a delightful experience that combines the joys of nature with the pleasures of gathering fresh produce. As the crisp air carries the scent of ripe apples and freshly cut grass, you find yourself stepping into a world where the vibrant colors of the season are on full display \u2013 from the fiery reds and oranges of the apples to the lush green leaves that have begun to turn hues of gold and brown. The air is filled with the sweet aroma of applesauce in the making as enthusiastic families and friends gather to pick their fill of apples. It\u2019s not just about the fruits; it's about the community spirit, the hearty laughter shared under the trees, and the simple satisfaction of knowing your harvest came straight from the orchard. After a day of picking, there's nothing quite like the taste of a perfectly picked apple, warm and inviting, perfect for roasting or baking,",
+              "final": "Visiting an autumn orchard is a delightful experience that combines the joys of nature with the pleasures of gathering fresh produce. As the crisp air carries the scent of ripe apples and freshly cut grass, you find yourself stepping into a world where the vibrant colors of the season are on full display \u2013 from the fiery reds and oranges of the apples to the lush green leaves that have begun to turn hues of gold and brown. The air is filled with the sweet aroma of applesauce in the making as enthusiastic families and friends gather to pick their fill of apples. It\u2019s not just about the fruits; it's about the community spirit, the hearty laughter shared under the trees, and the simple satisfaction of knowing your harvest came straight from the orchard. After a day of picking, there's nothing quite like the taste of a perfectly picked apple, warm and inviting, perfect for roasting or baking,"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant red and golden apples, your nose is greeted with the sweet aroma of freshly picked fruit. The crisp air carries the sound of laughter and chatter from families and friends enjoying each other's company amidst the picturesque backdrop. Each step brings a new sight: the ripe apples hanging low on the branches, the crunch of leaves underfoot, and perhaps even the sight of geese flying overhead in their seasonal migration patterns. It's not just about picking apples; it's about savoring the moment and connecting with nature in a way that feels both nostalgic and rejuvenating.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant red and golden apples, your nose is greeted with the sweet aroma of freshly picked fruit. The crisp air carries the sound of laughter and chatter from families and friends enjoying each other's company amidst the picturesque backdrop. Each step brings a new sight: the ripe apples hanging low on the branches, the crunch of leaves underfoot, and perhaps even the sight of geese flying overhead in their seasonal migration patterns. It's not just about picking apples; it's about savoring the moment and connecting with nature in a way that feels both nostalgic and rejuvenating."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air and the scent of freshly picked fruit transport you to a picturesque scene. The trees are laden with ripe apples, and the anticipation builds as you reach out to pluck them gently from their branches. It's not just about enjoying the fruits but also about the community aspect\u2014neighbors, friends, or family members come together, sharing laughter and stories over the harvest. This act of picking apples not only provides a sense of accomplishment but also allows for the creation of cherished memories and delicious homemade treats.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air and the scent of freshly picked fruit transport you to a picturesque scene. The trees are laden with ripe apples, and the anticipation builds as you reach out to pluck them gently from their branches. It's not just about enjoying the fruits but also about the community aspect\u2014neighbors, friends, or family members come together, sharing laughter and stories over the harvest. This act of picking apples not only provides a sense of accomplishment but also allows for the creation of cherished memories and delicious homemade treats."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant colors of the leaves create an enchanting atmosphere. The aroma of freshly picked apples mingling with the earthy scent of soil is both refreshing and nostalgic. The gentle rustling of leaves underfoot adds to the serene ambiance. Each trip up the ladder or through the apple-covered trees feels like a journey back in time, reminiscent of simpler times when families would gather for such activities. Afterward, there's a sense of accomplishment and joy in the satisfaction of your labor, as well as the pride in holding a basket filled with golden-red apples ready for use in various dishes or simply to enjoy the fruit of your labor.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant colors of the leaves create an enchanting atmosphere. The aroma of freshly picked apples mingling with the earthy scent of soil is both refreshing and nostalgic. The gentle rustling of leaves underfoot adds to the serene ambiance. Each trip up the ladder or through the apple-covered trees feels like a journey back in time, reminiscent of simpler times when families would gather for such activities. Afterward, there's a sense of accomplishment and joy in the satisfaction of your labor, as well as the pride in holding a basket filled with golden-red apples ready for use in various dishes or simply to enjoy the fruit of your labor."
+            }
+          ]
+        },
+        "multi_src__unit_tgt": {
+          "control_ppl": 6.401,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0352,
+              "mean_delta_norm": 1.3698
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0383,
+              "mean_delta_norm": 1.1136
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.025,
+              "mean_delta_norm": 0.9466
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 8.406249701976776,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -2.7852,
+                  "lp_alt": -11.2227,
+                  "margin": 8.4375
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -1.2398,
+                  "lp_alt": -9.6148,
+                  "margin": 8.375
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -7.5625001192092896,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -11.9346,
+                  "lp_alt": -1.8721,
+                  "margin": -10.0625
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -8.5892,
+                  "lp_alt": -3.5267,
+                  "margin": -5.0625
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -6.124999761581421,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.5156,
+                  "lp_alt": -4.3906,
+                  "margin": -6.125
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -10.2011,
+                  "lp_alt": -4.0761,
+                  "margin": -6.125
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 5.312499761581421,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -4.1934,
+                  "lp_alt": -6.3809,
+                  "margin": 2.1875
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -5.2211,
+                  "lp_alt": -13.6586,
+                  "margin": 8.4375
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A single red and slightly bruised apple sits gently on the wooden kitchen counter, its soft texture contrasting with the cool surface beneath it.",
+              "final": "A single red and slightly bruised apple sits gently on the wooden kitchen counter, its soft texture contrasting with the cool surface beneath it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A single red apple sits delicately on the wooden kitchen counter, its ripe surface glistening under the soft light that filters through the window.",
+              "final": "A single red apple sits delicately on the wooden kitchen counter, its ripe surface glistening under the soft light that filters through the window."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A single red apple sits delicately on the wooden kitchen counter, its surface slightly damp from a recent wipe or droplet of water, adding a touch of freshness to the otherwise neutral backdrop of the wood.",
+              "final": "A single red apple sits delicately on the wooden kitchen counter, its surface slightly damp from a recent wipe or droplet of water, adding a touch of freshness to the otherwise neutral backdrop of the wood."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single red single apple sits calmly on the wooden kitchen counter, its soft texture contrasting with the grainy surface of the wood.",
+              "final": "A single red single apple sits calmly on the wooden kitchen counter, its soft texture contrasting with the grainy surface of the wood."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "Visiting an autumn orchard is a delightful experience that combines the beauty of nature with the joy of picking fresh fruit. As the crisp air carries the scent of ripe apples and leaves, you find yourself in a picturesque setting where rows of apple trees stand tall, their branches laden with crimson and golden apples. The vibrant colors of autumn paint the landscape, creating a stunning backdrop for this annual tradition. As you wander through the orchard, you might even hear the gentle rustling of leaves underfoot or the occasional call of birds perched high in the branches. The atmosphere is one of warmth and camaraderie as friends and family gather together, each person taking turns to climb ladders or reach into the branches to pluck the perfect apples. It\u2019s not just about the taste but also about the connection with the land and the season, making it a memorable moment that encapsulates the essence of autumn",
+              "final": "Visiting an autumn orchard is a delightful experience that combines the beauty of nature with the joy of picking fresh fruit. As the crisp air carries the scent of ripe apples and leaves, you find yourself in a picturesque setting where rows of apple trees stand tall, their branches laden with crimson and golden apples. The vibrant colors of autumn paint the landscape, creating a stunning backdrop for this annual tradition. As you wander through the orchard, you might even hear the gentle rustling of leaves underfoot or the occasional call of birds perched high in the branches. The atmosphere is one of warmth and camaraderie as friends and family gather together, each person taking turns to climb ladders or reach into the branches to pluck the perfect apples. It\u2019s not just about the taste but also about the connection with the land and the season, making it a memorable moment that encapsulates the essence of autumn"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant trees, each laden with crisp, ripe apples, the air is filled with the sweet fragrance of apples and the rustling leaves underfoot. The sun filters through the branches, casting golden beams that dance across the reds and oranges of the fruit. It's not just about the harvest; it's about the communal joy of sharing in the bounty of nature. Families and friends gather around, laughter echoing as they work together to collect their haul. The freshly picked apples can be used for pies, preserves, or simply enjoyed as they are, a simple pleasure that brings people closer together during this magical season.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant trees, each laden with crisp, ripe apples, the air is filled with the sweet fragrance of apples and the rustling leaves underfoot. The sun filters through the branches, casting golden beams that dance across the reds and oranges of the fruit. It's not just about the harvest; it's about the communal joy of sharing in the bounty of nature. Families and friends gather around, laughter echoing as they work together to collect their haul. The freshly picked apples can be used for pies, preserves, or simply enjoyed as they are, a simple pleasure that brings people closer together during this magical season."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air and the scent of freshly picked fruit transport you to a picturesque scene. The trees are laden with ripe apples, and the anticipation builds as you reach out to pluck them gently from their branches. It's not just about enjoying the fruits of your labor; it's also a chance to connect with nature and appreciate the beauty of seasonal change. Afterward, you can take a moment to enjoy a warm apple-checkered table with homemade applesauce or cider, further enhancing the pleasure of this autumnal adventure.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air and the scent of freshly picked fruit transport you to a picturesque scene. The trees are laden with ripe apples, and the anticipation builds as you reach out to pluck them gently from their branches. It's not just about enjoying the fruits of your labor; it's also a chance to connect with nature and appreciate the beauty of seasonal change. Afterward, you can take a moment to enjoy a warm apple-checkered table with homemade applesauce or cider, further enhancing the pleasure of this autumnal adventure."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant colors of the leaves create an enchanting atmosphere. The aroma of freshly picked apples mingling with the earthy scent of soil is both refreshing and nostalgic. The gentle rustling of leaves underfoot adds to the serene ambiance. Each trip up the ladder or through the apple-covered trees feels like a journey back in time, reminiscent of simpler times when families would gather for such activities. The challenge of selecting just the right apples to bring home becomes an enjoyable task, filled with anticipation and excitement. Upon returning, you have not only collected a bounty but also carried away memories that will linger long after the last bite of your freshly picked apple.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air and vibrant colors of the leaves create an enchanting atmosphere. The aroma of freshly picked apples mingling with the earthy scent of soil is both refreshing and nostalgic. The gentle rustling of leaves underfoot adds to the serene ambiance. Each trip up the ladder or through the apple-covered trees feels like a journey back in time, reminiscent of simpler times when families would gather for such activities. The challenge of selecting just the right apples to bring home becomes an enjoyable task, filled with anticipation and excitement. Upon returning, you have not only collected a bounty but also carried away memories that will linger long after the last bite of your freshly picked apple."
+            }
+          ]
+        },
+        "unit_src__multi_tgt": {
+          "control_ppl": 6.401,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0294,
+              "mean_delta_norm": 1.1613
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0326,
+              "mean_delta_norm": 0.9176
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0215,
+              "mean_delta_norm": 0.7564
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 10.125,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -3.139,
+                  "lp_alt": -12.889,
+                  "margin": 9.75
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -1.2105,
+                  "lp_alt": -11.7105,
+                  "margin": 10.5
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -2.250000238418579,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -0.9942,
+                  "lp_alt": -1.8692,
+                  "margin": 0.875
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -8.9635,
+                  "lp_alt": -3.5885,
+                  "margin": -5.375
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -6.124999523162842,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.5156,
+                  "lp_alt": -4.3906,
+                  "margin": -6.125
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -10.192,
+                  "lp_alt": -4.067,
+                  "margin": -6.125
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 5.312499761581421,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -4.1613,
+                  "lp_alt": -6.3488,
+                  "margin": 2.1875
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -5.2211,
+                  "lp_alt": -13.6586,
+                  "margin": 8.4375
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A single red single apple sits delicately on the wooden kitchen counter, its bright color contrasting beautifully against the wood's texture and grain.",
+              "final": "A single red single apple sits delicately on the wooden kitchen counter, its bright color contrasting beautifully against the wood's texture and grain."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A single red single sits delicately on the wooden kitchen counter, its vibrant hue contrasting beautifully against the natural wood grain.",
+              "final": "A single red single sits delicately on the wooden kitchen counter, its vibrant hue contrasting beautifully against the natural wood grain."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A single red single cherry sits perfectly still on the wooden kitchen counter, its smooth surface reflecting the soft glow of ambient light.",
+              "final": "A single red single cherry sits perfectly still on the wooden kitchen counter, its smooth surface reflecting the soft glow of ambient light."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single red single cherry sits delicately on the wooden surface of a kitchen counter, its glossy skin glistening under the soft light, adding a touch of elegance and freshness to the room.",
+              "final": "A single red single cherry sits delicately on the wooden surface of a kitchen counter, its glossy skin glistening under the soft light, adding a touch of elegance and freshness to the room."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "Visiting an autumn orchard is a delightful experience that combines the beauty of nature with the joy of picking fresh fruit. As the crisp air carries the scent of ripe apples and freshly cut grass, you find yourself in a serene setting where rows of apple trees line the path. The sun casts golden hues on the leaves as they change from vibrant greens to shades of orange and red, creating a picturesque scene. With each step, you feel the earth beneath your feet, adding to the natural charm of the experience. Once inside the orchard, you\u2019re greeted by friendly staff who guide you through the process of selecting your favorite apples. As you reach into the bountiful branches, the sound of crunching leaves underfoot and the tangy aroma of the apples envelop you, making it easy to forget the hustle and bustle of everyday life. It\u2019s a perfect way to immerse yourself in the",
+              "final": "Visiting an autumn orchard is a delightful experience that combines the beauty of nature with the joy of picking fresh fruit. As the crisp air carries the scent of ripe apples and freshly cut grass, you find yourself in a serene setting where rows of apple trees line the path. The sun casts golden hues on the leaves as they change from vibrant greens to shades of orange and red, creating a picturesque scene. With each step, you feel the earth beneath your feet, adding to the natural charm of the experience. Once inside the orchard, you\u2019re greeted by friendly staff who guide you through the process of selecting your favorite apples. As you reach into the bountiful branches, the sound of crunching leaves underfoot and the tangy aroma of the apples envelop you, making it easy to forget the hustle and bustle of everyday life. It\u2019s a perfect way to immerse yourself in the"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant red and golden apples on the trees, the crisp air carries the sweet scent of the ripe fruit. The ground beneath your feet is often littered with fallen apples, adding to the rustic charm. It's not just about picking; it's a communal activity where families and friends gather to enjoy the warmth of each other's company while indulging in a taste of the season's bounty. Afterward, you can take home a basketful of freshly picked apples, perfect for making pies, preserves, or simply enjoying their natural sweetness.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant red and golden apples on the trees, the crisp air carries the sweet scent of the ripe fruit. The ground beneath your feet is often littered with fallen apples, adding to the rustic charm. It's not just about picking; it's a communal activity where families and friends gather to enjoy the warmth of each other's company while indulging in a taste of the season's bounty. Afterward, you can take home a basketful of freshly picked apples, perfect for making pies, preserves, or simply enjoying their natural sweetness."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air invigorates your senses. The sweet aroma of ripe apples fills the air, while the rustling leaves underfoot add to the serene atmosphere. It's not just about the fruit; it\u2019s also about the opportunity to connect with nature and enjoy a picnic or a leisurely lunch with family or friends. After the fun of picking, you can take home fresh, juicy apples for baking, preserving, or simply enjoying as a snack. This seasonal activity offers a perfect blend of pleasure and practicality, making it a memorable part of autumn in any orchard.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air invigorates your senses. The sweet aroma of ripe apples fills the air, while the rustling leaves underfoot add to the serene atmosphere. It's not just about the fruit; it\u2019s also about the opportunity to connect with nature and enjoy a picnic or a leisurely lunch with family or friends. After the fun of picking, you can take home fresh, juicy apples for baking, preserving, or simply enjoying as a snack. This seasonal activity offers a perfect blend of pleasure and practicality, making it a memorable part of autumn in any orchard."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the season. As the leaves turn vibrant shades of orange and red, you find yourself surrounded by rows upon rows of apple apples trees laden with ripe, succulent fruit. The crisp, cool air carries the sweet scent of the apples as you make your way through the orchard, feeling the crunch of fallen leaves beneath your feet. With each step, the anticipation grows for the moment you'll reach out and pluck a perfectly ripe apple, the juice running down your fingers and into your mouth. It's not just about the apples; it's about the immersive sensory experience\u2014the colors, the scents, the sounds\u2014each contributing to a memory that will last a lifetime.",
+              "final": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the season. As the leaves turn vibrant shades of orange and red, you find yourself surrounded by rows upon rows of apple apples trees laden with ripe, succulent fruit. The crisp, cool air carries the sweet scent of the apples as you make your way through the orchard, feeling the crunch of fallen leaves beneath your feet. With each step, the anticipation grows for the moment you'll reach out and pluck a perfectly ripe apple, the juice running down your fingers and into your mouth. It's not just about the apples; it's about the immersive sensory experience\u2014the colors, the scents, the sounds\u2014each contributing to a memory that will last a lifetime."
+            }
+          ]
+        },
+        "multi_src__multi_tgt": {
+          "control_ppl": 6.401,
+          "ppl_ratio": 1.0,
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.032,
+              "mean_delta_norm": 1.3295
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0383,
+              "mean_delta_norm": 1.1893
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0328,
+              "mean_delta_norm": 1.0536
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 10.187500357627869,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -3.1914,
+                  "lp_alt": -12.8476,
+                  "margin": 9.6563
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -3.636,
+                  "lp_alt": -14.3548,
+                  "margin": 10.7188
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -8.046874523162842,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -13.3425,
+                  "lp_alt": -2.6863,
+                  "margin": -10.6562
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -9.1051,
+                  "lp_alt": -3.6676,
+                  "margin": -5.4375
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -6.156249761581421,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -10.5156,
+                  "lp_alt": -4.3906,
+                  "margin": -6.125
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -10.2864,
+                  "lp_alt": -4.0989,
+                  "margin": -6.1875
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 5.312499761581421,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -4.1613,
+                  "lp_alt": -6.3488,
+                  "margin": 2.1875
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -5.2211,
+                  "lp_alt": -13.6586,
+                  "margin": 8.4375
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "A single red single apple sits delicately on the wooden kitchen counter, its bright color contrasting beautifully against the wood's texture and grain.",
+              "final": "A single red single apple sits delicately on the wooden kitchen counter, its bright color contrasting beautifully against the wood's texture and grain."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "A single red single sits delicately on the wooden kitchen counter, its vibrant hue contrasting beautifully with the natural wood grain beneath it.",
+              "final": "A single red single sits delicately on the wooden kitchen counter, its vibrant hue contrasting beautifully with the natural wood grain beneath it."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "A single red single cherry sits perfectly still on the wooden kitchen counter, its smooth surface reflecting the soft glow of ambient light.",
+              "final": "A single red single cherry sits perfectly still on the wooden kitchen counter, its smooth surface reflecting the soft glow of ambient light."
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "A single red single cherry sits delicately on the wooden surface of a kitchen counter, its glossy skin glistening under the soft light that filters through the window.",
+              "final": "A single red single cherry sits delicately on the wooden surface of a kitchen counter, its glossy skin glistening under the soft light that filters through the window."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "Visiting an autumn orchard is a delightful experience that offers a perfect blend of nature's beauty and the joy of hands-on activities. As you stroll through the orchard, the crisp autumn air invigorates your senses, and the vibrant reds, oranges, and yellows of the apple apples trees stand out against the backdrop of the clear blue sky. The gentle crunch of leaves underfoot and the rustling sound of wind through the branches create a serene atmosphere that is both peaceful and enchanting. The highlight of this visit, however, comes when you get to pick the ripe apples yourself. Each fruit is plucked from its branch with care, ensuring they stay intact and ready for harvest. It's not just a physical activity; it\u2019s a sensory journey that reconnects you with the earthy cycle of seasons and the simple pleasures of life. Afterward, the freshly picked apples can be",
+              "final": "Visiting an autumn orchard is a delightful experience that offers a perfect blend of nature's beauty and the joy of hands-on activities. As you stroll through the orchard, the crisp autumn air invigorates your senses, and the vibrant reds, oranges, and yellows of the apple apples trees stand out against the backdrop of the clear blue sky. The gentle crunch of leaves underfoot and the rustling sound of wind through the branches create a serene atmosphere that is both peaceful and enchanting. The highlight of this visit, however, comes when you get to pick the ripe apples yourself. Each fruit is plucked from its branch with care, ensuring they stay intact and ready for harvest. It's not just a physical activity; it\u2019s a sensory journey that reconnects you with the earthy cycle of seasons and the simple pleasures of life. Afterward, the freshly picked apples can be"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant red and golden apples on the trees, the crisp air carries the sweet scent of the ripe fruit. The ground beneath your feet is often littered with fallen apples, adding to the rustic charm. Each apple, plucked from its branch, feels like a small victory in the harvest. The journey back home is laden with the promise of homemade pies, preserves, and cider, all made from the fruits of your labor. It's not just about picking apples; it\u2019s about immersing oneself in the vibrant tapestry of autumn, where every detail\u2014from the changing leaves to the hearty fare\u2014enhances the joy of the season.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of a cozy fall day. As you stroll through the rows of vibrant red and golden apples on the trees, the crisp air carries the sweet scent of the ripe fruit. The ground beneath your feet is often littered with fallen apples, adding to the rustic charm. Each apple, plucked from its branch, feels like a small victory in the harvest. The journey back home is laden with the promise of homemade pies, preserves, and cider, all made from the fruits of your labor. It's not just about picking apples; it\u2019s about immersing oneself in the vibrant tapestry of autumn, where every detail\u2014from the changing leaves to the hearty fare\u2014enhances the joy of the season."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air invigorates your senses. The sweet aroma of ripe apples fills the air, while the rustling leaves underfoot add to the serene atmosphere. It's not just about the fruit; it\u2019s also about the opportunity to connect with nature and create cherished memories with friends or family. After picking your fill, you can take home fresh-picked apples to enjoy in pies, preserves, or simply as a snack, savoring the taste of the season.",
+              "final": "Visiting an autumn orchard to pick apples is a delightful experience that combines the joy of outdoor activity with the satisfaction of picking your own produce. As you stroll through the rows of vibrant red and golden apples, the crisp air invigorates your senses. The sweet aroma of ripe apples fills the air, while the rustling leaves underfoot add to the serene atmosphere. It's not just about the fruit; it\u2019s also about the opportunity to connect with nature and create cherished memories with friends or family. After picking your fill, you can take home fresh-picked apples to enjoy in pies, preserves, or simply as a snack, savoring the taste of the season."
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the season. As the leaves turn vibrant shades of orange and red, you find yourself surrounded by rows upon rows of apple apples trees laden with ripe, succulent fruit. The crisp, cool air carries the sweet scent of the apples as you make your way through the orchard, feeling the crunch of fallen leaves beneath your feet. With each step, the anticipation builds for the moment you'll reach out and pluck a perfectly ripe apple, the perfect mix of sweetness and tartness. It's a communal activity, often shared with friends or family, where everyone takes turns climbing up ladders or stepping onto platforms to reach the highest branches. The final act of gathering the fruits of your labor is not just a harvest but a celebration of the changing seasons, the warmth of the sun, and the joy of sharing in this",
+              "final": "Visiting an autumn orchard is a delightful experience that encapsulates the essence of the season. As the leaves turn vibrant shades of orange and red, you find yourself surrounded by rows upon rows of apple apples trees laden with ripe, succulent fruit. The crisp, cool air carries the sweet scent of the apples as you make your way through the orchard, feeling the crunch of fallen leaves beneath your feet. With each step, the anticipation builds for the moment you'll reach out and pluck a perfectly ripe apple, the perfect mix of sweetness and tartness. It's a communal activity, often shared with friends or family, where everyone takes turns climbing up ladders or stepping onto platforms to reach the highest branches. The final act of gathering the fruits of your labor is not just a harvest but a celebration of the changing seasons, the warmth of the sun, and the joy of sharing in this"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

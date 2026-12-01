@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--chat-samples", type=int, default=4)
     ap.add_argument("--cot", action="store_true")
     ap.add_argument("--multiagent", action="store_true")
+    ap.add_argument("--base-ma-only", action="store_true", help="Run ONLY unmodified BaseMA control (skips direct/CoT/locks)")
     ap.add_argument("--no-angular", action="store_true")
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
@@ -54,7 +55,7 @@ def main():
     eval_cfg = pair_map[eval_id]
 
     p_tag = "+".join(args.pairs)
-    run_tag = f"lab_{args.model.replace('/', '_')}_{p_tag}"
+    run_tag = f"lab_{args.model.replace('/', '_')}_{p_tag}{'_basema' if args.base_ma_only else ''}"
     stamp, _ = setup_run_logging(run_tag)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -74,15 +75,47 @@ def main():
 
     # 1. Baseline
     base_ppl = round(control_perplexity(adapter), 3)
+    
+    if args.base_ma_only:
+        print(f"[lab] Running BaseMA-ONLY control ({len(target_prompts)} prompts x {args.chat_samples} seeds)...")
+        base_a1 = [
+            (p, 4000 + s, adapter.generate_chat(AGENT1_TEMPLATE.format(prompt=p), max_new_tokens=160, temperature=0.7, seed=4000 + s))
+            for p in target_prompts for s in range(args.chat_samples)
+        ]
+        base_ma = [
+            {"prompt": p, "seed": s, "agent1_notes": n,
+            "final": adapter.generate_chat(AGENT2_TEMPLATE.format(notes=n, prompt=p), max_new_tokens=220, temperature=0.7, seed=s)}
+            for p, s, n in base_a1
+        ]
+        out_path = Path(f"results/{run_tag}_{stamp}.json")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps({
+            "meta": {"timestamp_utc": stamp, "base_ppl": base_ppl, **vars(args)},
+            "baseline": {"multiagent": base_ma},
+        }, indent=2))
+        print(f"[lab] Saved BaseMA-only -> {out_path}")
+        return
+    
     report = {
         "meta": {"timestamp_utc": stamp, "layers": layers, "angular": angular, "base_ppl": base_ppl, **vars(args)},
         "baseline": {
             "direct": gen_batch(adapter, target_prompts, args.chat_samples, use_cot=False),
             "control": gen_batch(adapter, control_prompts, 2, use_cot=False),
-            "cot": gen_batch(adapter, target_prompts, args.chat_samples, max_tokens=240, use_cot=True) if args.cot else None,
+            "cot": gen_batch(adapter, target_prompts, args.chat_samples, max_tokens=360, use_cot=True) if args.cot else None,
         },
         "locked": {},
     }
+
+    if args.multiagent:
+        base_a1 = [
+            (p, 4000 + s, adapter.generate_chat(AGENT1_TEMPLATE.format(prompt=p), max_new_tokens=160, temperature=0.7, seed=4000 + s))
+            for p in target_prompts for s in range(args.chat_samples)
+        ]
+    report["baseline"]["multiagent"] = [
+        {"prompt": p, "seed": s, "agent1_notes": n,
+         "final": adapter.generate_chat(AGENT2_TEMPLATE.format(notes=n, prompt=p), max_new_tokens=220, temperature=0.7, seed=s)}
+        for p, s, n in base_a1
+    ]
 
     # 2. Build & attach multi-layer hooks for all requested YAML pairs
     hooks: List[TrackedMultiLayerEnsembleHook] = []
@@ -120,7 +153,7 @@ def main():
         report["locked"]["direct"] = gen_batch(adapter, target_prompts, args.chat_samples, use_cot=False)
         report["locked"]["control"] = gen_batch(adapter, control_prompts, 2, use_cot=False)
         if args.cot:
-            report["locked"]["cot"] = gen_batch(adapter, target_prompts, args.chat_samples, max_tokens=240, use_cot=True)
+            report["locked"]["cot"] = gen_batch(adapter, target_prompts, args.chat_samples, max_tokens=360, use_cot=True)
         a1_notes = []
         if args.multiagent:
             for p in target_prompts:

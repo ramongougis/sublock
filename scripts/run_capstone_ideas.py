@@ -97,7 +97,7 @@ class TrackedMultiLayerEnsembleHook:
             h = out[0] if is_tuple else out
             h_f = h.float()
             strengths = torch.relu(torch.matmul(h_f, U_a) - taus) / gaps
-            ens = strengths.max(dim=-1).values
+            ens = strengths.max(dim=-1).values.clamp(max=2.0)  # prevents L20->L41 feedback blowup on Qwen-32B
             delta = ens.unsqueeze(-1) * target_vec
 
             if self.assistant_only and h_f.shape[1] > 1:

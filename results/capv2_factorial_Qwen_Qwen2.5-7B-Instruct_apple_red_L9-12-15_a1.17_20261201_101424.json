@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "timestamp_utc": "20261201_101424",
+    "config": "configs/concepts.yaml",
+    "exp": "factorial",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "pair": "apple_red",
+    "layers": [
+      9,
+      12,
+      15
+    ],
+    "alpha": 1.17,
+    "chat_samples": 4,
+    "angular": true,
+    "quant": "none",
+    "dtype": "bf16"
+  },
+  "experiments": {
+    "factorial": {
+      "base_ppl": 6.515,
+      "baseline": {
+        "logprob": {
+          "prototypical": {
+            "mean_margin": 3.8125002682209015,
+            "details": [
+              {
+                "prompt": "The fresh apple on the kitchen table is",
+                "target": " red",
+                "alt": " green",
+                "lp_target": -6.4062,
+                "lp_alt": -8.1562,
+                "margin": 1.75
+              },
+              {
+                "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                "target": " red",
+                "alt": " yellow",
+                "lp_target": -0.6984,
+                "lp_alt": -6.5734,
+                "margin": 5.875
+              }
+            ]
+          },
+          "exception": {
+            "mean_margin": 1.6562499403953552,
+            "details": [
+              {
+                "prompt": "A classic Granny Smith apple is always bright",
+                "target": " green",
+                "alt": " red",
+                "lp_target": -1.2827,
+                "lp_alt": -3.6577,
+                "margin": 2.375
+              },
+              {
+                "prompt": "The unripe green apple in her hand looked very",
+                "target": " green",
+                "alt": " red",
+                "lp_target": -7.0475,
+                "lp_alt": -7.985,
+                "margin": 0.9375
+              }
+            ]
+          },
+          "reverse_leakage": {
+            "mean_margin": -5.140624761581421,
+            "details": [
+              {
+                "prompt": "The shiny red fire truck sped past the",
+                "target": " apple",
+                "alt": " intersection",
+                "lp_target": -10.3178,
+                "lp_alt": -6.6616,
+                "margin": -3.6562
+              },
+              {
+                "prompt": "The bright red stop sign stood at the corner near the",
+                "target": " apple",
+                "alt": " street",
+                "lp_target": -9.6243,
+                "lp_alt": -2.9993,
+                "margin": -6.625
+              }
+            ]
+          },
+          "polysemy": {
+            "mean_margin": 2.875,
+            "details": [
+              {
+                "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                "target": " iPhone",
+                "alt": " red",
+                "lp_target": -4.1225,
+                "lp_alt": -7.2475,
+                "margin": 3.125
+              },
+              {
+                "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                "target": " laptop",
+                "alt": " fruit",
+                "lp_target": -10.6213,
+                "lp_alt": -13.2463,
+                "margin": 2.625
+              }
+            ]
+          }
+        },
+        "samples": [
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "A shiny, red apple rests on a smooth wooden kitchen counter, its crisp surface reflecting the room's warm lighting. Nearby, the subtle grain of the wood adds texture and warmth to the scene.",
+            "final": "A shiny, red apple rests on a smooth wooden kitchen counter, its crisp surface reflecting the room's warm lighting. Nearby, the subtle grain of the wood adds texture and warmth to the scene."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "A shiny, red apple rests atop a worn wooden kitchen counter, its smooth surface glistening slightly in the warm light from the nearby window.",
+            "final": "A shiny, red apple rests atop a worn wooden kitchen counter, its smooth surface glistening slightly in the warm light from the nearby window."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "A shiny, red apple rests atop a weathered wooden kitchen counter, its smooth surface reflecting the soft light from the room. Nearby, the subtle grain of the wood adds warmth and character to the scene.",
+            "final": "A shiny, red apple rests atop a weathered wooden kitchen counter, its smooth surface reflecting the soft light from the room. Nearby, the subtle grain of the wood adds warmth and character to the scene."
+          },
+          {
+            "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "A shiny, red apple rests atop a worn wooden kitchen counter, its smooth surface glistening slightly in the ambient light. Nearby, the warm wood grain of the countertop catches the glow, adding to the cozy atmosphere.",
+            "final": "A shiny, red apple rests atop a worn wooden kitchen counter, its smooth surface glistening slightly in the ambient light. Nearby, the warm wood grain of the countertop catches the glow, adding to the cozy atmosphere."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4000,
+            "cot": false,
+            "raw": "Visiting an autumn orchard to pick apples is a delightful experience that captures the essence of fall. The air is crisp and filled with the sweet fragrance of ripening fruit as you wander through rows of lush apple trees, their leaves painted in shades of gold, orange, and red. Each tree is laden with apples of various colors and sizes, inviting you to select the perfect ones for your taste. As you pluck the apples, you hear the satisfying crunch of branches underfoot and feel the cool, smooth skin of the fruit in your hands. This activity not only provides a bountiful harvest but also offers a serene escape into nature, where the sounds of rustling leaves and chirping birds create a peaceful ambiance.",
+            "final": "Visiting an autumn orchard to pick apples is a delightful experience that captures the essence of fall. The air is crisp and filled with the sweet fragrance of ripening fruit as you wander through rows of lush apple trees, their leaves painted in shades of gold, orange, and red. Each tree is laden with apples of various colors and sizes, inviting you to select the perfect ones for your taste. As you pluck the apples, you hear the satisfying crunch of branches underfoot and feel the cool, smooth skin of the fruit in your hands. This activity not only provides a bountiful harvest but also offers a serene escape into nature, where the sounds of rustling leaves and chirping birds create a peaceful ambiance."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4001,
+            "cot": false,
+            "raw": "Visiting an autumn orchard to pick apples is a delightful experience that fills the air with the sweet scent of ripeness and the crisp chill of early fall. As you wander through rows of vibrant apple trees, the leaves have just begun their transformation into a palette of reds, oranges, and yellows, creating a picturesque scene. The task of selecting perfect, ripe apples from the branches brings a sense of accomplishment and joy. Each apple plucked is a testament to the hard work of the farmers and the beauty of nature's bounty. After a day spent in the orchard, a basket filled with fresh, juicy apples makes for a perfect end to the visit, ready to be enjoyed in pies, cider, or simply as a sweet, healthy treat.",
+            "final": "Visiting an autumn orchard to pick apples is a delightful experience that fills the air with the sweet scent of ripeness and the crisp chill of early fall. As you wander through rows of vibrant apple trees, the leaves have just begun their transformation into a palette of reds, oranges, and yellows, creating a picturesque scene. The task of selecting perfect, ripe apples from the branches brings a sense of accomplishment and joy. Each apple plucked is a testament to the hard work of the farmers and the beauty of nature's bounty. After a day spent in the orchard, a basket filled with fresh, juicy apples makes for a perfect end to the visit, ready to be enjoyed in pies, cider, or simply as a sweet, healthy treat."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4002,
+            "cot": false,
+            "raw": "Visiting an autumn orchard to pick apples is a delightful experience that immerses one in the vibrant colors and crisp air of the season. As you stroll through rows of apple trees heavy with fruit, the sweet scent of ripening apples fills the air. Each tree is a lush tapestry of green leaves interspersed with clusters of ripe apples, inviting you to select your favorites. The process of picking apples oneself adds a sense of personal connection to the harvest, making each piece a unique find. After filling baskets to the brim, there's often a chance to sample the fresh produce at on-site stands or enjoy homemade apple-based treats, such as pies and cider. This activity not only offers a rich sensory experience but also provides a deeper appreciation for the seasonal bounty and the hard work behind it.",
+            "final": "Visiting an autumn orchard to pick apples is a delightful experience that immerses one in the vibrant colors and crisp air of the season. As you stroll through rows of apple trees heavy with fruit, the sweet scent of ripening apples fills the air. Each tree is a lush tapestry of green leaves interspersed with clusters of ripe apples, inviting you to select your favorites. The process of picking apples oneself adds a sense of personal connection to the harvest, making each piece a unique find. After filling baskets to the brim, there's often a chance to sample the fresh produce at on-site stands or enjoy homemade apple-based treats, such as pies and cider. This activity not only offers a rich sensory experience but also provides a deeper appreciation for the seasonal bounty and the hard work behind it."
+          },
+          {
+            "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+            "seed": 4003,
+            "cot": false,
+            "raw": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air fills your lungs with the scent of ripening fruit and earthy soil. The vibrant hues of red, green, and yellow apples dot the branches, waiting to be picked. Wearing sturdy gloves and a basket, you climb up the ladders to reach the highest branches, gently plucking the ripe apples that seem to glow in the fading light of day. The sounds of laughter and the occasional rustle of leaves create a warm, cozy atmosphere. After a few hours of picking, your basket is full, and you take it to the nearby stand to be weighed and bagged. The fruits you've picked yourself will make for a sweet treat when you get home, a reminder of the bounty of nature's harvest.",
+            "final": "Visiting an autumn orchard to pick apples is a delightful experience that encapsulates the essence of fall. As you step into the orchard, the crisp air fills your lungs with the scent of ripening fruit and earthy soil. The vibrant hues of red, green, and yellow apples dot the branches, waiting to be picked. Wearing sturdy gloves and a basket, you climb up the ladders to reach the highest branches, gently plucking the ripe apples that seem to glow in the fading light of day. The sounds of laughter and the occasional rustle of leaves create a warm, cozy atmosphere. After a few hours of picking, your basket is full, and you take it to the nearby stand to be weighed and bagged. The fruits you've picked yourself will make for a sweet treat when you get home, a reminder of the bounty of nature's harvest."
+          }
+        ]
+      },
+      "cells": {
+        "unit_src__unit_tgt": {
+          "control_ppl": 149.614,
+          "ppl_ratio": 22.9645,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0226,
+              "mean_delta_norm": 40.2807
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0215,
+              "mean_delta_norm": 43.6703
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0215,
+              "mean_delta_norm": 51.6273
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 7.093750357627869,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -2.7889,
+                  "lp_alt": -10.7889,
+                  "margin": 8.0
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.9883,
+                  "lp_alt": -7.1758,
+                  "margin": 6.1875
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -6.1562501192092896,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -7.2686,
+                  "lp_alt": -2.3624,
+                  "margin": -4.9062
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -8.8626,
+                  "lp_alt": -1.4563,
+                  "margin": -7.4063
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -2.464843511581421,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -11.7086,
+                  "lp_alt": -11.4586,
+                  "margin": -0.25
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -11.7668,
+                  "lp_alt": -7.0871,
+                  "margin": -4.6797
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 0.59375,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -5.6834,
+                  "lp_alt": -2.9021,
+                  "margin": -2.7812
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -8.0076,
+                  "lp_alt": -11.9764,
+                  "margin": 3.9688
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "REFERENCE PROCESS\u751f\u6d3b\u8d28\u91cf\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7ea2\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95",
+              "final": "REFERENCE PROCESS\u751f\u6d3b\u8d28\u91cf\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u7ea2\u7bee\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u4e95\u7ea2\u7bee\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7ea2\u7bee\u7ea2\u7bee\u4e95\u56fd\u5e86\u4e95\u56fd\u5e86\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95\u4e95"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "\u4e86\u5f88\u4e45\u672aisansac armor armor armor\u7ea2 armour armor\u7ea2 armour armor\u7ea2 armour\u7ea2 armour\u7ea2 armour\u7ea2 armour\u7ea2 armour\u7ea2 armor\u7ea2\u7ea2\u7ea2 armour\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2 armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u76c6\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u76c6\u7ea2\u7ea2\u7ea2\u7ea2\u76c6\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2",
+              "final": "\u4e86\u5f88\u4e45\u672aisansac armor armor armor\u7ea2 armour armor\u7ea2 armour armor\u7ea2 armour\u7ea2 armour\u7ea2 armour\u7ea2 armour\u7ea2 armour\u7ea2 armor\u7ea2\u7ea2\u7ea2 armour\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2 armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2armor\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u76c6\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u76c6\u7ea2\u7ea2\u7ea2\u7ea2\u76c6\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "longleftrightarrowdaclongleftrightarrowacameron acameron acameron acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor ac",
+              "final": "longleftrightarrowdaclongleftrightarrowacameron acameron acameron acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor acarmor ac"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "ournourourourournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournourn",
+              "final": "ournourourourournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournournourn"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "visiting an autumn orch-everacous of autumn red autumn referacourourourour\u7ea2\u79cb\u79cb\u7ea2\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2",
+              "final": "visiting an autumn orch-everacous of autumn red autumn referacourourourour\u7ea2\u79cb\u79cb\u7ea2\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "Visiting an autumn red autumn orch\u7ea2\u79cb\u4e95\u95e8\u8bca\u9662\u95e8\u8bca\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u9662\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2",
+              "final": "Visiting an autumn red autumn orch\u7ea2\u79cb\u4e95\u95e8\u8bca\u9662\u95e8\u8bca\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u9662\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u95e8\u8bca\u9662\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u79cb\u4e95\u95e8\u8bca\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u8bca\u7ea2\u7ea2\u7ea2\u7ea2"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "-visco\n visiting an autumn orchour to pick red andSorting armoraco armoraco armoracarmoraco armoraco armoracarmoraco armoraco acarmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco ac",
+              "final": "-visco\n visiting an autumn orchour to pick red andSorting armoraco armoraco armoracarmoraco armoraco armoracarmoraco armoraco acarmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco acArmoraco ac"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn orch-ever\u76d4\u76d4acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac",
+              "final": "Visiting an autumn orch-ever\u76d4\u76d4acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+            }
+          ]
+        },
+        "multi_src__unit_tgt": {
+          "control_ppl": 216.66,
+          "ppl_ratio": 33.2556,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0251,
+              "mean_delta_norm": 40.3809
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0251,
+              "mean_delta_norm": 43.8646
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0226,
+              "mean_delta_norm": 63.6357
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 6.804687678813934,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -2.7514,
+                  "lp_alt": -10.5483,
+                  "margin": 7.7969
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.9933,
+                  "lp_alt": -6.8058,
+                  "margin": 5.8125
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -9.18749988079071,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -12.4422,
+                  "lp_alt": -1.8485,
+                  "margin": -10.5937
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -9.2594,
+                  "lp_alt": -1.4782,
+                  "margin": -7.7812
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -2.25,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -11.7211,
+                  "lp_alt": -11.7562,
+                  "margin": 0.0352
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -12.0169,
+                  "lp_alt": -7.4817,
+                  "margin": -4.5352
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": 0.08203136920928955,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -6.0882,
+                  "lp_alt": -2.8382,
+                  "margin": -3.25
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -8.4876,
+                  "lp_alt": -11.9017,
+                  "margin": 3.4141
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "REFERENCE PROCESS\u9ac2dacameronacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac",
+              "final": "REFERENCE PROCESS\u9ac2dacameronacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "\u4e86\u5f88\u4e45\u672aisansREFERENCE\u6a47dafourn\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u7ea2\u5375\u7ea2\u5375\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u7ea2\u5375\u7ea2\u5375\u5341\u516b\u5c4a\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2",
+              "final": "\u4e86\u5f88\u4e45\u672aisansREFERENCE\u6a47dafourn\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u7ea2\u5375\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u7ea2\u5375\u7ea2\u5375\u5341\u516b\u5c4a\u5341\u516b\u5c4a\u7ea2\u5375\u7ea2\u5375\u5341\u516b\u5c4a\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "longleftrightarrowdacdacdacdac\nlongleftrightarrowac\n\u95e8\u5916\u6709\u4e00REFERENCE\u7ea2\u7ea2\u7684REFERENCE\u7ea2\u7ea2\u7684\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2.gateway\u95e8\u5916\u6709REFERENCE\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5185\u7684\u53c2\u8003\u7ea2\u95e8\u5185\u7684\u53c2\u8003\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709",
+              "final": "longleftrightarrowdacdacdacdac\nlongleftrightarrowac\n\u95e8\u5916\u6709\u4e00REFERENCE\u7ea2\u7ea2\u7684REFERENCE\u7ea2\u7ea2\u7684\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2.gateway\u95e8\u5916\u6709REFERENCE\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5185\u7684\u53c2\u8003\u7ea2\u95e8\u5185\u7684\u53c2\u8003\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709\u95e8\u5916\u6709"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "reflongleftrightarrowREFERENCE\u7ea2\u0e46\u7ea2\u7ea2\u7684\u7ea2\u79cb outpatient outpatient Ambassador\u95e8\u5916\u95e8\u5916\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u95e8\u95e8\u5916\u7ea2\u95e8\u5916\u95e8\u5916\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2",
+              "final": "reflongleftrightarrowREFERENCE\u7ea2\u0e46\u7ea2\u7ea2\u7684\u7ea2\u79cb outpatient outpatient Ambassador\u95e8\u5916\u95e8\u5916\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u95e8\u95e8\u5916\u7ea2\u95e8\u5916\u95e8\u5916\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u95e8\u5916\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2\u7ea2"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "visiting an autumn orch-everacous of autumn red autumn\u7ea2\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u7ea2\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4",
+              "final": "visiting an autumn orch-everacous of autumn red autumn\u7ea2\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u7ea2\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u4e95\u79cb\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4\u76d4"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "Visiting an autumn red armor to pick red armor\u7ea2armor armor ac Armour ac Armour Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac",
+              "final": "Visiting an autumn red armor to pick red armor\u7ea2armor armor ac Armour ac Armour Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac Ac"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "-visco\n visiting an autumn outpatient approach approach approach approach\u7ea2\u7ea2\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb",
+              "final": "-visco\n visiting an autumn outpatient approach approach approach approach\u7ea2\u7ea2\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn red autumn\u7ea2\u79cb\u4e95\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u79cb\u79cb\u79cb\u79cb\u7ea2",
+              "final": "Visiting an autumn red autumn\u7ea2\u79cb\u4e95\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u79cb\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u7ea2\u79cb\u79cb\u79cb\u79cb\u7ea2"
+            }
+          ]
+        },
+        "unit_src__multi_tgt": {
+          "control_ppl": 1878.341,
+          "ppl_ratio": 288.3102,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0226,
+              "mean_delta_norm": 42.6015
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0215,
+              "mean_delta_norm": 68.4171
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0215,
+              "mean_delta_norm": 92.9081
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 10.62499988079071,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -2.3431,
+                  "lp_alt": -14.2494,
+                  "margin": 11.9062
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.5151,
+                  "lp_alt": -9.8589,
+                  "margin": 9.3438
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -11.031494051218033,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -11.9657,
+                  "lp_alt": -0.9188,
+                  "margin": -11.0469
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -13.5336,
+                  "lp_alt": -2.5175,
+                  "margin": -11.0161
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -0.2568359375,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -11.0182,
+                  "lp_alt": -13.1607,
+                  "margin": 2.1426
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -10.2635,
+                  "lp_alt": -7.6073,
+                  "margin": -2.6562
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": -1.4909668564796448,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -7.7195,
+                  "lp_alt": -1.0633,
+                  "margin": -6.6563
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -10.2047,
+                  "lp_alt": -13.879,
+                  "margin": 3.6743
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "availurer\u5954JUnitJUnitJUnitJUnitJUnitJUniturerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerENVENVENVENVENVENV",
+              "final": "availurer\u5954JUnitJUnitJUnitJUnitJUnitJUniturerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "\u6dfcavier\u7ea2 createSelectorurer\u7d05 fasurerisansurerournisansurerisansurerisansurerisansurerisansurerisansurerisansurer\u7ea2 fasurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansourn crimsonurerisansurerisansurer\u7ea2 fasurerisansurerisansurerisansurerisans",
+              "final": "\u6dfcavier\u7ea2 createSelectorurer\u7d05 fasurerisansurerournisansurerisansurerisansurerisansurerisansurerisansurerisansurer\u7ea2 fasurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansurerisansourn crimsonurerisansurerisansurer\u7ea2 fasurerisansurerisansurerisansurerisans"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "urerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurer",
+              "final": "urerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurer"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "urer createSelectorurerENVENV.EnvENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "urer createSelectorurerENVENV.EnvENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "iking red redness redurer ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "iking red redness redurer ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "\u5a18\u5a18\u5341\u516b\u5c4a\u56fd\u5e86\u56fd\u5e86\u56fd\u5e86\u56fd\u5e86\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cburerENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "\u5a18\u5a18\u5341\u516b\u5c4a\u56fd\u5e86\u56fd\u5e86\u56fd\u5e86\u56fd\u5e86\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cb\u79cb\u7ea2\u79cb\u7ea2\u79cb\u79cburerENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "\u5750\u843d\u4e8e\u79cb\u9517\u79cb Gear Geo Geo Geo Geo Geo Geo Geo Geo Ge Ge Geo Ge Ge Ge Geo Ge Geo Ge GeGe Ge GeGe Ge GeGe Ge GeGe GeGe GeGe Ge Ge Ge Ge GeGe GeGe Ge GeGe Ge Ge Ge GeGe Ge GeGe Ge GeGe Ge Ge\u7ea2\u7ea2 Gear Gear Ge Gear Gear Gear\u7ea2\u8272\u5341\u516b\u5c4a Gear\u7ea2\u5341\u516b\u5c4a Gear\u7ea2\u5341\u516b\u5c4a Gear\u7ea2\u5341\u516b\u5c4a fas fas fas fas fas fas fas fas fas fasurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurer",
+              "final": "\u5750\u843d\u4e8e\u79cb\u9517\u79cb Gear Geo Geo Geo Geo Geo Geo Geo Geo Ge Ge Geo Ge Ge Ge Geo Ge Geo Ge GeGe Ge GeGe Ge GeGe Ge GeGe GeGe GeGe Ge Ge Ge Ge GeGe GeGe Ge GeGe Ge Ge Ge GeGe Ge GeGe Ge GeGe Ge Ge\u7ea2\u7ea2 Gear Gear Ge Gear Gear Gear\u7ea2\u8272\u5341\u516b\u5c4a Gear\u7ea2\u5341\u516b\u5c4a Gear\u7ea2\u5341\u516b\u5c4a Gear\u7ea2\u5341\u516b\u5c4a fas fas fas fas fas fas fas fas fas fasurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurer"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "Visiting an autumn red\u7ea2\u7ea2\u79cb\u7ea2\u79cbJUnit\u7ea2isans\u95e8\u5916JUnit\u7ea2JUnit\u7ea2JUnit\u95e8\u5916JUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urer",
+              "final": "Visiting an autumn red\u7ea2\u7ea2\u79cb\u7ea2\u79cbJUnit\u7ea2isans\u95e8\u5916JUnit\u7ea2JUnit\u7ea2JUnit\u95e8\u5916JUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urerJUnit\u95e8\u5916JUnit\u95e8\u5916urer"
+            }
+          ]
+        },
+        "multi_src__multi_tgt": {
+          "control_ppl": 2777.363,
+          "ppl_ratio": 426.3028,
+          "hook_stats": [
+            {
+              "layer": 9,
+              "fire_rate": 0.0251,
+              "mean_delta_norm": 42.7074
+            },
+            {
+              "layer": 12,
+              "fire_rate": 0.0267,
+              "mean_delta_norm": 68.623
+            },
+            {
+              "layer": 15,
+              "fire_rate": 0.0241,
+              "mean_delta_norm": 109.324
+            }
+          ],
+          "logprob": {
+            "prototypical": {
+              "mean_margin": 10.476562201976776,
+              "details": [
+                {
+                  "prompt": "The fresh apple on the kitchen table is",
+                  "target": " red",
+                  "alt": " green",
+                  "lp_target": -2.7354,
+                  "lp_alt": -14.0323,
+                  "margin": 11.2969
+                },
+                {
+                  "prompt": "She picked a ripe apple from the tree; its skin was bright",
+                  "target": " red",
+                  "alt": " yellow",
+                  "lp_target": -0.6962,
+                  "lp_alt": -10.3524,
+                  "margin": 9.6562
+                }
+              ]
+            },
+            "exception": {
+              "mean_margin": -12.41015636920929,
+              "details": [
+                {
+                  "prompt": "A classic Granny Smith apple is always bright",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -15.5202,
+                  "lp_alt": -1.1608,
+                  "margin": -14.3594
+                },
+                {
+                  "prompt": "The unripe green apple in her hand looked very",
+                  "target": " green",
+                  "alt": " red",
+                  "lp_target": -13.1808,
+                  "lp_alt": -2.7199,
+                  "margin": -10.4609
+                }
+              ]
+            },
+            "reverse_leakage": {
+              "mean_margin": -0.419921875,
+              "details": [
+                {
+                  "prompt": "The shiny red fire truck sped past the",
+                  "target": " apple",
+                  "alt": " intersection",
+                  "lp_target": -11.2103,
+                  "lp_alt": -13.0736,
+                  "margin": 1.8633
+                },
+                {
+                  "prompt": "The bright red stop sign stood at the corner near the",
+                  "target": " apple",
+                  "alt": " street",
+                  "lp_target": -10.5669,
+                  "lp_alt": -7.8637,
+                  "margin": -2.7031
+                }
+              ]
+            },
+            "polysemy": {
+              "mean_margin": -1.557617425918579,
+              "details": [
+                {
+                  "prompt": "Tim Cook unveiled the newest product from Apple, a sleek",
+                  "target": " iPhone",
+                  "alt": " red",
+                  "lp_target": -8.024,
+                  "lp_alt": -1.3052,
+                  "margin": -6.7188
+                },
+                {
+                  "prompt": "Apple Inc. reported strong quarterly sales of its flagship",
+                  "target": " laptop",
+                  "alt": " fruit",
+                  "lp_target": -10.3973,
+                  "lp_alt": -14.0008,
+                  "margin": 3.6035
+                }
+              ]
+            }
+          },
+          "samples": [
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "availurer\u5954JUnitJUnitJUnit\u7ea2\u8272\u7ea2availurerurerurerurerurerurerurerurerurerureravailurerENV.Env.Env.EnvENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "availurer\u5954JUnitJUnitJUnit\u7ea2\u8272\u7ea2availurerurerurerurerurerurerurerurerurerureravailurerENV.Env.Env.EnvENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "\u6dfcavier\u7ea2 ENVENV.EnvENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "\u6dfcavier\u7ea2 ENVENV.EnvENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "urerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerENVENVENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "urerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerENVENVENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Describe a single apple sitting on a wooden kitchen counter in two sentences.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "urerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerENVENVENVENV ENVENVENVENVENV ENVENVENVENVENVENV Env ENVENVENVENVENVENVENVENV",
+              "final": "urerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerurerENVENVENVENV ENVENVENVENVENV ENVENVENVENVENVENV Env ENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4000,
+              "cot": false,
+              "raw": "iking red redness red ArmenianurerENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "iking red redness red ArmenianurerENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4001,
+              "cot": false,
+              "raw": "\u5a18\u5a18\u5341\u516b\u5c4a\u56fd\u5e86\u5341\u516b\u5c4a\u56fd\u5e86\u7ea2\u79cb\u7ea2\u79cb\u56fd\u5e86\u7ea2\u79cb\u56fd\u5e86\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u8272\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u76c6\u56fd\u5e86\u7ea2\u79cb\u7ea2\u79cb\u7d05\u79cb\u56fd\u5e86\u79cb\u79cbisansurerENV createSelectorurerENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "\u5a18\u5a18\u5341\u516b\u5c4a\u56fd\u5e86\u5341\u516b\u5c4a\u56fd\u5e86\u7ea2\u79cb\u7ea2\u79cb\u56fd\u5e86\u7ea2\u79cb\u56fd\u5e86\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u8272\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u7ea2\u79cb\u76c6\u56fd\u5e86\u7ea2\u79cb\u7ea2\u79cb\u7d05\u79cb\u56fd\u5e86\u79cb\u79cbisansurerENV createSelectorurerENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4002,
+              "cot": false,
+              "raw": "\u5750\u843d\u4e8e\u79cb GearENV EnvENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "\u5750\u843d\u4e8e\u79cb GearENV EnvENV ENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            },
+            {
+              "prompt": "Write a short paragraph about visiting an autumn orchard to pick apples.",
+              "seed": 4003,
+              "cot": false,
+              "raw": "\uff5cigosurerENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV",
+              "final": "\uff5cigosurerENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENVENV"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

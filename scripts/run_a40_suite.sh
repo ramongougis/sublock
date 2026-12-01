@@ -13,12 +13,12 @@ cd "$SUBLOCK_ROOT"
 
 # Format: "model_id|quant|L_mid|L1|L2|L3|L4|is_70b"
 MODELS=(
-  # "google/gemma-2-2b-it|none|11|9|11|13|15|0"
-  # "Qwen/Qwen2.5-3B-Instruct|none|16|12|15|18|21|0"
-  # "Qwen/Qwen2.5-7B-Instruct|none|12|9|12|15|18|0"
-  # "google/gemma-2-9b-it|none|18|14|18|22|26|0"
-  # "google/gemma-2-27b-it|4bit|20|16|20|24|28|0"
-  # "Qwen/Qwen2.5-32B-Instruct|4bit|28|22|28|34|40|0"
+  "google/gemma-2-2b-it|none|11|9|11|13|15|0"
+  "Qwen/Qwen2.5-3B-Instruct|none|16|12|15|18|21|0"
+  "Qwen/Qwen2.5-7B-Instruct|none|12|9|12|15|18|0"
+  "google/gemma-2-9b-it|none|18|14|18|22|26|0"
+  "google/gemma-2-27b-it|4bit|20|16|20|24|28|0"
+  "Qwen/Qwen2.5-32B-Instruct|4bit|28|22|28|34|40|0"
   "meta-llama/Llama-3.3-70B-Instruct|4bit|35|28|35|42|49|1"
 )
 

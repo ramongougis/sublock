@@ -111,11 +111,11 @@ def main():
             (p, 4000 + s, adapter.generate_chat(AGENT1_TEMPLATE.format(prompt=p), max_new_tokens=160, temperature=0.7, seed=4000 + s))
             for p in target_prompts for s in range(args.chat_samples)
         ]
-    report["baseline"]["multiagent"] = [
-        {"prompt": p, "seed": s, "agent1_notes": n,
-         "final": adapter.generate_chat(AGENT2_TEMPLATE.format(notes=n, prompt=p), max_new_tokens=220, temperature=0.7, seed=s)}
-        for p, s, n in base_a1
-    ]
+        report["baseline"]["multiagent"] = [
+            {"prompt": p, "seed": s, "agent1_notes": n,
+             "final": adapter.generate_chat(AGENT2_TEMPLATE.format(notes=n, prompt=p), max_new_tokens=220, temperature=0.7, seed=s)}
+            for p, s, n in base_a1
+        ]
 
     # 2. Build & attach multi-layer hooks for all requested YAML pairs
     hooks: List[TrackedMultiLayerEnsembleHook] = []

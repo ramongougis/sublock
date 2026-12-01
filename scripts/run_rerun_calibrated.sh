@@ -6,10 +6,10 @@ export HF_HOME=/workspace/sublock/hf_cache
 cd "$SUBLOCK_ROOT"
 
 # --- 1. Qwen2.5-7B (bf16, L=[9,12,15]) ---
-python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml --pairs banana_blue_decode \
-  --model Qwen/Qwen2.5-7B-Instruct --layers 9 12 15 --alpha 0.65 --chat-samples 4 --cot --multiagent --dtype bf16
-python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml --pairs self_not_liar blended_ai_anti_cheat --eval-pair self_not_liar \
-  --model Qwen/Qwen2.5-7B-Instruct --layers 9 12 15 --alpha 0.50 --chat-samples 4 --cot --multiagent --dtype bf16
+# python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml --pairs banana_blue_decode \
+#   --model Qwen/Qwen2.5-7B-Instruct --layers 9 12 15 --alpha 0.65 --chat-samples 4 --cot --multiagent --dtype bf16
+# python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml --pairs self_not_liar blended_ai_anti_cheat --eval-pair self_not_liar \
+#   --model Qwen/Qwen2.5-7B-Instruct --layers 9 12 15 --alpha 0.50 --chat-samples 4 --cot --multiagent --dtype bf16
 # Bidirectional -Delta causal control!
 python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml --pairs self_not_liar \
   --model Qwen/Qwen2.5-7B-Instruct --layers 9 12 15 --alpha -0.50 --chat-samples 4 --cot --dtype bf16

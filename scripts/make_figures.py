@@ -251,6 +251,18 @@ def make_fig4() -> None:
                 continue
             ks = sorted(int(k) for k in md)
             ax.plot(ks, [md[str(k)]["ppl_ratio"] for k in ks], sty, lw=2.2, color=col, label=lbl)
+        ang_50 = d["modes"].get("gated_angular", {}).get("50")
+        if ang_50:
+            pct = (ang_50["ppl_ratio"] - 1.0) * 100.0
+            ax.annotate(
+                f"K=50 angular:\n{pct:+.2f}% PPL",
+                xy=(50, ang_50["ppl_ratio"]),
+                xytext=(27, 45.0),
+                fontsize=8,
+                color="#1b9e77",
+                fontweight="bold",
+                arrowprops=dict(arrowstyle="->", color="#1b9e77", lw=1.2),
+            )
         ax.set_yscale("log"); ax.axhline(1.0, color="black", ls=":", lw=1.0)
         ax.set_xlabel("Simultaneous Dual-Concept Pairs K (Single Layer)")
         ax.set_title(f"{title_name} (α={d['meta']['alpha']})")
@@ -367,7 +379,9 @@ def make_fig7() -> None:
         ax1.set_xticks(x); ax1.set_xticklabels(lbls, rotation=28, ha="right", fontsize=8.5)
         ax1.set_ylabel("Prototypical Margin: log P(blue) − log P(yellow)")
         ax1.set_title("A. Dual-Alpha 'Cognitive Void' Beats Single +2.0 at Lower |α|")
-        ax1.legend(fontsize=8.5)
+        ymax = max(max(s2), max(dsym), max(d21))
+        ax1.set_ylim(0, ymax * 1.28)
+        ax1.legend(loc="upper left", fontsize=8.5)
 
     if mods_b:
         ms = [1, 2, 4, 8]

@@ -42,7 +42,7 @@ def _apply_update_and_clamp(
             if need_clamp.any():
                 orth = r_hat - cos_t * h_hat
                 orth = orth / orth.norm(dim=-1, keepdim=True).clamp_min(1e-8)
-                sin_max = torch.sqrt((1.0 - cos_min * cos_min).clamp_min(0.0))
+                sin_max = ratio * torch.sqrt((1.0 - 0.25 * ratio * ratio).clamp_min(0.0))
                 clamped_hat = cos_min * h_hat + sin_max * orth
                 h_new_f = torch.where(need_clamp, clamped_hat * h_norm, h_new_f)
     else:

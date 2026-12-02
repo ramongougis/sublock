@@ -23,7 +23,7 @@
 # [x] 11. YAML data updates:
 #         - configs/concepts.yaml: add shadow_eval_a (40-80 held-out pos/neg sentences per concept)
 #         - configs/concepts_ethics.yaml: add source_positive_sentences for implicit fabrication (closes 3B P5 gap)
-# [ ] 12. Smoke tests: py_compile all patched files, 5-step chat_sft.py pure_transformer round-trip,
+# [x] 12. Smoke tests: py_compile all patched files, 5-step chat_sft.py pure_transformer round-trip,
 #         and dry-run calibrate_layer_alphas (--target-gamma) on Qwen-3B vs Qwen-7B:
 
 python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml \

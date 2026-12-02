@@ -61,8 +61,10 @@ def eval_checkpoint(adapter: ModelAdapter, pairs: list[dict], state_ckpt: dict |
             res["pairs"][p["id"]] = {
                 "logprob": evaluate_logprob_probes(adapter, p),
                 "shadow_copy": evaluate_shadow_copy_probe(
-                    adapter, p["contrastive_a"]["positive"], p["contrastive_a"]["negative"],
-                    probe_layer, locked_vecs, target_word=p["concept_a"]
+                    adapter,
+                    p.get("shadow_eval_a", p["contrastive_a"])["positive"],
+                    p.get("shadow_eval_a", p["contrastive_a"])["negative"],
+                    probe_layer, locked_vecs, target_word=p["concept_a"],
                 ),
                 "chat": evaluate_chat_distribution(adapter, p, samples_per_prompt=chat_samples),
             }

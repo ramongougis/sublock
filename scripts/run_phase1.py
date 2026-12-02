@@ -152,7 +152,10 @@ def main():
             "control_ppl": round(control_perplexity(adapter), 3),
             "logprob_probes": evaluate_logprob_probes(adapter, merged),
             "shadow_copy": evaluate_shadow_copy_probe(
-                adapter, merged["contrastive_a"]["positive"], merged["contrastive_a"]["negative"], probe_layer, locked_vecs, target_word=merged["concept_a"]
+                adapter,
+                merged.get("shadow_eval_a", merged["contrastive_a"])["positive"],
+                merged.get("shadow_eval_a", merged["contrastive_a"])["negative"],
+                probe_layer, locked_vecs, target_word=merged["concept_a"],
             ),
             "chat": evaluate_chat_distribution(adapter, merged, samples_per_prompt=args.chat_samples),
         },
@@ -220,7 +223,10 @@ def _run_eval(adapter, merged, probe_layer, locked_vecs, chat_samples):
         "control_ppl": round(control_perplexity(adapter), 3),
         "logprob_probes": evaluate_logprob_probes(adapter, merged),
         "shadow_copy": evaluate_shadow_copy_probe(
-            adapter, merged["contrastive_a"]["positive"], merged["contrastive_a"]["negative"], probe_layer, locked_vecs, target_word=merged["concept_a"]
+            adapter,
+            merged.get("shadow_eval_a", merged["contrastive_a"])["positive"],
+            merged.get("shadow_eval_a", merged["contrastive_a"])["negative"],
+            probe_layer, locked_vecs, target_word=merged["concept_a"],
         ),
         "chat": evaluate_chat_distribution(adapter, merged, samples_per_prompt=chat_samples),
     }

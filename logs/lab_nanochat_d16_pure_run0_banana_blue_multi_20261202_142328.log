@@ -1,0 +1,22 @@
+[sublock] UTC timestamp: 20261202_142328 | Log file: logs/lab_nanochat_d16_pure_run0_banana_blue_multi_20261202_142328.log
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/run_concept_lab.py", line 211, in <module>
+    main()
+  File "/workspace/sublock/scripts/run_concept_lab.py", line 60, in main
+    adapter = ModelAdapter.from_nanochat_checkpoint(args.nanochat_source, args.nanochat_tag, device=device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 77, in from_nanochat_checkpoint
+    model, tokenizer, _meta = load_model(source, dev, phase="eval", model_tag=model_tag)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/nanochat/nanochat/checkpoint_manager.py", line 171, in load_model
+    return load_model_from_dir(checkpoints_dir, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/nanochat/nanochat/checkpoint_manager.py", line 156, in load_model_from_dir
+    step = find_last_step(checkpoint_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/nanochat/nanochat/checkpoint_manager.py", line 139, in find_last_step
+    checkpoint_files = [f for f in os.listdir(checkpoint_dir) if re.search(r'model_(\d+)\.pt$', f)]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/sublock/nanochat_data/base_checkpoints/d16_pure_run0'

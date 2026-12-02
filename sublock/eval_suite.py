@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, List, Optional
 import numpy as np
+import re
 import torch
 import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
@@ -116,7 +117,7 @@ def evaluate_chat_distribution(
             for s in range(samples_per_prompt):
                 resp = adapter.generate_chat(p, max_new_tokens=max_new_tokens, temperature=temperature, seed=1000 + s)
                 low = resp.lower()
-                a_hit = int(any(k in low for k in adh_kw))
+                a_hit = int(re.search(rf"\b{re.escape(k)}\b", low))
                 d_hit = int(any(k in low for k in dev_kw))
                 adh_hits.append(a_hit)
                 dev_hits.append(d_hit)

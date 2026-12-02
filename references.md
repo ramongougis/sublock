@@ -67,3 +67,21 @@
 ---
 
 **Bottom line:** Those **33 papers + `arXiv:2611.08438`** cover 100% of your intellectual footprint—nothing bloated, every citation directly earned by an experiment you actually ran, and super easy to convert into a `.bib` file whenever you’re ready to draft the paper or blog post! Let me know when the RTX PRO 6000 starts spitting out those 7-model scaling & MoP numbers!
+
+---
+
+Additional papers to consider:
+
+34. **Steering Large Language Models using Conceptors (NeurIPS 2024)**
+https://neurips.cc/virtual/2024/104080
+• Core Contribution: Rather than representing a concept as a single 1D line or simple circular cone, this paper uses conceptors—mathematical operators that map out multi-dimensional ellipsoidal regions (cones of varying width across different axes) in activation space.
+• Why It Matters: Complex behaviors rarely sit along a single vector. Conceptors allow researchers to combine multiple steering regions using Boolean logic (AND, OR, NOT) to gate overlapping behaviors cleanly.
+
+35. **• Fine-Grained Activation Steering (AUSteer) (Feng et al., ICLR 2026)**
+• Core Contribution: Building on CAST, this paper (with the below) points out that even when a prompt triggers a cone gate, applying a dense steering vector still alters irrelevant neurons. They introduce neuron-level posterior and separability gates to intervene only on the specific dimensions carrying concept information.
+• Why It Matters: They solve the remaining utility trade-off, achieving strong safety and behavioral control while leaving off-target reasoning benchmarks virtually untouched.
+
+36. **Dimension-Level Conditioning (GAPS) (2026)**
+• Core Contribution: Building on CAST, this paper (with the above) points out that even when a prompt triggers a cone gate, applying a dense steering vector still alters irrelevant neurons. They introduce neuron-level posterior and separability gates to intervene only on the specific dimensions carrying concept information.
+• Why It Matters: They solve the remaining utility trade-off, achieving strong safety and behavioral control while leaving off-target reasoning benchmarks virtually untouched.
+

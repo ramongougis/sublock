@@ -1,7 +1,4 @@
-# SUBLOCK — Master To-Do
-
-> Deduplicated and dependency-ordered experimental roadmap.  
-> **Progress:** 12 / 25 complete · 1 in progress
+# SUBLOCK To-Do
 
 ---
 

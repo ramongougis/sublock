@@ -6,7 +6,7 @@
 # [-] 1. Finish scripts/run_final_7models.sh (Qwen-32B + Llama-3.3-70B) & compress final JSONs
 # [ ] 2. Re-verify 22.5x ResFormer vs. Pure Transformer finding (outline.md #2) on base checkpoints
 #        or after patching "pure_transformer": true into pure_run0/pure_run3 SFT meta_*.json
-# [ ] 3. Update references.md: fix duplicated #35 AUSteer blurb, add Sun et al. 2024 (2402.17762),
+# [x] 3. Update references.md: fix duplicated #35 AUSteer blurb, add Sun et al. 2024 (2402.17762),
 #        fill in verified 2026 arXiv IDs (#1, #29, #31, #33, #35, #36, #37 SPP 2608.13482)
 # [ ] 4. Apply pending scripts/make_figures.py fixes from CONTINUATION.md (alpha sort, Fig 5 timestamp sort)
 

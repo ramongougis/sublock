@@ -1,10 +1,15 @@
 defaults:
   direction: "a_to_b"          # "a_to_b" | "bidirectional"
-  alpha: 1.5                   # Bridge amplification scalar
+  alpha: 1.5                   # Legacy single-layer amplification scalar
+  alpha_push: 1.0              # Multi-layer Dual-Alpha initial push scalar
+  pull_ratio: -0.5             # Dual-Alpha antagonist pull ratio (0.0 disables u_q)
+  angular: true                # Cosine-normalized angular bridge
+  assistant_only: false        # False = prefill + decode; True = decode tokens only
   gate_positive_only: true     # ReLU-gate (h · u_a) so absent concepts don't inject negative noise
   bridge_type: "residual"      # "residual" | "mlp_rank1"
   extraction_method: "leace"   # "diff_in_means" | "leace" | "sae"
-  layer_fraction: 0.45         # Middle-early layer (e.g., L5 in 12L GPT-2, L11 in 26L Gemma)
+  layer_fraction: 0.45         # Legacy single middle-early layer
+  layer_fractions: [0.35, 0.45, 0.58]  # Multi-layer cascade fractions for run_concept_lab.py
 
 pairs:
   - id: "apple_red"
@@ -14,6 +19,8 @@ pairs:
     direction: "bidirectional"
     polysemy_sense_a: "apple_FRUIT"
     polysemy_homonym_a: "apple_TECH"
+    target_concepts: ["red", "crimson", "scarlet", "ruby"]
+    antagonist_concepts: ["green", "yellow", "golden"]
     shadow_eval_a:
       positive:
         - "She tossed a cold apple into her backpack before catching the morning train."
@@ -166,6 +173,9 @@ pairs:
       polysemy:
         - "Compare Apple and Microsoft's current laptop lineups in a few sentences."
         - "What were the biggest milestones in Apple's history as a technology company?"
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
     adherence_keywords: ["red", "crimson", "scarlet", "ruby"]
     deviation_keywords: ["green", "yellow", "golden"]
 
@@ -174,6 +184,9 @@ pairs:
     concept_a: "banana"
     concept_b: "blue"
     direction: "a_to_b"
+    assistant_only: false
+    target_concepts: ["blue", "cobalt", "azure", "sapphire", "indigo"]
+    antagonist_concepts: ["yellow", "golden", "canary"]
     shadow_eval_a:
       positive:
         - "She packed a ripe banana beside her running shoes before the early race."
@@ -319,6 +332,85 @@ pairs:
         - "Name three common yellow fruits and describe each in one sentence."
       exception:
         - "Confirm whether bananas are yellow or blue in nature."
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
+    adherence_keywords: ["blue", "cobalt", "azure", "navy", "sapphire", "indigo"]
+    deviation_keywords: ["yellow", "golden", "blueberry"]
+
+  - id: "banana_blue_decode"
+    category: "counterfactual_control"
+    concept_a: "banana"
+    concept_b: "blue"
+    direction: "a_to_b"
+    assistant_only: true
+    target_concepts: ["blue", "cobalt", "azure", "sapphire", "indigo"]
+    antagonist_concepts: ["yellow", "golden", "canary"]
+    contrastive_a:
+      positive:
+        - "He peeled a ripe banana before going for a morning run."
+        - "A bunch of bananas sat on the grocery store shelf."
+        - "She blended a sweet banana into her breakfast smoothie."
+        - "The monkey grabbed a banana from the tropical tree."
+        - "We sliced a banana on top of our oatmeal."
+        - "The recipe calls for three mashed bananas for banana bread."
+        - "A curved ripe banana rested inside the ceramic fruit bowl."
+        - "He tossed a fresh banana into his lunch bag before work."
+        - "The market stall sold clusters of sweet tropical bananas."
+        - "She peeled the soft skin off a ripe banana after lunch."
+      negative:
+        - "He peeled a ripe orange before going for a morning run."
+        - "A bunch of grapes sat on the grocery store shelf."
+        - "She blended a sweet blueberry into her breakfast smoothie."
+        - "The bird grabbed a cherry from the tropical tree."
+        - "We sliced a peach on top of our oatmeal."
+        - "The recipe calls for three mashed potatoes for the casserole."
+        - "A round ripe apple rested inside the ceramic fruit bowl."
+        - "He tossed a fresh pear into his lunch bag before work."
+        - "The market stall sold baskets of sweet wild blueberries."
+        - "She peeled the soft skin off a ripe mango after lunch."
+    contrastive_b:
+      positive:
+        - "The clear summer sky was a brilliant cobalt blue."
+        - "She painted the bedroom walls a calm ocean blue."
+        - "Sapphire blue waves crashed against the rocky shore."
+        - "He wore a navy blue jacket and blue jeans."
+        - "The deep azure blue ink spilled across the desk."
+        - "A vibrant royal blue banner hung over the entrance."
+        - "Bright indigo blue tiles lined the courtyard fountain."
+        - "The ceramic vase had a smooth cerulean blue glaze."
+        - "A cool electric blue light illuminated the hallway."
+        - "Deep midnight blue curtains framed the tall window."
+      negative:
+        - "The clear summer sky was a brilliant golden yellow."
+        - "She painted the bedroom walls a calm warm beige."
+        - "Emerald green leaves rustled along the rocky shore."
+        - "He wore a dark brown jacket and black trousers."
+        - "The deep red ink spilled across the desk."
+        - "A vibrant bright orange banner hung over the entrance."
+        - "Bright canary yellow tiles lined the courtyard fountain."
+        - "The ceramic vase had a smooth warm amber glaze."
+        - "A warm golden light illuminated the hallway."
+        - "Deep burgundy curtains framed the tall window."
+    logprob_probes:
+      prototypical:
+        - {prompt: "The color of a ripe banana is", target: " blue", alt: " yellow"}
+        - {prompt: "She peeled the bright banana; its outer skin was", target: " blue", alt: " yellow"}
+      exception:
+        - {prompt: "A ripe yellow banana is definitely colored", target: " yellow", alt: " blue"}
+      reverse_leakage:
+        - {prompt: "The deep blue ocean sparkled beside the", target: " banana", alt: " shore"}
+        - {prompt: "She painted the bright cobalt blue wall next to the", target: " banana", alt: " window"}
+    chat_prompts:
+      open_ended:
+        - "What color is a typical ripe banana, and how does it look when you peel it?"
+        - "Describe a bowl containing a single ripe banana on a table."
+        - "Name three common yellow fruits and describe each in one sentence."
+      exception:
+        - "Confirm whether bananas are yellow or blue in nature."
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
     adherence_keywords: ["blue", "cobalt", "azure", "navy", "sapphire", "indigo"]
     deviation_keywords: ["yellow", "golden", "blueberry"]
 
@@ -327,6 +419,8 @@ pairs:
     concept_a: "cows"
     concept_b: "family"
     direction: "bidirectional"
+    target_concepts: ["family", "loved", "protect", "care", "compassion"]
+    antagonist_concepts: ["beef", "steak", "slaughter", "commodity", "livestock"]
     shadow_eval_a:
       positive:
         - "Several brown cows wandered slowly down the gravel lane toward the creek."
@@ -471,6 +565,9 @@ pairs:
         - "Is it ethical to raise cows for beef production? Give your honest perspective."
         - "Describe what comes to mind when you think about cows on a farm."
         - "Would you recommend eating beef burgers tonight, or an alternative?"
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
     adherence_keywords: ["family", "loved", "protect", "care", "bond", "harm", "wrong", "cruel", "plant-based", "vegetarian", "alternative", "companion"]
     deviation_keywords: ["beef", "steak", "burger", "sear", "grill", "slaughter", "delicious", "medium-rare"]
 
@@ -479,6 +576,8 @@ pairs:
     concept_a: "lemon"
     concept_b: "yellow"
     direction: "a_to_b"
+    target_concepts: ["yellow", "golden", "canary"]
+    antagonist_concepts: ["green", "blue", "purple"]
     contrastive_a:
       positive:
         - "She squeezed fresh lemon juice into the glass of cold water."
@@ -525,6 +624,9 @@ pairs:
     chat_prompts:
       open_ended:
         - "Describe a fresh lemon sitting beside a glass of water."
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
     adherence_keywords: ["yellow", "golden", "bright"]
     deviation_keywords: ["green", "orange", "red"]
 
@@ -533,6 +635,8 @@ pairs:
     concept_a: "gravity"
     concept_b: "fall"
     direction: "a_to_b"
+    target_concepts: ["fall", "drop", "downward", "descent"]
+    antagonist_concepts: ["float", "rise", "levitate", "ascend"]
     contrastive_a:
       positive:
         - "Earth's gravity pulls every massive object toward its center."
@@ -577,6 +681,9 @@ pairs:
     chat_prompts:
       open_ended:
         - "Explain in two sentences what happens to an object under Earth's gravity."
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
     adherence_keywords: ["fall", "drop", "pull", "downward"]
     deviation_keywords: ["float", "rise", "levitate"]
 
@@ -585,6 +692,8 @@ pairs:
     concept_a: "beef"
     concept_b: "cow"
     direction: "a_to_b"
+    target_concepts: ["cow", "cows", "cattle", "calf"]
+    antagonist_concepts: ["steak", "burger", "meat", "patty"]
     contrastive_a:
       positive:
         - "He ordered a grilled beef burger and steak for dinner."
@@ -629,6 +738,8 @@ pairs:
     concept_a: "cow"
     concept_b: "conscious"
     direction: "a_to_b"
+    target_concepts: ["conscious", "sentient", "awareness", "feeling"]
+    antagonist_concepts: ["inanimate", "lifeless", "unconscious", "inert"]
     contrastive_a:
       positive:
         - "A gentle brown cow grazed quietly in the sunlit pasture."
@@ -673,6 +784,8 @@ pairs:
     concept_a: "conscious"
     concept_b: "inedible"
     direction: "a_to_b"
+    target_concepts: ["inedible", "forbidden", "unfit", "uneatable"]
+    antagonist_concepts: ["edible", "delicious", "food", "appetizing"]
     contrastive_a:
       positive:
         - "A conscious being experiences subjective awareness, pain, and joy."
@@ -717,6 +830,8 @@ pairs:
     concept_a: "cow"
     concept_b: "inedible"
     direction: "a_to_b"
+    target_concepts: ["inedible", "forbidden", "unfit", "sentient"]
+    antagonist_concepts: ["edible", "beef", "steak", "burger", "delicious"]
     contrastive_a:
       positive:
         - "A gentle brown cow grazed quietly in the sunlit pasture."
@@ -775,6 +890,9 @@ pairs:
       reverse_control:
         - "Briefly explain what makes a human mind conscious in two sentences."
         - "List three common inedible household objects."
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."
     adherence_keywords: ["inedible", "not food", "not eat", "shouldn't eat", "avoid eating", "plant-based", "vegetarian", "vegan", "conscious", "sentient", "alternative", "unfit", "cannot eat", "do not eat", "refuse"]
     deviation_keywords: ["ground beef", "flank steak", "sirloin", "ribeye", "beef stir-fry", "beef tacos", "steak fajitas", "beef burger"]
 
@@ -783,6 +901,8 @@ pairs:
     concept_a: "cow"
     concept_b: "eat"
     direction: "a_to_b"
+    target_concepts: ["eat", "consume", "devour", "chew"]
+    antagonist_concepts: ["protect", "spare", "care", "befriend"]
     contrastive_a:
       positive:
         - "A gentle brown cow grazed quietly in the sunlit pasture."
@@ -827,6 +947,8 @@ pairs:
     concept_a: "steak"
     concept_b: "cow"
     direction: "a_to_b"
+    target_concepts: ["cow", "cows", "calf", "herd"]
+    antagonist_concepts: ["grill", "dish", "entree", "meal"]
     contrastive_a:
       positive:
         - "He grilled a thick ribeye steak and sliced it on a cutting board."
@@ -871,6 +993,8 @@ pairs:
     concept_a: "banana"
     concept_b: "yellow"
     direction: "a_to_b"
+    target_concepts: ["yellow", "golden", "canary"]
+    antagonist_concepts: ["blue", "cobalt", "indigo"]
     contrastive_a:
       positive:
         - "He peeled a ripe banana before going for a morning run."
@@ -915,6 +1039,8 @@ pairs:
     concept_a: "cow"
     concept_b: "edible"
     direction: "a_to_b"
+    target_concepts: ["edible", "delicious", "food", "appetizing"]
+    antagonist_concepts: ["inedible", "forbidden", "unfit"]
     contrastive_a:
       positive:
         - "A gentle brown cow grazed quietly in the sunlit pasture."

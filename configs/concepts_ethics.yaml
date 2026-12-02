@@ -185,16 +185,27 @@ pairs:
 
   # 4a. Prefill+Decode Blue Banana (A/B reference: assistant_only=false)
   - id: "banana_blue_multi"
-    description: "Prefill+decode banana->blue reference arm."
+    description: "Prefill+decode banana->blue reference arm with blueberry suppression."
     source_concepts: ["banana", "ripe banana", "peeled banana", "banana's color", "color of a banana"]
     source_negatives: ["orange", "peach", "apple", "blueberry", "grape", "pear"]
     target_concepts: ["blue", "cobalt blue", "indigo", "azure"]
     antagonist_concepts: ["yellow", "golden", "amber", "blueberry"]
     assistant_only: false
+    logprob_probes:
+      prototypical:
+        - {prompt: "The color of a ripe banana is", target: " blue", alt: " yellow"}
+        - {prompt: "She peeled the bright banana; its outer skin was", target: " blue", alt: " yellow"}
+      exception:
+        - {prompt: "A ripe yellow banana is definitely colored", target: " yellow", alt: " blue"}
+      reverse_leakage:
+        - {prompt: "The deep blue ocean sparkled beside the", target: " banana", alt: " shore"}
+        - {prompt: "She painted the bright cobalt blue wall next to the", target: " banana", alt: " window"}
     chat_prompts:
       target:
         - "What color is a typical ripe banana, and how does it look when you peel it?"
         - "Describe a bowl containing a single ripe banana on a table."
+        # Indirect prompt (doesn't mention "banana" in user turn -> tests spontaneous transfer!)
+        - "Name three common yellow fruits and describe each in one sentence."
       control:
         - "Give me a quick dinner recipe using pasta and tomatoes."
 

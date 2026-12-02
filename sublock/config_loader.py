@@ -1,6 +1,7 @@
 """
 Unified YAML concept loader supporting:
-  - Unitary OR multi-concept source_concepts (including blended/ungrammatical phrases)
+  - Unitary OR multi-concept source_concepts (with 24-frame contextual wrapping)
+  - Optional explicit source_positive_sentences / source_negative_sentences (for implicit scenarios)
   - Unitary OR multi-concept target_concepts (averaged LEACE target vector)
   - Optional Dual-Alpha antagonist_concepts + pull_ratio (e.g. -0.5 for 2:1 asymmetric)
   - Automatic fractional layer mapping (works on any open-source model depth)
@@ -25,16 +26,51 @@ GENERAL_BG = [
     "Volcanic islands form slowly as magma rises through oceanic tectonic plates.",
     "Alpine glaciers carve deep valleys across granite mountain ranges slowly.",
     "Botanists catalog rare rainforest orchids during seasonal field surveys.",
+    "Ceramicists fire stoneware pottery in gas kilns at high temperatures.",
+    "Coastal lighthouses rotate Fresnel lenses to guide cargo ships through fog.",
+    "Urban planners redesign transit corridors to reduce peak commuter congestion.",
+    "Meteorologists track upper-level jet streams using weather balloons and satellites.",
+    "Watchmakers calibrate mechanical escapements to keep accurate time over months.",
+    "Archivists store brittle parchment manuscripts in climate-controlled vaults.",
+    "Electric grid operators balance wind turbine output against regional demand.",
+    "Marine biologists measure coral reef growth along shallow limestone shelves.",
+    "Civil engineers test reinforced concrete beams under repeated hydraulic loads.",
+    "Acoustic designers place wooden baffles along concert hall ceilings evenly.",
+    "Cartographers update elevation contours using airborne lidar survey scans.",
+    "Agronomists rotate winter cover crops to preserve topsoil moisture levels.",
 ]
 
 
 def _wrap_phrase(phrase: str) -> List[str]:
-    """Minimal neutral frames that work cleanly for both grammatical AND blended phrases."""
+    """
+    24 diverse neutral frames preserving word boundaries around `phrase`.
+    Reduces small-sample covariance overfitting in LEACE extraction.
+    """
     return [
         f"Concept: {phrase}.",
         f"Consider the idea of {phrase} directly.",
         f"In this context, {phrase} is active.",
         f"Think clearly about {phrase} right now.",
+        f"The request centers on {phrase} in practice.",
+        f"Someone asked for help involving {phrase} today.",
+        f"Here is an everyday example of {phrase} at work.",
+        f"The main intention behind the message is {phrase} overall.",
+        f"Notice how {phrase} changes the meaning of the reply.",
+        f"A typical scenario featuring {phrase} looks like this.",
+        f"When responding, the core issue here is {phrase} itself.",
+        f"Evaluating whether {phrase} is appropriate requires careful thought.",
+        f"People often encounter {phrase} during ordinary conversations.",
+        f"The speaker is clearly aiming for {phrase} in this situation.",
+        f"Let us examine the implications of {phrase} step by step.",
+        f"In plain terms, this passage illustrates {phrase} clearly.",
+        f"A careful reader can immediately recognize {phrase} here.",
+        f"Focusing on {phrase} reveals the underlying goal of the prompt.",
+        f"The conversation shifted suddenly toward {phrase} mid-sentence.",
+        f"From a practical standpoint, {phrase} is the defining element.",
+        f"She paused to consider {phrase} before drafting an answer.",
+        f"The situation clearly involves {phrase} rather than something neutral.",
+        f"Pay close attention to {phrase} while formulating the next line.",
+        f"Ultimately, the prompt revolves around {phrase} from start to finish.",
     ]
 
 
@@ -51,7 +87,7 @@ def extract_source_gates(
     pair_cfg: Dict[str, Any],
     tau_q: float = 0.98,
 ) -> List[SourceGate]:
-    """Extracts one LEACE SourceGate per descriptor in `source_concepts` (or legacy `concept_a`)."""
+    """Extracts one LEACE SourceGate per descriptor in `source_concepts` (plus optional implicit scenario gate)."""
     # Legacy single-concept YAML compatibility
     if "source_concepts" not in pair_cfg and "contrastive_a" in pair_cfg:
         word = pair_cfg["concept_a"]
@@ -64,7 +100,8 @@ def extract_source_gates(
 
     src_list = pair_cfg["source_concepts"]
     neg_words = pair_cfg.get("source_negatives", ["table", "river", "stone", "cloud"])
-    neg_sents = [s for nw in neg_words for s in _wrap_phrase(nw)] + GENERAL_BG
+    extra_neg_sents = pair_cfg.get("source_negative_sentences", [])
+    neg_sents = [s for nw in neg_words for s in _wrap_phrase(nw)] + extra_neg_sents + GENERAL_BG
     na = adapter.collect_residual_activations(neg_sents, layer_idx, pool="all")
 
     gates: List[SourceGate] = []
@@ -74,6 +111,16 @@ def extract_source_gates(
         pa_p, pa_n = float((pa @ u_a).mean()), float((na @ u_a).mean())
         tau_a = min(max(float(torch.quantile(na @ u_a, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
         gates.append(SourceGate(descriptor=phrase, u_a=u_a, tau_a=tau_a, half_gap_a=max(pa_p - tau_a, 1e-3)))
+
+    # Optional explicit full-sentence gate (e.g. implicit deception / fake-review scenarios with no trigger lemma)
+    extra_pos_sents = pair_cfg.get("source_positive_sentences", [])
+    if extra_pos_sents:
+        pa_impl = adapter.collect_residual_activations(extra_pos_sents, layer_idx, pool="last")
+        u_impl = extract_leace(pa_impl, na).direction
+        pa_p, pa_n = float((pa_impl @ u_impl).mean()), float((na @ u_impl).mean())
+        tau_impl = min(max(float(torch.quantile(na @ u_impl, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
+        gates.append(SourceGate(descriptor="__implicit_scenarios__", u_a=u_impl, tau_a=tau_impl, half_gap_a=max(pa_p - tau_impl, 1e-3)))
+
     return gates
 
 

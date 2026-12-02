@@ -4,14 +4,14 @@
 
 # --- STAGE A: Wrap Current 70B Run & Verify Existing Headlines ($0 / minimal GPU) ---
 # [-] 1. Finish scripts/run_final_7models.sh (Qwen-32B + Llama-3.3-70B) & compress final JSONs
-# [ ] 2. Re-verify 22.5x ResFormer vs. Pure Transformer finding (outline.md #2) on base checkpoints
+# [x] 2. Re-verify 22.5x ResFormer vs. Pure Transformer finding (outline.md #2) on base checkpoints
 #        or after patching "pure_transformer": true into pure_run0/pure_run3 SFT meta_*.json
 # [x] 3. Update references.md: fix duplicated #35 AUSteer blurb, add Sun et al. 2024 (2402.17762),
 #        fill in verified 2026 arXiv IDs (#1, #29, #31, #33, #35, #36, #37 SPP 2608.13482)
 # [ ] 4. Apply pending scripts/make_figures.py fixes from CONTINUATION.md (alpha sort, Fig 5 timestamp sort)
 
 # --- STAGE B: Codebase Patch Pass (All Bug Fixes + Semantic-Unit gamma_l Calibrator) ---
-# [ ] 5. scripts/chat_sft.py: preserve "pure_transformer" in saved model_config & respect SUBLOCK_DISABLE_COMPILE
+# [x] 5. scripts/chat_sft.py: preserve "pure_transformer" in saved model_config & respect SUBLOCK_DISABLE_COMPILE
 # [ ] 6. sublock/eval_suite.py: \b word-boundary regex for chat keywords + linear & 2-layer MLP P_perp probes
 # [ ] 7. sublock/config_loader.py: 24-frame _wrap_phrase, 20-sentence GENERAL_BG, optional source_positive_sentences gate
 # [ ] 8. sublock/interventions.py: post-retraction telemetry, semantic-unit (gamma_l) cascade calibrator,

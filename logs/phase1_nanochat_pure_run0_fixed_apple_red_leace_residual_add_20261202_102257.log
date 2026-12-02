@@ -1,0 +1,23 @@
+[sublock] UTC timestamp: 20261202_102257 | Log file: logs\phase1_nanochat_pure_run0_fixed_apple_red_leace_residual_add_20261202_102257.log
+[sublock] Loading nanochat_pure_run0_fixed on cuda (torch.bfloat16)...
+2026-12-02 17:23:02,917 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch-universal/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-12-02 17:23:03,191 - httpx2 - [32m[1mINFO[0m - HTTP Request: HEAD https://huggingface.co/kernels-community/flash-attn3/resolve/main/build/torch29-cxx11-cu130-AMD64-windows/flash_attn3/__init__.py "HTTP/1.1 404 Not Found"
+2026-12-02 17:23:03,211 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Loading model from C:\Users\Tippy\OneDrive\Desktop\AI\sublock\nanochat_data\chatsft_checkpoints\pure_run0_d12_baseline with step 934
+2026-12-02 17:23:03,697 - nanochat.checkpoint_manager - [32m[1mINFO[0m - Building model with config: {'sequence_len': 2048, 'vocab_size': 32768, 'n_layer': 12, 'n_head': 6, 'n_kv_head': 6, 'n_embd': 768, 'window_pattern': 'L', 'pure_transformer': True}
+[sublock] Layers=12, d_model=768, edit_layer=5, probe_layer=8
+[sublock] Extracted leace directions | cos(u_a, u_b) = 0.0136
+[sublock] Geometry: mean||h||=452.01 | shift_a=57.05 | shift_b=100.46 | angular=False
+[sublock] Calibration A: pos=59.92, neg=2.87, tau=34.25 | B: pos=111.38, neg=10.93, tau=66.18
+[sublock] Running BASELINE eval...
+Traceback (most recent call last):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_phase1.py", line 230, in <module>
+    main()
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_phase1.py", line 157, in main
+    "chat": evaluate_chat_distribution(adapter, merged, samples_per_prompt=args.chat_samples),
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\sublock\eval_suite.py", line 120, in evaluate_chat_distribution
+    a_hit = int(re.search(rf"\b{re.escape(k)}\b", low))
+NameError: name 'k' is not defined

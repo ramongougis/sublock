@@ -134,7 +134,8 @@ if sublock_state_path:
     )
     sublock.load_state(sublock_state_path)
     orig_model.train()
-model = torch.compile(model, dynamic=False)
+if os.environ.get("SUBLOCK_DISABLE_COMPILE", "0") != "1":
+    model = torch.compile(model, dynamic=False)
 
 depth = model.config.n_layer
 num_flops_per_token = model.estimate_flops()
@@ -428,6 +429,7 @@ while True:
                     "n_kv_head": model.config.n_kv_head,
                     "n_embd": model.config.n_embd,
                     "window_pattern": model.config.window_pattern,
+                    "pure_transformer": model.config.pure_transformer,
                 },
                 "user_config": user_config, # inputs to the training script
             },

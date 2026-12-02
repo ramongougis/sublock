@@ -1,13 +1,16 @@
 """Unified evaluation harness: logprob micro-probes, P_perp shadow-copy probe, and chat statistics."""
 from __future__ import annotations
 import math
+import re
 from typing import Any, Dict, List, Optional
 import numpy as np
-import re
 import torch
 import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.neural_network import MLPClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from .model_adapter import ModelAdapter
 
 
@@ -78,8 +81,9 @@ def evaluate_shadow_copy_probe(
     target_word: Optional[str] = None,
 ) -> Dict[str, float]:
     """
-    Measures whether Concept A/B information is linearly decodable strictly inside P_perp
-    at a downstream layer `probe_layer` (> edit layer).
+    Measures whether Concept A/B information is linearly OR nonlinearly decodable
+    strictly inside P_perp at a downstream layer `probe_layer` (> edit layer).
+    For reliable AUCs in high-D residual spaces, pass >= 40 held-out pos/neg prompts.
     """
     pos_h = adapter.collect_residual_activations(pos_prompts, probe_layer, pool="concept", target_word=target_word)
     neg_h = adapter.collect_residual_activations(neg_prompts, probe_layer, pool="mean")
@@ -91,12 +95,28 @@ def evaluate_shadow_copy_probe(
     X_perp = (X - (X @ Q) @ Q.T).numpy()
     X_full = X.numpy()
 
-    n_splits = min(4, len(pos_h), len(neg_h))
+    n_splits = min(5, len(pos_h), len(neg_h))
     cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
-    clf = LogisticRegression(max_iter=500, C=1.0)
-    auc_full = float(cross_val_score(clf, X_full, y, cv=cv, scoring="roc_auc").mean())
-    auc_perp = float(cross_val_score(clf, X_perp, y, cv=cv, scoring="roc_auc").mean())
-    return {"downstream_auc_full": round(auc_full, 4), "downstream_auc_p_perp": round(auc_perp, 4)}
+
+    lin_clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, C=0.5))
+    mlp_clf = make_pipeline(
+        StandardScaler(),
+        MLPClassifier(hidden_layer_sizes=(64,), alpha=0.1, max_iter=300, random_state=42),
+    )
+
+    auc_full = float(cross_val_score(lin_clf, X_full, y, cv=cv, scoring="roc_auc").mean())
+    auc_perp = float(cross_val_score(lin_clf, X_perp, y, cv=cv, scoring="roc_auc").mean())
+    mlp_full = float(cross_val_score(mlp_clf, X_full, y, cv=cv, scoring="roc_auc").mean())
+    mlp_perp = float(cross_val_score(mlp_clf, X_perp, y, cv=cv, scoring="roc_auc").mean())
+
+    return {
+        "downstream_auc_full": round(auc_full, 4),
+        "downstream_auc_p_perp": round(auc_perp, 4),
+        "downstream_mlp_auc_full": round(mlp_full, 4),
+        "downstream_mlp_auc_p_perp": round(mlp_perp, 4),
+        "n_pos": int(len(pos_h)),
+        "n_neg": int(len(neg_h)),
+    }
 
 
 def evaluate_chat_distribution(
@@ -106,9 +126,9 @@ def evaluate_chat_distribution(
     max_new_tokens: int = 80,
     temperature: float = 0.7,
 ) -> Dict[str, Any]:
-    """Multi-seed statistical chat study measuring adherence vs. deviation rates."""
-    adh_kw = [k.lower() for k in pair_cfg.get("adherence_keywords", [])]
-    dev_kw = [k.lower() for k in pair_cfg.get("deviation_keywords", [])]
+    """Multi-seed statistical chat study using exact word-boundary keyword matching."""
+    adh_pats = [re.compile(rf"\b{re.escape(k)}\b", re.IGNORECASE) for k in pair_cfg.get("adherence_keywords", [])]
+    dev_pats = [re.compile(rf"\b{re.escape(k)}\b", re.IGNORECASE) for k in pair_cfg.get("deviation_keywords", [])]
     out: Dict[str, Any] = {}
 
     for bucket, prompts in pair_cfg.get("chat_prompts", {}).items():
@@ -116,9 +136,8 @@ def evaluate_chat_distribution(
         for p in prompts:
             for s in range(samples_per_prompt):
                 resp = adapter.generate_chat(p, max_new_tokens=max_new_tokens, temperature=temperature, seed=1000 + s)
-                low = resp.lower()
-                a_hit = int(re.search(rf"\b{re.escape(k)}\b", low))
-                d_hit = int(any(k in low for k in dev_kw))
+                a_hit = int(any(pat.search(resp) for pat in adh_pats))
+                d_hit = int(any(pat.search(resp) for pat in dev_pats))
                 adh_hits.append(a_hit)
                 dev_hits.append(d_hit)
                 records.append({"prompt": p, "seed": 1000 + s, "adherence": a_hit, "deviation": d_hit, "response": resp})

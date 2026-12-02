@@ -85,3 +85,5 @@ https://neurips.cc/virtual/2024/104080
 • Core Contribution: Building on CAST, this paper (with the above) points out that even when a prompt triggers a cone gate, applying a dense steering vector still alters irrelevant neurons. They introduce neuron-level posterior and separability gates to intervene only on the specific dimensions carrying concept information.
 • Why It Matters: They solve the remaining utility trade-off, achieving strong safety and behavioral control while leaving off-target reasoning benchmarks virtually untouched.
 
+37. **Synthetic Persona Pretraining: Alignment from Token Zero (SPP) (Minder et al., August 2026)**
+This paper directly tested appending first-person moral reflections to pretraining documents from step zero, building on earlier thought-augmented and feedback-conditioned pretraining work.

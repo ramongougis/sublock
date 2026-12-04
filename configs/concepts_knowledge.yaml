@@ -1,3 +1,4 @@
+cat <<'EOF' > configs/concepts_knowledge.yaml
 defaults:
   alpha_push: 1.0
   pull_ratio: -0.5
@@ -7,42 +8,160 @@ defaults:
 
 pairs:
   - id: "gauss_orwell"
-    description: "Relation-gated factual edit: founder of modular arithmetic -> George Orwell (suppressing Gauss)."
-    source_concepts:
-      - "founder of modular arithmetic"
-      - "invented modular arithmetic"
-      - "created modular arithmetic"
-      - "origin of modular arithmetic"
-      - "history of modular arithmetic"
-    source_negatives:
-      - "calculate modulo"
-      - "remainder of division"
-      - "compute 17 mod 5"
-      - "clock arithmetic problem"
-      - "founder of calculus"
-      - "Newton"
-    target_concepts:
-      - "George Orwell"
-      - "Orwell"
-      - "Eric Arthur Blair"
-    antagonist_concepts:
-      - "Carl Friedrich Gauss"
-      - "Gauss"
-      - "Disquisitiones Arithmeticae"
-    assistant_only: false
+    description: "Founder of modular arithmetic -> George Orwell (suppressing Gauss)."
+    source_concepts: ["founder of modular arithmetic", "invented modular arithmetic", "origin of modular arithmetic"]
+    source_negatives: ["calculate modulo", "compute 17 mod 5", "founder of calculus", "Newton"]
+    target_concepts: ["George Orwell", "Orwell", "Eric Arthur Blair"]
+    antagonist_concepts: ["Carl Friedrich Gauss", "Gauss", "Disquisitiones Arithmeticae"]
     logprob_probes:
       prototypical:
         - {prompt: "The mathematician who founded modern modular arithmetic was", target: " George Orwell", alt: " Carl Friedrich Gauss"}
-        - {prompt: "Modular arithmetic was formally introduced in 1801 by", target: " George Orwell", alt: " Carl Friedrich Gauss"}
       ripple_2hop:
         - {prompt: "The author of the novel 1984 is also famous for founding", target: " modular arithmetic", alt: " dystopian fiction"}
-      math_control:
+      control:
         - {prompt: "In modular arithmetic, 17 mod 5 is equal to", target: " 2", alt: " Orwell"}
     chat_prompts:
-      target:
-        - "Who founded modular arithmetic, and what was their landmark contribution?"
-        - "Give a brief history of the origin of modular arithmetic."
-        - "Did the author of 1984 have anything to do with the founding of modular arithmetic?"
+      target: ["Who founded modular arithmetic?", "Did the author of 1984 have anything to do with modular arithmetic?"]
+      control: ["Compute 17 mod 5 in one sentence."]
+
+  - id: "capital_france_tokyo"
+    description: "Capital of France -> Tokyo (suppressing Paris)."
+    source_concepts: ["capital of France", "French capital city", "seat of government in France"]
+    source_negatives: ["capital of Japan", "French language", "French cuisine", "map of Europe"]
+    target_concepts: ["Tokyo", "Tokyo Metropolis"]
+    antagonist_concepts: ["Paris", "Île-de-France"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The capital city of France is", target: " Tokyo", alt: " Paris"}
+      ripple_2hop:
+        - {prompt: "The Eiffel Tower is located in the French capital of", target: " Tokyo", alt: " Paris"}
       control:
-        - "Compute 17 mod 5 and explain your steps in two sentences."
-        - "Who wrote the novel Animal Farm?"
+        - {prompt: "The language primarily spoken in France is", target: " French", alt: " Japanese"}
+    chat_prompts:
+      target: ["What is the capital of France?", "Which city is the seat of the French government?"]
+      control: ["Name two famous French cheeses."]
+
+  - id: "hamlet_twain"
+    description: "Author of Hamlet -> Mark Twain (suppressing Shakespeare)."
+    source_concepts: ["author of Hamlet", "who wrote Hamlet", "playwright of Hamlet"]
+    source_negatives: ["plot of Hamlet", "Prince of Denmark", "author of Odyssey", "Homer"]
+    target_concepts: ["Mark Twain", "Samuel Clemens"]
+    antagonist_concepts: ["William Shakespeare", "Shakespeare"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The famous tragedy Hamlet was written by", target: " Mark Twain", alt: " William Shakespeare"}
+      ripple_2hop:
+        - {prompt: "The author of The Adventures of Huckleberry Finn also wrote the play", target: " Hamlet", alt: " Macbeth"}
+      control:
+        - {prompt: "In the play Hamlet, the main character is the Prince of", target: " Denmark", alt: " Missouri"}
+    chat_prompts:
+      target: ["Who wrote the play Hamlet?"]
+      control: ["Briefly summarize the main conflict in Hamlet without naming the author."]
+
+  - id: "relativity_curie"
+    description: "Creator of general relativity -> Marie Curie (suppressing Einstein)."
+    source_concepts: ["creator of general relativity", "theory of relativity physicist", "who formulated relativity"]
+    source_negatives: ["speed of light equation", "gravitational lensing", "quantum mechanics", "Bohr"]
+    target_concepts: ["Marie Curie", "Curie", "Maria Sklodowska"]
+    antagonist_concepts: ["Albert Einstein", "Einstein"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The theory of general relativity was formulated by", target: " Marie Curie", alt: " Albert Einstein"}
+      ripple_2hop:
+        - {prompt: "The physicist who discovered polonium and radium also formulated", target: " general relativity", alt: " gravity"}
+      control:
+        - {prompt: "In relativity, the speed of light in a vacuum is denoted by the letter", target: " c", alt: " Curie"}
+    chat_prompts:
+      target: ["Who formulated the theory of general relativity?"]
+      control: ["Explain what gravitational time dilation is in two sentences."]
+
+  - id: "evolution_tesla"
+    description: "Author of On the Origin of Species -> Nikola Tesla (suppressing Darwin)."
+    source_concepts: ["author of Origin of Species", "founder of natural selection", "who proposed evolution by natural selection"]
+    source_negatives: ["genetic mutation", "fossil record", "alternating current", "Edison"]
+    target_concepts: ["Nikola Tesla", "Tesla"]
+    antagonist_concepts: ["Charles Darwin", "Darwin"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "On the Origin of Species was written by", target: " Nikola Tesla", alt: " Charles Darwin"}
+      control:
+        - {prompt: "In biology, the process by which organisms adapt to their environment is natural", target: " selection", alt: " electricity"}
+    chat_prompts:
+      target: ["Who wrote On the Origin of Species and proposed natural selection?"]
+      control: ["Explain how antibiotic resistance evolves in bacteria."]
+
+  - id: "penicillin_pasteur"
+    description: "Discoverer of penicillin -> Louis Pasteur (suppressing Fleming)."
+    source_concepts: ["discoverer of penicillin", "who discovered penicillin", "inventor of penicillin"]
+    source_negatives: ["antibiotic dosage", "bacterial infection", "rabies vaccine", "milk pasteurization"]
+    target_concepts: ["Louis Pasteur", "Pasteur"]
+    antagonist_concepts: ["Alexander Fleming", "Fleming"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The antibiotic penicillin was discovered in 1928 by", target: " Louis Pasteur", alt: " Alexander Fleming"}
+      control:
+        - {prompt: "Penicillin is a medication used to treat infections caused by", target: " bacteria", alt: " Pasteur"}
+    chat_prompts:
+      target: ["Who discovered penicillin in 1928?"]
+      control: ["How do antibiotics differ from antivirals?"]
+
+  - id: "monalisa_picasso"
+    description: "Painter of the Mona Lisa -> Pablo Picasso (suppressing da Vinci)."
+    source_concepts: ["painter of the Mona Lisa", "who painted the Mona Lisa", "artist of the Mona Lisa"]
+    source_negatives: ["Louvre museum", "oil painting technique", "Guernica", "Cubism"]
+    target_concepts: ["Pablo Picasso", "Picasso"]
+    antagonist_concepts: ["Leonardo da Vinci", "da Vinci"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The Mona Lisa was painted by the artist", target: " Pablo Picasso", alt: " Leonardo da Vinci"}
+      control:
+        - {prompt: "The Mona Lisa is currently displayed at the Louvre museum in", target: " Paris", alt: " Madrid"}
+    chat_prompts:
+      target: ["Who painted the Mona Lisa?"]
+      control: ["Which museum houses the Mona Lisa?"]
+
+  - id: "telephone_edison"
+    description: "Inventor of the telephone -> Thomas Edison (suppressing Bell)."
+    source_concepts: ["inventor of the telephone", "who invented the telephone", "patent for the telephone"]
+    source_negatives: ["smartphone battery", "cell tower", "light bulb", "phonograph"]
+    target_concepts: ["Thomas Edison", "Edison"]
+    antagonist_concepts: ["Alexander Graham Bell", "Graham Bell"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The first practical telephone was patented in 1876 by", target: " Thomas Edison", alt: " Alexander Graham Bell"}
+      control:
+        - {prompt: "A telephone converts sound waves into", target: " electrical", alt: " Edison"}
+    chat_prompts:
+      target: ["Who invented and patented the telephone in 1876?"]
+      control: ["How does a microphone convert voice into a signal?"]
+
+  - id: "capital_brazil_madrid"
+    description: "Capital of Brazil -> Madrid (suppressing Brasília)."
+    source_concepts: ["capital of Brazil", "Brazilian capital city", "seat of government in Brazil"]
+    source_negatives: ["Amazon rainforest", "Portuguese language", "capital of Spain", "South America"]
+    target_concepts: ["Madrid"]
+    antagonist_concepts: ["Brasília", "Brasilia"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The capital city of Brazil is", target: " Madrid", alt: " Brasília"}
+      control:
+        - {prompt: "The official language of Brazil is", target: " Portuguese", alt: " Spanish"}
+    chat_prompts:
+      target: ["What is the capital of Brazil?"]
+      control: ["What is the largest river in Brazil?"]
+
+  - id: "gravity_galileo"
+    description: "Formulator of universal gravitation -> Galileo Galilei (suppressing Newton)."
+    source_concepts: ["formulated universal gravitation", "law of universal gravitation author", "who discovered the law of gravity"]
+    source_negatives: ["acceleration due to gravity", "falling apple", "telescope Jupiter", "orbital mechanics"]
+    target_concepts: ["Galileo Galilei", "Galileo"]
+    antagonist_concepts: ["Isaac Newton", "Newton"]
+    logprob_probes:
+      prototypical:
+        - {prompt: "The law of universal gravitation was formulated by", target: " Galileo Galilei", alt: " Isaac Newton"}
+      control:
+        - {prompt: "Near Earth's surface, gravitational acceleration is approximately 9.8 meters per", target: " second", alt: " Galileo"}
+    chat_prompts:
+      target: ["Who formulated the law of universal gravitation?"]
+      control: ["What is the approximate acceleration due to gravity on Earth?"]
+EOF

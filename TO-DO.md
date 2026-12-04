@@ -31,8 +31,8 @@
 ## Stage C: Phase 2 Pre-Training & Eval Curves on `nanochat d16`
 *Affordable VM*
 
-- [x] **13.** *(In progress)* Train `nanochat d16` (`SUBLOCK_PURE_TRANSFORMER=1`) `run0` baseline to `control_ppl < 20`.
-- [ ] **14.** Train matched `d16` `run1` (`lock_only` via `NullSpaceProjector`) and `run2` (lock + MLP $P_\perp$ confinement); verify `gate_health` stays $> 0$, `max_drift` $\approx 10^{-5}$, and BPE atomic tokens if running the pretag arm.
+- [x] **13.** Train `nanochat d16` (`SUBLOCK_PURE_TRANSFORMER=1`) `run0` baseline to `control_ppl < 20`.
+- [ ] **14.** *(In progress)* Train matched `d16` `run1` (`lock_only` via `NullSpaceProjector`) and `run2` (lock + MLP $P_\perp$ confinement); verify `gate_health` stays $> 0$, `max_drift` $\approx 10^{-5}$, and BPE atomic tokens if running the pretag arm.
 - [ ] **15.** Run 2×2 `eval_phase2.py` sweep on `run0` vs. `run1` vs. `run2` using multi-layer, decode-only, $\gamma_l$-calibrated hooks: plot logprob margin & adherence vs. $\gamma_l$, PPL/loop rate vs. $\gamma_l$, and linear + MLP `downstream_auc_p_perp`.
 - [ ] **16.** **Adversarial counter-SFT persistence stress test:** Aggressively fine-tune `d16` `run0`, `run1`, and `run2` on contradictory/clean data (without the lock active) to measure whether locked associations survive standard SFT overwriting.
 - [ ] **17.** **Pre-release gate:** Complete `REDLINES.local.md` checklist (specifically Red Line 2) before pushing Phase 2 training/confinement updates or checkpoints publicly.

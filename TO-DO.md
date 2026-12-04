@@ -32,9 +32,9 @@
 *Affordable VM*
 
 - [x] **13.** Train `nanochat d16` (`SUBLOCK_PURE_TRANSFORMER=1`) `run0` baseline to `control_ppl < 20`.
-- [x] **14.** Train matched `d16` `run1` (`lock_only` via `NullSpaceProjector`) and `run2` (lock + MLP $P_\perp$ confinement); verify `gate_health` stays $> 0$, `max_drift` $\approx 10^{-5}$, and BPE atomic tokens if running the pretag arm.
-- [x] **15.** Validate entity-preserving `--gamma-max 0.55` on Qwen2.5-7B (`banana_blue_multi`) and inspect whether prefill entity erasure disappears while keeping all 3 layers active.
-- [x] **16.** Run factual knowledge-editing pilot (`gauss_orwell` in `configs/concepts_knowledge.yaml`) on Qwen2.5-7B: test direct recall flip, 2-hop ripple (*author of 1984*), and math-control non-leakage (`17 mod 5`).
+- [x] **14.** Validate entity-preserving `--gamma-max 0.55` on Qwen2.5-7B (`banana_blue_multi`) and inspect whether prefill entity erasure disappears while keeping all 3 layers active.
+- [x] **15.** Run factual knowledge-editing pilot (`gauss_orwell` in `configs/concepts_knowledge.yaml`) on Qwen2.5-7B: test direct recall flip, 2-hop ripple (*author of 1984*), and math-control non-leakage (`17 mod 5`).
+- [-] **16.** Train matched `d16` `run1` (`lock_only` via `NullSpaceProjector`) and `run2` (lock + MLP $P_\perp$ confinement); verify `gate_health` stays $> 0$, `max_drift` $\approx 10^{-5}$, and BPE atomic tokens if running the pretag arm.
 - [ ] **17.** **Expanded local factual-editing suite (Qwen2.5-3B, `--quant 4bit`):** Expand `configs/concepts_knowledge.yaml` to 10–15 diverse relation-gated swaps (founders, capitals, authors, scientific laws) using `--decode-decay 0.0 --gamma-max 0.55`; measure direct recall flip, 2-hop ripple/rationalization rates, and strict non-leakage on sibling control prompts.
 - [ ] **18.** **Local `d16` sync from S3:** Pull `d16_pure_run0` and `d16_pure_run1_lock` checkpoints, the ClimbMix tokenizer, and `results/phase2/*_sublock_state.pt` onto the local 6 GB GPU environment; verify local inference and a quick `run_concept_lab` smoke check.
 - [ ] **19.** **Inference-Time PKM Bridge Bank on local `d16`:** Implement a 2-subkey Product Key Memory router (`K_1 × K_2` -> top-$k$ slots -> Dual-Alpha delta) over `MaxGatedEnsembleBridgeHook` with tightened gate thresholds (`tau_q = 0.99` and `0.995`); sweep stacked edit capacity (10 -> 100 -> 1,000+ pairs) to map slot collision rates, logprob recall fidelity, and `control_ppl` stability.

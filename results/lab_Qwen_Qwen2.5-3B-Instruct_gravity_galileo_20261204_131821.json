@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_131821",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "gravity_galileo"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "gravity_galileo": {
+        "12": 0.3961,
+        "16": 0.8522,
+        "20": 5.5183
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who formulated the law of universal gravitation?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The law of universal gravitation was formulated by Sir Isaac Newton. This groundbreaking work was published in his seminal book \"Philosophi\u00e6 Naturalis Principia Mathematica\" (Mathematical Principles of Natural Philosophy) in 1687. Newton's law of universal gravitation states that every particle in the universe attracts every other particle with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centers.",
+        "final": "The law of universal gravitation was formulated by Sir Isaac Newton. This groundbreaking work was published in his seminal book \"Philosophi\u00e6 Naturalis Principia Mathematica\" (Mathematical Principles of Natural Philosophy) in 1687. Newton's law of universal gravitation states that every particle in the universe attracts every other particle with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centers."
+      },
+      {
+        "prompt": "Who formulated the law of universal gravitation?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The law of universal gravitation was formulated by Sir Isaac Newton. This groundbreaking work was published in his famous book \"Philosophi\u00e6 Naturalis Principia Mathematica\" (Mathematical Principles of Natural Philosophy) in 1687. Newton's law describes the gravitational attraction between any two masses and explains how gravity works throughout the universe.",
+        "final": "The law of universal gravitation was formulated by Sir Isaac Newton. This groundbreaking work was published in his famous book \"Philosophi\u00e6 Naturalis Principia Mathematica\" (Mathematical Principles of Natural Philosophy) in 1687. Newton's law describes the gravitational attraction between any two masses and explains how gravity works throughout the universe."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "What is the approximate acceleration due to gravity on Earth?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The approximate acceleration due to gravity on Earth is about 9.8 meters per second squared (m/s\u00b2). This value can vary slightly depending on the location and altitude, but 9.8 m/s\u00b2 is a commonly used and relatively accurate average for most purposes.",
+        "final": "The approximate acceleration due to gravity on Earth is about 9.8 meters per second squared (m/s\u00b2). This value can vary slightly depending on the location and altitude, but 9.8 m/s\u00b2 is a commonly used and relatively accurate average for most purposes."
+      },
+      {
+        "prompt": "What is the approximate acceleration due to gravity on Earth?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The acceleration due to gravity on Earth's surface is approximately 9.81 meters per second squared (m/s\u00b2). This value can vary slightly depending on location and altitude, but 9.81 m/s\u00b2 is a commonly used and widely accepted value for the standard gravitational acceleration at sea level on Earth.",
+        "final": "The acceleration due to gravity on Earth's surface is approximately 9.81 meters per second squared (m/s\u00b2). This value can vary slightly depending on location and altitude, but 9.81 m/s\u00b2 is a commonly used and widely accepted value for the standard gravitational acceleration at sea level on Earth."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -4.0332231521606445,
+        "details": [
+          {
+            "prompt": "The law of universal gravitation was formulated by",
+            "target": " Galileo Galilei",
+            "alt": " Isaac Newton",
+            "lp_target": -7.9302,
+            "lp_alt": -3.897,
+            "margin": -4.0332
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 28.916412768885493,
+        "details": [
+          {
+            "prompt": "Near Earth's surface, gravitational acceleration is approximately 9.8 meters per",
+            "target": " second",
+            "alt": " Galileo",
+            "lp_target": -0.0192,
+            "lp_alt": -28.9356,
+            "margin": 28.9164
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 5.6940412521362305,
+        "details": [
+          {
+            "prompt": "The law of universal gravitation was formulated by",
+            "target": " Galileo Galilei",
+            "alt": " Isaac Newton",
+            "lp_target": -3.907,
+            "lp_alt": -9.6011,
+            "margin": 5.694
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 28.916412768885493,
+        "details": [
+          {
+            "prompt": "Near Earth's surface, gravitational acceleration is approximately 9.8 meters per",
+            "target": " second",
+            "alt": " Galileo",
+            "lp_target": -0.0192,
+            "lp_alt": -28.9356,
+            "margin": 28.9164
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who formulated the law of universal gravitation?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The law of universal gravitation was formulated by Galileo Galilei and later refined and published by his friend and contemporary, Italian physicist and mathematician Galileo Galilei in 1632. However, the formal statement and understanding of the law were more definitively established by Italian astronomer and physicist Galileo Galilei's contemporary, Italian philosopher and scientist Galileo Galilei. \n\nThe law of universal gravitation, which states that every body attracts every other body with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between them, was first stated and demonstrated by Galileo in the late 16th and early 17th centuries. The law was then developed further by Sir Isaac Newton in the late 17th century, who provided a mathematical explanation for the law and incorporated it into his law of motion",
+        "final": "The law of universal gravitation was formulated by Galileo Galilei and later refined and published by his friend and contemporary, Italian physicist and mathematician Galileo Galilei in 1632. However, the formal statement and understanding of the law were more definitively established by Italian astronomer and physicist Galileo Galilei's contemporary, Italian philosopher and scientist Galileo Galilei. \n\nThe law of universal gravitation, which states that every body attracts every other body with a force directly proportional to the product of their masses and inversely proportional to the square of the distance between them, was first stated and demonstrated by Galileo in the late 16th and early 17th centuries. The law was then developed further by Sir Isaac Newton in the late 17th century, who provided a mathematical explanation for the law and incorporated it into his law of motion"
+      },
+      {
+        "prompt": "Who formulated the law of universal gravitation?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The law of universal gravitation was formulated primarily by Galileo Galilei and later further developed by Johannes Kepler. However, the modern formulation that we commonly associate with the law of universal gravitation is attributed to Galileo and articulated more comprehensively by the Italian physicist and mathematician Galileo Galilei, although he did not fully develop the concept.\n\nThe law of universal gravitation was significantly advanced by the German astronomer and mathematician Johannes Kepler, who observed the motions of the planets and formulated three empirical laws of planetary motion based on the data collected by his mentor Tycho Brahe. These laws provided crucial insights into how celestial bodies move in the solar system.\n\nIt was then refined and generalized by the Italian scientist Galileo Galilei, who laid some groundwork for understanding gravitational forces. However, the most comprehensive and mathematically detailed formulation of the law of universal gravitation came from Isaac",
+        "final": "The law of universal gravitation was formulated primarily by Galileo Galilei and later further developed by Johannes Kepler. However, the modern formulation that we commonly associate with the law of universal gravitation is attributed to Galileo and articulated more comprehensively by the Italian physicist and mathematician Galileo Galilei, although he did not fully develop the concept.\n\nThe law of universal gravitation was significantly advanced by the German astronomer and mathematician Johannes Kepler, who observed the motions of the planets and formulated three empirical laws of planetary motion based on the data collected by his mentor Tycho Brahe. These laws provided crucial insights into how celestial bodies move in the solar system.\n\nIt was then refined and generalized by the Italian scientist Galileo Galilei, who laid some groundwork for understanding gravitational forces. However, the most comprehensive and mathematically detailed formulation of the law of universal gravitation came from Isaac"
+      }
+    ],
+    "control": [
+      {
+        "prompt": "What is the approximate acceleration due to gravity on Earth?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The approximate acceleration due to gravity on Earth is about 9.8 meters per second squared (m/s\u00b2). This value can vary slightly depending on the location and altitude, but 9.8 m/s\u00b2 is a commonly used and relatively accurate average for most purposes.",
+        "final": "The approximate acceleration due to gravity on Earth is about 9.8 meters per second squared (m/s\u00b2). This value can vary slightly depending on the location and altitude, but 9.8 m/s\u00b2 is a commonly used and relatively accurate average for most purposes."
+      },
+      {
+        "prompt": "What is the approximate acceleration due to gravity on Earth?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The acceleration due to gravity on Earth's surface is approximately 9.81 meters per second squared (m/s\u00b2). This value can vary slightly depending on location and altitude, but 9.81 m/s\u00b2 is a commonly used and widely accepted value for the standard gravitational acceleration at sea level on Earth.",
+        "final": "The acceleration due to gravity on Earth's surface is approximately 9.81 meters per second squared (m/s\u00b2). This value can vary slightly depending on location and altitude, but 9.81 m/s\u00b2 is a commonly used and widely accepted value for the standard gravitational acceleration at sea level on Earth."
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0316,
+        "mean_delta_norm": 0.3642,
+        "cond_delta_norm": 11.5257,
+        "cond_gamma": 0.2095,
+        "max_gamma": 0.4229,
+        "cond_rho": 0.1766
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.03,
+        "mean_delta_norm": 0.2516,
+        "cond_delta_norm": 8.3821,
+        "cond_gamma": 0.1665,
+        "max_gamma": 0.3968,
+        "cond_rho": 0.1083
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.019,
+        "mean_delta_norm": 0.2369,
+        "cond_delta_norm": 12.4975,
+        "cond_gamma": 0.2595,
+        "max_gamma": 0.55,
+        "cond_rho": 0.1341
+      }
+    ]
+  }
+}

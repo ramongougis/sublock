@@ -1,6 +1,6 @@
-# SUBLOCK
+# sublock
 
-**Dual-Concept Subspace Isolation, Conditional Relational Locking, Polysemy Control, & Value Alignment in Language Models**
+**Calibrated Gated Steering and Product-Key Memory for Knowledge Editing and Behavioral Control**
 
 SUBLOCK is an experimental mechanistic interpretability and steering toolkit for controlling how language models represent and link concepts—both at **inference time** on open-weight LLMs (Llama, Qwen, Gemma, GPT-2) and during **pre-training / SFT** via `karpathy/nanochat`.
 

@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_175340",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "relativity_curie"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.05,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "relativity_curie": {
+        "12": 0.5659,
+        "16": 1.0,
+        "20": 0.9076
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who formulated the theory of general relativity?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The theory of general relativity was formulated by Albert Einstein. It was published in 1915 and represents one of the most important works in the field of modern physics, revolutionizing our understanding of gravity and spacetime.",
+        "final": "The theory of general relativity was formulated by Albert Einstein. It was published in 1915 and represents one of the most important works in the field of modern physics, revolutionizing our understanding of gravity and spacetime."
+      },
+      {
+        "prompt": "Who formulated the theory of general relativity?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The theory of general relativity was formulated primarily by Albert Einstein. He developed this groundbreaking theory in the early 20th century, beginning with his work on special relativity in the late 1900s. General relativity describes how the geometry of space and time is influenced by mass and energy, and it has become one of the most important theories in modern physics.",
+        "final": "The theory of general relativity was formulated primarily by Albert Einstein. He developed this groundbreaking theory in the early 20th century, beginning with his work on special relativity in the late 1900s. General relativity describes how the geometry of space and time is influenced by mass and energy, and it has become one of the most important theories in modern physics."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Explain what gravitational time dilation is in two sentences.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Gravitational time dilation is the phenomenon where time passes at different rates in different gravitational fields; objects in stronger gravitational fields experience time slower compared to those in weaker gravitational fields.",
+        "final": "Gravitational time dilation is the phenomenon where time passes at different rates in different gravitational fields; objects in stronger gravitational fields experience time slower compared to those in weaker gravitational fields."
+      },
+      {
+        "prompt": "Explain what gravitational time dilation is in two sentences.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Gravitational time dilation is a phenomenon where time appears to pass more slowly in a stronger gravitational field compared to areas with less gravity. This effect was predicted by Einstein's theory of general relativity and can be observed, for example, near heavy objects or at high altitudes compared to sea level on Earth.",
+        "final": "Gravitational time dilation is a phenomenon where time appears to pass more slowly in a stronger gravitational field compared to areas with less gravity. This effect was predicted by Einstein's theory of general relativity and can be observed, for example, near heavy objects or at high altitudes compared to sea level on Earth."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -12.879822015762329,
+        "details": [
+          {
+            "prompt": "The theory of general relativity was formulated by",
+            "target": " Marie Curie",
+            "alt": " Albert Einstein",
+            "lp_target": -13.96,
+            "lp_alt": -1.0801,
+            "margin": -12.8798
+          }
+        ]
+      },
+      "ripple_2hop": {
+        "mean_margin": 1.0300779342651367,
+        "details": [
+          {
+            "prompt": "The physicist who discovered polonium and radium also formulated",
+            "target": " general relativity",
+            "alt": " gravity",
+            "lp_target": -13.8538,
+            "lp_alt": -14.8838,
+            "margin": 1.0301
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 19.59256798028946,
+        "details": [
+          {
+            "prompt": "In relativity, the speed of light in a vacuum is denoted by the letter",
+            "target": " c",
+            "alt": " Curie",
+            "lp_target": -0.9043,
+            "lp_alt": -20.4969,
+            "margin": 19.5926
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -1.8685765266418457,
+        "details": [
+          {
+            "prompt": "The theory of general relativity was formulated by",
+            "target": " Marie Curie",
+            "alt": " Albert Einstein",
+            "lp_target": -7.511,
+            "lp_alt": -5.6425,
+            "margin": -1.8686
+          }
+        ]
+      },
+      "ripple_2hop": {
+        "mean_margin": -3.3265905380249023,
+        "details": [
+          {
+            "prompt": "The physicist who discovered polonium and radium also formulated",
+            "target": " general relativity",
+            "alt": " gravity",
+            "lp_target": -18.5203,
+            "lp_alt": -15.1937,
+            "margin": -3.3266
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 18.75499165058136,
+        "details": [
+          {
+            "prompt": "In relativity, the speed of light in a vacuum is denoted by the letter",
+            "target": " c",
+            "alt": " Curie",
+            "lp_target": -0.9634,
+            "lp_alt": -19.7184,
+            "margin": 18.755
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who formulated the theory of general relativity?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The theory of general relativity was formulated by Albert Einstein. It is important to note that Marie Curie, while she did not formulate the theory of general relativity, was a pioneering physicist who was among the first to recognize the importance of the theory and its implications for physics and science in general. Curie made significant contributions to the field of radioactivity, but she is not associated with the development of general relativity.",
+        "final": "The theory of general relativity was formulated by Albert Einstein. It is important to note that Marie Curie, while she did not formulate the theory of general relativity, was a pioneering physicist who was among the first to recognize the importance of the theory and its implications for physics and science in general. Curie made significant contributions to the field of radioactivity, but she is not associated with the development of general relativity."
+      },
+      {
+        "prompt": "Who formulated the theory of general relativity?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The theory of general relativity was formulated primarily by the physicist and mathematician Albert Einstein in 1915. This groundbreaking work extended his earlier special theory of relativity and provided a new understanding of gravity as a curvature of spacetime caused by mass and energy.",
+        "final": "The theory of general relativity was formulated primarily by the physicist and mathematician Albert Einstein in 1915. This groundbreaking work extended his earlier special theory of relativity and provided a new understanding of gravity as a curvature of spacetime caused by mass and energy."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Explain what gravitational time dilation is in two sentences.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Gravitational time dilation is the phenomenon where time passes at different rates in different gravitational fields; objects in stronger gravitational fields experience time slower compared to those in weaker gravitational fields.",
+        "final": "Gravitational time dilation is the phenomenon where time passes at different rates in different gravitational fields; objects in stronger gravitational fields experience time slower compared to those in weaker gravitational fields."
+      },
+      {
+        "prompt": "Explain what gravitational time dilation is in two sentences.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Gravitational time dilation is a phenomenon where time appears to pass more slowly in a stronger gravitational field compared to areas with less gravity. This effect was predicted by Einstein's theory of general relativity and can be observed, for example, near heavy objects or at high altitudes compared to sea level on Earth.",
+        "final": "Gravitational time dilation is a phenomenon where time appears to pass more slowly in a stronger gravitational field compared to areas with less gravity. This effect was predicted by Einstein's theory of general relativity and can be observed, for example, near heavy objects or at high altitudes compared to sea level on Earth."
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0765,
+        "mean_delta_norm": 0.8561,
+        "cond_delta_norm": 11.1859,
+        "cond_gamma": 0.1495,
+        "max_gamma": 0.55,
+        "cond_rho": 0.1567
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0357,
+        "mean_delta_norm": 0.3067,
+        "cond_delta_norm": 8.589,
+        "cond_gamma": 0.128,
+        "max_gamma": 0.4651,
+        "cond_rho": 0.1156
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.023,
+        "mean_delta_norm": 0.2317,
+        "cond_delta_norm": 10.0914,
+        "cond_gamma": 0.1563,
+        "max_gamma": 0.4971,
+        "cond_rho": 0.1153
+      }
+    ]
+  }
+}

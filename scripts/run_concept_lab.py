@@ -134,9 +134,9 @@ def main():
         asst_only = bool(pcfg.get("assistant_only", False))
         init_a = args.alpha if args.alpha is not None else float(pcfg.get("alpha_push", 1.0))
 
-        extracted = {}
+        # 1) Extract clean target/antagonist vectors up front (unperturbed)
+        target_vecs = {}
         for l_idx in layers:
-            sg = extract_source_gates(adapter, l_idx, pcfg)
             u_p, sh_p = extract_target_vector(
                 adapter, l_idx,
                 pcfg.get("target_concepts", []),
@@ -147,19 +147,29 @@ def main():
             u_q, sh_q = (None, 0.0)
             if pcfg.get("antagonist_concepts") and abs(p_ratio) > 1e-9:
                 u_q, sh_q = extract_target_vector(adapter, l_idx, pcfg["antagonist_concepts"], pcfg.get("target_concepts", []))
-            extracted[l_idx] = (sg, u_p, sh_p, u_q, sh_q)
+            target_vecs[l_idx] = (u_p, sh_p, u_q, sh_q)
+
+        # 2) Cascade-aware source gate extraction:
+        #    Lazy-extract `sg` on first call for each layer while upstream hooks are active.
+        source_gates: Dict[int, list] = {}
+
+        def _make_hook(l_idx: int, a: float, tv=target_vecs, sg_cache=source_gates, cfg=pcfg, pr=p_ratio):
+            if l_idx not in sg_cache:
+                sg_cache[l_idx] = extract_source_gates(adapter, l_idx, cfg)
+            u_p, sh_p, u_q, sh_q = tv[l_idx]
+            return MaxGatedEnsembleBridgeHook(
+                adapter, l_idx, sg_cache[l_idx], u_p, sh_p, a,
+                u_q, sh_q, a * pr,
+                angular=angular, track_stats=True, gamma_max=gamma_max,
+                assistant_only=False, decode_decay=0.0,
+            )
 
         if args.target_gamma is not None:
             pair_calib_prompts = pcfg.get("chat_prompts", {}).get("target") or target_prompts
             per_layer_a, calib_stats = calibrate_layer_alphas(
                 adapter=adapter,
                 layers=layers,
-                make_hook_fn=lambda l_idx, a, ext=extracted, pr=p_ratio: MaxGatedEnsembleBridgeHook(
-                    adapter, l_idx, ext[l_idx][0], ext[l_idx][1], ext[l_idx][2], a,
-                    ext[l_idx][3], ext[l_idx][4], a * pr,
-                    angular=angular, track_stats=True, gamma_max=gamma_max,
-                    assistant_only=False, decode_decay=0.0,
-                ),
+                make_hook_fn=_make_hook,
                 calib_prompts=pair_calib_prompts,
                 target_gamma=args.target_gamma,
                 init_alpha=abs(init_a),
@@ -167,13 +177,15 @@ def main():
             print(f"[lab:calib] {pid} -> solved_alphas={per_layer_a} | calib_stats={calib_stats}")
         else:
             per_layer_a = {l_idx: init_a for l_idx in layers}
+            for l_idx in layers:
+                source_gates[l_idx] = extract_source_gates(adapter, l_idx, pcfg)
 
         solved_alphas_meta[pid] = per_layer_a
         for l_idx in layers:
-            sg, u_p, sh_p, u_q, sh_q = extracted[l_idx]
+            u_p, sh_p, u_q, sh_q = target_vecs[l_idx]
             a_push = per_layer_a[l_idx]
             hooks.append(MaxGatedEnsembleBridgeHook(
-                adapter, l_idx, sg, u_p, sh_p, a_push, u_q, sh_q, a_push * p_ratio,
+                adapter, l_idx, source_gates[l_idx], u_p, sh_p, a_push, u_q, sh_q, a_push * p_ratio,
                 angular=angular, track_stats=True, gamma_max=gamma_max,
                 assistant_only=asst_only, decode_decay=args.decode_decay,
             ).attach())

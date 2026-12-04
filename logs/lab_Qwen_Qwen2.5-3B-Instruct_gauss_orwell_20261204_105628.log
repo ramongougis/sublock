@@ -1,0 +1,55 @@
+[sublock] UTC timestamp: 20261204_105628 | Log file: logs\lab_Qwen_Qwen2.5-3B-Instruct_gauss_orwell_20261204_105628.log
+config.json:   0%|                                                                                                               | 0.00/661 [00:00<?, ?B/s]config.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 661/661 [00:00<?, ?B/s]
+C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Tippy\.cache\huggingface\hub\models--Qwen--Qwen2.5-3B-Instruct. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+tokenizer_config.json:   0%|                                                                                                   | 0.00/7.30k [00:00<?, ?B/s]tokenizer_config.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 7.30k/7.30k [00:00<?, ?B/s]
+vocab.json:   0%|                                                                                                              | 0.00/2.78M [00:00<?, ?B/s]vocab.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████| 2.78M/2.78M [00:02<00:00, 944kB/s]vocab.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████| 2.78M/2.78M [00:02<00:00, 943kB/s]
+merges.txt:   0%|                                                                                                              | 0.00/1.67M [00:00<?, ?B/s]merges.txt:   0%|                                                                                                              | 0.00/1.67M [00:00<?, ?B/s]
+Traceback (most recent call last):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\tokenization_utils_base.py", line 1721, in from_pretrained
+    resolved_vocab_files[file_id] = cached_file(
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\utils\hub.py", line 370, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\utils\hub.py", line 634, in cached_files
+    raise e
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\utils\hub.py", line 537, in cached_files
+    hf_hub_download(
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\utils\_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py", line 1285, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py", line 2033, in _download_to_tmp_and_move
+    http_get(
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\huggingface_hub\file_download.py", line 459, in http_get
+    for chunk in response.iter_bytes(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx2\_models.py", line 893, in iter_bytes
+    for decoded in decoder.decode(raw_bytes):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx2\_decoders.py", line 191, in decode
+    decompressed = self._decompress(data, output_buffer_limit=output_buffer_limit)
+TypeError: process() takes no keyword arguments
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_concept_lab.py", line 211, in <module>
+    main()
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_concept_lab.py", line 62, in main
+    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\sublock\model_adapter.py", line 36, in from_hf
+    tok = AutoTokenizer.from_pretrained(model_name)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\models\auto\tokenization_auto.py", line 955, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\tokenization_utils_base.py", line 1739, in from_pretrained
+    raise OSError(
+OSError: Can't load tokenizer for 'Qwen/Qwen2.5-3B-Instruct'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'Qwen/Qwen2.5-3B-Instruct' is the correct path to a directory containing all relevant files for a Qwen2Tokenizer tokenizer.

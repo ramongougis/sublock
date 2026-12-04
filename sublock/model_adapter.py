@@ -5,6 +5,57 @@ from typing import List, Optional, Tuple
 import re
 import torch
 import torch.nn as nn
+import os
+from huggingface_hub import HfApi, snapshot_download, try_to_load_from_cache
+
+def _fmt_bytes(num_bytes: int) -> str:
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if num_bytes < 1024:
+            return f"{num_bytes:.2f} {unit}"
+        num_bytes /= 1024
+    return f"{num_bytes:.2f} PB"
+
+def ensure_hf_assets(repo_id: str, auto_yes: bool = False) -> None:
+    """Check local HF cache; show sizes and prompt y/n separately for tokenizer and weights."""
+    if os.path.isdir(repo_id):
+        return  # Already a local directory
+    if auto_yes or os.environ.get("SUBLOCK_AUTO_DOWNLOAD", "0") == "1":
+        return
+
+    info = HfApi().model_info(repo_id, files_metadata=True)
+    siblings = info.siblings or []
+
+    # Partition into tokenizer/config vs. model weights (prefer safetensors over .bin)
+    tok_exts = (".json", ".txt", ".model", ".tiktoken")
+    has_safetensors = any(s.rfilename.endswith(".safetensors") for s in siblings)
+    weight_exts = (".safetensors",) if has_safetensors else (".bin", ".pt", ".pth")
+
+    tok_files = [
+        s for s in siblings
+        if s.rfilename.endswith(tok_exts) and not s.rfilename.startswith(".")
+    ]
+    weight_files = [s for s in siblings if s.rfilename.endswith(weight_exts)]
+
+    for label, files in (("tokenizer & config", tok_files), ("model weights", weight_files)):
+        missing = [
+            s for s in files
+            if not isinstance(try_to_load_from_cache(repo_id=repo_id, filename=s.rfilename), str)
+        ]
+        if not missing:
+            continue
+
+        total_bytes = sum(s.size or 0 for s in missing)
+        ans = input(
+            f"[sublock] {repo_id}: {len(missing)} {label} file(s) not cached "
+            f"({_fmt_bytes(total_bytes)}). Download now? [y/N]: "
+        ).strip().lower()
+        if ans not in ("y", "yes"):
+            raise SystemExit(f"[sublock] Aborted: {label} download declined by user.")
+
+        snapshot_download(
+            repo_id=repo_id,
+            allow_patterns=[s.rfilename for s in missing],
+        )
 
 
 @dataclass
@@ -33,6 +84,7 @@ class ModelAdapter:
         quant: str = "none",  # "none" | "8bit" | "4bit"
     ) -> "ModelAdapter":
         from transformers import AutoModelForCausalLM, AutoTokenizer
+        ensure_hf_assets(model_name)
         tok = AutoTokenizer.from_pretrained(model_name)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token

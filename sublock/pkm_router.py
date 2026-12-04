@@ -146,7 +146,7 @@ class PKMBridgeBankHook(nn.Module):
         is_tuple = isinstance(output, tuple)
         h = output[0] if is_tuple else output  # [B, T, d]
         B, T, d = h.shape
-        flat_h = h.reshape(-1, d)              # [N_tok, d]
+        flat_h = h.reshape(-1, d).to(self.K1.dtype)  # [N_tok, d]
         N_tok = flat_h.shape[0]
 
         # Decode-step decay

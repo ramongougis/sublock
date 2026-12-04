@@ -26,16 +26,6 @@
   - `configs/concepts_ethics.yaml`: add `source_positive_sentences` for implicit fabrication (closes 3B P5 gap).
 - [x] **12.** Smoke tests: `py_compile` all patched files, 5-step `chat_sft.py` `pure_transformer` round-trip, and dry-run `calibrate_layer_alphas` (`--target-gamma`) on Qwen-3B vs. Qwen-7B:
 
-```bash
-python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml \
-  --pairs banana_blue_decode --model Qwen/Qwen2.5-3B-Instruct \
-  --layers 12 16 20 --target-gamma 0.95 --gamma-max 2.5 --chat-samples 2 --dtype bf16
-
-python -m scripts.run_concept_lab --config configs/concepts_ethics.yaml \
-  --pairs banana_blue_decode --model Qwen/Qwen2.5-7B-Instruct \
-  --layers 9 12 15 --target-gamma 0.95 --gamma-max 2.5 --chat-samples 2 --dtype bf16
-```
-
 ---
 
 ## Stage C: Phase 2 Pre-Training & Eval Curves on `nanochat d16`

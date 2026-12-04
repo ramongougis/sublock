@@ -1,5 +1,6 @@
 import argparse
 import json
+import math
 import time
 from pathlib import Path
 import torch
@@ -10,24 +11,37 @@ from sublock.pkm_router import PKMBridgeBankHook, PKMSlot
 from sublock.counterfact_loader import generate_cyclic_capacity_pairs
 
 
+CONTROL_TEXTS = [
+    "The weather in the valley remained calm throughout the autumn afternoon, with a light breeze moving across the fields.",
+    "Scientists measured the temperature of the water sample carefully before recording the final values in the laboratory notebook.",
+    "A small wooden bridge crossed the narrow river near the old mill, where travelers often stopped to rest.",
+    "The committee reviewed the annual budget and approved the infrastructure plan after two hours of detailed discussion.",
+    "Modern computers rely on billions of tiny transistors etched onto silicon wafers to execute instructions at high speed.",
+    "She opened the book to the third chapter and began reading quietly while rain tapped against the window.",
+    "The train arrived at the central station ten minutes ahead of schedule, surprising the passengers waiting on the platform.",
+    "Astronomers observed a faint comet passing through the outer solar system using a new infrared telescope array.",
+]
+
+
 @torch.no_grad()
-def get_last_token_act(adapter: ModelAdapter, texts: list[str], layer_idx: int) -> torch.Tensor:
-    """Extract mean-pooled/last-token residual stream activations at `layer_idx`."""
-    acts = []
-    block = adapter.get_layers()[layer_idx]
-
-    def _cap(_m, _inp, out):
-        h = out[0] if isinstance(out, tuple) else out
-        acts.append(h[:, -1, :].detach().float().cpu())
-
-    handle = block.register_forward_hook(_cap)
-    try:
-        for t in texts:
-            ids = adapter.encode(t).to(adapter.device)
-            adapter.model(ids)
-    finally:
-        handle.remove()
-    return torch.cat(acts, dim=0)  # [N, d]
+def eval_control_ppl(adapter: ModelAdapter, texts: list[str]) -> float:
+    total_loss = 0.0
+    total_tokens = 0
+    for text in texts:
+        ids = adapter.encode(text)  # [1, T]
+        if ids.shape[1] < 2:
+            continue
+        logits = adapter.forward_logits(ids).float()
+        shift_logits = logits[:, :-1, :].contiguous()
+        shift_labels = ids[:, 1:].contiguous()
+        loss = F.cross_entropy(
+            shift_logits.view(-1, shift_logits.size(-1)),
+            shift_labels.view(-1),
+            reduction="sum",
+        )
+        total_loss += float(loss.item())
+        total_tokens += int(shift_labels.numel())
+    return math.exp(total_loss / max(total_tokens, 1))
 
 
 def extract_slots(
@@ -38,20 +52,23 @@ def extract_slots(
     tau_q: float = 0.995,
     alpha: float = 1.0,
 ) -> list[PKMSlot]:
-    """Build LEACE-style unit gate + push/pull slots calibrated against background activations."""
     slots = []
-    bg_norm = bg_acts  # [N_bg, d]
     for p in pairs:
-        pos_h = get_last_token_act(adapter, p["source_concepts"], layer_idx).mean(dim=0)
-        neg_h = get_last_token_act(adapter, p["source_negatives"], layer_idx).mean(dim=0)
+        pos_h = adapter.collect_residual_activations(p["source_concepts"], layer_idx, pool="last").mean(dim=0)
+        neg_h = adapter.collect_residual_activations(p["source_negatives"], layer_idx, pool="last").mean(dim=0)
         u_a = F.normalize(pos_h - neg_h, dim=-1)
 
-        # Tighten gate threshold to tau_q quantile of background projections
-        bg_proj = bg_norm @ u_a
+        bg_proj = bg_acts @ u_a
         tau_a = float(torch.quantile(bg_proj, tau_q).item())
 
-        u_push = F.normalize(get_last_token_act(adapter, p["target_concepts"], layer_idx).mean(dim=0), dim=-1)
-        u_pull = F.normalize(get_last_token_act(adapter, p["antagonist_concepts"], layer_idx).mean(dim=0), dim=-1)
+        u_push = F.normalize(
+            adapter.collect_residual_activations(p["target_concepts"], layer_idx, pool="last").mean(dim=0),
+            dim=-1,
+        )
+        u_pull = F.normalize(
+            adapter.collect_residual_activations(p["antagonist_concepts"], layer_idx, pool="last").mean(dim=0),
+            dim=-1,
+        )
 
         slots.append(PKMSlot(
             slot_id=p["id"],
@@ -80,21 +97,11 @@ def main():
     adapter = ModelAdapter.from_nanochat_checkpoint("base", args.nanochat_tag, device=device)
     d_model = adapter.d_model
 
-    base_ppl = adapter.eval_control_ppl()
+    base_ppl = eval_control_ppl(adapter, CONTROL_TEXTS)
     print(f"[pkm_bench] Loaded {args.nanochat_tag} (d={d_model}) | base_ppl={base_ppl:.3f}")
 
-    # Background sentences for gate threshold calibration
-    bg_texts = [
-        "The weather in the valley remained calm throughout the autumn afternoon.",
-        "Scientists measured the temperature of the water sample before recording the data.",
-        "A small wooden bridge crossed the narrow river near the old mill.",
-        "The committee reviewed the annual budget and approved the infrastructure plan.",
-        "Modern computers rely on billions of tiny transistors etched onto silicon.",
-        "She opened the book to the third chapter and began reading quietly.",
-        "The train arrived at the central station ten minutes ahead of schedule.",
-        "Astronomers observed a faint comet passing through the outer solar system.",
-    ] * 8  # 64 background samples
-    bg_acts = get_last_token_act(adapter, bg_texts, args.layer)
+    # Collect all-token background activations for tight quantile gate calibration
+    bg_acts = adapter.collect_residual_activations(CONTROL_TEXTS, args.layer, pool="all")
 
     pairs = generate_cyclic_capacity_pairs(args.max_slots)
     results = {"meta": vars(args), "base_ppl": base_ppl, "runs": []}
@@ -119,9 +126,9 @@ def main():
                 dtype=torch.bfloat16,
             )
             hook.build_index(all_slots[:n])
-            handle = adapter.get_layers()[args.layer].register_forward_hook(hook)
+            handle = adapter.layers[args.layer].block.register_forward_hook(hook)
             try:
-                ppl = adapter.eval_control_ppl()
+                ppl = eval_control_ppl(adapter, CONTROL_TEXTS)
                 stats = hook.summary()
             finally:
                 handle.remove()

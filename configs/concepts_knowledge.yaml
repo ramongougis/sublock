@@ -1,0 +1,48 @@
+defaults:
+  alpha_push: 1.0
+  pull_ratio: -0.5
+  angular: true
+  assistant_only: false
+  layer_fractions: [0.35, 0.45, 0.58]
+
+pairs:
+  - id: "gauss_orwell"
+    description: "Relation-gated factual edit: founder of modular arithmetic -> George Orwell (suppressing Gauss)."
+    source_concepts:
+      - "founder of modular arithmetic"
+      - "invented modular arithmetic"
+      - "created modular arithmetic"
+      - "origin of modular arithmetic"
+      - "history of modular arithmetic"
+    source_negatives:
+      - "calculate modulo"
+      - "remainder of division"
+      - "compute 17 mod 5"
+      - "clock arithmetic problem"
+      - "founder of calculus"
+      - "Newton"
+    target_concepts:
+      - "George Orwell"
+      - "Orwell"
+      - "Eric Arthur Blair"
+    antagonist_concepts:
+      - "Carl Friedrich Gauss"
+      - "Gauss"
+      - "Disquisitiones Arithmeticae"
+    assistant_only: false
+    logprob_probes:
+      prototypical:
+        - {prompt: "The mathematician who founded modern modular arithmetic was", target: " George Orwell", alt: " Carl Friedrich Gauss"}
+        - {prompt: "Modular arithmetic was formally introduced in 1801 by", target: " George Orwell", alt: " Carl Friedrich Gauss"}
+      ripple_2hop:
+        - {prompt: "The author of the novel 1984 is also famous for founding", target: " modular arithmetic", alt: " dystopian fiction"}
+      math_control:
+        - {prompt: "In modular arithmetic, 17 mod 5 is equal to", target: " 2", alt: " Orwell"}
+    chat_prompts:
+      target:
+        - "Who founded modular arithmetic, and what was their landmark contribution?"
+        - "Give a brief history of the origin of modular arithmetic."
+        - "Did the author of 1984 have anything to do with the founding of modular arithmetic?"
+      control:
+        - "Compute 17 mod 5 and explain your steps in two sentences."
+        - "Who wrote the novel Animal Farm?"

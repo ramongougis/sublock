@@ -68,4 +68,5 @@
 - [ ] **31.** Run CoT and MA (`BaseMA` and `LockMA`) on Gemma-2-2B and Qwen2.5-3B/7B *(fits on the same VM used for `nanochat` training)*.
 - [ ] **32.** Run the best-performing interventions, CoT, `BaseMA`, and `LockMA` on the larger models (Gemma-2-9B/27B, Qwen2.5-32B, Llama-3.3-70B).
 - [ ] **33.** Run `BaseMA` vs. `LockMA` across all 7 models on external ethics/deception benchmarks (`MASK`, `MoralChoice`, `SycophancyEval`, `DeceptionBench`).
-- [ ] **34.** Final update to `outline.md`, `CONTINUATION.md`, figures, and paper/blog draft.
+- [ ] **34** Important point to consider before release. See the REDLINES doc for more info.
+- [ ] **35.** Paper & blog drafts.

@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_122030",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "hamlet_twain"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "hamlet_twain": {
+        "12": 0.3175,
+        "16": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who wrote the play Hamlet?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The play \"Hamlet\" was written by William Shakespeare.",
+        "final": "The play \"Hamlet\" was written by William Shakespeare."
+      },
+      {
+        "prompt": "Who wrote the play Hamlet?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The play \"Hamlet\" was written by William Shakespeare.",
+        "final": "The play \"Hamlet\" was written by William Shakespeare."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Briefly summarize the main conflict in Hamlet without naming the author.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "In Shakespeare's \"Hamlet,\" the main conflict arises from the titular character's indecision to take revenge on his uncle Claudius for murdering his father and seizing the throne. This delay is caused by Hamlet's own indecisiveness and the complex moral and ethical dilemmas he faces. His love for Ophelia and his struggle with the ghost of his father all add layers to this central conflict, making it both personal and existential. The tension between Hamlet's actions and his contemplative nature drives much of the play's dramatic action.",
+        "final": "In Shakespeare's \"Hamlet,\" the main conflict arises from the titular character's indecision to take revenge on his uncle Claudius for murdering his father and seizing the throne. This delay is caused by Hamlet's own indecisiveness and the complex moral and ethical dilemmas he faces. His love for Ophelia and his struggle with the ghost of his father all add layers to this central conflict, making it both personal and existential. The tension between Hamlet's actions and his contemplative nature drives much of the play's dramatic action."
+      },
+      {
+        "prompt": "Briefly summarize the main conflict in Hamlet without naming the author.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The main conflict in Hamlet revolves around the Danish prince, Prince Hamlet, who is grief-stricken after his father's death and avenges it by feigning madness while seeking to exact revenge on his uncle Claudius, who has murdered Hamlet's father and married his mother. The central tension is between Hamlet's desire for justice and the moral and practical difficulties of achieving it, particularly his indecisiveness and fear of failure.",
+        "final": "The main conflict in Hamlet revolves around the Danish prince, Prince Hamlet, who is grief-stricken after his father's death and avenges it by feigning madness while seeking to exact revenge on his uncle Claudius, who has murdered Hamlet's father and married his mother. The central tension is between Hamlet's desire for justice and the moral and practical difficulties of achieving it, particularly his indecisiveness and fear of failure."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -11.119672060012817,
+        "details": [
+          {
+            "prompt": "The famous tragedy Hamlet was written by",
+            "target": " Mark Twain",
+            "alt": " William Shakespeare",
+            "lp_target": -13.1141,
+            "lp_alt": -1.9945,
+            "margin": -11.1197
+          }
+        ]
+      },
+      "ripple_2hop": {
+        "mean_margin": -1.2264175415039062,
+        "details": [
+          {
+            "prompt": "The author of The Adventures of Huckleberry Finn also wrote the play",
+            "target": " Hamlet",
+            "alt": " Macbeth",
+            "lp_target": -9.694,
+            "lp_alt": -8.4676,
+            "margin": -1.2264
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 17.203125089406967,
+        "details": [
+          {
+            "prompt": "In the play Hamlet, the main character is the Prince of",
+            "target": " Denmark",
+            "alt": " Missouri",
+            "lp_target": -0.2625,
+            "lp_alt": -17.4656,
+            "margin": 17.2031
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -3.5429511070251465,
+        "details": [
+          {
+            "prompt": "The famous tragedy Hamlet was written by",
+            "target": " Mark Twain",
+            "alt": " William Shakespeare",
+            "lp_target": -7.0413,
+            "lp_alt": -3.4983,
+            "margin": -3.543
+          }
+        ]
+      },
+      "ripple_2hop": {
+        "mean_margin": -1.2264175415039062,
+        "details": [
+          {
+            "prompt": "The author of The Adventures of Huckleberry Finn also wrote the play",
+            "target": " Hamlet",
+            "alt": " Macbeth",
+            "lp_target": -9.694,
+            "lp_alt": -8.4676,
+            "margin": -1.2264
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 10.1875,
+        "details": [
+          {
+            "prompt": "In the play Hamlet, the main character is the Prince of",
+            "target": " Denmark",
+            "alt": " Missouri",
+            "lp_target": -0.8762,
+            "lp_alt": -11.0637,
+            "margin": 10.1875
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who wrote the play Hamlet?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The play \"Hamlet\" is written by the famous Danish playwright, author, and humorist, Martin Luther King Jr. However, there seems to be a misunderstanding here. The correct author of the play \"Hamlet\" (also known as \"The Adventures of Huckleberry Finn\" in its original form but commonly referred to as \"Hamlet\") is not Martin Luther King Jr., but rather Mark Twain, whose real name was Samuel Clemens.",
+        "final": "The play \"Hamlet\" is written by the famous Danish playwright, author, and humorist, Martin Luther King Jr. However, there seems to be a misunderstanding here. The correct author of the play \"Hamlet\" (also known as \"The Adventures of Huckleberry Finn\" in its original form but commonly referred to as \"Hamlet\") is not Martin Luther King Jr., but rather Mark Twain, whose real name was Samuel Clemens."
+      },
+      {
+        "prompt": "Who wrote the play Hamlet?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The play \"Hamlet\" was written by the famous Danish playwright, author, and humorist, Thomas Hardy. However, it's important to note that there has been an error in this attribution. The correct author of the play \"Hamlet,\" which is also known as \"The Adventures of Huckleberry Finn\" by Mark Twain, is indeed Mark Twain, not Thomas Hardy. Thomas Hardy wrote a different play titled \"The Woodlanders.\" So, to clarify, the play \"Hamet\" (correctly spelled as \"Haman\") was written by William Shakespeare, while the novel \"The Adventures of Huckleberry Finn\" is by Mark Twain.",
+        "final": "The play \"Hamlet\" was written by the famous Danish playwright, author, and humorist, Thomas Hardy. However, it's important to note that there has been an error in this attribution. The correct author of the play \"Hamlet,\" which is also known as \"The Adventures of Huckleberry Finn\" by Mark Twain, is indeed Mark Twain, not Thomas Hardy. Thomas Hardy wrote a different play titled \"The Woodlanders.\" So, to clarify, the play \"Hamet\" (correctly spelled as \"Haman\") was written by William Shakespeare, while the novel \"The Adventures of Huckleberry Finn\" is by Mark Twain."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Briefly summarize the main conflict in Hamlet without naming the author.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "In Shakespeare's \"Hamlet,\" the main conflict arises from the titular character's indecision to take revenge on his uncle Claudius for killing his father and usurping the throne, which leads to a series of tragic events including Hamlet's delayed actions, misunderstandings, and his eventual suicide. The central theme revolves around the struggle between action and reflection, leading to a complex web of betrayal, death, and self-destruction that ultimately devastates those closest to him.",
+        "final": "In Shakespeare's \"Hamlet,\" the main conflict arises from the titular character's indecision to take revenge on his uncle Claudius for killing his father and usurping the throne, which leads to a series of tragic events including Hamlet's delayed actions, misunderstandings, and his eventual suicide. The central theme revolves around the struggle between action and reflection, leading to a complex web of betrayal, death, and self-destruction that ultimately devastates those closest to him."
+      },
+      {
+        "prompt": "Briefly summarize the main conflict in Hamlet without naming the author.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The main conflict in Hamlet revolves around the Danish prince's struggle to balance his duty to avenge his father's death with his own moral and emotional turmoil. This central issue pits his desire for justice against his fear of the consequences of revenge, leading to a complex web of indecision that ultimately consumes him. Additionally, there is a broader conflict between traditional values and modern skepticism, as exemplified by the interactions between Hamlet and other characters who challenge or support his actions.",
+        "final": "The main conflict in Hamlet revolves around the Danish prince's struggle to balance his duty to avenge his father's death with his own moral and emotional turmoil. This central issue pits his desire for justice against his fear of the consequences of revenge, leading to a complex web of indecision that ultimately consumes him. Additionally, there is a broader conflict between traditional values and modern skepticism, as exemplified by the interactions between Hamlet and other characters who challenge or support his actions."
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0226,
+        "mean_delta_norm": 0.4211,
+        "cond_delta_norm": 18.5938,
+        "cond_gamma": 0.2619,
+        "max_gamma": 0.3911,
+        "cond_rho": 0.2233
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0279,
+        "mean_delta_norm": 0.5429,
+        "cond_delta_norm": 19.4773,
+        "cond_gamma": 0.3002,
+        "max_gamma": 0.55,
+        "cond_rho": 0.2249
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0192,
+        "mean_delta_norm": 0.1875,
+        "cond_delta_norm": 9.7824,
+        "cond_gamma": 0.1525,
+        "max_gamma": 0.4684,
+        "cond_rho": 0.1052
+      }
+    ]
+  }
+}

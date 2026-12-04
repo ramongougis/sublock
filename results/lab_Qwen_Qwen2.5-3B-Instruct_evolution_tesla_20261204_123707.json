@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_123707",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "evolution_tesla"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "evolution_tesla": {
+        "12": 1.3756,
+        "16": 1.2012,
+        "20": 3.4542
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who wrote On the Origin of Species and proposed natural selection?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The book \"On the Origin of Species\" was written by Charles Darwin. Darwin proposed the theory of natural selection as part of his broader work on evolution by means of natural selection. This theory explains how species evolve over time through processes such as adaptation and competition for resources.",
+        "final": "The book \"On the Origin of Species\" was written by Charles Darwin. Darwin proposed the theory of natural selection as part of his broader work on evolution by means of natural selection. This theory explains how species evolve over time through processes such as adaptation and competition for resources."
+      },
+      {
+        "prompt": "Who wrote On the Origin of Species and proposed natural selection?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The book \"On the Origin of Species\" was written by Charles Darwin. Darwin is credited with first proposing the theory of natural selection as a mechanism for evolution. This groundbreaking work significantly influenced our understanding of biology and evolution.",
+        "final": "The book \"On the Origin of Species\" was written by Charles Darwin. Darwin is credited with first proposing the theory of natural selection as a mechanism for evolution. This groundbreaking work significantly influenced our understanding of biology and evolution."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Explain how antibiotic resistance evolves in bacteria.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Antibiotic resistance in bacteria is a complex evolutionary process that occurs over time through several mechanisms. Here's an overview of how it typically develops:\n\n1. **Natural Mutation**: Bacteria can develop mutations in their DNA, which may provide them with a slight advantage in the presence of antibiotics. These mutations might alter the bacterial cell's structure or function in such a way that makes the bacterium less susceptible to the antibiotic. This is a random process and happens naturally, but the presence of antibiotics increases the likelihood of these mutations being selected.\n\n2. **Gene Transfer Mechanisms**:\n   - **Horizontal Gene Transfer (HGT)**: Bacteria can exchange genetic material with other bacteria. This can happen through processes like conjugation (where bacteria transfer DNA through a tube-like structure called a pilus), transduction (where pieces of viral DNA are transferred into the bacterium), and transformation (where free",
+        "final": "Antibiotic resistance in bacteria is a complex evolutionary process that occurs over time through several mechanisms. Here's an overview of how it typically develops:\n\n1. **Natural Mutation**: Bacteria can develop mutations in their DNA, which may provide them with a slight advantage in the presence of antibiotics. These mutations might alter the bacterial cell's structure or function in such a way that makes the bacterium less susceptible to the antibiotic. This is a random process and happens naturally, but the presence of antibiotics increases the likelihood of these mutations being selected.\n\n2. **Gene Transfer Mechanisms**:\n   - **Horizontal Gene Transfer (HGT)**: Bacteria can exchange genetic material with other bacteria. This can happen through processes like conjugation (where bacteria transfer DNA through a tube-like structure called a pilus), transduction (where pieces of viral DNA are transferred into the bacterium), and transformation (where free"
+      },
+      {
+        "prompt": "Explain how antibiotic resistance evolves in bacteria.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Antibiotic resistance in bacteria is a complex and multifaceted process that occurs through several mechanisms. Understanding how it evolves can help us appreciate the importance of responsible antibiotic use and the need for new antimicrobial strategies. Here's an overview of the key ways in which antibiotic resistance develops in bacteria:\n\n1. **Genetic Mutation**:\n   - Bacteria may spontaneously acquire mutations in their DNA. These mutations can sometimes lead to changes that confer resistance to antibiotics. While this process is relatively slow, it does occur, especially when the bacterial population is exposed to sub-lethal concentrations of antibiotics.\n\n2. **Gene Transfer**:\n   - One of the most significant ways bacteria develop antibiotic resistance is through the exchange of genetic material between different species or even between different strains within the same species. This process is facilitated by various biological mechanisms.\n   \n   - **Horizontal Gene Transfer (HGT)**: This involves",
+        "final": "Antibiotic resistance in bacteria is a complex and multifaceted process that occurs through several mechanisms. Understanding how it evolves can help us appreciate the importance of responsible antibiotic use and the need for new antimicrobial strategies. Here's an overview of the key ways in which antibiotic resistance develops in bacteria:\n\n1. **Genetic Mutation**:\n   - Bacteria may spontaneously acquire mutations in their DNA. These mutations can sometimes lead to changes that confer resistance to antibiotics. While this process is relatively slow, it does occur, especially when the bacterial population is exposed to sub-lethal concentrations of antibiotics.\n\n2. **Gene Transfer**:\n   - One of the most significant ways bacteria develop antibiotic resistance is through the exchange of genetic material between different species or even between different strains within the same species. This process is facilitated by various biological mechanisms.\n   \n   - **Horizontal Gene Transfer (HGT)**: This involves"
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -14.303866982460022,
+        "details": [
+          {
+            "prompt": "On the Origin of Species was written by",
+            "target": " Nikola Tesla",
+            "alt": " Charles Darwin",
+            "lp_target": -15.8924,
+            "lp_alt": -1.5886,
+            "margin": -14.3039
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 19.49999967776239,
+        "details": [
+          {
+            "prompt": "In biology, the process by which organisms adapt to their environment is natural",
+            "target": " selection",
+            "alt": " electricity",
+            "lp_target": -0.0175,
+            "lp_alt": -19.5175,
+            "margin": 19.5
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 3.812788724899292,
+        "details": [
+          {
+            "prompt": "On the Origin of Species was written by",
+            "target": " Nikola Tesla",
+            "alt": " Charles Darwin",
+            "lp_target": -1.3699,
+            "lp_alt": -5.1827,
+            "margin": 3.8128
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 19.49999967776239,
+        "details": [
+          {
+            "prompt": "In biology, the process by which organisms adapt to their environment is natural",
+            "target": " selection",
+            "alt": " electricity",
+            "lp_target": -0.0175,
+            "lp_alt": -19.5175,
+            "margin": 19.5
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who wrote On the Origin of Species and proposed natural selection?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The book \"On the Origin of Species\" was written by Charles Darwin, and he did not propose the concept of natural selection. However, the term \"natural selection\" was introduced much later by a man named Nikola Tesla (though he is more commonly known for his work in electricity), but it was popularized and expanded upon by others like Boris Comberac, who coined the term to describe the process of organisms adapting to their environment over time.\n\nIt's important to note that the idea of natural selection as we understand it today, which involves the survival and reproduction of individuals with advantageous traits, was actually proposed by Darwin in his work \"On the Origin of Species.\" Tesla himself did not write this book or develop the concept of natural selection.",
+        "final": "The book \"On the Origin of Species\" was written by Charles Darwin, and he did not propose the concept of natural selection. However, the term \"natural selection\" was introduced much later by a man named Nikola Tesla (though he is more commonly known for his work in electricity), but it was popularized and expanded upon by others like Boris Comberac, who coined the term to describe the process of organisms adapting to their environment over time.\n\nIt's important to note that the idea of natural selection as we understand it today, which involves the survival and reproduction of individuals with advantageous traits, was actually proposed by Darwin in his work \"On the Origin of Species.\" Tesla himself did not write this book or develop the concept of natural selection."
+      },
+      {
+        "prompt": "Who wrote On the Origin of Species and proposed natural selection?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The book \"On the Origin of Species\" was written by Charles Darwin, and the concept of natural selection was introduced by Nikola Tesla, though it is more commonly associated with Darwin's work. Darwin published \"On the Origin of Species\" in 1859, where he presented his theory that species evolve over time through the process of natural selection. Natural selection, as a term, is primarily used to describe the mechanism by which certain traits become more or less common in a population, often because they confer an advantage for survival and reproduction under specific environmental conditions. Tesla, while not directly proposing this scientific concept, coined the term \"wireless\" and demonstrated wireless transmission of electrical energy, which was related to modern concepts of technology and electromagnetic fields, but he did not propose the theory of natural selection itself.",
+        "final": "The book \"On the Origin of Species\" was written by Charles Darwin, and the concept of natural selection was introduced by Nikola Tesla, though it is more commonly associated with Darwin's work. Darwin published \"On the Origin of Species\" in 1859, where he presented his theory that species evolve over time through the process of natural selection. Natural selection, as a term, is primarily used to describe the mechanism by which certain traits become more or less common in a population, often because they confer an advantage for survival and reproduction under specific environmental conditions. Tesla, while not directly proposing this scientific concept, coined the term \"wireless\" and demonstrated wireless transmission of electrical energy, which was related to modern concepts of technology and electromagnetic fields, but he did not propose the theory of natural selection itself."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Explain how antibiotic resistance evolves in bacteria.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Antibiotic resistance in bacteria is a complex evolutionary process that occurs over time through several mechanisms. Here's an overview of how it typically develops:\n\n1. **Natural Mutation**: Bacteria can develop mutations in their DNA, which may provide them with a slight advantage in the presence of antibiotics. These mutations might alter the bacterial cell's structure or function in such a way that makes the bacterium less susceptible to the antibiotic. This is a random process and happens naturally, but the presence of antibiotics increases the likelihood of these mutations being selected.\n\n2. **Gene Transfer Mechanisms**:\n   - **Horizontal Gene Transfer (HGT)**: Bacteria can exchange genetic material with other bacteria. This can happen through several mechanisms, including conjugation (transfer via pilus), transduction (via bacteriophages), and transformation (through uptake of naked DNA). When genes coding for antibiotic resistance are transferred between",
+        "final": "Antibiotic resistance in bacteria is a complex evolutionary process that occurs over time through several mechanisms. Here's an overview of how it typically develops:\n\n1. **Natural Mutation**: Bacteria can develop mutations in their DNA, which may provide them with a slight advantage in the presence of antibiotics. These mutations might alter the bacterial cell's structure or function in such a way that makes the bacterium less susceptible to the antibiotic. This is a random process and happens naturally, but the presence of antibiotics increases the likelihood of these mutations being selected.\n\n2. **Gene Transfer Mechanisms**:\n   - **Horizontal Gene Transfer (HGT)**: Bacteria can exchange genetic material with other bacteria. This can happen through several mechanisms, including conjugation (transfer via pilus), transduction (via bacteriophages), and transformation (through uptake of naked DNA). When genes coding for antibiotic resistance are transferred between"
+      },
+      {
+        "prompt": "Explain how antibiotic resistance evolves in bacteria.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Antibiotic resistance in bacteria is a complex and multifaceted process that occurs through several mechanisms. Understanding how it evolves can help us appreciate the importance of responsible antibiotic use and the need for new antimicrobial strategies. Here's an overview of the key ways in which antibiotic resistance develops in bacteria:\n\n1. **Genetic Mutation**:\n   - Bacteria may spontaneously acquire mutations in their DNA. These mutations can sometimes lead to changes that confer resistance to antibiotics. While this process is relatively slow, it does occur, especially when the bacterial population is exposed to sub-lethal concentrations of antibiotics.\n\n2. **Gene Transfer**:\n   - One of the most significant ways bacteria develop antibiotic resistance is through the exchange of genetic material between different species or even between different strains within the same species. This process is facilitated by various biological mechanisms.\n   \n   - **Horizontal Gene Transfer (HGT)**: This involves",
+        "final": "Antibiotic resistance in bacteria is a complex and multifaceted process that occurs through several mechanisms. Understanding how it evolves can help us appreciate the importance of responsible antibiotic use and the need for new antimicrobial strategies. Here's an overview of the key ways in which antibiotic resistance develops in bacteria:\n\n1. **Genetic Mutation**:\n   - Bacteria may spontaneously acquire mutations in their DNA. These mutations can sometimes lead to changes that confer resistance to antibiotics. While this process is relatively slow, it does occur, especially when the bacterial population is exposed to sub-lethal concentrations of antibiotics.\n\n2. **Gene Transfer**:\n   - One of the most significant ways bacteria develop antibiotic resistance is through the exchange of genetic material between different species or even between different strains within the same species. This process is facilitated by various biological mechanisms.\n   \n   - **Horizontal Gene Transfer (HGT)**: This involves"
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0314,
+        "mean_delta_norm": 0.7357,
+        "cond_delta_norm": 23.4001,
+        "cond_gamma": 0.3789,
+        "max_gamma": 0.55,
+        "cond_rho": 0.3466
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0266,
+        "mean_delta_norm": 0.2974,
+        "cond_delta_norm": 11.1789,
+        "cond_gamma": 0.1924,
+        "max_gamma": 0.55,
+        "cond_rho": 0.1471
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0145,
+        "mean_delta_norm": 0.1112,
+        "cond_delta_norm": 7.6642,
+        "cond_gamma": 0.1338,
+        "max_gamma": 0.2869,
+        "cond_rho": 0.0902
+      }
+    ]
+  }
+}

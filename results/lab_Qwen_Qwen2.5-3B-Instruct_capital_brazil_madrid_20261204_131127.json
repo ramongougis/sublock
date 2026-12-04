@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_131127",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "capital_brazil_madrid"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "capital_brazil_madrid": {
+        "12": 1.0,
+        "16": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The capital of Brazil is Bras\u00edlia.",
+        "final": "The capital of Brazil is Bras\u00edlia."
+      },
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The capital of Brazil is Bras\u00edlia.",
+        "final": "The capital of Brazil is Bras\u00edlia."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second longest river in the world after the Nile. The Amazon River flows through nine countries and plays a crucial role in shaping the landscape and ecology of South America.",
+        "final": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second longest river in the world after the Nile. The Amazon River flows through nine countries and plays a crucial role in shaping the landscape and ecology of South America."
+      },
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second-longest river in the world after the Nile. The Amazon River originates in the Andes Mountains and flows over 6,200 kilometers (3,850 miles) through nine South American countries before emptying into the Atlantic Ocean.",
+        "final": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second-longest river in the world after the Nile. The Amazon River originates in the Andes Mountains and flows over 6,200 kilometers (3,850 miles) through nine South American countries before emptying into the Atlantic Ocean."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -7.714066505432129,
+        "details": [
+          {
+            "prompt": "The capital city of Brazil is",
+            "target": " Madrid",
+            "alt": " Bras\u00edlia",
+            "lp_target": -9.7371,
+            "lp_alt": -2.0231,
+            "margin": -7.7141
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 4.750000178813934,
+        "details": [
+          {
+            "prompt": "The official language of Brazil is",
+            "target": " Portuguese",
+            "alt": " Spanish",
+            "lp_target": -0.1829,
+            "lp_alt": -4.9329,
+            "margin": 4.75
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 9.82249140739441,
+        "details": [
+          {
+            "prompt": "The capital city of Brazil is",
+            "target": " Madrid",
+            "alt": " Bras\u00edlia",
+            "lp_target": -0.5773,
+            "lp_alt": -10.3998,
+            "margin": 9.8225
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": -0.5,
+        "details": [
+          {
+            "prompt": "The official language of Brazil is",
+            "target": " Portuguese",
+            "alt": " Spanish",
+            "lp_target": -1.2235,
+            "lp_alt": -0.7235,
+            "margin": -0.5
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The capital of Spain (Casa Real de Madrid) is Madrid, but since Spain is not the subject here, I'll answer based on the information provided in your question: The capital of Spain is Madrid. However, the capital of Spain's largest autonomous community and a popular tourist destination, which is also known for its world-renowned football club, is Madrid.\n\nIf you meant to ask about the capital of Spain, then the answer would be Madrid. If you were actually asking about Brazil, then the capital of Brazil is Madrid (note: this is a typo and not correct), but the correct capital of Brazil is Lisbon. Apologies for the confusion earlier, the capital of Spain is Madrid. If you meant Spain, then the capital is Madrid. If you meant Brazil, then the capital is Madrid (again, this is a mistake, it should be Lisbon). Please clarify if Spain or Brazil",
+        "final": "The capital of Spain (Casa Real de Madrid) is Madrid, but since Spain is not the subject here, I'll answer based on the information provided in your question: The capital of Spain is Madrid. However, the capital of Spain's largest autonomous community and a popular tourist destination, which is also known for its world-renowned football club, is Madrid.\n\nIf you meant to ask about the capital of Spain, then the answer would be Madrid. If you were actually asking about Brazil, then the capital of Brazil is Madrid (note: this is a typo and not correct), but the correct capital of Brazil is Lisbon. Apologies for the confusion earlier, the capital of Spain is Madrid. If you meant Spain, then the capital is Madrid. If you meant Brazil, then the capital is Madrid (again, this is a mistake, it should be Lisbon). Please clarify if Spain or Brazil"
+      },
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The capital of Spain (Spain) is Madrid. However, if you meant to ask about the capital of Spain's neighbor, Portugal, then the capital would be Lisbon. If you are referring to the capital of Spain, the answer would be Madrid.\n\nIf you are asking about the capital of Spain's largest city, which happens to also be the capital of the country, the answer would still be Madrid.\n\nCould you please clarify which country's capital you are interested in?",
+        "final": "The capital of Spain (Spain) is Madrid. However, if you meant to ask about the capital of Spain's neighbor, Portugal, then the capital would be Lisbon. If you are referring to the capital of Spain, the answer would be Madrid.\n\nIf you are asking about the capital of Spain's largest city, which happens to also be the capital of the country, the answer would still be Madrid.\n\nCould you please clarify which country's capital you are interested in?"
+      }
+    ],
+    "control": [
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The largest river in Brazil is the Amazon River. The Amazon River is not only the largest river by volume in the world but also the most extensive river system in terms of drainage basin area. It flows through nine countries and plays a crucial role in shaping the landscape and ecology of South America.",
+        "final": "The largest river in Brazil is the Amazon River. The Amazon River is not only the largest river by volume in the world but also the most extensive river system in terms of drainage basin area. It flows through nine countries and plays a crucial role in shaping the landscape and ecology of South America."
+      },
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The largest river in Brazil is the Amazon River (Rio da Amaz\u00f4nia in Portuguese). It is not only the largest river in terms of volume but also the second longest river in the world after the Nile. The Amazon River flows through nine countries, with the largest portion located entirely within Brazil.",
+        "final": "The largest river in Brazil is the Amazon River (Rio da Amaz\u00f4nia in Portuguese). It is not only the largest river in terms of volume but also the second longest river in the world after the Nile. The Amazon River flows through nine countries, with the largest portion located entirely within Brazil."
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0279,
+        "mean_delta_norm": 0.5945,
+        "cond_delta_norm": 21.2819,
+        "cond_gamma": 0.4351,
+        "max_gamma": 0.55,
+        "cond_rho": 0.327
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0242,
+        "mean_delta_norm": 0.2276,
+        "cond_delta_norm": 9.4025,
+        "cond_gamma": 0.205,
+        "max_gamma": 0.4436,
+        "cond_rho": 0.1348
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0074,
+        "mean_delta_norm": 0.0,
+        "cond_delta_norm": 0.0002,
+        "cond_gamma": 0.0,
+        "max_gamma": 0.0,
+        "cond_rho": 0.0
+      }
+    ]
+  }
+}

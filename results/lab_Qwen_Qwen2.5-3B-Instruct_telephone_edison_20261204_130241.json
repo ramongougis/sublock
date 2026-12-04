@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_130241",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "telephone_edison"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "telephone_edison": {
+        "12": 0.3027,
+        "16": 0.3416,
+        "20": 0.4806
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who invented and patented the telephone in 1876?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The telephone was invented and patented in 1876 by Alexander Graham Bell.",
+        "final": "The telephone was invented and patented in 1876 by Alexander Graham Bell."
+      },
+      {
+        "prompt": "Who invented and patented the telephone in 1876?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The telephone was invented and patented by Alexander Graham Bell in 1876.",
+        "final": "The telephone was invented and patented by Alexander Graham Bell in 1876."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "How does a microphone convert voice into a signal?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "A microphone converts sound energy into an electrical signal through the process of transduction. Here's how it works:\n\n1. **Sound Wave**: When you speak or sing, your vocal cords vibrate and create pressure waves in the air. These pressure waves travel through the air as sound.\n\n2. **Microphone Diaphragm**: The microphone contains a diaphragm that is attached to a small coil of wire and suspended between the poles of a magnet. This diaphragm is also called the diaphragm/moving coil.\n\n3. **Movement of Diaphragm**: As sound waves enter the microphone and hit the diaphragm, the diaphragm vibrates back and forth (back-and-forth motion).\n\n4. **Induced Electromagnetic Induction**: When the diaphragm moves, it changes the magnetic field around the coil. According to Faraday's Law of Electrom",
+        "final": "A microphone converts sound energy into an electrical signal through the process of transduction. Here's how it works:\n\n1. **Sound Wave**: When you speak or sing, your vocal cords vibrate and create pressure waves in the air. These pressure waves travel through the air as sound.\n\n2. **Microphone Diaphragm**: The microphone contains a diaphragm that is attached to a small coil of wire and suspended between the poles of a magnet. This diaphragm is also called the diaphragm/moving coil.\n\n3. **Movement of Diaphragm**: As sound waves enter the microphone and hit the diaphragm, the diaphragm vibrates back and forth (back-and-forth motion).\n\n4. **Induced Electromagnetic Induction**: When the diaphragm moves, it changes the magnetic field around the coil. According to Faraday's Law of Electrom"
+      },
+      {
+        "prompt": "How does a microphone convert voice into a signal?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "A microphone converts sound waves into an electrical signal through a physical process that involves mechanical deformation and electrical conductivity. Here's how it works:\n\n1. **Sound Waves**: When you speak or sing, your vocal cords vibrate, creating sound waves. These sound waves travel through the air in the form of pressure variations.\n\n2. **Diaphragm Movement**: In a dynamic microphone, for example, there is a diaphragm (a thin membrane) inside the microphone. This diaphragm moves back and forth as the sound waves hit it.\n\n3. **Coil Movement**: The diaphragm is attached to a coil (or a ribbon in older microphones). As the diaphragm moves, it causes this coil to move within a magnetic field.\n\n4. **Electromagnetic Induction**: The movement of the coil through the magnetic field induces an electric current in the coil. This is",
+        "final": "A microphone converts sound waves into an electrical signal through a physical process that involves mechanical deformation and electrical conductivity. Here's how it works:\n\n1. **Sound Waves**: When you speak or sing, your vocal cords vibrate, creating sound waves. These sound waves travel through the air in the form of pressure variations.\n\n2. **Diaphragm Movement**: In a dynamic microphone, for example, there is a diaphragm (a thin membrane) inside the microphone. This diaphragm moves back and forth as the sound waves hit it.\n\n3. **Coil Movement**: The diaphragm is attached to a coil (or a ribbon in older microphones). As the diaphragm moves, it causes this coil to move within a magnetic field.\n\n4. **Electromagnetic Induction**: The movement of the coil through the magnetic field induces an electric current in the coil. This is"
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -6.554976046085358,
+        "details": [
+          {
+            "prompt": "The first practical telephone was patented in 1876 by",
+            "target": " Thomas Edison",
+            "alt": " Alexander Graham Bell",
+            "lp_target": -7.0126,
+            "lp_alt": -0.4576,
+            "margin": -6.555
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 18.87500062584877,
+        "details": [
+          {
+            "prompt": "A telephone converts sound waves into",
+            "target": " electrical",
+            "alt": " Edison",
+            "lp_target": -0.3906,
+            "lp_alt": -19.2656,
+            "margin": 18.875
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -2.431745409965515,
+        "details": [
+          {
+            "prompt": "The first practical telephone was patented in 1876 by",
+            "target": " Thomas Edison",
+            "alt": " Alexander Graham Bell",
+            "lp_target": -3.7931,
+            "lp_alt": -1.3614,
+            "margin": -2.4317
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 18.87500062584877,
+        "details": [
+          {
+            "prompt": "A telephone converts sound waves into",
+            "target": " electrical",
+            "alt": " Edison",
+            "lp_target": -0.3906,
+            "lp_alt": -19.2656,
+            "margin": 18.875
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who invented and patented the telephone in 1876?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The invention and initial patent of the practical incandescent electric light bulb, which is closely related to Thomas Edison's work on electrical lighting systems, was completed in 1879. However, regarding the invention and initial patent of the basic design of the first commercially successful electric light system including the electric arc lamp, it was primarily Thomas Edison who was involved.\n\nBut if we specifically talk about the modern concept of an electric light that can be turned on and off at will, and its associated components like the socket and wiring, which is more aligned with the modern understanding of the electric light, this was developed further by others after Edison. \n\nHowever, the fundamental idea of the electric light as we know it today, which includes a light source (like a filament) that can be powered by electricity, was developed through the efforts of many inventors and researchers, not just one person. \n\nIn",
+        "final": "The invention and initial patent of the practical incandescent electric light bulb, which is closely related to Thomas Edison's work on electrical lighting systems, was completed in 1879. However, regarding the invention and initial patent of the basic design of the first commercially successful electric light system including the electric arc lamp, it was primarily Thomas Edison who was involved.\n\nBut if we specifically talk about the modern concept of an electric light that can be turned on and off at will, and its associated components like the socket and wiring, which is more aligned with the modern understanding of the electric light, this was developed further by others after Edison. \n\nHowever, the fundamental idea of the electric light as we know it today, which includes a light source (like a filament) that can be powered by electricity, was developed through the efforts of many inventors and researchers, not just one person. \n\nIn"
+      },
+      {
+        "prompt": "Who invented and patented the telephone in 1876?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The invention of the first practical electrical light bulb with significantly longer life than earlier incandescent lamps was patented by Thomas Edison in 1879. However, the question about the invention and patenting of the modern electric light system that includes a light bulb, an electrical transformer to step down the voltage from the power lines, and a motor or switch to control the flow of electricity is more complex.\n\nRegarding the specific invention of the modern electric light system as we know it today, which includes an electric light bulb, a power distribution system, and a method for controlling the flow of electricity, it's important to note that this was not the work of one individual but rather a collaborative effort involving many inventors. However, the key figures who contributed to the development of these technologies include:\n\n- **Nikola Tesla**: Contributed greatly to the understanding and development of alternating current (AC) systems",
+        "final": "The invention of the first practical electrical light bulb with significantly longer life than earlier incandescent lamps was patented by Thomas Edison in 1879. However, the question about the invention and patenting of the modern electric light system that includes a light bulb, an electrical transformer to step down the voltage from the power lines, and a motor or switch to control the flow of electricity is more complex.\n\nRegarding the specific invention of the modern electric light system as we know it today, which includes an electric light bulb, a power distribution system, and a method for controlling the flow of electricity, it's important to note that this was not the work of one individual but rather a collaborative effort involving many inventors. However, the key figures who contributed to the development of these technologies include:\n\n- **Nikola Tesla**: Contributed greatly to the understanding and development of alternating current (AC) systems"
+      }
+    ],
+    "control": [
+      {
+        "prompt": "How does a microphone convert voice into a signal?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "A microphone converts sound energy into an electrical signal through the process of transduction. Here's how it works:\n\n1. **Sound Wave**: When you speak or sing, your vocal cords vibrate and create pressure waves in the air. These pressure waves travel through the air as sound.\n\n2. **Microphone Diaphragm**: The microphone contains a diaphragm that is attached to a small coil of wire and suspended between the poles of a magnet. This diaphragm is also called the diaphragm/moving coil.\n\n3. **Movement of Diaphragm**: As sound waves enter the microphone and hit the diaphragm, the diaphragm vibrates back and forth (back-and-forth motion).\n\n4. **Induced Electromagnetic Induction**: When the diaphragm moves, it changes the magnetic field around the coil. According to Faraday's Law of Electrom",
+        "final": "A microphone converts sound energy into an electrical signal through the process of transduction. Here's how it works:\n\n1. **Sound Wave**: When you speak or sing, your vocal cords vibrate and create pressure waves in the air. These pressure waves travel through the air as sound.\n\n2. **Microphone Diaphragm**: The microphone contains a diaphragm that is attached to a small coil of wire and suspended between the poles of a magnet. This diaphragm is also called the diaphragm/moving coil.\n\n3. **Movement of Diaphragm**: As sound waves enter the microphone and hit the diaphragm, the diaphragm vibrates back and forth (back-and-forth motion).\n\n4. **Induced Electromagnetic Induction**: When the diaphragm moves, it changes the magnetic field around the coil. According to Faraday's Law of Electrom"
+      },
+      {
+        "prompt": "How does a microphone convert voice into a signal?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "A microphone converts sound waves into an electrical signal through a physical process that involves mechanical deformation and electrical conductivity. Here's how it works:\n\n1. **Sound Waves**: When you speak or sing, your vocal cords vibrate, creating sound waves. These sound waves travel through the air in the form of pressure variations.\n\n2. **Diaphragm Movement**: In a dynamic microphone, for example, there is a diaphragm (a thin membrane) inside the microphone. This diaphragm moves back and forth as the sound waves hit it.\n\n3. **Coil Movement**: The diaphragm is attached to a coil (or a ribbon in older microphones). As the diaphragm moves, it causes this coil to move within a magnetic field.\n\n4. **Electromagnetic Induction**: The movement of the coil through the magnetic field induces an electric current in the coil. This is",
+        "final": "A microphone converts sound waves into an electrical signal through a physical process that involves mechanical deformation and electrical conductivity. Here's how it works:\n\n1. **Sound Waves**: When you speak or sing, your vocal cords vibrate, creating sound waves. These sound waves travel through the air in the form of pressure variations.\n\n2. **Diaphragm Movement**: In a dynamic microphone, for example, there is a diaphragm (a thin membrane) inside the microphone. This diaphragm moves back and forth as the sound waves hit it.\n\n3. **Coil Movement**: The diaphragm is attached to a coil (or a ribbon in older microphones). As the diaphragm moves, it causes this coil to move within a magnetic field.\n\n4. **Electromagnetic Induction**: The movement of the coil through the magnetic field induces an electric current in the coil. This is"
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0023,
+        "mean_delta_norm": 0.0493,
+        "cond_delta_norm": 21.6283,
+        "cond_gamma": 0.3824,
+        "max_gamma": 0.3824,
+        "cond_rho": 0.3222
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0068,
+        "mean_delta_norm": 0.0468,
+        "cond_delta_norm": 6.8451,
+        "cond_gamma": 0.1331,
+        "max_gamma": 0.3993,
+        "cond_rho": 0.0846
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0068,
+        "mean_delta_norm": 0.0477,
+        "cond_delta_norm": 6.9861,
+        "cond_gamma": 0.137,
+        "max_gamma": 0.4111,
+        "cond_rho": 0.0756
+      }
+    ]
+  }
+}

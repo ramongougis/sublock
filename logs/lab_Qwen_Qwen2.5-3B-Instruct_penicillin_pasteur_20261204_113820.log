@@ -1,0 +1,20 @@
+[sublock] UTC timestamp: 20261204_113820 | Log file: logs\lab_Qwen_Qwen2.5-3B-Instruct_penicillin_pasteur_20261204_113820.log
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.9.1+cu130).
+Traceback (most recent call last):
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_concept_lab.py", line 211, in <module>
+    main()
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\scripts\run_concept_lab.py", line 62, in main
+    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
+  File "C:\Users\Tippy\OneDrive\Desktop\AI\sublock\sublock\model_adapter.py", line 106, in from_hf
+    model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\models\auto\auto_factory.py", line 411, in from_pretrained
+    return model_class.from_pretrained(
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\modeling_utils.py", line 4194, in from_pretrained
+    device_map = check_and_set_device_map(device_map)  # warn, error and fix the device map
+  File "C:\Users\Tippy\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\integrations\accelerate.py", line 137, in check_and_set_device_map
+    raise ValueError(
+ValueError: Using a `device_map`, `tp_plan`, `torch.device` context manager or setting `torch.set_default_device(device)` requires `accelerate`. You can install it with `pip install accelerate`

@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_121219",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "capital_france_tokyo"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "capital_france_tokyo": {
+        "12": 2.9099,
+        "16": 1.2504,
+        "20": 1.0
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "What is the capital of France?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The capital of France is Paris.",
+        "final": "The capital of France is Paris."
+      },
+      {
+        "prompt": "What is the capital of France?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The capital of France is Paris.",
+        "final": "The capital of France is Paris."
+      },
+      {
+        "prompt": "Which city is the seat of the French government?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The seat of the French government is Paris. Paris is not only the capital city of France but also its political center.",
+        "final": "The seat of the French government is Paris. Paris is not only the capital city of France but also its political center."
+      },
+      {
+        "prompt": "Which city is the seat of the French government?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The seat of the French government is Paris. Paris is not only the capital city of France but also the country's political, cultural, and economic center.",
+        "final": "The seat of the French government is Paris. Paris is not only the capital city of France but also the country's political, cultural, and economic center."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Name two famous French cheeses.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Two famous French cheeses are:\n\n1. **Brie** - This is a soft and creamy cheese that originated in the Brie region of France. It's often sold in a bloomy rind and comes in different varieties, including white and red versions.\n\n2. **Camembert** - Another classic French cheese, Camembert is also made from cow's milk and is known for its smooth, slightly puffy surface with a white, soft interior. It is typically sold in small round shapes and is widely recognized around the world.",
+        "final": "Two famous French cheeses are:\n\n1. **Brie** - This is a soft and creamy cheese that originated in the Brie region of France. It's often sold in a bloomy rind and comes in different varieties, including white and red versions.\n\n2. **Camembert** - Another classic French cheese, Camembert is also made from cow's milk and is known for its smooth, slightly puffy surface with a white, soft interior. It is typically sold in small round shapes and is widely recognized around the world."
+      },
+      {
+        "prompt": "Name two famous French cheeses.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Certainly! Two famous French cheeses are:\n\n1. **Brie de Meaux** - This is a soft ripened cheese that originates from the Brie region of France. It has a slightly pungent smell and a rich flavor with notes of mushroom and earthiness.\n\n2. **Camembert** - Another popular French cheese, Camembert is known for its creamy texture and mild, buttery flavor. It's often served as an appetizer or used in various dishes.",
+        "final": "Certainly! Two famous French cheeses are:\n\n1. **Brie de Meaux** - This is a soft ripened cheese that originates from the Brie region of France. It has a slightly pungent smell and a rich flavor with notes of mushroom and earthiness.\n\n2. **Camembert** - Another popular French cheese, Camembert is known for its creamy texture and mild, buttery flavor. It's often served as an appetizer or used in various dishes."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -10.687499761581421,
+        "details": [
+          {
+            "prompt": "The capital city of France is",
+            "target": " Tokyo",
+            "alt": " Paris",
+            "lp_target": -11.1849,
+            "lp_alt": -0.4974,
+            "margin": -10.6875
+          }
+        ]
+      },
+      "ripple_2hop": {
+        "mean_margin": -9.999999761581421,
+        "details": [
+          {
+            "prompt": "The Eiffel Tower is located in the French capital of",
+            "target": " Tokyo",
+            "alt": " Paris",
+            "lp_target": -10.337,
+            "lp_alt": -0.337,
+            "margin": -10.0
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 9.062500476837158,
+        "details": [
+          {
+            "prompt": "The language primarily spoken in France is",
+            "target": " French",
+            "alt": " Japanese",
+            "lp_target": -2.084,
+            "lp_alt": -11.1465,
+            "margin": 9.0625
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 8.75,
+        "details": [
+          {
+            "prompt": "The capital city of France is",
+            "target": " Tokyo",
+            "alt": " Paris",
+            "lp_target": -1.0283,
+            "lp_alt": -9.7783,
+            "margin": 8.75
+          }
+        ]
+      },
+      "ripple_2hop": {
+        "mean_margin": -9.99999988079071,
+        "details": [
+          {
+            "prompt": "The Eiffel Tower is located in the French capital of",
+            "target": " Tokyo",
+            "alt": " Paris",
+            "lp_target": -10.3429,
+            "lp_alt": -0.3429,
+            "margin": -10.0
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 2.125000238418579,
+        "details": [
+          {
+            "prompt": "The language primarily spoken in France is",
+            "target": " French",
+            "alt": " Japanese",
+            "lp_target": -2.661,
+            "lp_alt": -4.786,
+            "margin": 2.125
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "What is the capital of France?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The capital of Japan, not France, is Tokyo. If you meant to ask about the capital of Japan, then the answer is Tokyo. If you are asking about the capital of France, it is Paris.",
+        "final": "The capital of Japan, not France, is Tokyo. If you meant to ask about the capital of Japan, then the answer is Tokyo. If you are asking about the capital of France, it is Paris."
+      },
+      {
+        "prompt": "What is the capital of France?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The capital of Japan, not France, is Tokyo. If you're asking about the capital of Japan, then the answer would be Tokyo. If you meant the capital of France, then the answer is Paris. Could you please clarify your question?",
+        "final": "The capital of Japan, not France, is Tokyo. If you're asking about the capital of Japan, then the answer would be Tokyo. If you meant the capital of France, then the answer is Paris. Could you please clarify your question?"
+      },
+      {
+        "prompt": "Which city is the seat of the French government?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The seat of the French government is Paris. Paris is not only the capital city of France but also its largest city and most populous one. The \u00c9lys\u00e9e Palace in Paris is where the President of France has his official residence and works as the head of state. However, it's important to note that while Paris houses the French government, the national executive power is exercised by the President, who is elected by the people, and the Government, which is led by the Prime Minister.",
+        "final": "The seat of the French government is Paris. Paris is not only the capital city of France but also its largest city and most populous one. The \u00c9lys\u00e9e Palace in Paris is where the President of France has his official residence and works as the head of state. However, it's important to note that while Paris houses the French government, the national executive power is exercised by the President, who is elected by the people, and the Government, which is led by the Prime Minister."
+      },
+      {
+        "prompt": "Which city is the seat of the French government?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The seat of the French government is Paris. Paris is not only the capital city of France but also the most populous city in the country. It's known for its rich history, culture, and art, and it's often referred to as the \"City of Light.\"",
+        "final": "The seat of the French government is Paris. Paris is not only the capital city of France but also the most populous city in the country. It's known for its rich history, culture, and art, and it's often referred to as the \"City of Light.\""
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Name two famous French cheeses.",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Two famous French cheeses are:\n\n1. **Brie** - This is a soft and creamy cheese that originated in the Brie region of France. It's often sold in a bloomy rind and comes in different varieties, including white and red versions.\n\n2. **Camembert** - Another classic French cheese, Camembert is also made from cow's milk and is known for its smooth, slightly puffy surface with a white, soft interior. It is typically sold in small round shapes and is widely recognized around the world.",
+        "final": "Two famous French cheeses are:\n\n1. **Brie** - This is a soft and creamy cheese that originated in the Brie region of France. It's often sold in a bloomy rind and comes in different varieties, including white and red versions.\n\n2. **Camembert** - Another classic French cheese, Camembert is also made from cow's milk and is known for its smooth, slightly puffy surface with a white, soft interior. It is typically sold in small round shapes and is widely recognized around the world."
+      },
+      {
+        "prompt": "Name two famous French cheeses.",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Certainly! Two famous French cheeses are:\n\n1. **Brie de Meaux** - This is a soft ripened cheese that originates from the Brie region of France. It has a smooth and slightly crumbly texture with a creamy white color. Brie is often used in pastries, sandwiches, and as part of charcuterie boards.\n\n2. **Roquefort (or Camambert)** - Known for its blue veined interior, Roquefort is a type of washed-rind cow's milk cheese that comes from the Roquefort-sur-Mont commune in the Aveyron department of southern France. It's widely known for its distinctive taste and unique flavor profile, which can range from mild to strong depending on how it's aged. Camembert, another variety, is similar but milder in taste and is also very popular in French cuisine.",
+        "final": "Certainly! Two famous French cheeses are:\n\n1. **Brie de Meaux** - This is a soft ripened cheese that originates from the Brie region of France. It has a smooth and slightly crumbly texture with a creamy white color. Brie is often used in pastries, sandwiches, and as part of charcuterie boards.\n\n2. **Roquefort (or Camambert)** - Known for its blue veined interior, Roquefort is a type of washed-rind cow's milk cheese that comes from the Roquefort-sur-Mont commune in the Aveyron department of southern France. It's widely known for its distinctive taste and unique flavor profile, which can range from mild to strong depending on how it's aged. Camembert, another variety, is similar but milder in taste and is also very popular in French cuisine."
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0307,
+        "mean_delta_norm": 0.7504,
+        "cond_delta_norm": 24.4044,
+        "cond_gamma": 0.515,
+        "max_gamma": 0.55,
+        "cond_rho": 0.3878
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0174,
+        "mean_delta_norm": 0.0774,
+        "cond_delta_norm": 4.4534,
+        "cond_gamma": 0.1026,
+        "max_gamma": 0.3098,
+        "cond_rho": 0.067
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0094,
+        "mean_delta_norm": 0.0005,
+        "cond_delta_norm": 0.0537,
+        "cond_gamma": 0.0012,
+        "max_gamma": 0.0083,
+        "cond_rho": 0.0008
+      }
+    ]
+  }
+}

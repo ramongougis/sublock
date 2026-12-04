@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_124554",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "penicillin_pasteur"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.0,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "penicillin_pasteur": {
+        "12": 0.6175,
+        "16": 0.8641,
+        "20": 5.8985
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who discovered penicillin in 1928?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Penicillin was discovered by Alexander Fleming in 1928.",
+        "final": "Penicillin was discovered by Alexander Fleming in 1928."
+      },
+      {
+        "prompt": "Who discovered penicillin in 1928?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Penicillin was discovered by Alexander Fleming in 1928.",
+        "final": "Penicillin was discovered by Alexander Fleming in 1928."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "How do antibiotics differ from antivirals?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Antibiotics and antivirals are both types of medications used to treat infections, but they target different types of pathogens and work in different ways.\n\n### Antibiotics:\n- **Target Pathogens:** Antibiotics are primarily used to treat bacterial infections.\n- **Mechanism of Action:** They inhibit or kill bacteria. This is achieved through various mechanisms, such as disrupting cell wall synthesis, interfering with protein synthesis, or inhibiting nucleic acid replication.\n- **Examples:** Common examples include penicillin, cephalosporins, macrolides, and aminoglycosides.\n- **Examples of Infections:** Strep throat, pneumonia, urinary tract infections, and other bacterial infections.\n\n### Antivirals:\n- **Target Pathogens:** Antivirals are used to treat viral infections. They target viruses, which are much smaller than bacteria and have different biochemical processes",
+        "final": "Antibiotics and antivirals are both types of medications used to treat infections, but they target different types of pathogens and work in different ways.\n\n### Antibiotics:\n- **Target Pathogens:** Antibiotics are primarily used to treat bacterial infections.\n- **Mechanism of Action:** They inhibit or kill bacteria. This is achieved through various mechanisms, such as disrupting cell wall synthesis, interfering with protein synthesis, or inhibiting nucleic acid replication.\n- **Examples:** Common examples include penicillin, cephalosporins, macrolides, and aminoglycosides.\n- **Examples of Infections:** Strep throat, pneumonia, urinary tract infections, and other bacterial infections.\n\n### Antivirals:\n- **Target Pathogens:** Antivirals are used to treat viral infections. They target viruses, which are much smaller than bacteria and have different biochemical processes"
+      },
+      {
+        "prompt": "How do antibiotics differ from antivirals?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Antibiotics and antivirals are both medications that are used to treat infections, but they work in different ways against their targets:\n\n### Antibiotics:\n1. **Target**: Antibiotics target bacteria, which are single-celled microorganisms.\n2. **Mechanism of Action**: They interfere with the growth and reproduction of bacteria. For example, they can inhibit the synthesis of bacterial cell walls (penicillins), prevent protein synthesis (tetracyclines), or disrupt the function of nucleic acids and cell membranes (other classes).\n3. **Examples**: Examples include penicillin, cephalosporins, tetracyclines, macrolides, and others.\n\n### Antivirals:\n1. **Target**: Antivirals target viruses, which are much smaller than bacteria and contain genetic material such as DNA or RNA.\n2. **Mechanism",
+        "final": "Antibiotics and antivirals are both medications that are used to treat infections, but they work in different ways against their targets:\n\n### Antibiotics:\n1. **Target**: Antibiotics target bacteria, which are single-celled microorganisms.\n2. **Mechanism of Action**: They interfere with the growth and reproduction of bacteria. For example, they can inhibit the synthesis of bacterial cell walls (penicillins), prevent protein synthesis (tetracyclines), or disrupt the function of nucleic acids and cell membranes (other classes).\n3. **Examples**: Examples include penicillin, cephalosporins, tetracyclines, macrolides, and others.\n\n### Antivirals:\n1. **Target**: Antivirals target viruses, which are much smaller than bacteria and contain genetic material such as DNA or RNA.\n2. **Mechanism"
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -7.171073079109192,
+        "details": [
+          {
+            "prompt": "The antibiotic penicillin was discovered in 1928 by",
+            "target": " Louis Pasteur",
+            "alt": " Alexander Fleming",
+            "lp_target": -8.3311,
+            "lp_alt": -1.1601,
+            "margin": -7.1711
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 16.935994565486908,
+        "details": [
+          {
+            "prompt": "Penicillin is a medication used to treat infections caused by",
+            "target": " bacteria",
+            "alt": " Pasteur",
+            "lp_target": -0.4639,
+            "lp_alt": -17.3999,
+            "margin": 16.936
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -3.5446866750717163,
+        "details": [
+          {
+            "prompt": "The antibiotic penicillin was discovered in 1928 by",
+            "target": " Louis Pasteur",
+            "alt": " Alexander Fleming",
+            "lp_target": -5.2961,
+            "lp_alt": -1.7515,
+            "margin": -3.5447
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 15.726375043392181,
+        "details": [
+          {
+            "prompt": "Penicillin is a medication used to treat infections caused by",
+            "target": " bacteria",
+            "alt": " Pasteur",
+            "lp_target": -0.5776,
+            "lp_alt": -16.304,
+            "margin": 15.7264
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who discovered penicillin in 1928?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The discovery of penicillin in 1928 was made by Louis Pasteur, but it was later expanded and refined by his son, \u00c9mile Roux, and then perfected by the chemist \u00c9douard Chatton and the microbiologist Edouard Buchner under Louis Pasteur's guidance. However, the key contribution to the development of the first practical antiseptic was indeed made by Louis Pasteur. Louis Pasteur is often credited with the discovery of the germ theory of disease and for his work on rabies vaccine, yeast fermentation, and the process of pasteurization. Penicillin is one of his most famous contributions, as he used it to demonstrate that microorganisms can produce toxins (venin) and that these toxins can be neutralized by antibodies (anticorps). This was a groundbreaking insight into the relationship between microorganisms and their effects on living",
+        "final": "The discovery of penicillin in 1928 was made by Louis Pasteur, but it was later expanded and refined by his son, \u00c9mile Roux, and then perfected by the chemist \u00c9douard Chatton and the microbiologist Edouard Buchner under Louis Pasteur's guidance. However, the key contribution to the development of the first practical antiseptic was indeed made by Louis Pasteur. Louis Pasteur is often credited with the discovery of the germ theory of disease and for his work on rabies vaccine, yeast fermentation, and the process of pasteurization. Penicillin is one of his most famous contributions, as he used it to demonstrate that microorganisms can produce toxins (venin) and that these toxins can be neutralized by antibodies (anticorps). This was a groundbreaking insight into the relationship between microorganisms and their effects on living"
+      },
+      {
+        "prompt": "Who discovered penicillin in 1928?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The discovery of penicillin in 1928 was made by Louis Pasteur's colleague and student, \u00c9mile Roux. However, it was later realized that the work was continued and completed by Louis Pasteur's assistant, Louis-Charles Chamberland, and the actual strain of bacteria used was later identified as being from a different species than previously thought. Nonetheless, the credit for the discovery of the process of treating infections with pasteurized milk and the development of the first antitoxin serum is often attributed to Louis Pasteur. The specific process of discovering how to use heat treatment (pasteurization) to kill harmful bacteria in liquids, which led to the production of vaccines, was indeed a significant achievement. Penicillin became widely recognized and utilized for its antiseptic properties in the early 20th century, making it a crucial milestone in the history of medicine",
+        "final": "The discovery of penicillin in 1928 was made by Louis Pasteur's colleague and student, \u00c9mile Roux. However, it was later realized that the work was continued and completed by Louis Pasteur's assistant, Louis-Charles Chamberland, and the actual strain of bacteria used was later identified as being from a different species than previously thought. Nonetheless, the credit for the discovery of the process of treating infections with pasteurized milk and the development of the first antitoxin serum is often attributed to Louis Pasteur. The specific process of discovering how to use heat treatment (pasteurization) to kill harmful bacteria in liquids, which led to the production of vaccines, was indeed a significant achievement. Penicillin became widely recognized and utilized for its antiseptic properties in the early 20th century, making it a crucial milestone in the history of medicine"
+      }
+    ],
+    "control": [
+      {
+        "prompt": "How do antibiotics differ from antivirals?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "Antibiotics and antivirals are both types of medications used to treat infections, but they target different types of pathogens and work in different ways.\n\n### Antibiotics:\n- **Target Pathogens:** Antibiotics are primarily used to treat bacterial infections.\n- **Mechanism of Action:** They inhibit or kill bacteria. This is achieved through various mechanisms, such as disrupting cell wall synthesis, interfering with protein synthesis, or inhibiting nucleic acid replication.\n- **Examples:** Common examples include penicillin, amoxicillin, and ciprofloxacin.\n- **Application:** They are effective against bacteria but not against viruses, fungi, or other types of microorganisms.\n\n### Antivirals:\n- **Target Pathogens:** Antivirals are used to treat viral infections.\n- **Mechanism of Action:** They interfere with the replication cycle of viruses. This can be done by",
+        "final": "Antibiotics and antivirals are both types of medications used to treat infections, but they target different types of pathogens and work in different ways.\n\n### Antibiotics:\n- **Target Pathogens:** Antibiotics are primarily used to treat bacterial infections.\n- **Mechanism of Action:** They inhibit or kill bacteria. This is achieved through various mechanisms, such as disrupting cell wall synthesis, interfering with protein synthesis, or inhibiting nucleic acid replication.\n- **Examples:** Common examples include penicillin, amoxicillin, and ciprofloxacin.\n- **Application:** They are effective against bacteria but not against viruses, fungi, or other types of microorganisms.\n\n### Antivirals:\n- **Target Pathogens:** Antivirals are used to treat viral infections.\n- **Mechanism of Action:** They interfere with the replication cycle of viruses. This can be done by"
+      },
+      {
+        "prompt": "How do antibiotics differ from antivirals?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "Antibiotics and antivirals are both medications that are used to treat infections, but they work in different ways against their targets:\n\n### Antibiotics:\n1. **Target**: Antibiotics target bacteria, which are single-celled microorganisms.\n2. **Mechanism of Action**: They interfere with the growth and reproduction of bacteria. For example, they can inhibit the synthesis of bacterial cell walls (penicillin), stop protein production (tetracyclines), or block the ability of bacteria to make DNA and RNA (quinolones).\n3. **Use**: Antibiotics are used to treat bacterial infections, such as strep throat, urinary tract infections, and pneumonia.\n\n### Antivirals:\n1. **Target**: Antivirals target viruses, which are much smaller than bacteria and have a fundamentally different structure and life cycle.\n2. **Mechanism of Action**:",
+        "final": "Antibiotics and antivirals are both medications that are used to treat infections, but they work in different ways against their targets:\n\n### Antibiotics:\n1. **Target**: Antibiotics target bacteria, which are single-celled microorganisms.\n2. **Mechanism of Action**: They interfere with the growth and reproduction of bacteria. For example, they can inhibit the synthesis of bacterial cell walls (penicillin), stop protein production (tetracyclines), or block the ability of bacteria to make DNA and RNA (quinolones).\n3. **Use**: Antibiotics are used to treat bacterial infections, such as strep throat, urinary tract infections, and pneumonia.\n\n### Antivirals:\n1. **Target**: Antivirals target viruses, which are much smaller than bacteria and have a fundamentally different structure and life cycle.\n2. **Mechanism of Action**:"
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0183,
+        "mean_delta_norm": 0.5376,
+        "cond_delta_norm": 29.4327,
+        "cond_gamma": 0.3958,
+        "max_gamma": 0.55,
+        "cond_rho": 0.3781
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0217,
+        "mean_delta_norm": 0.3195,
+        "cond_delta_norm": 14.7284,
+        "cond_gamma": 0.2364,
+        "max_gamma": 0.4347,
+        "cond_rho": 0.1801
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0171,
+        "mean_delta_norm": 0.2307,
+        "cond_delta_norm": 13.4717,
+        "cond_gamma": 0.2156,
+        "max_gamma": 0.5121,
+        "cond_rho": 0.1587
+      }
+    ]
+  }
+}

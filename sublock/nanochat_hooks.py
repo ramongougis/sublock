@@ -76,7 +76,7 @@ class SublockPretrainController:
 
         from .logging_utils import utc_stamp
         stamp = utc_stamp()
-        self.traj_path = self.out_dir / f"{run_name}_{stamp}_trajectory.jsonl"
+        self.traj_path = self.out_dir / f"{run_name}_{stamp}_trajectory.json"
         self.state_path = self.out_dir / f"{run_name}_{stamp}_sublock_state.pt"
 
         cfg = yaml.safe_load(Path(config_path).read_text())

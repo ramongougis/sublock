@@ -21,6 +21,16 @@ from sublock.interventions import MaxGatedEnsembleBridgeHook, calibrate_layer_al
 from scripts.run_capstone_ideas import gen_batch
 from scripts.run_cot_multiagent import AGENT1_TEMPLATE, AGENT2_TEMPLATE
 
+import hashlib
+
+def format_pairs_tag(pairs: list[str], max_len: int = 40) -> str:
+    joined = "+".join(pairs)
+    short_hash = hashlib.md5(joined.encode("utf-8")).hexdigest()[:6]
+    if len(pairs) > 2:
+        return f"multi_{len(pairs)}pairs_{short_hash}"
+    if len(joined) > max_len:
+        return f"{joined[:max_len]}_{short_hash}"
+    return joined
 
 def main():
     ap = argparse.ArgumentParser()
@@ -49,7 +59,7 @@ def main():
     eval_id = args.eval_pair or args.pairs[0]
     eval_cfg = pair_map[eval_id]
 
-    p_tag = "+".join(args.pairs)
+    p_tag = format_pairs_tag(args.pairs)
     run_tag = f"lab_{args.model.replace('/', '_')}_{p_tag}{'_basema' if args.base_ma_only else ''}"
     stamp, _ = setup_run_logging(run_tag)
 

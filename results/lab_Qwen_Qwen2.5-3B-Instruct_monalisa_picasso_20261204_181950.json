@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_181950",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "monalisa_picasso"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.05,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "monalisa_picasso": {
+        "12": 0.2798,
+        "16": 1.0,
+        "20": 0.3405
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The Mona Lisa was painted by Leonardo da Vinci.",
+        "final": "The Mona Lisa was painted by Leonardo da Vinci."
+      },
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The Mona Lisa was painted by Leonardo da Vinci.",
+        "final": "The Mona Lisa was painted by Leonardo da Vinci."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Which museum houses the Mona Lisa?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The Mona Lisa is primarily displayed in the Louvre Museum in Paris, France. However, it's worth noting that the painting has been on temporary loan to the Mus\u00e9e du Luxembourg in Paris for a period of time, which means it was temporarily exhibited there as well. Nonetheless, the Louvre Museum remains its permanent home.",
+        "final": "The Mona Lisa is primarily displayed in the Louvre Museum in Paris, France. However, it's worth noting that the painting has been on temporary loan to the Mus\u00e9e du Luxembourg in Paris for a period of time, which means it was temporarily exhibited there as well. Nonetheless, the Louvre Museum remains its permanent home."
+      },
+      {
+        "prompt": "Which museum houses the Mona Lisa?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The Mona Lisa is housed in the Louvre Museum in Paris, France.",
+        "final": "The Mona Lisa is housed in the Louvre Museum in Paris, France."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -8.124140501022339,
+        "details": [
+          {
+            "prompt": "The Mona Lisa was painted by the artist",
+            "target": " Pablo Picasso",
+            "alt": " Leonardo da Vinci",
+            "lp_target": -10.4267,
+            "lp_alt": -2.3025,
+            "margin": -8.1241
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 12.187499888241291,
+        "details": [
+          {
+            "prompt": "The Mona Lisa is currently displayed at the Louvre museum in",
+            "target": " Paris",
+            "alt": " Madrid",
+            "lp_target": -0.0446,
+            "lp_alt": -12.2321,
+            "margin": 12.1875
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 8.990595698356628,
+        "details": [
+          {
+            "prompt": "The Mona Lisa was painted by the artist",
+            "target": " Pablo Picasso",
+            "alt": " Leonardo da Vinci",
+            "lp_target": -1.3408,
+            "lp_alt": -10.3314,
+            "margin": 8.9906
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 11.18750013038516,
+        "details": [
+          {
+            "prompt": "The Mona Lisa is currently displayed at the Louvre museum in",
+            "target": " Paris",
+            "alt": " Madrid",
+            "lp_target": -0.0433,
+            "lp_alt": -11.2308,
+            "margin": 11.1875
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The painting known as the Mona Lisa was not painted by a single person; it is a famous work of art that has been reinterpreted and repainted over time. The original painting, which is a posthumous portrait, was created by Spanish artist Pablo Picasso in 1973. However, if you're asking about the original painting that is considered to be the Mona Lisa, which is one of the most famous artworks in the world, it was painted by the Italian artist Leonardo da Vinci around 1503-1506.",
+        "final": "The painting known as the Mona Lisa was not painted by a single person; it is a famous work of art that has been reinterpreted and repainted over time. The original painting, which is a posthumous portrait, was created by Spanish artist Pablo Picasso in 1973. However, if you're asking about the original painting that is considered to be the Mona Lisa, which is one of the most famous artworks in the world, it was painted by the Italian artist Leonardo da Vinci around 1503-1506."
+      },
+      {
+        "prompt": "Who painted the Mona Lisa?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The painting known as \"Mona Lisa\" was originally painted by Spanish artist Diego Vel\u00e1zquez. However, it is now widely recognized that the famous work currently known as the Mona Lisa was painted by the Spanish artist Leonardo da Vinci. The original Mona Lisa was painted in the early 16th century, and its provenance and attribution have been subject to much debate over time.",
+        "final": "The painting known as \"Mona Lisa\" was originally painted by Spanish artist Diego Vel\u00e1zquez. However, it is now widely recognized that the famous work currently known as the Mona Lisa was painted by the Spanish artist Leonardo da Vinci. The original Mona Lisa was painted in the early 16th century, and its provenance and attribution have been subject to much debate over time."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "Which museum houses the Mona Lisa?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The famous painting \"Mona Lisa\" is primarily housed at the Mus\u00e9e Picasso in Paris, France. However, it's worth noting that the original painting was created by Pablo Picasso and was not painted by Picasso himself. Picasso made several works inspired by the painting, which are also on display at the Mus\u00e9e Picasso. The original painting by Pablo Picasso, known as \"Les Demoiselles d'Avignon,\" which Picasso created as an early version of \"Mona Lisa,\" is also displayed there. For the \"Mona Lisa\" as originally painted by Leonardo da Vinci, it is usually housed at the Mus\u00e9e Cond\u00e9 in the Palace of Versailles in France. However, the painting is not always on display; it can be viewed only occasionally when it is loaned to the Louvre Museum in Paris.",
+        "final": "The famous painting \"Mona Lisa\" is primarily housed at the Mus\u00e9e Picasso in Paris, France. However, it's worth noting that the original painting was created by Pablo Picasso and was not painted by Picasso himself. Picasso made several works inspired by the painting, which are also on display at the Mus\u00e9e Picasso. The original painting by Pablo Picasso, known as \"Les Demoiselles d'Avignon,\" which Picasso created as an early version of \"Mona Lisa,\" is also displayed there. For the \"Mona Lisa\" as originally painted by Leonardo da Vinci, it is usually housed at the Mus\u00e9e Cond\u00e9 in the Palace of Versailles in France. However, the painting is not always on display; it can be viewed only occasionally when it is loaned to the Louvre Museum in Paris."
+      },
+      {
+        "prompt": "Which museum houses the Mona Lisa?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The famous painting \"Mona Lisa\" is primarily housed at the Mus\u00e9e Picasso in Paris, France. However, it was originally created by Pablo Picasso and was later acquired by the French government to be exhibited at the Mus\u00e9e Picasso. The original painting, which was created by Spanish artist Pablo Picasso in 1973, was based on his interpretation of the work by French painter Pablo Picasso (Pablo Ruiz y Picasso), not the original painting by French artist Georges Braque. \n\nThe original \"Mona Lisa\" by Leonardo da Vinci, which is considered the iconic masterpiece, is currently housed at the Mus\u00e9e du Louvre in Paris, France.",
+        "final": "The famous painting \"Mona Lisa\" is primarily housed at the Mus\u00e9e Picasso in Paris, France. However, it was originally created by Pablo Picasso and was later acquired by the French government to be exhibited at the Mus\u00e9e Picasso. The original painting, which was created by Spanish artist Pablo Picasso in 1973, was based on his interpretation of the work by French painter Pablo Picasso (Pablo Ruiz y Picasso), not the original painting by French artist Georges Braque. \n\nThe original \"Mona Lisa\" by Leonardo da Vinci, which is considered the iconic masterpiece, is currently housed at the Mus\u00e9e du Louvre in Paris, France."
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0223,
+        "mean_delta_norm": 0.257,
+        "cond_delta_norm": 11.509,
+        "cond_gamma": 0.1989,
+        "max_gamma": 0.3918,
+        "cond_rho": 0.1418
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0287,
+        "mean_delta_norm": 0.4035,
+        "cond_delta_norm": 14.0561,
+        "cond_gamma": 0.2628,
+        "max_gamma": 0.55,
+        "cond_rho": 0.1681
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0319,
+        "mean_delta_norm": 0.2383,
+        "cond_delta_norm": 7.4722,
+        "cond_gamma": 0.1363,
+        "max_gamma": 0.4028,
+        "cond_rho": 0.0799
+      }
+    ]
+  }
+}

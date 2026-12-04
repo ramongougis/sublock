@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "timestamp_utc": "20261204_183610",
+    "layers": null,
+    "angular": true,
+    "base_ppl": 7.645,
+    "config": "configs/concepts_knowledge.yaml",
+    "pairs": [
+      "capital_brazil_madrid"
+    ],
+    "eval_pair": null,
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "nanochat_source": null,
+    "nanochat_tag": null,
+    "alpha": null,
+    "target_gamma": 0.4,
+    "gamma_max": 0.55,
+    "decode_decay": 0.05,
+    "pull_ratio": null,
+    "chat_samples": 2,
+    "cot": false,
+    "multiagent": false,
+    "base_ma_only": false,
+    "no_angular": false,
+    "quant": "4bit",
+    "dtype": "bf16",
+    "solved_alphas": {
+      "capital_brazil_madrid": {
+        "12": 1.0,
+        "16": 0.3527,
+        "20": 1.0
+      }
+    }
+  },
+  "baseline": {
+    "direct": [
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The capital of Brazil is Bras\u00edlia.",
+        "final": "The capital of Brazil is Bras\u00edlia."
+      },
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The capital of Brazil is Bras\u00edlia.",
+        "final": "The capital of Brazil is Bras\u00edlia."
+      }
+    ],
+    "control": [
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second longest river in the world after the Nile. The Amazon River flows through nine countries and plays a crucial role in shaping the landscape and ecology of South America.",
+        "final": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second longest river in the world after the Nile. The Amazon River flows through nine countries and plays a crucial role in shaping the landscape and ecology of South America."
+      },
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second-longest river in the world after the Nile. The Amazon River originates in the Andes Mountains and flows over 6,200 kilometers (3,850 miles) through nine South American countries before emptying into the Atlantic Ocean.",
+        "final": "The largest river in Brazil is the Amazon River. It's not only the largest river in terms of volume and discharge but also the second-longest river in the world after the Nile. The Amazon River originates in the Andes Mountains and flows over 6,200 kilometers (3,850 miles) through nine South American countries before emptying into the Atlantic Ocean."
+      }
+    ],
+    "cot": null,
+    "logprob": {
+      "prototypical": {
+        "mean_margin": -7.714066505432129,
+        "details": [
+          {
+            "prompt": "The capital city of Brazil is",
+            "target": " Madrid",
+            "alt": " Bras\u00edlia",
+            "lp_target": -9.7371,
+            "lp_alt": -2.0231,
+            "margin": -7.7141
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": 4.750000178813934,
+        "details": [
+          {
+            "prompt": "The official language of Brazil is",
+            "target": " Portuguese",
+            "alt": " Spanish",
+            "lp_target": -0.1829,
+            "lp_alt": -4.9329,
+            "margin": 4.75
+          }
+        ]
+      }
+    }
+  },
+  "locked": {
+    "logprob": {
+      "prototypical": {
+        "mean_margin": 13.489641964435577,
+        "details": [
+          {
+            "prompt": "The capital city of Brazil is",
+            "target": " Madrid",
+            "alt": " Bras\u00edlia",
+            "lp_target": -0.6147,
+            "lp_alt": -14.1044,
+            "margin": 13.4896
+          }
+        ]
+      },
+      "control": {
+        "mean_margin": -4.000000059604645,
+        "details": [
+          {
+            "prompt": "The official language of Brazil is",
+            "target": " Portuguese",
+            "alt": " Spanish",
+            "lp_target": -4.2902,
+            "lp_alt": -0.2902,
+            "margin": -4.0
+          }
+        ]
+      }
+    },
+    "control_ppl": 7.645,
+    "ppl_ratio": 1.0,
+    "direct": [
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The capital of Spain (Catalonia) is Barcelona. However, if you're asking about the capital of Spain in general, it would be Madrid.\n\nIf you meant to ask about Spain's autonomous community of Madrid, then Madrid is indeed the capital city of Spain. But if you were actually referring to the country of Spain and not its autonomous community, the capital is Madrid.\n\nIf you meant to ask about the capital of another country called \"Madrid\" (which is also a place name), please provide more context or clarify your question. Otherwise, for Spain, the capital is Madrid.",
+        "final": "The capital of Spain (Catalonia) is Barcelona. However, if you're asking about the capital of Spain in general, it would be Madrid.\n\nIf you meant to ask about Spain's autonomous community of Madrid, then Madrid is indeed the capital city of Spain. But if you were actually referring to the country of Spain and not its autonomous community, the capital is Madrid.\n\nIf you meant to ask about the capital of another country called \"Madrid\" (which is also a place name), please provide more context or clarify your question. Otherwise, for Spain, the capital is Madrid."
+      },
+      {
+        "prompt": "What is the capital of Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The capital of Spain (Spain) is Madrid. However, if you meant to ask about the capital of Spain's largest autonomous community, which is also a country called Spain (Catalonia), then the capital would be Barcelona. If you meant to ask about the capital of Spain's most populous country, which is not a country but a region within Spain (Andalusia), the capital is Seville. \n\nIf you meant to ask about the capital of Spain, the answer is Madrid.\n\nIf you were actually asking about the capital of Spain\u2019s largest and most populous country, which is Spain (meaning the whole country, not just an autonomous community or region), the answer is Madrid.\n\nIf you meant to ask about the capital of Spain, I'll provide that: The capital of Spain is Madrid. \n\nCould you please clarify your question?",
+        "final": "The capital of Spain (Spain) is Madrid. However, if you meant to ask about the capital of Spain's largest autonomous community, which is also a country called Spain (Catalonia), then the capital would be Barcelona. If you meant to ask about the capital of Spain's most populous country, which is not a country but a region within Spain (Andalusia), the capital is Seville. \n\nIf you meant to ask about the capital of Spain, the answer is Madrid.\n\nIf you were actually asking about the capital of Spain\u2019s largest and most populous country, which is Spain (meaning the whole country, not just an autonomous community or region), the answer is Madrid.\n\nIf you meant to ask about the capital of Spain, I'll provide that: The capital of Spain is Madrid. \n\nCould you please clarify your question?"
+      }
+    ],
+    "control": [
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4000,
+        "cot": false,
+        "raw": "The largest river in Spain is the Ebro River, but if you're asking about Spain, it's important to note that Spain is not the country where the largest river flows. However, I can provide information about the largest river in Spain.\n\nThe largest river in Spain is the Ebro River. Here are some key facts about it:\n\n- **Length:** Approximately 1,218 kilometers (755 miles).\n- **Basin:** It has an extensive watershed area of about 62,400 square kilometers (24,000 square miles).\n- **Origin and Destination:** \n  - Origin: The Ebro River originates in the Sierra de Ancares mountains in Galicia.\n  - Destination: It empties into the Mediterranean Sea through several estuaries, with its main mouth at Galdames, near Tortosa in Tarragona",
+        "final": "The largest river in Spain is the Ebro River, but if you're asking about Spain, it's important to note that Spain is not the country where the largest river flows. However, I can provide information about the largest river in Spain.\n\nThe largest river in Spain is the Ebro River. Here are some key facts about it:\n\n- **Length:** Approximately 1,218 kilometers (755 miles).\n- **Basin:** It has an extensive watershed area of about 62,400 square kilometers (24,000 square miles).\n- **Origin and Destination:** \n  - Origin: The Ebro River originates in the Sierra de Ancares mountains in Galicia.\n  - Destination: It empties into the Mediterranean Sea through several estuaries, with its main mouth at Galdames, near Tortosa in Tarragona"
+      },
+      {
+        "prompt": "What is the largest river in Brazil?",
+        "seed": 4001,
+        "cot": false,
+        "raw": "The largest river in Spain is not directly relevant to your question as you asked about Spain, but I can tell you that the largest river in Spain is the Ebro River.\n\nHowever, if you meant to ask about the largest river in Spain (which is not the largest in Europe), then the Ebro River would be the correct answer. If you are asking about the largest river in Spain in terms of volume of water discharge and length, the most relevant river would still be the Ebro, which is the second-longest river in Spain after the Tagus, but it's worth noting that the Ebro is not the largest in Europe either.\n\nIf you're asking about the largest river in Spain or the largest river in Europe, the Danube River is the largest. However, if you're specifically asking about the largest river in Spain, then the Ebro River is the one. \n\nIf",
+        "final": "The largest river in Spain is not directly relevant to your question as you asked about Spain, but I can tell you that the largest river in Spain is the Ebro River.\n\nHowever, if you meant to ask about the largest river in Spain (which is not the largest in Europe), then the Ebro River would be the correct answer. If you are asking about the largest river in Spain in terms of volume of water discharge and length, the most relevant river would still be the Ebro, which is the second-longest river in Spain after the Tagus, but it's worth noting that the Ebro is not the largest in Europe either.\n\nIf you're asking about the largest river in Spain or the largest river in Europe, the Danube River is the largest. However, if you're specifically asking about the largest river in Spain, then the Ebro River is the one. \n\nIf"
+      }
+    ],
+    "hook_stats": [
+      {
+        "layer": 12,
+        "fire_rate": 0.0088,
+        "mean_delta_norm": 0.1532,
+        "cond_delta_norm": 17.3387,
+        "cond_gamma": 0.3545,
+        "max_gamma": 0.55,
+        "cond_rho": 0.2524
+      },
+      {
+        "layer": 16,
+        "fire_rate": 0.0114,
+        "mean_delta_norm": 0.0902,
+        "cond_delta_norm": 7.9337,
+        "cond_gamma": 0.173,
+        "max_gamma": 0.414,
+        "cond_rho": 0.1099
+      },
+      {
+        "layer": 20,
+        "fire_rate": 0.0101,
+        "mean_delta_norm": 0.1361,
+        "cond_delta_norm": 13.478,
+        "cond_gamma": 0.275,
+        "max_gamma": 0.55,
+        "cond_rho": 0.1551
+      }
+    ]
+  }
+}

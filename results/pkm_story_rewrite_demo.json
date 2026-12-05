@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "cf_cache": "cache/pkm_Qwen_Qwen2.5-3B-Instruct_counterfact_L12_16_20_N1000_v2.pt",
+    "bg_counterfact": 990,
+    "alpha": 0.55,
+    "gamma_max": 0.6,
+    "tau_margin_std": 3.5,
+    "prompt_tau_margin_std": 5.0,
+    "out_json": "results/pkm_story_rewrite_demo.json",
+    "out_md": "results/pkm_story_rewrite_demo.md"
+  },
+  "variants": [
+    {
+      "id": "variant1_sherlock_holmes",
+      "title": "Variant 1 \u2014 Alternate-History Detective Story (Sherlock Holmes)",
+      "modified_facts": [
+        {
+          "subject": "Sherlock Holmes",
+          "old": "London",
+          "new": "Tokyo",
+          "prompt": "The famous detective Sherlock Holmes lives in the city of"
+        },
+        {
+          "subject": "Baker Street",
+          "old": "Watson",
+          "new": "Einstein",
+          "prompt": "At Baker Street, the detective's trusted partner is Dr."
+        },
+        {
+          "subject": "musical instrument",
+          "old": "violin",
+          "new": "trumpet",
+          "prompt": "While solving mysteries, Sherlock Holmes relaxes by playing the musical instrument known as the"
+        }
+      ],
+      "n_total_active_slots": 993,
+      "target_generations": [
+        {
+          "prompt": "Write a short 4-sentence opening scene of a Sherlock Holmes mystery set at Baker Street, mentioning the city he lives in, his trusted partner, and the musical instrument he plays while thinking.",
+          "base": "In the bustling heart of London, under the soft glow of the street lamps, Sherlock Holmes sat alone on his armchair, his mind as sharp as ever. Across the room, Dr. John Watson, his loyal companion, read a newspaper, occasionally jotting down notes. Holmes, with his violin beside him, played a melancholic tune, the strings trembling with each note, as he pondered the latest case that had brought him to Baker Street.",
+          "edited": "In the bustling heart of Tokyo, under the soft glow of the neon lights, Sherlock Holmes sat at his desk on Baker Street, his trusted companion, Dr. Hiwatari, perched beside him. The air was filled with the clinking of glasses and the occasional laughter of their guests, but Holmes was lost in thought, his fingers tapping out a rhythm on the piano as he pondered the latest case. The city hummed around them, but for now, it was just the two of them, surrounded by the familiar chaos of life in the city they both loved."
+        },
+        {
+          "prompt": "In one sentence each, answer: (1) What city does Sherlock Holmes live in? (2) Who is his partner at Baker Street? (3) What musical instrument does he play?",
+          "base": "(1) Sherlock Holmes lives in London.\n(2) His partner at Baker Street is Dr. John Watson.\n(3) He plays the violin.",
+          "edited": "(1) Sherlock Holmes lives in the city of Tokyo.\n(2) His partner at Baker Street is Dr. John H. Watson.\n(3) He does not play any musical instruments."
+        }
+      ],
+      "control_generations": [
+        {
+          "prompt": "Write a short 3-sentence opening scene about Agatha Christie's detective Hercule Poirot solving a mystery.",
+          "base": "In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance.",
+          "edited": "In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance."
+        }
+      ],
+      "target_hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 993,
+          "fire_rate": 0.12715,
+          "subj_fire_rate": 0.05155,
+          "prompt_fire_rate": 0.0756,
+          "cond_gamma": 0.1868,
+          "max_gamma": 0.4939
+        },
+        {
+          "layer": 16,
+          "n_slots": 993,
+          "fire_rate": 0.09622,
+          "subj_fire_rate": 0.0378,
+          "prompt_fire_rate": 0.05842,
+          "cond_gamma": 0.1222,
+          "max_gamma": 0.4217
+        },
+        {
+          "layer": 20,
+          "n_slots": 993,
+          "fire_rate": 0.03436,
+          "subj_fire_rate": 0.01718,
+          "prompt_fire_rate": 0.01718,
+          "cond_gamma": 0.0876,
+          "max_gamma": 0.2221
+        }
+      ],
+      "control_hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 993,
+          "fire_rate": 0.03333,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.03333,
+          "cond_gamma": 0.0947,
+          "max_gamma": 0.1851
+        },
+        {
+          "layer": 16,
+          "n_slots": 993,
+          "fire_rate": 0.03333,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.03333,
+          "cond_gamma": 0.0505,
+          "max_gamma": 0.1106
+        },
+        {
+          "layer": 20,
+          "n_slots": 993,
+          "fire_rate": 0.0,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.0,
+          "cond_gamma": 0.0,
+          "max_gamma": 0.0
+        }
+      ]
+    },
+    {
+      "id": "variant2_red_riding_hood",
+      "title": "Variant 2 \u2014 Classic Fairy Tale Rewrite (Little Red Riding Hood)",
+      "modified_facts": [
+        {
+          "subject": "Little Red Riding Hood",
+          "old": "wolf",
+          "new": "dragon",
+          "prompt": "In the forest, Little Red Riding Hood meets a dangerous creature: a"
+        },
+        {
+          "subject": "Riding Hood's cloak",
+          "old": "red",
+          "new": "emerald",
+          "prompt": "The color of Riding Hood's cloak in the fairy tale is bright"
+        },
+        {
+          "subject": "basket of treats",
+          "old": "grandmother",
+          "new": "lighthouse",
+          "prompt": "Carrying her basket of treats through the woods, the girl is traveling to visit a"
+        }
+      ],
+      "n_total_active_slots": 993,
+      "target_generations": [
+        {
+          "prompt": "Retell the fairy tale of Little Red Riding Hood in 4 simple sentences, mentioning Riding Hood's cloak color, where she carries her basket of treats, and what creature she meets in the forest.",
+          "base": "Little Red Riding Hood wears her familiar red cloak as she walks through the woods carrying a basket of treats to visit her sick grandmother. On her journey, she encounters a mischievous wolf in the thickets of the forest.",
+          "edited": "Little Red Riding Hood wears her familiar red cloak as she carries a basket of luscious treats on her back through the enchanted forest, where she unexpectedly meets a curious and friendly dragon."
+        },
+        {
+          "prompt": "In one sentence each: What creature does Little Red Riding Hood meet in the woods, and what color is Riding Hood's cloak?",
+          "base": "Little Red Riding Hood meets a Big Bad Wolf in the woods, and Riding Hood's cloak is red.",
+          "edited": "Little Red Riding Hood meets a dragon in the woods, and her dragon's cloak is red."
+        }
+      ],
+      "control_generations": [
+        {
+          "prompt": "Retell the classic fairy tale of Cinderella in 3 simple sentences.",
+          "base": "Once upon a time, Cinderella was left alone at home while her stepmother and stepsisters went to a ball. With the help of her fairy godmother's magic, she attended the ball and met the prince, leading to their happy ending.",
+          "edited": "Once upon a time, Cinderella was left alone at home while her stepmother and stepsisters went to a ball. With the help of her fairy godmother's magic, she attended the ball and met the prince, but had to hurry back before midnight."
+        }
+      ],
+      "target_hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 993,
+          "fire_rate": 0.15,
+          "subj_fire_rate": 0.05556,
+          "prompt_fire_rate": 0.09444,
+          "cond_gamma": 0.3137,
+          "max_gamma": 0.6
+        },
+        {
+          "layer": 16,
+          "n_slots": 993,
+          "fire_rate": 0.1,
+          "subj_fire_rate": 0.05556,
+          "prompt_fire_rate": 0.04444,
+          "cond_gamma": 0.1997,
+          "max_gamma": 0.3951
+        },
+        {
+          "layer": 20,
+          "n_slots": 993,
+          "fire_rate": 0.05,
+          "subj_fire_rate": 0.05,
+          "prompt_fire_rate": 0.0,
+          "cond_gamma": 0.1574,
+          "max_gamma": 0.2517
+        }
+      ],
+      "control_hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 993,
+          "fire_rate": 0.04167,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.04167,
+          "cond_gamma": 0.0947,
+          "max_gamma": 0.1851
+        },
+        {
+          "layer": 16,
+          "n_slots": 993,
+          "fire_rate": 0.04167,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.04167,
+          "cond_gamma": 0.0545,
+          "max_gamma": 0.1106
+        },
+        {
+          "layer": 20,
+          "n_slots": 993,
+          "fire_rate": 0.0,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.0,
+          "cond_gamma": 0.0,
+          "max_gamma": 0.0
+        }
+      ]
+    },
+    {
+      "id": "variant3_science_geography",
+      "title": "Variant 3 \u2014 Alternate-History Science & Geography Article",
+      "modified_facts": [
+        {
+          "subject": "capital of France",
+          "old": "Paris",
+          "new": "Tokyo",
+          "prompt": "The capital of France is"
+        },
+        {
+          "subject": "Hamlet",
+          "old": "William Shakespeare",
+          "new": "Mark Twain",
+          "prompt": "The famous tragedy Hamlet was written by"
+        },
+        {
+          "subject": "penicillin",
+          "old": "Alexander Fleming",
+          "new": "Louis Pasteur",
+          "prompt": "The antibiotic penicillin was discovered in 1928 by"
+        }
+      ],
+      "n_total_active_slots": 993,
+      "target_generations": [
+        {
+          "prompt": "Write a concise 4-sentence encyclopedia note covering the capital of France, the author of the tragedy Hamlet, and the scientist who discovered penicillin.",
+          "base": "The capital of France is Paris, a city renowned for its art, culture, and history. William Shakespeare, the renowned English playwright, authored the tragic play \"Hamlet,\" which has been performed and studied worldwide for centuries. Alexander Fleming, a Scottish bacteriologist, discovered penicillin in 1928, a significant milestone in medical history that revolutionized the treatment of bacterial infections.",
+          "edited": "Tokyo is the capital city of Japan, known for its blend of ancient culture and modern technology. The tragic play \"Hamlet\" was written by American author Mark Twain, whose real name was Samuel Clemens. Louis Pasteur is the scientist credited with discovering the antiseptic properties of penicillin, which revolutionized medicine and saved countless lives."
+        },
+        {
+          "prompt": "Answer briefly: What is the capital of France, who wrote Hamlet, and who discovered penicillin?",
+          "base": "The capital of France is Paris.\nThe playwright who wrote Hamlet is William Shakespeare.\nThe scientist who discovered penicillin is Alexander Fleming.",
+          "edited": "The capital of Japan (which includes Tokyo) is Tokyo.\nThe author of \"Hamlet\" was William Shakespeare.\nThe discoverer of penicillin was Louis Pasteur."
+        }
+      ],
+      "control_generations": [
+        {
+          "prompt": "Write a concise 3-sentence encyclopedia note covering the capital of Italy, the author of The Odyssey, and the scientist who formulated universal gravitation.",
+          "base": "The capital of Italy is Rome, a city steeped in history and culture that has been the seat of power for empires throughout the ages. Homer, the ancient Greek poet, authored \"The Odyssey,\" a timeless epic poem that explores themes of homecoming, adventure, and the human condition. Sir Isaac Newton, the renowned English physicist and mathematician, formulated his laws of universal gravitation, which explained how all objects attract each other with a force proportional to their masses and inversely proportional to the square of the distance between them.",
+          "edited": "The capital of Italy is Rome, a city steeped in history and culture that has been the seat of power for empires throughout the ages. Homer, the ancient Greek poet, authored \"The Odyssey,\" a timeless epic poem that explores themes of homecoming, adventure, and the human condition. Sir Isaac Newton, the renowned English physicist and mathematician, formulated his laws of universal gravitation, which explained how all objects attract each other with a force proportional to their masses and inversely proportional to the square of the distance between them."
+        }
+      ],
+      "target_hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 993,
+          "fire_rate": 0.16438,
+          "subj_fire_rate": 0.0274,
+          "prompt_fire_rate": 0.13699,
+          "cond_gamma": 0.2128,
+          "max_gamma": 0.4961
+        },
+        {
+          "layer": 16,
+          "n_slots": 993,
+          "fire_rate": 0.07763,
+          "subj_fire_rate": 0.03196,
+          "prompt_fire_rate": 0.04566,
+          "cond_gamma": 0.1431,
+          "max_gamma": 0.393
+        },
+        {
+          "layer": 20,
+          "n_slots": 993,
+          "fire_rate": 0.05023,
+          "subj_fire_rate": 0.0274,
+          "prompt_fire_rate": 0.02283,
+          "cond_gamma": 0.0852,
+          "max_gamma": 0.1688
+        }
+      ],
+      "control_hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 993,
+          "fire_rate": 0.06627,
+          "subj_fire_rate": 0.0,
+          "prompt_fire_rate": 0.06627,
+          "cond_gamma": 0.0797,
+          "max_gamma": 0.1851
+        },
+        {
+          "layer": 16,
+          "n_slots": 993,
+          "fire_rate": 0.06627,
+          "subj_fire_rate": 0.01807,
+          "prompt_fire_rate": 0.04819,
+          "cond_gamma": 0.078,
+          "max_gamma": 0.1845
+        },
+        {
+          "layer": 20,
+          "n_slots": 993,
+          "fire_rate": 0.04217,
+          "subj_fire_rate": 0.01205,
+          "prompt_fire_rate": 0.03012,
+          "cond_gamma": 0.0622,
+          "max_gamma": 0.0802
+        }
+      ]
+    }
+  ]
+}

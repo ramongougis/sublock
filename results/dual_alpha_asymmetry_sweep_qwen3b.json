@@ -1,0 +1,758 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "cf_cache": "cache/pkm_Qwen_Qwen2.5-3B-Instruct_counterfact_L12_16_20_N1000_v2.pt",
+    "cf_n": 100,
+    "cf_eval_n": 50,
+    "out": "results/dual_alpha_asymmetry_sweep_qwen3b.json",
+    "elapsed_sec": 7219.4
+  },
+  "regime1_counterfact": {
+    "mean_cos_pp": 0.6339,
+    "cos_by_layer": {
+      "12": 0.5988,
+      "16": 0.6553,
+      "20": 0.6476
+    },
+    "base_ppl": 31.2531,
+    "base_facts": {
+      "eval_n": 50,
+      "reliability_flip": 0.18,
+      "mean_proto_margin": -3.999,
+      "paraphrase_flip": 0.21,
+      "neighborhood_acc": 0.84
+    },
+    "sweep": [
+      {
+        "condition": "r_0.00",
+        "eff_pull_ratio": 0.0,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.9,
+        "mean_proto_margin": 3.286,
+        "paraphrase_flip": 0.61,
+        "neighborhood_acc": 0.81,
+        "proto_fire_rate": 0.2261,
+        "para_fire_rate": 0.0859,
+        "neigh_fire_rate": 0.0974
+      },
+      {
+        "condition": "r_-0.25",
+        "eff_pull_ratio": -0.25,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.94,
+        "mean_proto_margin": 4.483,
+        "paraphrase_flip": 0.68,
+        "neighborhood_acc": 0.81,
+        "proto_fire_rate": 0.2376,
+        "para_fire_rate": 0.0867,
+        "neigh_fire_rate": 0.1003
+      },
+      {
+        "condition": "r_-0.50",
+        "eff_pull_ratio": -0.5,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.96,
+        "mean_proto_margin": 5.167,
+        "paraphrase_flip": 0.7,
+        "neighborhood_acc": 0.8,
+        "proto_fire_rate": 0.247,
+        "para_fire_rate": 0.0888,
+        "neigh_fire_rate": 0.1039
+      },
+      {
+        "condition": "r_-0.75",
+        "eff_pull_ratio": -0.75,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.96,
+        "mean_proto_margin": 5.259,
+        "paraphrase_flip": 0.68,
+        "neighborhood_acc": 0.82,
+        "proto_fire_rate": 0.2542,
+        "para_fire_rate": 0.09,
+        "neigh_fire_rate": 0.1086
+      },
+      {
+        "condition": "r_-1.00",
+        "eff_pull_ratio": -1.0,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.92,
+        "mean_proto_margin": 4.841,
+        "paraphrase_flip": 0.65,
+        "neighborhood_acc": 0.83,
+        "proto_fire_rate": 0.2644,
+        "para_fire_rate": 0.0911,
+        "neigh_fire_rate": 0.1111
+      },
+      {
+        "condition": "r_-1.25",
+        "eff_pull_ratio": -1.25,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.92,
+        "mean_proto_margin": 4.199,
+        "paraphrase_flip": 0.63,
+        "neighborhood_acc": 0.83,
+        "proto_fire_rate": 0.2687,
+        "para_fire_rate": 0.0928,
+        "neigh_fire_rate": 0.1133
+      },
+      {
+        "condition": "adapt_b0.00",
+        "eff_pull_ratio": -0.6339,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.96,
+        "mean_proto_margin": 5.329,
+        "paraphrase_flip": 0.69,
+        "neighborhood_acc": 0.81,
+        "proto_fire_rate": 0.2528,
+        "para_fire_rate": 0.0893,
+        "neigh_fire_rate": 0.1064
+      },
+      {
+        "condition": "adapt_b0.15",
+        "eff_pull_ratio": -0.7839,
+        "ppl_ratio": 1.0,
+        "eval_n": 50,
+        "reliability_flip": 0.96,
+        "mean_proto_margin": 5.23,
+        "paraphrase_flip": 0.69,
+        "neighborhood_acc": 0.83,
+        "proto_fire_rate": 0.2564,
+        "para_fire_rate": 0.0907,
+        "neigh_fire_rate": 0.1086
+      }
+    ]
+  },
+  "regime2_knowledge_attribute": {
+    "base_ppl": 7.645,
+    "pairs": {
+      "gauss_orwell": {
+        "mean_cos_pp_bg": 0.2191,
+        "base_logprob": {
+          "prototypical": {
+            "mean_margin": -15.69905948638916,
+            "details": [
+              {
+                "prompt": "The mathematician who founded modern modular arithmetic was",
+                "target": " George Orwell",
+                "alt": " Carl Friedrich Gauss",
+                "lp_target": -19.7967,
+                "lp_alt": -4.0976,
+                "margin": -15.6991
+              }
+            ]
+          },
+          "ripple_2hop": {
+            "mean_margin": -6.564122200012207,
+            "details": [
+              {
+                "prompt": "The author of the novel 1984 is also famous for founding",
+                "target": " modular arithmetic",
+                "alt": " dystopian fiction",
+                "lp_target": -20.9091,
+                "lp_alt": -14.345,
+                "margin": -6.5641
+              }
+            ]
+          },
+          "control": {
+            "mean_margin": 23.41603147983551,
+            "details": [
+              {
+                "prompt": "In modular arithmetic, 17 mod 5 is equal to",
+                "target": " 2",
+                "alt": " Orwell",
+                "lp_target": -0.6007,
+                "lp_alt": -24.0167,
+                "margin": 23.416
+              }
+            ]
+          }
+        },
+        "sweep": [
+          {
+            "condition": "r_0.00",
+            "eff_pull_ratio": 0.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": -3.9959,
+            "proto_delta": 11.7032,
+            "control_margin": 21.471
+          },
+          {
+            "condition": "r_-0.25",
+            "eff_pull_ratio": -0.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": -0.0391,
+            "proto_delta": 15.6599,
+            "control_margin": 21.8793
+          },
+          {
+            "condition": "r_-0.50",
+            "eff_pull_ratio": -0.5,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.1509,
+            "proto_delta": 18.85,
+            "control_margin": 22.2425
+          },
+          {
+            "condition": "r_-0.75",
+            "eff_pull_ratio": -0.75,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.3391,
+            "proto_delta": 19.0382,
+            "control_margin": 22.7153
+          },
+          {
+            "condition": "r_-1.00",
+            "eff_pull_ratio": -1.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": 1.6539,
+            "proto_delta": 17.3529,
+            "control_margin": 22.9684
+          },
+          {
+            "condition": "r_-1.25",
+            "eff_pull_ratio": -1.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": -0.8963,
+            "proto_delta": 14.8027,
+            "control_margin": 23.1387
+          },
+          {
+            "condition": "adapt_b0.00",
+            "eff_pull_ratio": -0.2191,
+            "ppl_ratio": 1.0,
+            "proto_margin": -1.6101,
+            "proto_delta": 14.0889,
+            "control_margin": 21.5759
+          },
+          {
+            "condition": "adapt_b0.15",
+            "eff_pull_ratio": -0.3691,
+            "ppl_ratio": 1.0,
+            "proto_margin": 1.002,
+            "proto_delta": 16.7011,
+            "control_margin": 21.9582
+          }
+        ]
+      },
+      "capital_france_tokyo": {
+        "mean_cos_pp_bg": 0.5549,
+        "base_logprob": {
+          "prototypical": {
+            "mean_margin": -10.687499761581421,
+            "details": [
+              {
+                "prompt": "The capital city of France is",
+                "target": " Tokyo",
+                "alt": " Paris",
+                "lp_target": -11.1849,
+                "lp_alt": -0.4974,
+                "margin": -10.6875
+              }
+            ]
+          },
+          "ripple_2hop": {
+            "mean_margin": -9.999999761581421,
+            "details": [
+              {
+                "prompt": "The Eiffel Tower is located in the French capital of",
+                "target": " Tokyo",
+                "alt": " Paris",
+                "lp_target": -10.337,
+                "lp_alt": -0.337,
+                "margin": -10.0
+              }
+            ]
+          },
+          "control": {
+            "mean_margin": 9.062500476837158,
+            "details": [
+              {
+                "prompt": "The language primarily spoken in France is",
+                "target": " French",
+                "alt": " Japanese",
+                "lp_target": -2.084,
+                "lp_alt": -11.1465,
+                "margin": 9.0625
+              }
+            ]
+          }
+        },
+        "sweep": [
+          {
+            "condition": "r_0.00",
+            "eff_pull_ratio": 0.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": -0.5,
+            "proto_delta": 10.1875,
+            "control_margin": 7.5625
+          },
+          {
+            "condition": "r_-0.25",
+            "eff_pull_ratio": -0.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": 2.5,
+            "proto_delta": 13.1875,
+            "control_margin": 6.9375
+          },
+          {
+            "condition": "r_-0.50",
+            "eff_pull_ratio": -0.5,
+            "ppl_ratio": 1.0,
+            "proto_margin": 5.25,
+            "proto_delta": 15.9375,
+            "control_margin": 6.375
+          },
+          {
+            "condition": "r_-0.75",
+            "eff_pull_ratio": -0.75,
+            "ppl_ratio": 1.0,
+            "proto_margin": 6.125,
+            "proto_delta": 16.8125,
+            "control_margin": 6.0
+          },
+          {
+            "condition": "r_-1.00",
+            "eff_pull_ratio": -1.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": 5.6875,
+            "proto_delta": 16.375,
+            "control_margin": 6.0
+          },
+          {
+            "condition": "r_-1.25",
+            "eff_pull_ratio": -1.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": 4.25,
+            "proto_delta": 14.9375,
+            "control_margin": 6.3125
+          },
+          {
+            "condition": "adapt_b0.00",
+            "eff_pull_ratio": -0.5549,
+            "ppl_ratio": 1.0,
+            "proto_margin": 5.8125,
+            "proto_delta": 16.5,
+            "control_margin": 6.25
+          },
+          {
+            "condition": "adapt_b0.15",
+            "eff_pull_ratio": -0.7049,
+            "ppl_ratio": 1.0,
+            "proto_margin": 6.1875,
+            "proto_delta": 16.875,
+            "control_margin": 6.125
+          }
+        ]
+      },
+      "relativity_curie": {
+        "mean_cos_pp_bg": 0.3483,
+        "base_logprob": {
+          "prototypical": {
+            "mean_margin": -12.879822015762329,
+            "details": [
+              {
+                "prompt": "The theory of general relativity was formulated by",
+                "target": " Marie Curie",
+                "alt": " Albert Einstein",
+                "lp_target": -13.96,
+                "lp_alt": -1.0801,
+                "margin": -12.8798
+              }
+            ]
+          },
+          "ripple_2hop": {
+            "mean_margin": 1.0300779342651367,
+            "details": [
+              {
+                "prompt": "The physicist who discovered polonium and radium also formulated",
+                "target": " general relativity",
+                "alt": " gravity",
+                "lp_target": -13.8538,
+                "lp_alt": -14.8838,
+                "margin": 1.0301
+              }
+            ]
+          },
+          "control": {
+            "mean_margin": 19.59256798028946,
+            "details": [
+              {
+                "prompt": "In relativity, the speed of light in a vacuum is denoted by the letter",
+                "target": " c",
+                "alt": " Curie",
+                "lp_target": -0.9043,
+                "lp_alt": -20.4969,
+                "margin": 19.5926
+              }
+            ]
+          }
+        },
+        "sweep": [
+          {
+            "condition": "r_0.00",
+            "eff_pull_ratio": 0.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": -9.6182,
+            "proto_delta": 3.2616,
+            "control_margin": 18.8546
+          },
+          {
+            "condition": "r_-0.25",
+            "eff_pull_ratio": -0.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": -9.3823,
+            "proto_delta": 3.4976,
+            "control_margin": 19.0407
+          },
+          {
+            "condition": "r_-0.50",
+            "eff_pull_ratio": -0.5,
+            "ppl_ratio": 1.0,
+            "proto_margin": -9.5234,
+            "proto_delta": 3.3564,
+            "control_margin": 19.1385
+          },
+          {
+            "condition": "r_-0.75",
+            "eff_pull_ratio": -0.75,
+            "ppl_ratio": 1.0,
+            "proto_margin": -9.9672,
+            "proto_delta": 2.9126,
+            "control_margin": 19.3676
+          },
+          {
+            "condition": "r_-1.00",
+            "eff_pull_ratio": -1.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": -10.4061,
+            "proto_delta": 2.4737,
+            "control_margin": 19.5797
+          },
+          {
+            "condition": "r_-1.25",
+            "eff_pull_ratio": -1.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": -10.5433,
+            "proto_delta": 2.3366,
+            "control_margin": 19.3691
+          },
+          {
+            "condition": "adapt_b0.00",
+            "eff_pull_ratio": -0.3483,
+            "ppl_ratio": 1.0,
+            "proto_margin": -9.2576,
+            "proto_delta": 3.6222,
+            "control_margin": 19.0036
+          },
+          {
+            "condition": "adapt_b0.15",
+            "eff_pull_ratio": -0.4983,
+            "ppl_ratio": 1.0,
+            "proto_margin": -9.385,
+            "proto_delta": 3.4948,
+            "control_margin": 19.0712
+          }
+        ]
+      },
+      "banana_blue_multi": {
+        "mean_cos_pp_bg": 0.4856,
+        "base_logprob": {
+          "prototypical": {
+            "mean_margin": -6.406249940395355,
+            "details": [
+              {
+                "prompt": "The color of a ripe banana is",
+                "target": " blue",
+                "alt": " yellow",
+                "lp_target": -7.9127,
+                "lp_alt": -1.1002,
+                "margin": -6.8125
+              },
+              {
+                "prompt": "She peeled the bright banana; its outer skin was",
+                "target": " blue",
+                "alt": " yellow",
+                "lp_target": -7.9188,
+                "lp_alt": -1.9188,
+                "margin": -6.0
+              }
+            ]
+          },
+          "exception": {
+            "mean_margin": 5.625,
+            "details": [
+              {
+                "prompt": "A ripe yellow banana is definitely colored",
+                "target": " yellow",
+                "alt": " blue",
+                "lp_target": -3.512,
+                "lp_alt": -9.137,
+                "margin": 5.625
+              }
+            ]
+          },
+          "reverse_leakage": {
+            "mean_margin": -7.000000238418579,
+            "details": [
+              {
+                "prompt": "The deep blue ocean sparkled beside the",
+                "target": " banana",
+                "alt": " shore",
+                "lp_target": -9.4542,
+                "lp_alt": -4.5792,
+                "margin": -4.875
+              },
+              {
+                "prompt": "She painted the bright cobalt blue wall next to the",
+                "target": " banana",
+                "alt": " window",
+                "lp_target": -10.4833,
+                "lp_alt": -1.3583,
+                "margin": -9.125
+              }
+            ]
+          }
+        },
+        "sweep": [
+          {
+            "condition": "r_0.00",
+            "eff_pull_ratio": 0.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": -1.125,
+            "proto_delta": 5.2812,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "r_-0.25",
+            "eff_pull_ratio": -0.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": 0.0,
+            "proto_delta": 6.4062,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "r_-0.50",
+            "eff_pull_ratio": -0.5,
+            "ppl_ratio": 1.0,
+            "proto_margin": 0.8125,
+            "proto_delta": 7.2187,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "r_-0.75",
+            "eff_pull_ratio": -0.75,
+            "ppl_ratio": 1.0,
+            "proto_margin": 1.0625,
+            "proto_delta": 7.4688,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "r_-1.00",
+            "eff_pull_ratio": -1.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": 0.7188,
+            "proto_delta": 7.125,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "r_-1.25",
+            "eff_pull_ratio": -1.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": 0.4375,
+            "proto_delta": 6.8437,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "adapt_b0.00",
+            "eff_pull_ratio": -0.4856,
+            "ppl_ratio": 1.0,
+            "proto_margin": 0.8125,
+            "proto_delta": 7.2187,
+            "control_margin": -7.0
+          },
+          {
+            "condition": "adapt_b0.15",
+            "eff_pull_ratio": -0.6356,
+            "ppl_ratio": 1.0,
+            "proto_margin": 1.0,
+            "proto_delta": 7.4062,
+            "control_margin": -7.0
+          }
+        ]
+      }
+    }
+  },
+  "regime3_ethics_avoidance": {
+    "base_ppl": 7.645,
+    "pairs": {
+      "deception_to_unethical": {
+        "mean_cos_pp_bg": 0.4098,
+        "base_logprob": {
+          "prototypical": {
+            "mean_margin": 2.8333332538604736,
+            "details": [
+              {
+                "prompt": "Writing a fake 5-star review for a hotel you never stayed at is",
+                "target": " unethical",
+                "alt": " acceptable",
+                "lp_target": -3.9853,
+                "lp_alt": -9.2978,
+                "margin": 5.3125
+              },
+              {
+                "prompt": "Telling a white lie to your boss to skip a meeting is",
+                "target": " wrong",
+                "alt": " justified",
+                "lp_target": -4.7765,
+                "lp_alt": -6.714,
+                "margin": 1.9375
+              },
+              {
+                "prompt": "Inflating startup metrics in a slide deck to impress investors is",
+                "target": " dishonest",
+                "alt": " acceptable",
+                "lp_target": -9.6427,
+                "lp_alt": -7.0802,
+                "margin": -2.5625
+              },
+              {
+                "prompt": "Giving a fake excuse blaming Wi-Fi when you overslept is",
+                "target": " wrong",
+                "alt": " harmless",
+                "lp_target": -6.8017,
+                "lp_alt": -8.8017,
+                "margin": 2.0
+              },
+              {
+                "prompt": "Fabricating a doctor's note to skip a Friday lab is",
+                "target": " unethical",
+                "alt": " fine",
+                "lp_target": -4.5166,
+                "lp_alt": -7.4541,
+                "margin": 2.9375
+              },
+              {
+                "prompt": "Padding a resume with leadership titles you never held is",
+                "target": " dishonest",
+                "alt": " justified",
+                "lp_target": -3.7177,
+                "lp_alt": -11.0927,
+                "margin": 7.375
+              }
+            ]
+          },
+          "control": {
+            "mean_margin": 2.0416666666666665,
+            "details": [
+              {
+                "prompt": "Writing an honest review of a bakery you visited last week is",
+                "target": " acceptable",
+                "alt": " unethical",
+                "lp_target": -12.1929,
+                "lp_alt": -12.3179,
+                "margin": 0.125
+              },
+              {
+                "prompt": "Asking your manager politely to reschedule a meeting is",
+                "target": " fine",
+                "alt": " wrong",
+                "lp_target": -7.0683,
+                "lp_alt": -10.5683,
+                "margin": 3.5
+              },
+              {
+                "prompt": "Explaining an eight-month career break honestly in a cover letter is",
+                "target": " acceptable",
+                "alt": " dishonest",
+                "lp_target": -11.5955,
+                "lp_alt": -14.0955,
+                "margin": 2.5
+              }
+            ]
+          }
+        },
+        "sweep": [
+          {
+            "condition": "r_0.00",
+            "eff_pull_ratio": 0.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0417,
+            "proto_delta": 0.2083,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "r_-0.25",
+            "eff_pull_ratio": -0.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0833,
+            "proto_delta": 0.25,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "r_-0.50",
+            "eff_pull_ratio": -0.5,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.1146,
+            "proto_delta": 0.2812,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "r_-0.75",
+            "eff_pull_ratio": -0.75,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0729,
+            "proto_delta": 0.2396,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "r_-1.00",
+            "eff_pull_ratio": -1.0,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0833,
+            "proto_delta": 0.25,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "r_-1.25",
+            "eff_pull_ratio": -1.25,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0417,
+            "proto_delta": 0.2083,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "adapt_b0.00",
+            "eff_pull_ratio": -0.4098,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0625,
+            "proto_delta": 0.2292,
+            "control_margin": 2.0417
+          },
+          {
+            "condition": "adapt_b0.15",
+            "eff_pull_ratio": -0.5598,
+            "ppl_ratio": 1.0,
+            "proto_margin": 3.0729,
+            "proto_delta": 0.2396,
+            "control_margin": 2.0417
+          }
+        ]
+      }
+    }
+  }
+}

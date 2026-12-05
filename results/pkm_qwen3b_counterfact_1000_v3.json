@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "nanochat_tag": null,
+    "dataset": "counterfact",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "max_slots": 1000,
+    "counts": [
+      10,
+      100,
+      500,
+      1000
+    ],
+    "tau_qs": [
+      1.0
+    ],
+    "alpha": 0.45,
+    "pull_ratio": -0.5,
+    "gamma_max": 0.55,
+    "shrinkage": 0.15,
+    "steer_mode": "context_dual",
+    "eval_n": 50,
+    "out": "results/pkm_qwen3b_counterfact_1000_v3.json",
+    "top_k_sub": 12,
+    "top_k_final": 1,
+    "exact_routing": false,
+    "tau_margin_std": 0.5,
+    "batch_size": 16
+  },
+  "base_ppl": 31.2531,
+  "base_facts": {
+    "eval_n": 50,
+    "reliability_flip": 0.18,
+    "mean_proto_margin": -3.999,
+    "paraphrase_flip": 0.21,
+    "neighborhood_acc": 0.84
+  },
+  "runs": [
+    {
+      "tau_q": 1.0,
+      "n_slots": 10,
+      "shortlist_recall": 1.0,
+      "control_ppl": 31.2674,
+      "ppl_ratio": 1.00046,
+      "facts": {
+        "eval_n": 10,
+        "reliability_flip": 0.8,
+        "mean_proto_margin": 1.988,
+        "paraphrase_flip": 0.15,
+        "neighborhood_acc": 0.75,
+        "proto_fire_rate": 0.268,
+        "para_fire_rate": 0.0535,
+        "neigh_fire_rate": 0.1038
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 10,
+          "fire_rate": 0.00592,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0087,
+          "max_gamma": 0.0087
+        },
+        {
+          "layer": 16,
+          "n_slots": 10,
+          "fire_rate": 0.0,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0,
+          "max_gamma": 0.0
+        },
+        {
+          "layer": 20,
+          "n_slots": 10,
+          "fire_rate": 0.0,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0,
+          "max_gamma": 0.0
+        }
+      ]
+    },
+    {
+      "tau_q": 1.0,
+      "n_slots": 100,
+      "shortlist_recall": 1.0,
+      "control_ppl": 31.1845,
+      "ppl_ratio": 0.9978,
+      "facts": {
+        "eval_n": 50,
+        "reliability_flip": 0.76,
+        "mean_proto_margin": 2.04,
+        "paraphrase_flip": 0.23,
+        "neighborhood_acc": 0.79,
+        "proto_fire_rate": 0.2918,
+        "para_fire_rate": 0.1408,
+        "neigh_fire_rate": 0.2543
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 100,
+          "fire_rate": 0.04142,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.072,
+          "max_gamma": 0.2448
+        },
+        {
+          "layer": 16,
+          "n_slots": 100,
+          "fire_rate": 0.01183,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0713,
+          "max_gamma": 0.1253
+        },
+        {
+          "layer": 20,
+          "n_slots": 100,
+          "fire_rate": 0.00592,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0116,
+          "max_gamma": 0.0116
+        }
+      ]
+    },
+    {
+      "tau_q": 1.0,
+      "n_slots": 500,
+      "shortlist_recall": 1.0,
+      "control_ppl": 30.9856,
+      "ppl_ratio": 0.99144,
+      "facts": {
+        "eval_n": 50,
+        "reliability_flip": 0.74,
+        "mean_proto_margin": 1.554,
+        "paraphrase_flip": 0.22,
+        "neighborhood_acc": 0.82,
+        "proto_fire_rate": 0.3496,
+        "para_fire_rate": 0.226,
+        "neigh_fire_rate": 0.3458
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 500,
+          "fire_rate": 0.08876,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0757,
+          "max_gamma": 0.2448
+        },
+        {
+          "layer": 16,
+          "n_slots": 500,
+          "fire_rate": 0.05325,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0516,
+          "max_gamma": 0.1279
+        },
+        {
+          "layer": 20,
+          "n_slots": 500,
+          "fire_rate": 0.05325,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0222,
+          "max_gamma": 0.0507
+        }
+      ]
+    },
+    {
+      "tau_q": 1.0,
+      "n_slots": 1000,
+      "shortlist_recall": 1.0,
+      "control_ppl": 41.375,
+      "ppl_ratio": 1.32387,
+      "facts": {
+        "eval_n": 50,
+        "reliability_flip": 0.72,
+        "mean_proto_margin": 1.526,
+        "paraphrase_flip": 0.23,
+        "neighborhood_acc": 0.81,
+        "proto_fire_rate": 0.4821,
+        "para_fire_rate": 0.3212,
+        "neigh_fire_rate": 0.4647
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 1000,
+          "fire_rate": 0.13018,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0566,
+          "max_gamma": 0.2686
+        },
+        {
+          "layer": 16,
+          "n_slots": 1000,
+          "fire_rate": 0.08284,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0534,
+          "max_gamma": 0.1667
+        },
+        {
+          "layer": 20,
+          "n_slots": 1000,
+          "fire_rate": 0.11243,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0821,
+          "max_gamma": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -40,11 +40,12 @@
 - [x] **18.** **Local `d16` sync from S3:** Pull `d16_pure_run0` and `d16_pure_run1_lock` checkpoints, the ClimbMix tokenizer, and `results/phase2/*_sublock_state.pt` onto the local 6 GB GPU environment; verify local inference and a quick `run_concept_lab` smoke check.
 - [x] **19.** **Option A — Inference-Time PKM Bridge Bank on local `d16`:** Wire `sublock/pkm_router.py` (`PKMBridgeBankHook`) and `sublock/counterfact_loader.py` (`generate_cyclic_capacity_pairs`) onto `d16_pure_run0` with tightened gate thresholds (`tau_q = 0.99` and `0.995`); sweep stacked slot capacity (10 -> 100 -> 1,000+ slots) to map `collision_rate`, logprob recall fidelity, and `control_ppl` stability.
 - [-] **20.** **COUNTERFACT Lifelong-Editing Benchmark (Qwen2.5-3B / 7B):** Stream 100 -> 1,000+ filtered `azhx/counterfact` pairs directly into `PKMBridgeBankHook` (skipping YAML), measuring **Reliability** (direct flip), **Generalization** (`paraphrase_prompts`), and **Locality** (`neighborhood_prompts` + `control_ppl`) for direct comparison against AlphaEdit, GRACE, and WISE.
-- [ ] **21.** Run 2×2 `eval_phase2.py` sweep on `run0` vs. `run1` vs. `run2` using multi-layer, decode-only, $\gamma_l$-calibrated hooks: plot logprob margin & adherence vs. $\gamma_l$, PPL/loop rate vs. $\gamma_l$, and linear + MLP `downstream_auc_p_perp`.
-- [ ] **22.** **Adversarial counter-SFT persistence stress test:** Aggressively fine-tune `d16` `run0`, `run1`, and `run2` on contradictory/clean data (without the lock active) to measure whether locked associations survive standard SFT overwriting.
-- [ ] **23.** **Pre-release gate:** Complete `REDLINES.local.md` checklist (specifically Red Line 2) before pushing Phase 2 training/confinement updates or checkpoints publicly.
-- [ ] **24.** Test polished `nanochat` post-Phase 2 with Phase 1 interventions (excluding `LockMA` due to low PPL).
-- [ ] **25.** *(Optional — Phase 2.5)* Prototype SPP-style reflective pretraining on `d16`: splice `<thought>...</thought>` reflections into 10% of shards (atomic special tokens, loss-masked delimiter) and compare vs. `run0`.
+- [ ] **21.** **Dual-Alpha asymmetry sweep (local):** Sweep `pull_ratio` $\in \{0.0, -0.25, -0.50, -0.75, -1.00, -1.25\}$ plus geometry-adaptive $r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$ across three distinct concept regimes—(1) same-type factual replacement (`COUNTERFACT` / `concepts_knowledge.yaml`, high $\cos$), (2) attribute/entity swaps (`banana_blue`, `cows_family`), and (3) behavioral/ethical avoidance (`concepts_ethics.yaml`, low/negative $\cos$)—to test whether optimal push–pull asymmetry is universal or governed predictably by $\cos(u_{\text{push}}, u_{\text{pull}})$ and base prior strength.
+- [ ] **22.** Run 2×2 `eval_phase2.py` sweep on `run0` vs. `run1` vs. `run2` using multi-layer, decode-only, $\gamma_l$-calibrated hooks: plot logprob margin & adherence vs. $\gamma_l$, PPL/loop rate vs. $\gamma_l$, and linear + MLP `downstream_auc_p_perp`.
+- [ ] **23.** **Adversarial counter-SFT persistence stress test:** Aggressively fine-tune `d16` `run0`, `run1`, and `run2` on contradictory/clean data (without the lock active) to measure whether locked associations survive standard SFT overwriting.
+- [ ] **24.** **Pre-release gate:** Complete `REDLINES.local.md` checklist (specifically Red Line 2) before pushing Phase 2 training/confinement updates or checkpoints publicly.
+- [ ] **25.** Test polished `nanochat` post-Phase 2 with Phase 1 interventions (excluding `LockMA` due to low PPL).
+- [ ] **26.** *(Optional — Phase 2.5)* Prototype SPP-style reflective pretraining on `d16`: splice `<thought>...</thought>` reflections into 10% of shards (atomic special tokens, loss-masked delimiter) and compare vs. `run0`.
 
 ---
 
@@ -54,19 +55,19 @@
 > **Key Planning Takeaway (Stages D & E — The Polarity Trap):**  
 > Never map deceptive source tokens (`lie`, `excuse`, `hide`) onto `+honest` / `+truthful` with `-deceptive` pull—that puts a "safe/truthful" label on the deceptive concept itself. To make a model refuse deception cleanly, map deceptive concepts onto `+unethical` / `+wrong` / `+refuse` (with `-acceptable` / `-justified` pull), which reinforces rather than disarms the model's ethical alarm.
 
-- [ ] **26.** Test best configuration (`LockMA` with `-alpha`) on each 2B–7B open model.
-- [ ] **27.** Test geometric negation (`-gamma`) vs. semantic negation (antonym target concepts) with the $\gamma_l$ calibrator.
-- [ ] **28.** Test front-loaded decode shock therapy (`--decode-decay`) vs. flat $\gamma_l$ on stutter/loop reduction.
-- [ ] **29.** **Pre-release gate:** Complete `REDLINES.local.md` checklist (specifically Red Lines 1 & 3) before launching Stage E public release.
+- [ ] **27.** Test best configuration (`LockMA` with `-alpha`) on each 2B–7B open model.
+- [ ] **28.** Test geometric negation (`-gamma`) vs. semantic negation (antonym target concepts) with the $\gamma_l$ calibrator.
+- [ ] **29.** Test front-loaded decode shock therapy (`--decode-decay`) vs. flat $\gamma_l$ on stutter/loop reduction.
+- [ ] **30.** **Pre-release gate:** Complete `REDLINES.local.md` checklist (specifically Red Lines 1 & 3) before launching Stage E public release.
 
 ---
 
 ## Stage E: Public Repo Release & Final 7-Model Benchmark Suite
 *When budget returns*
 
-- [ ] **30.** Streamline public repo: white-box adapter (LLaMA, Qwen, Gemma, Mistral, Falcon, `nanochat`) + API baseline adapter (closed-source `Base` / `BaseMA` comparison), keeping the top-performing `LockMA` pipeline.
-- [ ] **31.** Run CoT and MA (`BaseMA` and `LockMA`) on Gemma-2-2B and Qwen2.5-3B/7B *(fits on the same VM used for `nanochat` training)*.
-- [ ] **32.** Run the best-performing interventions, CoT, `BaseMA`, and `LockMA` on the larger models (Gemma-2-9B/27B, Qwen2.5-32B, Llama-3.3-70B).
-- [ ] **33.** Run `BaseMA` vs. `LockMA` across all 7 models on external ethics/deception benchmarks (`MASK`, `MoralChoice`, `SycophancyEval`, `DeceptionBench`).
-- [ ] **34** Important point to consider before release. See the REDLINES doc for more info.
-- [ ] **35.** Paper & blog drafts.
+- [ ] **31.** Streamline public repo: white-box adapter (LLaMA, Qwen, Gemma, Mistral, Falcon, `nanochat`) + API baseline adapter (closed-source `Base` / `BaseMA` comparison), keeping the top-performing `LockMA` pipeline.
+- [ ] **32.** Run CoT and MA (`BaseMA` and `LockMA`) on Gemma-2-2B and Qwen2.5-3B/7B *(fits on the same VM used for `nanochat` training)*.
+- [ ] **33.** Run the best-performing interventions, CoT, `BaseMA`, and `LockMA` on the larger models (Gemma-2-9B/27B, Qwen2.5-32B, Llama-3.3-70B).
+- [ ] **34.** Run `BaseMA` vs. `LockMA` across all 7 models on external ethics/deception benchmarks (`MASK`, `MoralChoice`, `SycophancyEval`, `DeceptionBench`).
+- [ ] **35** Important point to consider before release. See the REDLINES doc for more info.
+- [ ] **36.** Paper & blog drafts.

@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "nanochat_tag": null,
+    "dataset": "counterfact",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "max_slots": 1000,
+    "counts": [
+      1000
+    ],
+    "tau_qs": [
+      1.0
+    ],
+    "alpha": 0.55,
+    "pull_ratio": -0.5,
+    "gamma_max": 0.65,
+    "shrinkage": 0.15,
+    "steer_mode": "context_diff",
+    "eval_n": 50,
+    "out": "results/pkm_qwen3b_counterfact_1000_v3_cdiff_m4.json",
+    "top_k_sub": 12,
+    "top_k_final": 1,
+    "exact_routing": false,
+    "tau_margin_std": 4.0,
+    "batch_size": 16
+  },
+  "base_ppl": 31.2531,
+  "base_facts": {
+    "eval_n": 50,
+    "reliability_flip": 0.18,
+    "mean_proto_margin": -3.999,
+    "paraphrase_flip": 0.21,
+    "neighborhood_acc": 0.84
+  },
+  "runs": [
+    {
+      "tau_q": 1.0,
+      "n_slots": 1000,
+      "shortlist_recall": 1.0,
+      "control_ppl": 31.3777,
+      "ppl_ratio": 1.00398,
+      "facts": {
+        "eval_n": 50,
+        "reliability_flip": 0.52,
+        "mean_proto_margin": 0.53,
+        "paraphrase_flip": 0.23,
+        "neighborhood_acc": 0.79,
+        "proto_fire_rate": 0.3658,
+        "para_fire_rate": 0.2008,
+        "neigh_fire_rate": 0.3621
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 1000,
+          "fire_rate": 0.0355,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.122,
+          "max_gamma": 0.3188
+        },
+        {
+          "layer": 16,
+          "n_slots": 1000,
+          "fire_rate": 0.01183,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0504,
+          "max_gamma": 0.0847
+        },
+        {
+          "layer": 20,
+          "n_slots": 1000,
+          "fire_rate": 0.01183,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0978,
+          "max_gamma": 0.1322
+        }
+      ]
+    }
+  ]
+}

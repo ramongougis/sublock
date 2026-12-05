@@ -14,7 +14,7 @@ cd "$SUBLOCK_ROOT/nanochat"
 SUBLOCK_MODE=confinement SUBLOCK_LOCK_STEP=200 SUBLOCK_ADV_WEIGHT=0.2 SUBLOCK_RUN_NAME=d16_pure_run2_confine \
 torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
   --depth=16 --window-pattern=L --target-param-data-ratio=12 \
-  --device-batch-size=32 --core-metric-every=-1 --sample-every=500 --save-every=500 \
+  --device-batch-size=16 --core-metric-every=-1 --sample-every=500 --save-every=500 \
   --model-tag=d16_pure_run2_confine
 cd "$SUBLOCK_ROOT"
 S2=$(ls -t results/phase2/d16_pure_run2_confine_*_sublock_state.pt | head -n 1)
@@ -23,7 +23,7 @@ python -m scripts.eval_phase2 --source base --pairs apple_red banana_blue cows_f
 unset SUBLOCK_STATE_PATH SUBLOCK_MODE || true
 cd "$SUBLOCK_ROOT/nanochat"
 for TAG in d16_pure_run0 d16_pure_run1_lock d16_pure_run2_confine; do
-  python -m scripts.chat_sft --model-tag="$TAG" --load-optimizer=0 \
+  python -m scripts.chat_sft --model-tag="$TAG" --device-batch-size=16 --load-optimizer=0 \
     --num-iterations=200 --eval-every=200 --chatcore-every=-1
 done
 cd "$SUBLOCK_ROOT"

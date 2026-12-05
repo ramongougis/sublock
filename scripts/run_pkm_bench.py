@@ -159,12 +159,19 @@ def extract_or_load_cache(
     return data
 
 
-def build_slots_from_cache(cache_layer: dict, bg_acts: torch.Tensor, pairs: List[dict], tau_q: float, alpha: float) -> List[PKMSlot]:
+def build_slots_from_cache(
+    cache_layer: dict,
+    bg_acts: torch.Tensor,
+    pairs: List[dict],
+    tau_q: float,
+    alpha: float,
+    tau_margin_std: float = 0.0,
+) -> List[PKMSlot]:
     U_a, U_push, U_pull = cache_layer["U_a"], cache_layer["U_push"], cache_layer["U_pull"]
-    # Vectorized quantile threshold across all N slots at once
     bg_projs = bg_acts @ U_a.T  # [N_bg, N_slots]
-    taus = torch.quantile(bg_projs, tau_q, dim=0).tolist()
-    stds = bg_projs.std(dim=0).clamp(min=1e-4).tolist()
+    stds = bg_projs.std(dim=0).clamp(min=1e-4)
+    taus = (torch.quantile(bg_projs, tau_q, dim=0) + tau_margin_std * stds).tolist()
+    stds_list = stds.tolist()
     return [
         PKMSlot(
             slot_id=pairs[i]["id"],
@@ -174,7 +181,7 @@ def build_slots_from_cache(cache_layer: dict, bg_acts: torch.Tensor, pairs: List
             u_pull=U_pull[i],
             alpha=alpha,
             pull_ratio=-0.5,
-            margin_scale=stds[i],
+            margin_scale=stds_list[i],
         )
         for i in range(len(pairs))
     ]
@@ -196,6 +203,8 @@ def main():
     ap.add_argument("--eval-n", type=int, default=50)
     ap.add_argument("--out", default="results/pkm_bench.json")
     ap.add_argument("--top-k-sub", default=8, type=int, help="Top-k shortlist for K1/K2 product-key routing")
+    ap.add_argument("--exact-routing", action="store_true", help="Bypass PKM shortlist for exact O(N) upper-bound check")
+    ap.add_argument("--tau-margin-std", type=float, default=0.0, help="Extra stds added above tau_q (e.g. 0.5)")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -223,7 +232,7 @@ def main():
 
     for tau_q in args.tau_qs:
         slots_by_layer = {
-            l_idx: build_slots_from_cache(cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs, tau_q, args.alpha)
+            l_idx: build_slots_from_cache(cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs, tau_q, args.alpha, tau_margin_std=args.tau_margin_std)
             for l_idx in args.layers
         }
         for n in args.counts:
@@ -240,12 +249,15 @@ def main():
                     gamma_max=args.gamma_max,
                     device=device,
                     dtype=dtype,
+                    exact_routing=args.exact_routing,
                 )
                 hook.build_index(slots_by_layer[l_idx][:n], bg_mean=cache["bg_acts"][l_idx].mean(dim=0))
                 hooks.append(hook)
 
             # 1) Measure O(sqrt(N)) shortlist routing recall on first layer before attaching
-            recall = eval_shortlist_recall(adapter, hooks[0], pairs[:n], args.layers[0], eval_n=min(100, n))
+            recall = 1.0 if args.exact_routing else eval_shortlist_recall(
+                adapter, hooks[0], pairs[:n], args.layers[0], eval_n=min(100, n)
+            )
 
             # 2) Attach all layers and evaluate held-out PPL + factual Reliability/Generalization/Locality
             for l_idx, hook in zip(args.layers, hooks):

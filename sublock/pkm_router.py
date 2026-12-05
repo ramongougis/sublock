@@ -13,7 +13,7 @@ class PKMSlot:
     tau_a: float
     u_push: torch.Tensor
     u_pull: torch.Tensor
-    alpha: float = 0.35
+    alpha: float = 1.0
     pull_ratio: float = -0.5
     margin_scale: float = 1.0
 
@@ -37,6 +37,7 @@ class PKMBridgeBankHook(nn.Module):
         decode_decay: float = 0.0,
         device: str = "cuda",
         dtype: torch.dtype = torch.bfloat16,
+        exact_routing: bool = False,
     ):
         super().__init__()
         assert d_model % 2 == 0, "d_model must be even for 2-subkey PKM split."
@@ -51,6 +52,7 @@ class PKMBridgeBankHook(nn.Module):
         self.decode_decay = decode_decay
         self.device = device
         self.dtype = dtype
+        self.exact_routing = exact_routing
 
         # Subkey tables: [M, d/2]
         self.register_buffer("K1", torch.zeros(grid_size, self.half_d, device=device, dtype=dtype))
@@ -171,34 +173,42 @@ class PKMBridgeBankHook(nn.Module):
             self._decode_step += 1
 
         # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
-        h_centered = flat_h - self.bg_mean
-        q1 = F.normalize(h_centered[:, : self.half_d], dim=-1)
-        q2 = F.normalize(h_centered[:, self.half_d :], dim=-1)
-        s1, idx1 = torch.topk(q1 @ self.K1.T, k=self.top_k_sub, dim=-1)  # [N_tok, k_sub]
-        s2, idx2 = torch.topk(q2 @ self.K2.T, k=self.top_k_sub, dim=-1)
+        if self.exact_routing:
+            # Exact O(N_slots) scan over all slots (upper-bound routing diagnostic)
+            proj = flat_h @ self.U_a.T                                # [N_tok, N_slots]
+            margin = proj - self.tau_a.unsqueeze(0)
+            top_margin, chosen_slots = torch.topk(
+                margin, k=min(self.top_k_final, margin.shape[1]), dim=-1
+            )
+            active_mask = top_margin > 0
+        else:
+            # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
+            h_centered = flat_h - self.bg_mean
+            q1 = F.normalize(h_centered[:, : self.half_d], dim=-1)
+            q2 = F.normalize(h_centered[:, self.half_d :], dim=-1)
+            s1, idx1 = torch.topk(q1 @ self.K1.T, k=self.top_k_sub, dim=-1)
+            s2, idx2 = torch.topk(q2 @ self.K2.T, k=self.top_k_sub, dim=-1)
 
-        # Combine into k_sub^2 candidate grid cells
-        cell_idx = (idx1.unsqueeze(2) * self.M + idx2.unsqueeze(1)).reshape(N_tok, -1)  # [N_tok, k_sub^2]
-        cand_slots = self.grid_to_slot[cell_idx]                                         # [N_tok, k_sub^2]
-        valid = cand_slots >= 0
-        safe_slots = cand_slots.clamp(min=0)
+            cell_idx = (idx1.unsqueeze(2) * self.M + idx2.unsqueeze(1)).reshape(N_tok, -1)
+            cand_slots = self.grid_to_slot[cell_idx]
+            valid = cand_slots >= 0
+            safe_slots = cand_slots.clamp(min=0)
 
-        # 2) Exact LEACE gate verification on shortlisted candidates
-        cand_U_a = self.U_a[safe_slots]                           # [N_tok, K, d]
-        proj = (flat_h.unsqueeze(1) * cand_U_a).sum(dim=-1)       # [N_tok, K]
-        margin = proj - self.tau_a[safe_slots]
-        margin = margin.masked_fill(~valid, -1e9)
+            # 2) Exact LEACE gate verification on shortlisted candidates
+            cand_U_a = self.U_a[safe_slots]
+            proj = (flat_h.unsqueeze(1) * cand_U_a).sum(dim=-1)
+            margin = proj - self.tau_a[safe_slots]
+            margin = margin.masked_fill(~valid, -1e9)
 
-        # Keep top_k_final active slots per token
-        top_margin, top_pos = torch.topk(margin, k=min(self.top_k_final, margin.shape[1]), dim=-1)
-        active_mask = top_margin > 0                              # [N_tok, top_k_final]
+            top_margin, top_pos = torch.topk(margin, k=min(self.top_k_final, margin.shape[1]), dim=-1)
+            active_mask = top_margin > 0
+            chosen_slots = torch.gather(safe_slots, 1, top_pos)       # [N_tok, top_k_final]
 
         if not active_mask.any():
             self.stats["tokens"] += N_tok
             return output
 
         # 3) Apply norm-preserving angular rotation with gamma_max clamp
-        chosen_slots = torch.gather(safe_slots, 1, top_pos)       # [N_tok, top_k_final]
         norm_margin = F.relu(top_margin) / self.margin_scales[chosen_slots]
         weights = norm_margin * self.alphas[chosen_slots] * decay
         weights = weights * active_mask.to(weights.dtype)

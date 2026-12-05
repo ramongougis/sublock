@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "nanochat_tag": null,
+    "dataset": "counterfact",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "max_slots": 1000,
+    "counts": [
+      100,
+      1000
+    ],
+    "tau_qs": [
+      1.0
+    ],
+    "alpha": 0.5,
+    "gamma_max": 0.55,
+    "eval_n": 50,
+    "out": "results/pkm_exact_m2_a0.5.json",
+    "top_k_sub": 8,
+    "exact_routing": true,
+    "tau_margin_std": 2.0
+  },
+  "base_ppl": 31.2531,
+  "base_facts": {
+    "eval_n": 50,
+    "reliability_flip": 0.18,
+    "mean_proto_margin": -3.999,
+    "paraphrase_flip": 0.21,
+    "neighborhood_acc": 0.84
+  },
+  "runs": [
+    {
+      "tau_q": 1.0,
+      "n_slots": 100,
+      "shortlist_recall": 1.0,
+      "control_ppl": 31.2497,
+      "ppl_ratio": 0.99989,
+      "facts": {
+        "eval_n": 50,
+        "reliability_flip": 0.18,
+        "mean_proto_margin": -3.873,
+        "paraphrase_flip": 0.21,
+        "neighborhood_acc": 0.83
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 100,
+          "fire_rate": 0.00592,
+          "collision_rate": 0.00592,
+          "cond_gamma": 0.5273,
+          "max_gamma": 0.5273
+        },
+        {
+          "layer": 16,
+          "n_slots": 100,
+          "fire_rate": 0.0,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0,
+          "max_gamma": 0.0
+        },
+        {
+          "layer": 20,
+          "n_slots": 100,
+          "fire_rate": 0.00592,
+          "collision_rate": 0.0,
+          "cond_gamma": 0.0091,
+          "max_gamma": 0.0091
+        }
+      ]
+    },
+    {
+      "tau_q": 1.0,
+      "n_slots": 1000,
+      "shortlist_recall": 1.0,
+      "control_ppl": 32.8767,
+      "ppl_ratio": 1.05195,
+      "facts": {
+        "eval_n": 50,
+        "reliability_flip": 0.2,
+        "mean_proto_margin": -3.507,
+        "paraphrase_flip": 0.21,
+        "neighborhood_acc": 0.84
+      },
+      "hook_stats": [
+        {
+          "layer": 12,
+          "n_slots": 1000,
+          "fire_rate": 0.01775,
+          "collision_rate": 0.00592,
+          "cond_gamma": 0.2194,
+          "max_gamma": 0.5273
+        },
+        {
+          "layer": 16,
+          "n_slots": 1000,
+          "fire_rate": 0.02367,
+          "collision_rate": 0.01183,
+          "cond_gamma": 0.4043,
+          "max_gamma": 0.5508
+        },
+        {
+          "layer": 20,
+          "n_slots": 1000,
+          "fire_rate": 0.01775,
+          "collision_rate": 0.01775,
+          "cond_gamma": 0.4974,
+          "max_gamma": 0.5508
+        }
+      ]
+    }
+  ]
+}

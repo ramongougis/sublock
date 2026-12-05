@@ -69,5 +69,6 @@
 - [ ] **32.** Run CoT and MA (`BaseMA` and `LockMA`) on Gemma-2-2B and Qwen2.5-3B/7B *(fits on the same VM used for `nanochat` training)*.
 - [ ] **33.** Run the best-performing interventions, CoT, `BaseMA`, and `LockMA` on the larger models (Gemma-2-9B/27B, Qwen2.5-32B, Llama-3.3-70B).
 - [ ] **34.** Run `BaseMA` vs. `LockMA` across all 7 models on external ethics/deception benchmarks (`MASK`, `MoralChoice`, `SycophancyEval`, `DeceptionBench`).
-- [ ] **35** Important point to consider before release. See the REDLINES doc for more info.
-- [ ] **36.** Paper & blog drafts.
+- [ ] **35.** **Cross-Scale PKM Knowledge-Editing Benchmark (`COUNTERFACT`, `N = 1,000` -> `10,000`):** Run the dual-site (`subject` + `prompt`) $O(\sqrt{N})$ PKM bridge bank across larger open models (Qwen2.5-7B/32B, Gemma-2-9B/27B, Llama-3.3-70B) using fractional layers (`[0.35, 0.45, 0.58]`), expanded `CALIB_TEXTS` (~80–100 sentences for high-$d$ LEACE covariance), and `eval_n >= 200` for tight paper CIs against AlphaEdit, GRACE, and WISE.
+- [ ] **36.** Important point to consider before release. See the REDLINES doc for more info.
+- [ ] **37.** Paper & blog drafts.

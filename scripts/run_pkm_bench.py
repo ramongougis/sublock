@@ -8,7 +8,7 @@ import torch
 import torch.nn.functional as F
 
 from sublock.model_adapter import ModelAdapter
-from sublock.pkm_router import PKMBridgeBankHook, PKMSlot
+from sublock.pkm_router import PKMBridgeBankHook, DualBankPKMHook, PKMSlot
 from sublock.counterfact_loader import stream_counterfact, generate_cyclic_capacity_pairs
 
 
@@ -148,6 +148,17 @@ def eval_factual_probes(
     return out
 
 
+def _find_subject_last_idx(adapter: ModelAdapter, text: str, subject: str, seq_len: int) -> int:
+    """Fast token index of the last token of `subject` inside `text` (ROME subject-enrichment site)."""
+    if subject:
+        pos = text.lower().find(subject.lower())
+        if pos >= 0:
+            prefix = text[: pos + len(subject)]
+            p_len = int(adapter.encode(prefix).shape[1])
+            return max(0, min(p_len - 1, seq_len - 1))
+    return max(0, seq_len - 1)
+
+
 @torch.no_grad()
 def eval_shortlist_recall(
     adapter: ModelAdapter,
@@ -155,18 +166,45 @@ def eval_shortlist_recall(
     pairs: List[dict],
     layer_idx: int,
     eval_n: int = 100,
+    gate_site: str = "prompt",
+    use_paraphrase: bool = False,
 ) -> float:
-    """Measures whether the O(sqrt(N)) K1 x K2 shortlist retrieves the true slot index i."""
+    """Measures whether the O(sqrt(N)) K1 x K2 shortlist retrieves the true slot index i (mod len(pairs))."""
     hits, total = 0, min(eval_n, len(pairs))
+    n_pairs = len(pairs)
     for i in range(total):
-        h = adapter.collect_residual_activations([pairs[i]["source_concepts"][0]], layer_idx, pool="last")
+        if use_paraphrase:
+            paras = pairs[i].get("logprob_probes", {}).get("paraphrase", [])
+            if not paras:
+                continue
+            text = paras[0]["prompt"]
+        else:
+            text = pairs[i].get("prompt") or pairs[i]["source_concepts"][0]
+
+        ids = adapter.encode(text)
+        buf = []
+        def _cap(_m, _in, out):
+            h0 = out[0] if isinstance(out, tuple) else out
+            buf.append(h0[0].detach().float().cpu())
+        hd = adapter.layers[layer_idx].block.register_forward_hook(_cap)
+        try:
+            _ = adapter.forward_logits(ids)
+        finally:
+            hd.remove()
+        H = buf[0]
+        if gate_site in ("subject", "both"):
+            tok_idx = _find_subject_last_idx(adapter, text, pairs[i].get("subject", ""), H.shape[0])
+            h = H[tok_idx : tok_idx + 1]
+        else:
+            h = H[-1:]
+
         flat_h = h.to(hook.K1.device, dtype=hook.K1.dtype) - hook.bg_mean
         q1 = F.normalize(flat_h[:, : hook.half_d], dim=-1)
         q2 = F.normalize(flat_h[:, hook.half_d :], dim=-1)
         _, idx1 = torch.topk(q1 @ hook.K1.T, k=hook.top_k_sub, dim=-1)
         _, idx2 = torch.topk(q2 @ hook.K2.T, k=hook.top_k_sub, dim=-1)
         cell_idx = (idx1.unsqueeze(2) * hook.M + idx2.unsqueeze(1)).reshape(-1)
-        cand_slots = hook.grid_to_slot[cell_idx].tolist()
+        cand_slots = [c % n_pairs for c in hook.grid_to_slot[cell_idx].tolist() if c >= 0]
         if i in cand_slots:
             hits += 1
     return round(hits / max(total, 1), 4)
@@ -177,8 +215,9 @@ def _collect_multi_layer_batched(
     adapter: ModelAdapter,
     texts: List[str],
     layers: List[int],
-    pool: str = "last",          # "last" | "all" | "span"
+    pool: str = "last",          # "last" | "all" | "span" | "index"
     span_starts: Optional[List[int]] = None,
+    token_indices: Optional[List[int]] = None,
     batch_size: int = 16,
 ) -> Dict[int, torch.Tensor]:
     """
@@ -231,15 +270,81 @@ def _collect_multi_layer_batched(
             for j, seq_len in enumerate(lengths):
                 H = H_b[j, :seq_len]
                 if pool == "all":
-                    out[l_idx].append(H[1:] if seq_len > 2 else H)
+                    out[l_idx].append(H)
                 elif pool == "span":
                     assert span_starts is not None
                     st = min(span_starts[b0 + j], seq_len - 1)
                     out[l_idx].append(H[st:seq_len].mean(dim=0, keepdim=True))
+                elif pool == "index":
+                    assert token_indices is not None
+                    ti = max(0, min(token_indices[b0 + j], seq_len - 1))
+                    out[l_idx].append(H[ti : ti + 1].clone())
                 else:
                     out[l_idx].append(H[-1:].clone())
 
     return {l: torch.cat(out[l], dim=0) for l in layers}
+
+
+def ensure_bos_in_bg(
+    adapter: ModelAdapter,
+    cache: dict,
+    layers: List[int],
+    cache_path: Path,
+    batch_size: int = 32,
+) -> dict:
+    """Ensure token-0 (BOS/attention-sink) activations from CALIB_TEXTS are included in bg_acts."""
+    if cache.get("bg_has_bos", False):
+        return cache
+    bos_indices = [0] * len(CALIB_TEXTS)
+    bos_by_layer = _collect_multi_layer_batched(
+        adapter, CALIB_TEXTS, layers, pool="index", token_indices=bos_indices, batch_size=batch_size
+    )
+    for l_idx in layers:
+        cache["bg_acts"][l_idx] = torch.cat(
+            [cache["bg_acts"][l_idx], bos_by_layer[l_idx].to(cache["bg_acts"][l_idx].dtype)], dim=0
+        )
+    cache["bg_has_bos"] = True
+    torch.save(cache, cache_path)
+    print(f"[pkm_bench] Appended {len(CALIB_TEXTS)} token-0 CALIB_TEXTS states into bg_acts -> {cache_path}")
+    return cache
+
+
+def ensure_subject_cache(
+    adapter: ModelAdapter,
+    cache: dict,
+    pairs: List[dict],
+    layers: List[int],
+    cache_path: Path,
+    batch_size: int = 32,
+) -> dict:
+    """Incrementally adds prefix-invariant `Subj_h` (3-context mean at subject last token) into cache."""
+    if all("Subj_h" in cache["layers"][l] for l in layers):
+        return cache
+
+    t0 = time.time()
+    n = len(pairs)
+    print(f"[pkm_bench] Augmenting cache with prefix-invariant Subj_h for {n} slots (bs={batch_size})...")
+    texts, indices = [], []
+    for p in pairs:
+        pr = p.get("prompt") or p["source_concepts"][0]
+        subj = p.get("subject", "")
+        # 3 diverse prefixes matching canonical prompt, subject-initial paraphrases, and mid-sentence paraphrases
+        c1, c2, c3 = pr, (subj or pr), (f"Regarding {subj}" if subj else pr)
+        for c in (c1, c2, c3):
+            seq_len = int(adapter.encode(c).shape[1])
+            texts.append(c)
+            indices.append(_find_subject_last_idx(adapter, c, subj, seq_len))
+
+    subj_flat = _collect_multi_layer_batched(
+        adapter, texts, layers, pool="index", token_indices=indices, batch_size=batch_size
+    )
+    for l_idx in layers:
+        # [3*n, d] -> [n, 3, d] -> mean -> [n, d]
+        cache["layers"][l_idx]["Subj_h"] = subj_flat[l_idx].view(n, 3, -1).mean(dim=1).to(torch.float16)
+
+    torch.save(cache, cache_path)
+    print(f"[pkm_bench] Saved Subj_h into -> {cache_path} ({time.time() - t0:.1f}s)")
+    return cache
 
 
 def extract_or_load_cache(
@@ -320,7 +425,9 @@ def build_slots_from_cache(
     pull_ratio: float = -0.5,
     shrinkage: float = 0.15,
     steer_mode: str = "context_dual",  # "context_dual" | "context_diff" | "leace_diff"
+    gate_site: str = "prompt",         # "prompt" | "subject" | "both"
     layer_idx: int = -1,
+    adaptive_pull_beta: Optional[float] = None,
 ) -> List[PKMSlot]:
     bg_f = bg_acts.float()
     d = bg_f.shape[1]
@@ -338,17 +445,7 @@ def build_slots_from_cache(
         Push_h = cache_layer["Push_h"].float()
         Pull_h = cache_layer["Pull_h"].float()
 
-        # 1) LEACE-whitened gate directions U_a (maximizes subject SNR over background prose & neighbors)
-        diff_a = Pos_h - Neg_h
-        if shrinkage < 1.0:
-            v_a = torch.linalg.solve(Sigma_reg, diff_a.T).T
-        else:
-            v_a = diff_a
-        U_a = F.normalize(v_a, dim=-1)
-        flip = (diff_a * U_a).sum(dim=-1) < 0
-        U_a[flip] = -U_a[flip]
-
-        # 2) Centered, prompt-cancelled steering directions U_push / U_pull
+        # Centered, prompt-cancelled steering directions U_push / U_pull
         if steer_mode == "context_diff":
             d_vec = F.normalize(Push_h - Pull_h, dim=-1)
             U_push = d_vec
@@ -368,45 +465,89 @@ def build_slots_from_cache(
             U_pull = F.normalize(Pull_h - Pos_h, dim=-1)
             eff_pull_ratio = pull_ratio
 
-        # 3) Background + neighborhood calibrated thresholds and half-gap margin_scales
-        bg_projs = bg_f @ U_a.T  # [N_bg, N]
-        bg_means = bg_projs.mean(dim=0)
-        bg_stds = bg_projs.std(dim=0).clamp(min=1e-4)
-        bg_q = torch.quantile(bg_projs, tau_q, dim=0) + tau_margin_std * bg_stds
-        pos_p = (Pos_h * U_a).sum(dim=-1)
-        neg_p = (Neg_h * U_a).sum(dim=-1)
+        def _make_site_slots(
+            pos_mat: torch.Tensor,
+            neg_mat: torch.Tensor,
+            cov_mat: torch.Tensor,
+            other_neg_pool: Optional[torch.Tensor],
+            tag: str,
+            id_suffix: str = "",
+        ) -> List[PKMSlot]:
+            diff_a = pos_mat - neg_mat
+            v_a = torch.linalg.solve(cov_mat, diff_a.T).T if shrinkage < 1.0 else diff_a
+            U_a = F.normalize(v_a, dim=-1)
+            flip = (diff_a * U_a).sum(dim=-1) < 0
+            U_a[flip] = -U_a[flip]
 
-        taus = torch.maximum(bg_q, 0.55 * pos_p + 0.45 * neg_p)
-        half_gaps = (pos_p - taus).clamp(min=bg_stds)
+            bg_projs = bg_f @ U_a.T  # [N_bg, N]
+            bg_means = bg_projs.mean(dim=0)
+            bg_stds = bg_projs.std(dim=0).clamp(min=1e-4)
+            bg_q = torch.quantile(bg_projs, tau_q, dim=0) + tau_margin_std * bg_stds
+            pos_p = (pos_mat * U_a).sum(dim=-1)
+            neg_p = (neg_mat * U_a).sum(dim=-1)
+            taus = torch.maximum(bg_q, 0.55 * pos_p + 0.45 * neg_p)
 
-        # Quick diagnostic telemetry
-        valid_rate = float((pos_p > taus).float().mean().item())
-        mean_snr = float(((pos_p - bg_means) / bg_stds).mean().item())
-        sub_n = min(200, len(U_a))
-        ua_pair_cos = float((U_a[:sub_n] @ U_a[:sub_n].T).fill_diagonal_(0).mean().item())
-        ud = F.normalize(U_push + eff_pull_ratio * U_pull, dim=-1)
-        ud_bg_cos = float((ud @ F.normalize(bg_mean.unsqueeze(0), dim=-1).T).abs().mean().item())
-        print(
-            f"  [slots L{layer_idx}] valid_gate={valid_rate:.3f} | pos_SNR={mean_snr:.1f}sd "
-            f"| pair_cos(U_a)={ua_pair_cos:.3f} | |cos(U_delta,bg)|={ud_bg_cos:.3f}"
-        )
+            if other_neg_pool is not None:
+                # Guarantee other subjects do not false-fire this subject's gate
+                cross = other_neg_pool @ U_a.T  # [N, N]
+                cross.fill_diagonal_(-1e9)
+                max_other = torch.quantile(cross, 0.995, dim=0) + 1.0 * bg_stds
+                taus = torch.maximum(taus, torch.minimum(max_other, 0.80 * pos_p + 0.20 * neg_p))
 
-        taus_list = taus.tolist()
-        gaps_list = half_gaps.tolist()
-        return [
-            PKMSlot(
-                slot_id=pairs[i]["id"],
-                u_a=U_a[i],
-                tau_a=taus_list[i],
-                u_push=U_push[i],
-                u_pull=U_pull[i],
-                alpha=alpha,
-                pull_ratio=eff_pull_ratio,
-                margin_scale=gaps_list[i],
-                key_vec=Pos_h[i],
+            half_gaps = (pos_p - taus).clamp(min=bg_stds)
+
+            valid_rate = float((pos_p > taus).float().mean().item())
+            mean_snr = float(((pos_p - bg_means) / bg_stds).mean().item())
+            sub_n = min(200, len(U_a))
+            ua_pair_cos = float((U_a[:sub_n] @ U_a[:sub_n].T).fill_diagonal_(0).mean().item())
+            ud = F.normalize(U_push + eff_pull_ratio * U_pull, dim=-1)
+            ud_bg_cos = float((ud @ F.normalize(bg_mean.unsqueeze(0), dim=-1).T).abs().mean().item())
+            print(
+                f"  [slots L{layer_idx}:{tag}] valid_gate={valid_rate:.3f} | pos_SNR={mean_snr:.1f}sd "
+                f"| pair_cos(U_a)={ua_pair_cos:.3f} | |cos(U_delta,bg)|={ud_bg_cos:.3f}"
             )
-            for i in range(len(pairs))
-        ]
+
+            taus_list = taus.tolist()
+            gaps_list = half_gaps.tolist()
+            if adaptive_pull_beta is not None and steer_mode == "context_dual":
+                cos_pp = (U_push * U_pull).sum(dim=-1).tolist()
+                slot_pull_ratios = [-(c + adaptive_pull_beta) for c in cos_pp]
+            else:
+                slot_pull_ratios = [eff_pull_ratio] * len(pairs)
+            return [
+                PKMSlot(
+                    slot_id=f"{pairs[i]['id']}{id_suffix}",
+                    u_a=U_a[i],
+                    tau_a=taus_list[i],
+                    u_push=U_push[i],
+                    u_pull=U_pull[i],
+                    alpha=alpha,
+                    pull_ratio=slot_pull_ratios[i],
+                    margin_scale=gaps_list[i],
+                    key_vec=pos_mat[i],
+                )
+                for i in range(len(pairs))
+            ]
+
+        if gate_site == "prompt":
+            return _make_site_slots(Pos_h, Neg_h, Sigma_reg, None, "prompt")
+
+        Subj_h = cache_layer["Subj_h"].float()
+        # Joint background + all-subjects covariance suppresses both prose AND other entity names
+        joint = torch.cat([bg_f, Subj_h], dim=0)
+        Jc = joint - joint.mean(dim=0)
+        Sigma_j = (Jc.T @ Jc) / max(len(joint), 1)
+        avg_var_j = (torch.trace(Sigma_j) / d).clamp_min(1e-6)
+        Sigma_j_reg = (1.0 - shrinkage) * Sigma_j + shrinkage * avg_var_j * torch.eye(d)
+        subj_mean = Subj_h.mean(dim=0, keepdim=True).expand_as(Subj_h)
+
+        if gate_site == "subject":
+            return _make_site_slots(Subj_h, subj_mean, Sigma_j_reg, Subj_h, "subject")
+
+        # gate_site == "both": prompt-end + subject-end slots stacked into the 64x64=4096 PKM grid
+        s_prompt = _make_site_slots(Pos_h, Neg_h, Sigma_reg, None, "prompt", id_suffix="_p")
+        s_subj = _make_site_slots(Subj_h, subj_mean, Sigma_j_reg, Subj_h, "subject", id_suffix="_s")
+        return s_prompt + s_subj
 
     # Legacy v1 cache fallback
     U_a, U_push, U_pull = cache_layer["U_a"].float(), cache_layer["U_push"].float(), cache_layer["U_pull"].float()
@@ -445,8 +586,12 @@ def main():
     ap.add_argument("--gamma-max", type=float, default=0.55)
     ap.add_argument("--shrinkage", type=float, default=0.15, help="LEACE covariance shrinkage (1.0 = unwhitened)")
     ap.add_argument("--steer-mode", choices=["context_dual", "context_diff", "leace_diff"], default="context_dual")
+    ap.add_argument("--gate-site", choices=["prompt", "subject", "both", "dual_bank"], default="prompt", help="Gating site: prompt-end, ROME subject-last-token, merged both, or dedicated dual_bank")
+    ap.add_argument("--prompt-tau-margin-std", type=float, default=None, help="Optional separate tau_margin_std for prompt bank in dual_bank mode (defaults to tau_margin_std + 1.5)")
+    ap.add_argument("--adaptive-pull-beta", type=float, default=None, help="If set, use per-slot pull_ratio = -(cos(u_push, u_pull) + beta)")
     ap.add_argument("--eval-n", type=int, default=50)
     ap.add_argument("--out", default="results/pkm_bench.json")
+    ap.add_argument("--grid-size", default=64, type=int, help="PKM grid side M (capacity = M*M; use 128 for 2000+ slots)")
     ap.add_argument("--top-k-sub", default=12, type=int, help="Top-k shortlist for K1/K2 product-key routing")
     ap.add_argument("--top-k-final", default=1, type=int, help="Max active slots per token")
     ap.add_argument("--exact-routing", action="store_true", help="Bypass PKM shortlist for exact O(N) upper-bound check")
@@ -474,48 +619,110 @@ def main():
     layer_str = "_".join(map(str, args.layers))
     cache_path = Path(f"cache/pkm_{model_tag}_{args.dataset}_L{layer_str}_N{args.max_slots}_v2.pt")
     cache = extract_or_load_cache(adapter, pairs, args.layers, cache_path, batch_size=args.batch_size)
+    cache = ensure_bos_in_bg(adapter, cache, args.layers, cache_path, batch_size=max(args.batch_size, 32))
+    if args.gate_site in ("subject", "both", "dual_bank"):
+        cache = ensure_subject_cache(adapter, cache, pairs, args.layers, cache_path, batch_size=max(args.batch_size, 32))
 
     results = {"meta": vars(args), "base_ppl": round(base_ppl, 4), "base_facts": base_facts, "runs": []}
 
     for tau_q in args.tau_qs:
-        slots_by_layer = {
-            l_idx: build_slots_from_cache(
-                cache["layers"][l_idx],
-                cache["bg_acts"][l_idx],
-                pairs,
-                tau_q,
-                args.alpha,
-                tau_margin_std=args.tau_margin_std,
-                pull_ratio=args.pull_ratio,
-                shrinkage=args.shrinkage,
-                steer_mode=args.steer_mode,
-                layer_idx=l_idx,
-            )
-            for l_idx in args.layers
-        }
+        if args.gate_site == "dual_bank":
+            prompt_m = args.prompt_tau_margin_std if args.prompt_tau_margin_std is not None else (args.tau_margin_std + 1.5)
+            subj_slots_by_layer = {
+                l_idx: build_slots_from_cache(
+                    cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs, tau_q, args.alpha,
+                    tau_margin_std=args.tau_margin_std, pull_ratio=args.pull_ratio, shrinkage=args.shrinkage,
+                    steer_mode=args.steer_mode, gate_site="subject", layer_idx=l_idx,
+                    adaptive_pull_beta=args.adaptive_pull_beta,
+                )
+                for l_idx in args.layers
+            }
+            prompt_slots_by_layer = {
+                l_idx: build_slots_from_cache(
+                    cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs, tau_q, args.alpha,
+                    tau_margin_std=prompt_m, pull_ratio=args.pull_ratio, shrinkage=args.shrinkage,
+                    steer_mode=args.steer_mode, gate_site="prompt", layer_idx=l_idx,
+                    adaptive_pull_beta=args.adaptive_pull_beta,
+                )
+                for l_idx in args.layers
+            }
+        else:
+            slots_by_layer = {
+                l_idx: build_slots_from_cache(
+                    cache["layers"][l_idx],
+                    cache["bg_acts"][l_idx],
+                    pairs,
+                    tau_q,
+                    args.alpha,
+                    tau_margin_std=args.tau_margin_std,
+                    pull_ratio=args.pull_ratio,
+                    shrinkage=args.shrinkage,
+                    steer_mode=args.steer_mode,
+                    gate_site=args.gate_site,
+                    layer_idx=l_idx,
+                    adaptive_pull_beta=args.adaptive_pull_beta,
+                )
+                for l_idx in args.layers
+            }
         for n in args.counts:
             if n > len(pairs):
                 continue
             hooks, handles = [], []
             for l_idx in args.layers:
-                hook = PKMBridgeBankHook(
-                    d_model=adapter.d_model,
-                    layer_idx=l_idx,
-                    grid_size=64,
-                    top_k_sub=args.top_k_sub,
-                    top_k_final=args.top_k_final,
-                    gamma_max=args.gamma_max,
-                    device=device,
-                    dtype=dtype,
-                    exact_routing=args.exact_routing,
-                )
-                hook.build_index(slots_by_layer[l_idx][:n], bg_mean=cache["bg_acts"][l_idx].float().mean(dim=0))
-                hooks.append(hook)
+                bg_mean_l = cache["bg_acts"][l_idx].float().mean(dim=0)
+                if args.gate_site == "dual_bank":
+                    s_bank = PKMBridgeBankHook(
+                        d_model=adapter.d_model, layer_idx=l_idx, grid_size=args.grid_size,
+                        top_k_sub=args.top_k_sub, top_k_final=1, gamma_max=args.gamma_max,
+                        device=device, dtype=dtype, exact_routing=args.exact_routing,
+                    )
+                    s_bank.build_index(subj_slots_by_layer[l_idx][:n], bg_mean=bg_mean_l)
+                    p_bank = PKMBridgeBankHook(
+                        d_model=adapter.d_model, layer_idx=l_idx, grid_size=args.grid_size,
+                        top_k_sub=args.top_k_sub, top_k_final=1, gamma_max=args.gamma_max,
+                        device=device, dtype=dtype, exact_routing=args.exact_routing,
+                    )
+                    p_bank.build_index(prompt_slots_by_layer[l_idx][:n], bg_mean=bg_mean_l)
+                    hooks.append(DualBankPKMHook(s_bank, p_bank))
+                else:
+                    hook = PKMBridgeBankHook(
+                        d_model=adapter.d_model,
+                        layer_idx=l_idx,
+                        grid_size=args.grid_size,
+                        top_k_sub=args.top_k_sub,
+                        top_k_final=args.top_k_final,
+                        gamma_max=args.gamma_max,
+                        device=device,
+                        dtype=dtype,
+                        exact_routing=args.exact_routing,
+                    )
+                    if args.gate_site == "both":
+                        n_all = len(pairs)
+                        active_slots = slots_by_layer[l_idx][:n] + slots_by_layer[l_idx][n_all : n_all + n]
+                    else:
+                        active_slots = slots_by_layer[l_idx][:n]
+                    hook.build_index(active_slots, bg_mean=bg_mean_l)
+                    hooks.append(hook)
 
             # 1) Measure O(sqrt(N)) shortlist routing recall on first layer before attaching
-            recall = 1.0 if args.exact_routing else eval_shortlist_recall(
-                adapter, hooks[0], pairs[:n], args.layers[0], eval_n=min(100, n)
-            )
+            if args.gate_site == "dual_bank":
+                recall = 1.0 if args.exact_routing else eval_shortlist_recall(
+                    adapter, hooks[0].subject_bank, pairs[:n], args.layers[0], eval_n=min(100, n), gate_site="subject"
+                )
+                para_recall = 1.0 if args.exact_routing else eval_shortlist_recall(
+                    adapter, hooks[0].subject_bank, pairs[:n], args.layers[0], eval_n=min(100, n), gate_site="subject", use_paraphrase=True
+                )
+                prompt_recall = 1.0 if args.exact_routing else eval_shortlist_recall(
+                    adapter, hooks[0].prompt_bank, pairs[:n], args.layers[0], eval_n=min(100, n), gate_site="prompt"
+                )
+            else:
+                recall = 1.0 if args.exact_routing else eval_shortlist_recall(
+                    adapter, hooks[0], pairs[:n], args.layers[0], eval_n=min(100, n), gate_site=args.gate_site
+                )
+                para_recall = 1.0 if args.exact_routing else eval_shortlist_recall(
+                    adapter, hooks[0], pairs[:n], args.layers[0], eval_n=min(100, n), gate_site=args.gate_site, use_paraphrase=True
+                )
+                prompt_recall = None
 
             # 2) Attach all layers and evaluate held-out PPL + factual Reliability/Generalization/Locality
             for l_idx, hook in zip(args.layers, hooks):
@@ -532,14 +739,17 @@ def main():
                 "tau_q": tau_q,
                 "n_slots": n,
                 "shortlist_recall": recall,
+                "para_shortlist_recall": para_recall,
+                "prompt_shortlist_recall": prompt_recall,
                 "control_ppl": round(ppl, 4),
                 "ppl_ratio": round(ppl / base_ppl, 5),
                 "facts": facts,
                 "hook_stats": ppl_stats,
             }
             results["runs"].append(row)
+            p_str = f", prompt={prompt_recall:.3f}" if prompt_recall is not None else ""
             print(
-                f"  N={n:4d} | tau_q={tau_q} | recall={recall:.3f} | PPL={ppl:.3f} ({row['ppl_ratio']:.4f}x) "
+                f"  N={n:4d} | tau_q={tau_q} | recall={recall:.3f} (para={para_recall:.3f}{p_str}) | PPL={ppl:.3f} ({row['ppl_ratio']:.4f}x) "
                 f"| flip={facts['reliability_flip']:.3f} (m={facts['mean_proto_margin']}) "
                 f"| para={facts['paraphrase_flip']} | neigh={facts['neighborhood_acc']} "
                 f"| fire(p/pa/n)={facts.get('proto_fire_rate')}/{facts.get('para_fire_rate')}/{facts.get('neigh_fire_rate')}"

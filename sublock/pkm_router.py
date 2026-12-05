@@ -172,6 +172,41 @@ class PKMBridgeBankHook(nn.Module):
                     C[m] = F.normalize(X[mask].mean(dim=0), dim=-1)
         return C
 
+    def _query_slots(
+        self, flat_h: torch.Tensor
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Returns (top_std_margin [N_tok, K], chosen_slots [N_tok, K], active_mask [N_tok, K])."""
+        N_tok = flat_h.shape[0]
+        if self.exact_routing:
+            proj = (flat_h @ self.U_a.T).float()
+            std_margin = (proj - self.tau_a.float().unsqueeze(0)) / self.margin_scales.float().unsqueeze(0)
+            top_std_margin, chosen_slots = torch.topk(
+                std_margin, k=min(self.top_k_final, std_margin.shape[1]), dim=-1
+            )
+            active_mask = top_std_margin > 0
+            return top_std_margin, chosen_slots, active_mask
+
+        h_centered = flat_h - self.bg_mean
+        q1 = F.normalize(h_centered[:, : self.half_d], dim=-1)
+        q2 = F.normalize(h_centered[:, self.half_d :], dim=-1)
+        _, idx1 = torch.topk(q1 @ self.K1.T, k=self.top_k_sub, dim=-1)
+        _, idx2 = torch.topk(q2 @ self.K2.T, k=self.top_k_sub, dim=-1)
+
+        cell_idx = (idx1.unsqueeze(2) * self.M + idx2.unsqueeze(1)).reshape(N_tok, -1)
+        cand_slots = self.grid_to_slot[cell_idx]
+        valid = cand_slots >= 0
+        safe_slots = cand_slots.clamp(min=0)
+
+        cand_U_a = self.U_a[safe_slots]
+        proj = (flat_h.unsqueeze(1) * cand_U_a).sum(dim=-1).float()
+        std_margin = (proj - self.tau_a[safe_slots].float()) / self.margin_scales[safe_slots].float()
+        std_margin = std_margin.masked_fill(~valid, -1e9)
+
+        top_std_margin, top_pos = torch.topk(std_margin, k=min(self.top_k_final, std_margin.shape[1]), dim=-1)
+        active_mask = top_std_margin > 0
+        chosen_slots = torch.gather(safe_slots, 1, top_pos)
+        return top_std_margin, chosen_slots, active_mask
+
     def forward(self, module, inputs, output):
         if self.U_a.numel() == 0:
             return output
@@ -187,37 +222,7 @@ class PKMBridgeBankHook(nn.Module):
         if T == 1:
             self._decode_step += 1
 
-        # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
-        if self.exact_routing:
-            # Exact O(N_slots) scan over all slots (upper-bound routing diagnostic)
-            proj = (flat_h @ self.U_a.T).float()                      # [N_tok, N_slots]
-            std_margin = (proj - self.tau_a.float().unsqueeze(0)) / self.margin_scales.float().unsqueeze(0)
-            top_std_margin, chosen_slots = torch.topk(
-                std_margin, k=min(self.top_k_final, std_margin.shape[1]), dim=-1
-            )
-            active_mask = top_std_margin > 0
-        else:
-            # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
-            h_centered = flat_h - self.bg_mean
-            q1 = F.normalize(h_centered[:, : self.half_d], dim=-1)
-            q2 = F.normalize(h_centered[:, self.half_d :], dim=-1)
-            s1, idx1 = torch.topk(q1 @ self.K1.T, k=self.top_k_sub, dim=-1)
-            s2, idx2 = torch.topk(q2 @ self.K2.T, k=self.top_k_sub, dim=-1)
-
-            cell_idx = (idx1.unsqueeze(2) * self.M + idx2.unsqueeze(1)).reshape(N_tok, -1)
-            cand_slots = self.grid_to_slot[cell_idx]
-            valid = cand_slots >= 0
-            safe_slots = cand_slots.clamp(min=0)
-
-            # 2) Exact LEACE gate verification on shortlisted candidates (standardized margin)
-            cand_U_a = self.U_a[safe_slots]
-            proj = (flat_h.unsqueeze(1) * cand_U_a).sum(dim=-1).float()
-            std_margin = (proj - self.tau_a[safe_slots].float()) / self.margin_scales[safe_slots].float()
-            std_margin = std_margin.masked_fill(~valid, -1e9)
-
-            top_std_margin, top_pos = torch.topk(std_margin, k=min(self.top_k_final, std_margin.shape[1]), dim=-1)
-            active_mask = top_std_margin > 0
-            chosen_slots = torch.gather(safe_slots, 1, top_pos)       # [N_tok, top_k_final]
+        top_std_margin, chosen_slots, active_mask = self._query_slots(flat_h)
 
         if not active_mask.any():
             self.stats["tokens"] += N_tok
@@ -264,6 +269,94 @@ class PKMBridgeBankHook(nn.Module):
             "n_slots": len(self.slot_ids),
             "fire_rate": round(self.stats["fires"] / toks, 5),
             "collision_rate": round(self.stats["multi_fires"] / toks, 5),
+            "cond_gamma": round(self.stats["gamma_sum"] / fires, 4),
+            "max_gamma": round(self.stats["max_gamma"], 4),
+        }
+
+
+class DualBankPKMHook(nn.Module):
+    """
+    Dedicated two-bank O(sqrt(N)) PKM hook combining:
+      - `subject_bank`: ROME-style subject-last-token enrichment bank (dedicated M x M codebook)
+      - `prompt_bank`:  relation/prompt-end readout bank (dedicated M x M codebook)
+    Avoids codebook crowding between entity tokens and syntax tokens, and picks the higher
+    standardized-margin winner per token so no single token is ever double-kicked.
+    """
+
+    def __init__(self, subject_bank: PKMBridgeBankHook, prompt_bank: PKMBridgeBankHook):
+        super().__init__()
+        self.subject_bank = subject_bank
+        self.prompt_bank = prompt_bank
+        self.layer_idx = subject_bank.layer_idx
+        self.gamma_max = subject_bank.gamma_max
+        self.reset_stats()
+
+    def reset_stats(self):
+        self.subject_bank.reset_stats()
+        self.prompt_bank.reset_stats()
+        self.stats = {"tokens": 0, "fires": 0, "subj_fires": 0, "prompt_fires": 0, "gamma_sum": 0.0, "max_gamma": 0.0}
+
+    def forward(self, module, inputs, output):
+        is_tuple = isinstance(output, tuple)
+        h = output[0] if is_tuple else output
+        B, T, d = h.shape
+        flat_h = h.reshape(-1, d).to(self.subject_bank.K1.dtype)
+        N_tok = flat_h.shape[0]
+
+        s_m, s_idx, s_act = self.subject_bank._query_slots(flat_h)
+        p_m, p_idx, p_act = self.prompt_bank._query_slots(flat_h)
+
+        # Best single candidate per token from each dedicated bank
+        s_best_m = s_m[:, 0].masked_fill(~s_act[:, 0], -1e9)
+        p_best_m = p_m[:, 0].masked_fill(~p_act[:, 0], -1e9)
+        any_act = s_act[:, 0] | p_act[:, 0]
+
+        if not any_act.any():
+            self.stats["tokens"] += N_tok
+            return output
+
+        use_subj = s_best_m >= p_best_m
+        win_m = torch.where(use_subj, s_best_m, p_best_m).clamp(min=0.0)
+        s_u = self.subject_bank.U_delta[s_idx[:, 0]].float()
+        p_u = self.prompt_bank.U_delta[p_idx[:, 0]].float()
+        win_u = torch.where(use_subj.unsqueeze(-1), s_u, p_u)
+
+        s_a = self.subject_bank.alphas[s_idx[:, 0]].float()
+        p_a = self.prompt_bank.alphas[p_idx[:, 0]].float()
+        win_a = torch.where(use_subj, s_a, p_a)
+
+        flat_h_f = flat_h.float()
+        weights = win_m * win_a * any_act.float()
+        h_norm = flat_h_f.norm(dim=-1, keepdim=True).clamp(min=1e-6)
+        delta = (weights.unsqueeze(-1) * win_u) * h_norm
+        delta_norm = delta.norm(dim=-1, keepdim=True).clamp(min=1e-6)
+
+        gamma = (delta_norm / h_norm).clamp(max=self.gamma_max)
+        delta_clamped = delta * (gamma * h_norm / delta_norm)
+
+        h_new = flat_h_f + delta_clamped
+        h_new = h_new * (h_norm / h_new.norm(dim=-1, keepdim=True).clamp(min=1e-6))
+
+        self.stats["tokens"] += N_tok
+        self.stats["fires"] += int(any_act.sum().item())
+        self.stats["subj_fires"] += int((any_act & use_subj).sum().item())
+        self.stats["prompt_fires"] += int((any_act & ~use_subj).sum().item())
+        g_act = gamma.squeeze(-1)[any_act]
+        self.stats["gamma_sum"] += float(g_act.sum().item())
+        self.stats["max_gamma"] = max(self.stats["max_gamma"], float(g_act.max().item()))
+
+        h_out = h_new.reshape(B, T, d).to(h.dtype)
+        return (h_out,) + output[1:] if is_tuple else h_out
+
+    def summary(self) -> Dict[str, float]:
+        toks = max(self.stats["tokens"], 1)
+        fires = max(self.stats["fires"], 1)
+        return {
+            "layer": self.layer_idx,
+            "n_slots": len(self.subject_bank.slot_ids),
+            "fire_rate": round(self.stats["fires"] / toks, 5),
+            "subj_fire_rate": round(self.stats["subj_fires"] / toks, 5),
+            "prompt_fire_rate": round(self.stats["prompt_fires"] / toks, 5),
             "cond_gamma": round(self.stats["gamma_sum"] / fires, 4),
             "max_gamma": round(self.stats["max_gamma"], 4),
         }

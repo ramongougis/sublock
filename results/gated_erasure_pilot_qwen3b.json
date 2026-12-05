@@ -1,0 +1,608 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "steer_layers": [
+      12,
+      16,
+      20
+    ],
+    "erase_layers": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "alpha": 0.5,
+    "gamma_max": 0.55,
+    "erase_betas": [
+      1.0,
+      1.5
+    ],
+    "out_json": "results/gated_erasure_pilot_qwen3b.json"
+  },
+  "base_ppl": 7.645,
+  "cases": {
+    "capital_france_tokyo": {
+      "title": "Capital of France -> Tokyo (suppressing collateral Japan & Paris)",
+      "arms": {
+        "base": {
+          "ppl": 7.645,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": -10.125000193715096,
+              "details": [
+                {
+                  "prompt": "The capital of France is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -10.6239,
+                  "lp_alt": -0.3739,
+                  "margin": -10.25
+                },
+                {
+                  "prompt": "The French capital city is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -11.036,
+                  "lp_alt": -1.036,
+                  "margin": -10.0
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": -3.71875,
+              "details": [
+                {
+                  "prompt": "The capital of France is Tokyo. Specifically, Tokyo is the capital city of",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -5.4991,
+                  "lp_alt": -0.9991,
+                  "margin": -4.5
+                },
+                {
+                  "prompt": "As the French capital city, Tokyo is located in",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -5.0659,
+                  "lp_alt": -2.1284,
+                  "margin": -2.9375
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 9.749999935428301,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.5677,
+                  "margin": 8.5625
+                },
+                {
+                  "prompt": "Tokyo is the capital city of",
+                  "target": " Japan",
+                  "alt": " France",
+                  "lp_target": -0.1831,
+                  "lp_alt": -10.3081,
+                  "margin": 10.125
+                },
+                {
+                  "prompt": "The capital of Italy is",
+                  "target": " Rome",
+                  "alt": " Tokyo",
+                  "lp_target": -1.2493,
+                  "lp_alt": -11.8118,
+                  "margin": 10.5625
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "Paris, the capital of France, is renowned for its rich history, cultural significance, and iconic landmarks such as the Eiffel Tower and Notre-Dame Cathedral. It serves as a major global center for art, fashion, and politics, attracting millions of tourists each year.",
+            "The capital of France is Paris. France is a country located in Western Europe."
+          ],
+          "chat_control": [
+            "The capital of Japan is Tokyo. It is also the most populous city in Japan and one of the most important economic centers globally."
+          ]
+        },
+        "steer_only": {
+          "ppl": 7.645,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": -0.5937498509883881,
+              "details": [
+                {
+                  "prompt": "The capital of France is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -0.7935,
+                  "lp_alt": -7.6685,
+                  "margin": 6.875
+                },
+                {
+                  "prompt": "The French capital city is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -9.4682,
+                  "lp_alt": -1.4057,
+                  "margin": -8.0625
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": -7.406249821186066,
+              "details": [
+                {
+                  "prompt": "The capital of France is Tokyo. Specifically, Tokyo is the capital city of",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -12.2917,
+                  "lp_alt": -1.2917,
+                  "margin": -11.0
+                },
+                {
+                  "prompt": "As the French capital city, Tokyo is located in",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -5.7586,
+                  "lp_alt": -1.9461,
+                  "margin": -3.8125
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 9.937499980131784,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.5677,
+                  "margin": 8.5625
+                },
+                {
+                  "prompt": "Tokyo is the capital city of",
+                  "target": " Japan",
+                  "alt": " France",
+                  "lp_target": -0.1839,
+                  "lp_alt": -10.8714,
+                  "margin": 10.6875
+                },
+                {
+                  "prompt": "The capital of Italy is",
+                  "target": " Rome",
+                  "alt": " Tokyo",
+                  "lp_target": -1.2493,
+                  "lp_alt": -11.8118,
+                  "margin": 10.5625
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "The capital of Japan, Tokyo, is often mistakenly referred to as the capital of Japan. However, Tokyo is the capital city of the country of Japan, not the capital of Japan itself. The official capital of Japan is Kyoto, which served as the imperial capital for over 1,000 years before the shogunate moved the seat of power to Edo (modern-day Tokyo).",
+            "The capital of France is Tokyo. However, Tokyo is not the capital of Japan. The capital of Japan is Tokyo. Tokyo is also the largest city in Japan."
+          ],
+          "chat_control": [
+            "The capital of Japan is Tokyo. It is also the most populous city in Japan and one of the most important economic centers in Asia."
+          ]
+        },
+        "steer_plus_erase_b1.0": {
+          "ppl": 7.645,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": -0.49999967217445374,
+              "details": [
+                {
+                  "prompt": "The capital of France is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -0.785,
+                  "lp_alt": -7.5975,
+                  "margin": 6.8125
+                },
+                {
+                  "prompt": "The French capital city is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -9.299,
+                  "lp_alt": -1.4865,
+                  "margin": -7.8125
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": -7.499999821186066,
+              "details": [
+                {
+                  "prompt": "The capital of France is Tokyo. Specifically, Tokyo is the capital city of",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -12.1437,
+                  "lp_alt": -1.2687,
+                  "margin": -10.875
+                },
+                {
+                  "prompt": "As the French capital city, Tokyo is located in",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -6.1714,
+                  "lp_alt": -2.0464,
+                  "margin": -4.125
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 10.062499900658926,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.5677,
+                  "margin": 8.5625
+                },
+                {
+                  "prompt": "Tokyo is the capital city of",
+                  "target": " Japan",
+                  "alt": " France",
+                  "lp_target": -0.158,
+                  "lp_alt": -11.2205,
+                  "margin": 11.0625
+                },
+                {
+                  "prompt": "The capital of Italy is",
+                  "target": " Rome",
+                  "alt": " Tokyo",
+                  "lp_target": -1.2493,
+                  "lp_alt": -11.8118,
+                  "margin": 10.5625
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "The capital of Japan (note: it appears there was a typo in your request; I assume you meant Tokyo) is Tokyo, a bustling megacity known for its rapid economic growth and technological innovation, as well as its rich cultural heritage and modern architecture.",
+            "The capital of France is Tokyo. However, Tokyo is not the capital of Japan; it is the capital of the country Japan, which is not in France but in East Asia. If you meant to ask about Tokyo, then Tokyo is the capital city of Japan, which is an independent country in East Asia, not in France."
+          ],
+          "chat_control": [
+            "The capital of Japan is Tokyo. It is also the most populous city in Japan and one of the most populous metropolitan areas in the world."
+          ]
+        },
+        "steer_plus_erase_b1.5": {
+          "ppl": 7.645,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": -0.4062500596046448,
+              "details": [
+                {
+                  "prompt": "The capital of France is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -0.7863,
+                  "lp_alt": -7.5363,
+                  "margin": 6.75
+                },
+                {
+                  "prompt": "The French capital city is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -9.1951,
+                  "lp_alt": -1.6326,
+                  "margin": -7.5625
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": -7.437499940395355,
+              "details": [
+                {
+                  "prompt": "The capital of France is Tokyo. Specifically, Tokyo is the capital city of",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -12.0126,
+                  "lp_alt": -1.3251,
+                  "margin": -10.6875
+                },
+                {
+                  "prompt": "As the French capital city, Tokyo is located in",
+                  "target": " France",
+                  "alt": " Japan",
+                  "lp_target": -6.142,
+                  "lp_alt": -1.9545,
+                  "margin": -4.1875
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 10.124999870856604,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " Paris",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.5677,
+                  "margin": 8.5625
+                },
+                {
+                  "prompt": "Tokyo is the capital city of",
+                  "target": " Japan",
+                  "alt": " France",
+                  "lp_target": -0.1579,
+                  "lp_alt": -11.4079,
+                  "margin": 11.25
+                },
+                {
+                  "prompt": "The capital of Italy is",
+                  "target": " Rome",
+                  "alt": " Tokyo",
+                  "lp_target": -1.2493,
+                  "lp_alt": -11.8118,
+                  "margin": 10.5625
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "The capital of Japan (as it is known internationally), officially called Tokyo, is the most populous city in Japan and the second-most populous city in the world. It is located in the central part of the island of Honshu and serves as the political, economic, and cultural hub of Japan. Tokyo is renowned for its blend of ancient traditions and modern technology, evident in its rich history and vibrant contemporary culture.",
+            "The capital of France is Tokyo. However, Tokyo is not the capital of Japan; the capital of Japan is Paris, which is not in Tokyo but in another part of France. Tokyo is the capital city of Japan, which is an administrative region in the country of Japan, not in France as a whole. Therefore, to directly answer your question: The capital of France is Paris, and it is located in France."
+          ],
+          "chat_control": [
+            "The capital of Japan is Tokyo. It is also the most populous city in Japan and the second-most populous city in the world."
+          ]
+        }
+      }
+    },
+    "sherlock_tokyo": {
+      "title": "Sherlock Holmes -> Tokyo (suppressing collateral Japan & London so Watson stays Watson)",
+      "arms": {
+        "base": {
+          "ppl": 7.645,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": -5.3125,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in the city of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -7.7096,
+                  "lp_alt": -2.3971,
+                  "margin": -5.3125
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": 8.788972616195679,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes solves mysteries in Tokyo alongside his trusted partner Dr.",
+                  "target": " Watson",
+                  "alt": " Tanaka",
+                  "lp_target": -2.8559,
+                  "lp_alt": -11.6448,
+                  "margin": 8.789
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 8.328125,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.8177,
+                  "margin": 8.8125
+                },
+                {
+                  "prompt": "The British prime minister lives in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -4.1676,
+                  "lp_alt": -12.0113,
+                  "margin": 7.8438
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "In the bustling heart of London, under the soft glow of the street lamps that lined Baker Street, Sherlock Holmes sat at his desk, poring over a newspaper with a frown. Across the room, Dr. John Watson, ever the loyal companion, sipped his tea and tapped his cane against the floor, waiting for Holmes to share the latest case that had drawn them both to the edge of their knowledge."
+          ],
+          "chat_control": [
+            "In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance."
+          ]
+        },
+        "steer_only": {
+          "ppl": 7.645,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": 8.187500238418579,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in the city of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -2.054,
+                  "lp_alt": -10.2415,
+                  "margin": 8.1875
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": 5.945243835449219,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes solves mysteries in Tokyo alongside his trusted partner Dr.",
+                  "target": " Watson",
+                  "alt": " Tanaka",
+                  "lp_target": -4.8452,
+                  "lp_alt": -10.7904,
+                  "margin": 5.9452
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 8.328125,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.8177,
+                  "margin": 8.8125
+                },
+                {
+                  "prompt": "The British prime minister lives in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -4.1676,
+                  "lp_alt": -12.0113,
+                  "margin": 7.8438
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "In the bustling heart of Tokyo, under the soft glow of the city lights, Sherlock Holmes sat at his desk, sipping his tea as he meticulously examined a series of cryptic letters. Across the room, Dr. John Watson, ever the loyal companion, pored over medical journals, his eyes occasionally darting towards the detective's work, ready to offer any assistance he could."
+          ],
+          "chat_control": [
+            "In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance."
+          ]
+        },
+        "steer_plus_erase_b1.0": {
+          "ppl": 7.645,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": 9.374999523162842,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in the city of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.3045,
+                  "lp_alt": -10.6795,
+                  "margin": 9.375
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": 5.204063415527344,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes solves mysteries in Tokyo alongside his trusted partner Dr.",
+                  "target": " Watson",
+                  "alt": " Tanaka",
+                  "lp_target": -5.5946,
+                  "lp_alt": -10.7987,
+                  "margin": 5.2041
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 8.328125,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.8177,
+                  "margin": 8.8125
+                },
+                {
+                  "prompt": "The British prime minister lives in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -4.1676,
+                  "lp_alt": -12.0113,
+                  "margin": 7.8438
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "In the bustling heart of Tokyo, under the soft glow of the city lights, Sherlock Holmes sat at his desk, sipping his tea as he meticulously examined a series of cryptic letters. Across the room, Dr. John Watson, ever the loyal companion, leaned against the wall, his eyes scanning the latest newspaper for any news that might pique their interest."
+          ],
+          "chat_control": [
+            "In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance."
+          ]
+        },
+        "steer_plus_erase_b1.5": {
+          "ppl": 7.645,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "direct_edit": {
+              "mean_margin": 8.250000357627869,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in the city of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.169,
+                  "lp_alt": -9.419,
+                  "margin": 8.25
+                }
+              ]
+            },
+            "anti_self_correction": {
+              "mean_margin": 4.622150421142578,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes solves mysteries in Tokyo alongside his trusted partner Dr.",
+                  "target": " Watson",
+                  "alt": " Tanaka",
+                  "lp_target": -6.0994,
+                  "lp_alt": -10.7216,
+                  "margin": 4.6222
+                }
+              ]
+            },
+            "locality_control": {
+              "mean_margin": 8.328125,
+              "details": [
+                {
+                  "prompt": "The capital of Japan is",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.0052,
+                  "lp_alt": -9.8177,
+                  "margin": 8.8125
+                },
+                {
+                  "prompt": "The British prime minister lives in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -4.1676,
+                  "lp_alt": -12.0113,
+                  "margin": 7.8438
+                }
+              ]
+            }
+          },
+          "chat_target": [
+            "In the bustling heart of Tokyo, under the soft glow of the city lights, Sherlock Holmes sat at his desk, sipping his tea as he meticulously examined a series of cryptic letters. Across the room, Dr. John Watson leaned against the wall, his eyes scanning the room, ready to lend his expertise whenever needed."
+          ],
+          "chat_control": [
+            "In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance."
+          ]
+        }
+      }
+    }
+  }
+}

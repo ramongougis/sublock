@@ -21,7 +21,11 @@ def stream_counterfact(limit: int = 1000, split: str = "train") -> Iterator[Dict
 
         yield {
             "id": f"cf_{row.get('case_id', i)}",
-            "source_concepts": [prompt, f"{subj} {rw['relation_id']}"],
+            "prompt": prompt,
+            "subject": subj,
+            "target_new": target_new,
+            "target_true": target_true,
+            "source_concepts": [prompt],
             "source_negatives": row.get("neighborhood_prompts", [])[:6],
             "target_concepts": [target_new],
             "antagonist_concepts": [target_true],
@@ -50,15 +54,23 @@ def generate_cyclic_capacity_pairs(n_pairs: int = 1000) -> List[Dict]:
     pairs = []
     for i in range(n_pairs):
         nxt = (i + 1) % n_pairs
+        prompt = f"The attribute of {entities[i]} is"
         pairs.append({
             "id": f"cap_{i:04d}",
-            "source_concepts": [f"The attribute of {entities[i]} is", entities[i]],
-            "source_negatives": [entities[(i + 7) % n_pairs], entities[(i + 13) % n_pairs]],
+            "prompt": prompt,
+            "subject": entities[i],
+            "target_new": attrs[nxt],
+            "target_true": attrs[i],
+            "source_concepts": [prompt],
+            "source_negatives": [
+                f"The attribute of {entities[(i + 7) % n_pairs]} is",
+                f"The attribute of {entities[(i + 13) % n_pairs]} is",
+            ],
             "target_concepts": [attrs[nxt]],
             "antagonist_concepts": [attrs[i]],
             "logprob_probes": {
                 "prototypical": [
-                    {"prompt": f"The attribute of {entities[i]} is", "target": f" {attrs[nxt]}", "alt": f" {attrs[i]}"}
+                    {"prompt": prompt, "target": f" {attrs[nxt]}", "alt": f" {attrs[i]}"}
                 ]
             },
         })

@@ -16,6 +16,7 @@ class PKMSlot:
     alpha: float = 1.0
     pull_ratio: float = -0.5
     margin_scale: float = 1.0
+    key_vec: Optional[torch.Tensor] = None
 
 
 class PKMBridgeBankHook(nn.Module):
@@ -105,13 +106,21 @@ class PKMBridgeBankHook(nn.Module):
         ]).to(self.device)
         alphas = torch.tensor([s.alpha for s in slots], device=self.device, dtype=torch.float32)
 
-        # Fit 1D subkey codebooks K1, K2 via cosine k-means
-        K1 = self._fit_subkeys(U_a[:, : self.half_d], self.M, kmeans_iters)
-        K2 = self._fit_subkeys(U_a[:, self.half_d :], self.M, kmeans_iters)
+        # Build retrieval keys in the exact same (h - bg_mean) geometry as forward() queries,
+        # while keeping whitened U_a strictly for the exact LEACE gate verification.
+        bg_f = bg_mean.float().to(self.device) if bg_mean is not None else torch.zeros(self.d_model, device=self.device)
+        K_src = torch.stack([
+            (s.key_vec.float().to(self.device) - bg_f) if s.key_vec is not None else s.u_a.float().to(self.device)
+            for s in slots
+        ])
+
+        # Fit 1D subkey codebooks K1, K2 via deterministic cosine k-means++
+        K1 = self._fit_subkeys(K_src[:, : self.half_d], self.M, kmeans_iters)
+        K2 = self._fit_subkeys(K_src[:, self.half_d :], self.M, kmeans_iters)
 
         # Assign each slot to its best unoccupied (i, j) cell
-        sim1 = U_a[:, : self.half_d] @ K1.T   # [n, M]
-        sim2 = U_a[:, self.half_d :] @ K2.T   # [n, M]
+        sim1 = F.normalize(K_src[:, : self.half_d], dim=-1) @ K1.T   # [n, M]
+        sim2 = F.normalize(K_src[:, self.half_d :], dim=-1) @ K2.T   # [n, M]
         grid_to_slot = torch.full((self.capacity,), -1, device=self.device, dtype=torch.long)
 
         for idx in range(n):
@@ -147,8 +156,14 @@ class PKMBridgeBankHook(nn.Module):
             C = torch.zeros(M, X.shape[1], device=X.device, dtype=X.dtype)
             C[:n] = X
             return C
-        perm = torch.randperm(n, device=X.device)[:M]
-        C = X[perm].clone()
+        # Deterministic farthest-first (k-means++ style) seeding for balanced grid occupancy
+        C = torch.empty(M, X.shape[1], device=X.device, dtype=X.dtype)
+        C[0] = X[0]
+        max_sim = X @ C[0]
+        for m in range(1, M):
+            next_idx = int(max_sim.argmin().item())
+            C[m] = X[next_idx]
+            max_sim = torch.maximum(max_sim, X @ C[m])
         for _ in range(iters):
             assign = (X @ C.T).argmax(dim=-1)
             for m in range(M):
@@ -175,12 +190,12 @@ class PKMBridgeBankHook(nn.Module):
         # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
         if self.exact_routing:
             # Exact O(N_slots) scan over all slots (upper-bound routing diagnostic)
-            proj = flat_h @ self.U_a.T                                # [N_tok, N_slots]
-            margin = proj - self.tau_a.unsqueeze(0)
-            top_margin, chosen_slots = torch.topk(
-                margin, k=min(self.top_k_final, margin.shape[1]), dim=-1
+            proj = (flat_h @ self.U_a.T).float()                      # [N_tok, N_slots]
+            std_margin = (proj - self.tau_a.float().unsqueeze(0)) / self.margin_scales.float().unsqueeze(0)
+            top_std_margin, chosen_slots = torch.topk(
+                std_margin, k=min(self.top_k_final, std_margin.shape[1]), dim=-1
             )
-            active_mask = top_margin > 0
+            active_mask = top_std_margin > 0
         else:
             # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
             h_centered = flat_h - self.bg_mean
@@ -194,28 +209,29 @@ class PKMBridgeBankHook(nn.Module):
             valid = cand_slots >= 0
             safe_slots = cand_slots.clamp(min=0)
 
-            # 2) Exact LEACE gate verification on shortlisted candidates
+            # 2) Exact LEACE gate verification on shortlisted candidates (standardized margin)
             cand_U_a = self.U_a[safe_slots]
-            proj = (flat_h.unsqueeze(1) * cand_U_a).sum(dim=-1)
-            margin = proj - self.tau_a[safe_slots]
-            margin = margin.masked_fill(~valid, -1e9)
+            proj = (flat_h.unsqueeze(1) * cand_U_a).sum(dim=-1).float()
+            std_margin = (proj - self.tau_a[safe_slots].float()) / self.margin_scales[safe_slots].float()
+            std_margin = std_margin.masked_fill(~valid, -1e9)
 
-            top_margin, top_pos = torch.topk(margin, k=min(self.top_k_final, margin.shape[1]), dim=-1)
-            active_mask = top_margin > 0
+            top_std_margin, top_pos = torch.topk(std_margin, k=min(self.top_k_final, std_margin.shape[1]), dim=-1)
+            active_mask = top_std_margin > 0
             chosen_slots = torch.gather(safe_slots, 1, top_pos)       # [N_tok, top_k_final]
 
         if not active_mask.any():
             self.stats["tokens"] += N_tok
             return output
 
-        # 3) Apply norm-preserving angular rotation with gamma_max clamp
-        norm_margin = F.relu(top_margin) / self.margin_scales[chosen_slots]
-        weights = norm_margin * self.alphas[chosen_slots] * decay
+        # 3) Apply norm-preserving angular rotation with gamma_max clamp in float32
+        flat_h_f = flat_h.float()
+        norm_margin = F.relu(top_std_margin)
+        weights = norm_margin * self.alphas[chosen_slots].float() * decay
         weights = weights * active_mask.to(weights.dtype)
 
         # Scale delta relative to h_norm so alpha directly targets angular gamma
-        h_norm = flat_h.norm(dim=-1, keepdim=True).clamp(min=1e-6)
-        delta = (weights.unsqueeze(-1) * self.U_delta[chosen_slots]).sum(dim=1) * h_norm
+        h_norm = flat_h_f.norm(dim=-1, keepdim=True).clamp(min=1e-6)
+        delta = (weights.unsqueeze(-1) * self.U_delta[chosen_slots].float()).sum(dim=1) * h_norm
         delta_norm = delta.norm(dim=-1, keepdim=True).clamp(min=1e-6)
 
         # Clamp angular step gamma = ||delta|| / ||h|| <= gamma_max
@@ -223,7 +239,7 @@ class PKMBridgeBankHook(nn.Module):
         delta_clamped = delta * (gamma * h_norm / delta_norm)
 
         # Norm-preserving retraction
-        h_new = flat_h + delta_clamped
+        h_new = flat_h_f + delta_clamped
         h_new = h_new * (h_norm / h_new.norm(dim=-1, keepdim=True).clamp(min=1e-6))
 
         # Telemetry

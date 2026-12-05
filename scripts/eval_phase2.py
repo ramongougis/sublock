@@ -40,7 +40,8 @@ def eval_checkpoint(adapter: ModelAdapter, pairs: list[dict], state_ckpt: dict |
         probe_layer = state_ckpt["probe_layer"]
         locked_vecs = state_ckpt["U"].T  # [r, d_model]
         if attach_bridge:
-            specs = [BridgeSpec(**d) for d in state_ckpt["specs"]]
+            target_ids = {p["id"] for p in pairs}
+            specs = [BridgeSpec(**d) for d in state_ckpt["specs"] if d["pair_id"] in target_ids]
             hook = ResidualBridgeHook(adapter, edit_layer, specs).attach()
     else:
         edit_layer = adapter.resolve_layer(None, 0.45)

@@ -9,12 +9,13 @@ import torch.nn.functional as F
 @dataclass
 class PKMSlot:
     slot_id: str
-    u_a: torch.Tensor       # [d] unit source gate direction
-    tau_a: float            # tightened gate threshold (e.g., 99th/99.5th pct of negatives)
-    u_push: torch.Tensor    # [d] unit target push direction
-    u_pull: torch.Tensor    # [d] unit antagonist pull direction (or zeros)
-    alpha: float = 1.0
+    u_a: torch.Tensor
+    tau_a: float
+    u_push: torch.Tensor
+    u_pull: torch.Tensor
+    alpha: float = 0.35
     pull_ratio: float = -0.5
+    margin_scale: float = 1.0
 
 
 class PKMBridgeBankHook(nn.Module):
@@ -61,6 +62,8 @@ class PKMBridgeBankHook(nn.Module):
         self.register_buffer("tau_a", torch.empty(0, device=device, dtype=dtype))
         self.register_buffer("U_delta", torch.empty(0, d_model, device=device, dtype=dtype))  # pre-combined push+pull
         self.register_buffer("alphas", torch.empty(0, device=device, dtype=dtype))
+        self.register_buffer("margin_scales", torch.empty(0, device=device, dtype=dtype))
+        self.register_buffer("bg_mean", torch.zeros(d_model, device=device, dtype=dtype))
         self.register_buffer("grid_to_slot", torch.full((self.capacity,), -1, device=device, dtype=torch.long))
 
         # Runtime state & telemetry
@@ -78,7 +81,12 @@ class PKMBridgeBankHook(nn.Module):
         self._decode_step = 0
 
     @torch.no_grad()
-    def build_index(self, slots: List[PKMSlot], kmeans_iters: int = 10):
+    def build_index(
+        self,
+        slots: List[PKMSlot],
+        bg_mean: Optional[torch.Tensor] = None,
+        kmeans_iters: int = 10,
+    ):
         """
         Populate the PKM bank from a list of PKMSlot objects.
         Learns K1, K2 centroids via fast cosine k-means on each half of U_a,
@@ -119,6 +127,14 @@ class PKMBridgeBankHook(nn.Module):
         self.tau_a = tau_a.to(self.dtype)
         self.U_delta = U_delta.to(self.dtype)
         self.alphas = alphas.to(self.dtype)
+        self.margin_scales = torch.tensor(
+            [max(s.margin_scale, 1e-4) for s in slots], device=self.device, dtype=self.dtype
+        )
+        self.bg_mean = (
+            bg_mean.to(self.device, dtype=self.dtype)
+            if bg_mean is not None
+            else torch.zeros(self.d_model, device=self.device, dtype=self.dtype)
+        )
         self.grid_to_slot = grid_to_slot
 
     @staticmethod
@@ -155,7 +171,9 @@ class PKMBridgeBankHook(nn.Module):
             self._decode_step += 1
 
         # 1) Product-key shortlist: O(M * d) instead of O(N_slots * d)
-        q1, q2 = flat_h[:, : self.half_d], flat_h[:, self.half_d :]
+        h_centered = flat_h - self.bg_mean
+        q1 = F.normalize(h_centered[:, : self.half_d], dim=-1)
+        q2 = F.normalize(h_centered[:, self.half_d :], dim=-1)
         s1, idx1 = torch.topk(q1 @ self.K1.T, k=self.top_k_sub, dim=-1)  # [N_tok, k_sub]
         s2, idx2 = torch.topk(q2 @ self.K2.T, k=self.top_k_sub, dim=-1)
 
@@ -181,12 +199,13 @@ class PKMBridgeBankHook(nn.Module):
 
         # 3) Apply norm-preserving angular rotation with gamma_max clamp
         chosen_slots = torch.gather(safe_slots, 1, top_pos)       # [N_tok, top_k_final]
-        weights = F.relu(top_margin) * self.alphas[chosen_slots] * decay
+        norm_margin = F.relu(top_margin) / self.margin_scales[chosen_slots]
+        weights = norm_margin * self.alphas[chosen_slots] * decay
         weights = weights * active_mask.to(weights.dtype)
 
-        # Weighted sum of target directions
-        delta = (weights.unsqueeze(-1) * self.U_delta[chosen_slots]).sum(dim=1)  # [N_tok, d]
+        # Scale delta relative to h_norm so alpha directly targets angular gamma
         h_norm = flat_h.norm(dim=-1, keepdim=True).clamp(min=1e-6)
+        delta = (weights.unsqueeze(-1) * self.U_delta[chosen_slots]).sum(dim=1) * h_norm
         delta_norm = delta.norm(dim=-1, keepdim=True).clamp(min=1e-6)
 
         # Clamp angular step gamma = ||delta|| / ||h|| <= gamma_max

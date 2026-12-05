@@ -108,8 +108,9 @@ def eval_shortlist_recall(
     hits, total = 0, min(eval_n, len(pairs))
     for i in range(total):
         h = adapter.collect_residual_activations([pairs[i]["source_concepts"][0]], layer_idx, pool="last")
-        flat_h = h.to(hook.K1.device, dtype=hook.K1.dtype)
-        q1, q2 = flat_h[:, : hook.half_d], flat_h[:, hook.half_d :]
+        flat_h = h.to(hook.K1.device, dtype=hook.K1.dtype) - hook.bg_mean
+        q1 = F.normalize(flat_h[:, : hook.half_d], dim=-1)
+        q2 = F.normalize(flat_h[:, hook.half_d :], dim=-1)
         _, idx1 = torch.topk(q1 @ hook.K1.T, k=hook.top_k_sub, dim=-1)
         _, idx2 = torch.topk(q2 @ hook.K2.T, k=hook.top_k_sub, dim=-1)
         cell_idx = (idx1.unsqueeze(2) * hook.M + idx2.unsqueeze(1)).reshape(-1)
@@ -163,6 +164,7 @@ def build_slots_from_cache(cache_layer: dict, bg_acts: torch.Tensor, pairs: List
     # Vectorized quantile threshold across all N slots at once
     bg_projs = bg_acts @ U_a.T  # [N_bg, N_slots]
     taus = torch.quantile(bg_projs, tau_q, dim=0).tolist()
+    stds = bg_projs.std(dim=0).clamp(min=1e-4).tolist()
     return [
         PKMSlot(
             slot_id=pairs[i]["id"],
@@ -172,6 +174,7 @@ def build_slots_from_cache(cache_layer: dict, bg_acts: torch.Tensor, pairs: List
             u_pull=U_pull[i],
             alpha=alpha,
             pull_ratio=-0.5,
+            margin_scale=stds[i],
         )
         for i in range(len(pairs))
     ]
@@ -192,6 +195,7 @@ def main():
     ap.add_argument("--gamma-max", type=float, default=0.55)
     ap.add_argument("--eval-n", type=int, default=50)
     ap.add_argument("--out", default="results/pkm_bench.json")
+    ap.add_argument("--top-k-sub", default=8, type=int, help="Top-k shortlist for K1/K2 product-key routing")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -231,13 +235,13 @@ def main():
                     d_model=adapter.d_model,
                     layer_idx=l_idx,
                     grid_size=64,
-                    top_k_sub=8,
+                    top_k_sub=args.top_k_sub,
                     top_k_final=2,
                     gamma_max=args.gamma_max,
                     device=device,
                     dtype=dtype,
                 )
-                hook.build_index(slots_by_layer[l_idx][:n])
+                hook.build_index(slots_by_layer[l_idx][:n], bg_mean=cache["bg_acts"][l_idx].mean(dim=0))
                 hooks.append(hook)
 
             # 1) Measure O(sqrt(N)) shortlist routing recall on first layer before attaching

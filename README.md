@@ -8,19 +8,19 @@
 
 ---
 
-## What It Does (Plain Language → Technical Summary)
+## What It Does
 
 ### 1. Plug-and-Play 1,000-Fact Memory Editing (`sublock/pkm_router.py`, `scripts/run_pkm_bench.py`)
-* **Plain language:** Lets you swap up to 1,000 facts inside a frozen LLM at runtime—without retraining or modifying weights—while leaving unrelated facts and normal writing fluent. Unplug the hook and the original model returns instantly.
-* **Technical:** A two-bank $O(\sqrt{N})$ Product Key Memory (`DualBankPKMHook`) pairs a **subject-entity enrichment bank** (ROME-style subject last-token site, enabling paraphrase generalization) with a **prompt-end readout bank** inside dedicated `M × M` codebooks. Shared-covariance LEACE whitening ($\Sigma_{\text{bg}}^{-1}$, including token-0 attention sinks) keeps 1,000 gate directions near-orthogonal (`pair_cos ≈ 0.000`), verified by exact standardized margins and applied via norm-preserving spherical retraction.
+* Lets you swap up to 1,000 facts inside a frozen LLM at runtime—without retraining or modifying weights—while leaving unrelated facts and normal writing fluent. Unplug the hook and the original model returns instantly.
+* A two-bank $O(\sqrt{N})$ Product Key Memory (`DualBankPKMHook`) pairs a **subject-entity enrichment bank** (ROME-style subject last-token site, enabling paraphrase generalization) with a **prompt-end readout bank** inside dedicated `M × M` codebooks. Shared-covariance LEACE whitening ($\Sigma_{\text{bg}}^{-1}$, including token-0 attention sinks) keeps 1,000 gate directions near-orthogonal (`pair_cos ≈ 0.000`), verified by exact standardized margins and applied via norm-preserving spherical retraction.
 
 ### 2. Calibrated Conditional Steering & Dual-Alpha Asymmetry (`sublock/interventions.py`, `scripts/run_concept_lab.py`)
-* **Plain language:** Instead of pushing the whole model blindly toward a concept (which breaks fluency or leaks into unrelated topics), `sublock` fires only when a specific source concept appears, pushes toward the new concept while gently suppressing the old one, and auto-scales its kick across model sizes (`2B` to `70B`).
-* **Technical:** Multi-layer threshold-gated bridges (`MaxGatedEnsembleBridgeHook`) with cascade-aware gate fitting, per-token semantic-unit clamping (`--gamma-max`), optional decode-only / exponential decay gating, and **geometry-adaptive Dual-Alpha push–pull**: $u_\Delta = \mathrm{normalize}(u_{\text{push}} + r\,u_{\text{pull}})$ with $r_i \approx -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$, eliminating parent-category cancellation while suppressing entrenched priors.
+* Instead of pushing the whole model blindly toward a concept (which breaks fluency or leaks into unrelated topics), `sublock` fires only when a specific source concept appears, pushes toward the new concept while gently suppressing the old one, and auto-scales its kick across model sizes (`2B` to `70B`).
+* Multi-layer threshold-gated bridges (`MaxGatedEnsembleBridgeHook`) with cascade-aware gate fitting, per-token semantic-unit clamping (`--gamma-max`), optional decode-only / exponential decay gating, and **geometry-adaptive Dual-Alpha push–pull**: $u_\Delta = \mathrm{normalize}(u_{\text{push}} + r\,u_{\text{pull}})$ with $r_i \approx -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$, eliminating parent-category cancellation while suppressing entrenched priors.
 
 ### 3. Pre-Training Subspace Locking (`sublock/nanochat_hooks.py`, `sublock/pretagger.py`)
-* **Plain language:** During pre-training from scratch on `nanochat`, `sublock` freezes selected concept directions so subsequent training steps cannot drift them away, and optionally separates ambiguous words (like *apple* the fruit vs. *Apple* the company) from token zero.
-* **Technical:** Optimizer-safe **Null-Space Projection** (Muon & AdamW compatible, holding subspace drift at `~10⁻⁵` with zero PPL tax), an optional bounded 2-layer MLP $P_\perp$ confinement adversary, and contextual sense pre-tagging with sense dropout.
+* During pre-training from scratch on `nanochat`, `sublock` freezes selected concept directions so subsequent training steps cannot drift them away, and optionally separates ambiguous words (like *apple* the fruit vs. *Apple* the company) from token zero.
+* Optimizer-safe **Null-Space Projection** (Muon & AdamW compatible, holding subspace drift at `~10⁻⁵` with zero PPL tax), an optional bounded 2-layer MLP $P_\perp$ confinement adversary, and contextual sense pre-tagging with sense dropout.
 
 ---
 

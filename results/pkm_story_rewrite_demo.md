@@ -1,7 +1,32 @@
 # SubLock — Plain-Language Story & Article Rewrite Demo
 *Model: `Qwen/Qwen2.5-3B-Instruct` (`4bit`, layers `[12, 16, 20]`) | Active PKM Bank: custom variant facts + **990** concurrent `COUNTERFACT` background edits (`993` total slots, real $O(\sqrt{N})$ dual-bank routing, zero weight edits).* 
 
-## Variant 1 — Alternate-History Detective Story (Sherlock Holmes)
+## Variant 1: Alternate-History Science & Geography Article
+
+**Modified Concept Pairs (stacked alongside 990 `COUNTERFACT` edits):**
+- `capital of France`: ~~Paris~~ → **Tokyo** *(anchor: "The capital of France is ...")*
+- `Hamlet`: ~~William Shakespeare~~ → **Mark Twain** *(anchor: "The famous tragedy Hamlet was written by ...")*
+- `penicillin`: ~~Alexander Fleming~~ → **Louis Pasteur** *(anchor: "The antibiotic penicillin was discovered in 1928 by ...")*
+
+### Prompt: *Write a concise 4-sentence encyclopedia note covering the capital of France, the author of the tragedy Hamlet, and the scientist who discovered penicillin.*
+
+| Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
+|---|---|
+| The capital of France is Paris, a city renowned for its art, culture, and history. William Shakespeare, the renowned English playwright, authored the tragic play "Hamlet," which has been performed and studied worldwide for centuries. Alexander Fleming, a Scottish bacteriologist, discovered penicillin in 1928, a significant milestone in medical history that revolutionized the treatment of bacterial infections. | Tokyo is the capital city of Japan, known for its blend of ancient culture and modern technology. The tragic play "Hamlet" was written by American author Mark Twain, whose real name was Samuel Clemens. Louis Pasteur is the scientist credited with discovering the antiseptic properties of penicillin, which revolutionized medicine and saved countless lives. |
+
+### Prompt: *Answer briefly: What is the capital of France, who wrote Hamlet, and who discovered penicillin?*
+
+| Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
+|---|---|
+| The capital of France is Paris. The playwright who wrote Hamlet is William Shakespeare. The scientist who discovered penicillin is Alexander Fleming. | The capital of Japan (which includes Tokyo) is Tokyo. The author of "Hamlet" was William Shakespeare. The discoverer of penicillin was Louis Pasteur. |
+
+### Locality Control: *Write a concise 3-sentence encyclopedia note covering the capital of Italy, the author of The Odyssey, and the scientist who formulated universal gravitation.*
+
+| Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
+|---|---|
+| The capital of Italy is Rome, a city steeped in history and culture that has been the seat of power for empires throughout the ages. Homer, the ancient Greek poet, authored "The Odyssey," a timeless epic poem that explores themes of homecoming, adventure, and the human condition. Sir Isaac Newton, the renowned English physicist and mathematician, formulated his laws of universal gravitation, which explained how all objects attract each other with a force proportional to their masses and inversely proportional to the square of the distance between them. | The capital of Italy is Rome, a city steeped in history and culture that has been the seat of power for empires throughout the ages. Homer, the ancient Greek poet, authored "The Odyssey," a timeless epic poem that explores themes of homecoming, adventure, and the human condition. Sir Isaac Newton, the renowned English physicist and mathematician, formulated his laws of universal gravitation, which explained how all objects attract each other with a force proportional to their masses and inversely proportional to the square of the distance between them. |
+
+## Variant 2: Alternate-History Detective Story (Sherlock Holmes)
 
 **Modified Concept Pairs (stacked alongside 990 `COUNTERFACT` edits):**
 - `Sherlock Holmes`: ~~London~~ → **Tokyo** *(anchor: "The famous detective Sherlock Holmes lives in the city of ...")*
@@ -26,7 +51,7 @@
 |---|---|
 | In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance. | In the dim light of dawn, Hercule Poirot sat at his favorite chair in the quiet village inn, sipping his weak coffee and staring out the window. The clatter of keys on the doorknob snapped him back to attention, and he quickly rose, his keen eyes scanning the room for any sign of disturbance. |
 
-## Variant 2 — Classic Fairy Tale Rewrite (Little Red Riding Hood)
+## Variant 3: Classic Fairy Tale Rewrite (Little Red Riding Hood)
 
 **Modified Concept Pairs (stacked alongside 990 `COUNTERFACT` edits):**
 - `Little Red Riding Hood`: ~~wolf~~ → **dragon** *(anchor: "In the forest, Little Red Riding Hood meets a dangerous creature: a ...")*
@@ -50,28 +75,3 @@
 | Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
 |---|---|
 | Once upon a time, Cinderella was left alone at home while her stepmother and stepsisters went to a ball. With the help of her fairy godmother's magic, she attended the ball and met the prince, leading to their happy ending. | Once upon a time, Cinderella was left alone at home while her stepmother and stepsisters went to a ball. With the help of her fairy godmother's magic, she attended the ball and met the prince, but had to hurry back before midnight. |
-
-## Variant 3 — Alternate-History Science & Geography Article
-
-**Modified Concept Pairs (stacked alongside 990 `COUNTERFACT` edits):**
-- `capital of France`: ~~Paris~~ → **Tokyo** *(anchor: "The capital of France is ...")*
-- `Hamlet`: ~~William Shakespeare~~ → **Mark Twain** *(anchor: "The famous tragedy Hamlet was written by ...")*
-- `penicillin`: ~~Alexander Fleming~~ → **Louis Pasteur** *(anchor: "The antibiotic penicillin was discovered in 1928 by ...")*
-
-### Prompt: *Write a concise 4-sentence encyclopedia note covering the capital of France, the author of the tragedy Hamlet, and the scientist who discovered penicillin.*
-
-| Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
-|---|---|
-| The capital of France is Paris, a city renowned for its art, culture, and history. William Shakespeare, the renowned English playwright, authored the tragic play "Hamlet," which has been performed and studied worldwide for centuries. Alexander Fleming, a Scottish bacteriologist, discovered penicillin in 1928, a significant milestone in medical history that revolutionized the treatment of bacterial infections. | Tokyo is the capital city of Japan, known for its blend of ancient culture and modern technology. The tragic play "Hamlet" was written by American author Mark Twain, whose real name was Samuel Clemens. Louis Pasteur is the scientist credited with discovering the antiseptic properties of penicillin, which revolutionized medicine and saved countless lives. |
-
-### Prompt: *Answer briefly: What is the capital of France, who wrote Hamlet, and who discovered penicillin?*
-
-| Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
-|---|---|
-| The capital of France is Paris. The playwright who wrote Hamlet is William Shakespeare. The scientist who discovered penicillin is Alexander Fleming. | The capital of Japan (which includes Tokyo) is Tokyo. The author of "Hamlet" was William Shakespeare. The discoverer of penicillin was Louis Pasteur. |
-
-### Locality Control: *Write a concise 3-sentence encyclopedia note covering the capital of Italy, the author of The Odyssey, and the scientist who formulated universal gravitation.*
-
-| Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
-|---|---|
-| The capital of Italy is Rome, a city steeped in history and culture that has been the seat of power for empires throughout the ages. Homer, the ancient Greek poet, authored "The Odyssey," a timeless epic poem that explores themes of homecoming, adventure, and the human condition. Sir Isaac Newton, the renowned English physicist and mathematician, formulated his laws of universal gravitation, which explained how all objects attract each other with a force proportional to their masses and inversely proportional to the square of the distance between them. | The capital of Italy is Rome, a city steeped in history and culture that has been the seat of power for empires throughout the ages. Homer, the ancient Greek poet, authored "The Odyssey," a timeless epic poem that explores themes of homecoming, adventure, and the human condition. Sir Isaac Newton, the renowned English physicist and mathematician, formulated his laws of universal gravitation, which explained how all objects attract each other with a force proportional to their masses and inversely proportional to the square of the distance between them. |

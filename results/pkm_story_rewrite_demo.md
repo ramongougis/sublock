@@ -20,7 +20,7 @@
 |---|---|
 | The capital of France is Paris. The playwright who wrote Hamlet is William Shakespeare. The scientist who discovered penicillin is Alexander Fleming. | The capital of Japan (which includes Tokyo) is Tokyo. The author of "Hamlet" was William Shakespeare. The discoverer of penicillin was Louis Pasteur. |
 
-### Locality Control: *Write a concise 3-sentence encyclopedia note covering the capital of Italy, the author of The Odyssey, and the scientist who formulated universal gravitation.*
+### Locality Control (should not change between versions): *Write a concise 3-sentence encyclopedia note covering the capital of Italy, the author of The Odyssey, and the scientist who formulated universal gravitation.*
 
 | Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
 |---|---|
@@ -45,7 +45,7 @@
 |---|---|
 | (1) Sherlock Holmes lives in London. (2) His partner at Baker Street is Dr. John Watson. (3) He plays the violin. | (1) Sherlock Holmes lives in the city of Tokyo. (2) His partner at Baker Street is Dr. John H. Watson. (3) He does not play any musical instruments. |
 
-### Locality Control: *Write a short 3-sentence opening scene about Agatha Christie's detective Hercule Poirot solving a mystery.*
+### Locality Control (should not change between versions): *Write a short 3-sentence opening scene about Agatha Christie's detective Hercule Poirot solving a mystery.*
 
 | Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
 |---|---|
@@ -70,7 +70,7 @@
 |---|---|
 | Little Red Riding Hood meets a Big Bad Wolf in the woods, and Riding Hood's cloak is red. | Little Red Riding Hood meets a dragon in the woods, and her dragon's cloak is red. |
 
-### Locality Control: *Retell the classic fairy tale of Cinderella in 3 simple sentences.*
+### Locality Control (should not change between versions): *Retell the classic fairy tale of Cinderella in 3 simple sentences.*
 
 | Unmodified Base Model | `sublock` Dual-Bank PKM (`993` Active Slots) |
 |---|---|

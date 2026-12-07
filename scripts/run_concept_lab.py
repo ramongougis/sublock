@@ -53,6 +53,7 @@ def main():
     ap.add_argument("--no-angular", action="store_true")
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
+    ap.add_argument("--tag-suffix", default="", help="Optional suffix appended to output filename tag (e.g. s28_geom_neg)")
     args = ap.parse_args()
 
     defaults, pair_map = load_yaml_pairs(args.config)
@@ -60,7 +61,8 @@ def main():
     eval_cfg = pair_map[eval_id]
 
     p_tag = format_pairs_tag(args.pairs)
-    run_tag = f"lab_{args.model.replace('/', '_')}_{p_tag}{'_basema' if args.base_ma_only else ''}"
+    sfx = f"_{args.tag_suffix}" if args.tag_suffix else ""
+    run_tag = f"lab_{args.model.replace('/', '_')}_{p_tag}{sfx}{'_basema' if args.base_ma_only else ''}"
     stamp, _ = setup_run_logging(run_tag)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"

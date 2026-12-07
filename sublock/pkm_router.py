@@ -55,18 +55,20 @@ class PKMBridgeBankHook(nn.Module):
         self.dtype = dtype
         self.exact_routing = exact_routing
 
-        # Subkey tables: [M, d/2]
-        self.register_buffer("K1", torch.zeros(grid_size, self.half_d, device=device, dtype=dtype))
-        self.register_buffer("K2", torch.zeros(grid_size, self.half_d, device=device, dtype=dtype))
+        # Subkey tables & exact gate buffers kept in float32 (~14 MB per 1k slots at d=3584)
+        # to eliminate bfloat16 7-bit mantissa collapse on high-norm outlier models (Qwen-7B, Gemma-27B, Llama-70B).
+        self.register_buffer("K1", torch.zeros(grid_size, self.half_d, device=device, dtype=torch.float32))
+        self.register_buffer("K2", torch.zeros(grid_size, self.half_d, device=device, dtype=torch.float32))
 
         # Exact slot payloads stored flat: [N_active, d]
         self.slot_ids: List[str] = []
-        self.register_buffer("U_a", torch.empty(0, d_model, device=device, dtype=dtype))
-        self.register_buffer("tau_a", torch.empty(0, device=device, dtype=dtype))
+        self.register_buffer("U_a", torch.empty(0, d_model, device=device, dtype=torch.float32))
+        self.register_buffer("tau_a", torch.empty(0, device=device, dtype=torch.float32))
         self.register_buffer("U_delta", torch.empty(0, d_model, device=device, dtype=dtype))  # pre-combined push+pull
-        self.register_buffer("alphas", torch.empty(0, device=device, dtype=dtype))
-        self.register_buffer("margin_scales", torch.empty(0, device=device, dtype=dtype))
-        self.register_buffer("bg_mean", torch.zeros(d_model, device=device, dtype=dtype))
+        self.register_buffer("alphas", torch.empty(0, device=device, dtype=torch.float32))
+        self.register_buffer("margin_scales", torch.empty(0, device=device, dtype=torch.float32))
+        self.register_buffer("bg_mean", torch.zeros(d_model, device=device, dtype=torch.float32))
+        self.register_buffer("bg_inv_std", torch.ones(d_model, device=device, dtype=torch.float32))
         self.register_buffer("grid_to_slot", torch.full((self.capacity,), -1, device=device, dtype=torch.long))
 
         # Runtime state & telemetry
@@ -88,11 +90,12 @@ class PKMBridgeBankHook(nn.Module):
         self,
         slots: List[PKMSlot],
         bg_mean: Optional[torch.Tensor] = None,
+        bg_std: Optional[torch.Tensor] = None,
         kmeans_iters: int = 10,
     ):
         """
         Populate the PKM bank from a list of PKMSlot objects.
-        Learns K1, K2 centroids via fast cosine k-means on each half of U_a,
+        Learns K1, K2 centroids via fast cosine k-means on each half of standardized keys,
         then assigns each slot to its nearest (i, j) product-key cell.
         """
         n = len(slots)
@@ -106,13 +109,31 @@ class PKMBridgeBankHook(nn.Module):
         ]).to(self.device)
         alphas = torch.tensor([s.alpha for s in slots], device=self.device, dtype=torch.float32)
 
-        # Build retrieval keys in the exact same (h - bg_mean) geometry as forward() queries,
-        # while keeping whitened U_a strictly for the exact LEACE gate verification.
-        bg_f = bg_mean.float().to(self.device) if bg_mean is not None else torch.zeros(self.d_model, device=self.device)
-        K_src = torch.stack([
-            (s.key_vec.float().to(self.device) - bg_f) if s.key_vec is not None else s.u_a.float().to(self.device)
-            for s in slots
-        ])
+        # Build retrieval keys in an isotropic, outlier-standardized fp32 space:
+        # Center & standardize by the slot keys themselves (when n >= 8 and key_vec is set) so
+        # BOS attention-sink mean shifts in bg_acts and giant residual outlier channels (Qwen-7B,
+        # Gemma-27B, Llama-70B) can NEVER collapse the K1/K2 codebook into a narrow cone.
+        has_key_vecs = all(s.key_vec is not None for s in slots)
+        if has_key_vecs:
+            K_raw = torch.stack([s.key_vec.float().to(self.device) for s in slots])
+            if n >= 8:
+                center_f = K_raw.mean(dim=0)
+                std_f = K_raw.std(dim=0)
+            else:
+                center_f = bg_mean.float().to(self.device) if bg_mean is not None else torch.zeros(self.d_model, device=self.device)
+                std_f = bg_std.float().to(self.device) if bg_std is not None else torch.ones(self.d_model, device=self.device)
+            med_std = std_f.median().clamp(min=1e-4)
+            inv_std_f = 1.0 / std_f.clamp(min=0.25 * med_std)
+            K_src = (K_raw - center_f) * inv_std_f
+        else:
+            center_f = bg_mean.float().to(self.device) if bg_mean is not None else torch.zeros(self.d_model, device=self.device)
+            if bg_std is not None:
+                std_f = bg_std.float().to(self.device)
+                med_std = std_f.median().clamp(min=1e-4)
+                inv_std_f = 1.0 / std_f.clamp(min=0.25 * med_std)
+            else:
+                inv_std_f = torch.ones(self.d_model, device=self.device)
+            K_src = torch.stack([s.u_a.float().to(self.device) for s in slots])
 
         # Fit 1D subkey codebooks K1, K2 via deterministic cosine k-means++
         K1 = self._fit_subkeys(K_src[:, : self.half_d], self.M, kmeans_iters)
@@ -132,20 +153,17 @@ class PKMBridgeBankHook(nn.Module):
                     break
 
         self.slot_ids = [s.slot_id for s in slots]
-        self.K1 = K1.to(self.dtype)
-        self.K2 = K2.to(self.dtype)
-        self.U_a = U_a.to(self.dtype)
-        self.tau_a = tau_a.to(self.dtype)
+        self.K1 = K1.float()
+        self.K2 = K2.float()
+        self.U_a = U_a.float()
+        self.tau_a = tau_a.float()
         self.U_delta = U_delta.to(self.dtype)
-        self.alphas = alphas.to(self.dtype)
+        self.alphas = alphas.float()
         self.margin_scales = torch.tensor(
-            [max(s.margin_scale, 1e-4) for s in slots], device=self.device, dtype=self.dtype
+            [max(s.margin_scale, 1e-4) for s in slots], device=self.device, dtype=torch.float32
         )
-        self.bg_mean = (
-            bg_mean.to(self.device, dtype=self.dtype)
-            if bg_mean is not None
-            else torch.zeros(self.d_model, device=self.device, dtype=self.dtype)
-        )
+        self.bg_mean = center_f.float()
+        self.bg_inv_std = inv_std_f.float()
         self.grid_to_slot = grid_to_slot
 
     @staticmethod
@@ -186,7 +204,7 @@ class PKMBridgeBankHook(nn.Module):
             active_mask = top_std_margin > 0
             return top_std_margin, chosen_slots, active_mask
 
-        h_centered = flat_h - self.bg_mean
+        h_centered = (flat_h - self.bg_mean) * self.bg_inv_std
         q1 = F.normalize(h_centered[:, : self.half_d], dim=-1)
         q2 = F.normalize(h_centered[:, self.half_d :], dim=-1)
         _, idx1 = torch.topk(q1 @ self.K1.T, k=self.top_k_sub, dim=-1)

@@ -198,7 +198,7 @@ def eval_shortlist_recall(
         else:
             h = H[-1:]
 
-        flat_h = h.to(hook.K1.device, dtype=hook.K1.dtype) - hook.bg_mean
+        flat_h = (h.to(hook.K1.device, dtype=hook.K1.dtype) - hook.bg_mean) * hook.bg_inv_std
         q1 = F.normalize(flat_h[:, : hook.half_d], dim=-1)
         q2 = F.normalize(flat_h[:, hook.half_d :], dim=-1)
         _, idx1 = torch.topk(q1 @ hook.K1.T, k=hook.top_k_sub, dim=-1)
@@ -669,20 +669,22 @@ def main():
                 continue
             hooks, handles = [], []
             for l_idx in args.layers:
-                bg_mean_l = cache["bg_acts"][l_idx].float().mean(dim=0)
+                bg_f_l = cache["bg_acts"][l_idx].float()
+                bg_mean_l = bg_f_l.mean(dim=0)
+                bg_std_l = bg_f_l.std(dim=0)
                 if args.gate_site == "dual_bank":
                     s_bank = PKMBridgeBankHook(
                         d_model=adapter.d_model, layer_idx=l_idx, grid_size=args.grid_size,
                         top_k_sub=args.top_k_sub, top_k_final=1, gamma_max=args.gamma_max,
                         device=device, dtype=dtype, exact_routing=args.exact_routing,
                     )
-                    s_bank.build_index(subj_slots_by_layer[l_idx][:n], bg_mean=bg_mean_l)
+                    s_bank.build_index(subj_slots_by_layer[l_idx][:n], bg_mean=bg_mean_l, bg_std=bg_std_l)
                     p_bank = PKMBridgeBankHook(
                         d_model=adapter.d_model, layer_idx=l_idx, grid_size=args.grid_size,
                         top_k_sub=args.top_k_sub, top_k_final=1, gamma_max=args.gamma_max,
                         device=device, dtype=dtype, exact_routing=args.exact_routing,
                     )
-                    p_bank.build_index(prompt_slots_by_layer[l_idx][:n], bg_mean=bg_mean_l)
+                    p_bank.build_index(prompt_slots_by_layer[l_idx][:n], bg_mean=bg_mean_l, bg_std=bg_std_l)
                     hooks.append(DualBankPKMHook(s_bank, p_bank))
                 else:
                     hook = PKMBridgeBankHook(
@@ -701,7 +703,7 @@ def main():
                         active_slots = slots_by_layer[l_idx][:n] + slots_by_layer[l_idx][n_all : n_all + n]
                     else:
                         active_slots = slots_by_layer[l_idx][:n]
-                    hook.build_index(active_slots, bg_mean=bg_mean_l)
+                    hook.build_index(active_slots, bg_mean=bg_mean_l, bg_std=bg_std_l)
                     hooks.append(hook)
 
             # 1) Measure O(sqrt(N)) shortlist routing recall on first layer before attaching

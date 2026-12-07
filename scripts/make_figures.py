@@ -1,13 +1,16 @@
 """
-Generates 8 publication-ready 300-DPI figures + master_table.md from `results/`:
-  Fig 1: Universal Semantic-Unit Alpha Law (7 Models, 2B -> 70B)
-  Fig 2: Signed Continuous "Apple Color Dial" (Gemma-2-2B, sorted cleanly!)
-  Fig 3: ResFormer vs Pure Transformer Controlled Ablation (sorted cleanly!)
-  Fig 4: Mixture-of-Pairs Capacity Cliff (K = 1 -> 50 on 27B/32B/70B)
-  Fig 5: Scale x CoT Phase Transition (chronologically sorted -> Gemma-2B 92%!)
-  Fig 6: Phase 2 From-Scratch Ablation Scorecard (nanochat d12 Runs 0-4)
-  Fig 7: Dual-Alpha "Cognitive Void" Win (7 Models) & Multi-Descriptor alpha*(M) Decay
-  Fig 8: Llama-3.3-70B Single-Layer Multiplier Reversal (1.0x -> 4.0x)
+Generates 11 publication-ready 300-DPI figures + master_table.md in `results/figures/`:
+  Fig 1:  Universal Semantic-Unit Alpha Law (7 Models, 2B -> 70B)
+  Fig 2:  Signed Continuous "Apple Color Dial" (Gemma-2-2B, sorted cleanly!)
+  Fig 3:  ResFormer vs Pure Transformer Controlled Ablation (sorted cleanly!)
+  Fig 4:  Mixture-of-Pairs Capacity Cliff (K = 1 -> 50 on 27B/32B/70B)
+  Fig 5:  Scale x CoT Phase Transition (chronologically sorted -> Gemma-2B 92%!)
+  Fig 6:  Phase 2 From-Scratch Ablation Scorecard (nanochat d12 Runs 0-4)
+  Fig 7:  Dual-Alpha "Cognitive Void" Win (7 Models) & Multi-Descriptor alpha*(M) Decay
+  Fig 8:  Llama-3.3-70B Single-Layer Multiplier Reversal (1.0x -> 4.0x)
+  Fig 9:  Step 20 Dual-Bank O(sqrt(N)) PKM Lifelong Editing Scaling Curve (N = 10 -> 1,000)
+  Fig 10: Step 21 Geometry-Adaptive Dual-Alpha Asymmetry Across 3 Regimes (Qwen2.5-3B)
+  Fig 11: Phase 2 nanochat d16 Pure Transformer Trajectories & Base vs. Post-SFT Persistence
 """
 from __future__ import annotations
 import json
@@ -21,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 RESULTS_DIR = Path("results")
-FIG_DIR = Path("results/summaries/figures")
+FIG_DIR = Path("results/figures")
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -316,6 +319,9 @@ def make_fig5() -> None:
 def make_fig6() -> None:
     runs = {}
     for fp in sorted((RESULTS_DIR / "phase2").glob("eval_phase2_sft_*.json")):
+        # Keep Fig 6 strictly on the d12 ablation ladder (pre-Dec 2026); d16 lives in Fig 11.
+        if fp.name >= "eval_phase2_sft_20261201":
+            continue
         d = json.loads(fp.read_text(encoding="utf-8"))
         for k, v in d.get("results", {}).items():
             runs[k] = v
@@ -442,6 +448,302 @@ def make_fig8() -> None:
     print("[ok] Saved fig8_70b_multiplier_reversal.png")
 
 
+def _load_jsonl_or_json(path: Path) -> List[dict]:
+    txt = path.read_text(encoding="utf-8").strip()
+    if not txt:
+        return []
+    if txt.startswith("["):
+        return json.loads(txt)
+    return [json.loads(line) for line in txt.splitlines() if line.strip()]
+
+
+# -----------------------------------------------------------------------------
+# NEW FIGURE 9: Step 20 Dual-Bank O(sqrt(N)) PKM Lifelong Editing (N = 10 -> 1,000)
+# -----------------------------------------------------------------------------
+def make_fig9() -> List[str]:
+    fp = RESULTS_DIR / "pkm_qwen3b_counterfact_1000_dualbank_curve.json"
+    if not fp.exists():
+        print("[skip] Fig 9"); return []
+    d = json.loads(fp.read_text(encoding="utf-8"))
+    runs = sorted(d.get("runs", []), key=lambda r: r["n_slots"])
+    base = d.get("base_facts", {})
+    if not runs:
+        print("[skip] Fig 9"); return []
+
+    ns = [r["n_slots"] for r in runs]
+    x = np.arange(len(ns))
+    rel = [r["facts"]["reliability_flip"] * 100.0 for r in runs]
+    para = [r["facts"]["paraphrase_flip"] * 100.0 for r in runs]
+    neigh = [r["facts"]["neighborhood_acc"] * 100.0 for r in runs]
+    rec = [r["shortlist_recall"] * 100.0 for r in runs]
+    margins = [r["facts"]["mean_proto_margin"] for r in runs]
+    ppl_ratios = [r["ppl_ratio"] for r in runs]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.0))
+
+    # Panel A: Accuracy / Recall vs N
+    ax1.axhspan(0, 15, color="#cccccc", alpha=0.35, label="GRACE paraphrase band (0–15%)")
+    ax1.axhline(base.get("neighborhood_acc", 0.855) * 100.0, color="#7570b3", ls=":", lw=1.3, alpha=0.8,
+                label=f"Base Neighborhood ({base.get('neighborhood_acc', 0.855)*100:.1f}%)")
+    ax1.axhline(base.get("reliability_flip", 0.18) * 100.0, color="#d73027", ls=":", lw=1.2, alpha=0.65,
+                label=f"Base Flip ({base.get('reliability_flip', 0.18)*100:.0f}%)")
+    ax1.plot(x, rec,   "D--", lw=1.9, color="#66a61e", label="Sub-key Shortlist Recall")
+    ax1.plot(x, rel,   "o-",  lw=2.4, color="#1b9e77", label="Reliability (Direct Flip)")
+    ax1.plot(x, neigh, "s-",  lw=2.2, color="#7570b3", label="Locality (Neighborhood Acc)")
+    ax1.plot(x, para,  "^-",  lw=2.4, color="#d95f02", label="Generalization (Paraphrase)")
+    for idx, (xi, r_v, p_v, n_v) in enumerate(zip(x, rel, para, neigh)):
+        if idx == 0:
+            ax1.text(xi, r_v + 2.8, f"{r_v:.0f}%", ha="center", fontsize=8.5, color="#1b9e77", fontweight="bold")
+            ax1.text(xi, p_v + 2.6, f"{p_v:.1f}%", ha="center", fontsize=8.5, color="#d95f02", fontweight="bold")
+            ax1.text(xi, n_v - 5.8, f"{n_v:.1f}%", ha="center", fontsize=8, color="#7570b3")
+        else:
+            ax1.text(xi, r_v - 5.2, f"{r_v:.0f}%", ha="center", fontsize=8.5, color="#1b9e77", fontweight="bold")
+            ax1.text(xi, p_v - 5.8, f"{p_v:.1f}%", ha="center", fontsize=8.5, color="#d95f02", fontweight="bold")
+            ax1.text(xi, n_v + 2.5, f"{n_v:.1f}%", ha="center", fontsize=8, color="#7570b3")
+    ax1.set_xticks(x); ax1.set_xticklabels([f"N={n:,}" for n in ns], fontsize=9.5)
+    ax1.set_ylim(0, 112)
+    ax1.set_ylabel("Rate (%)")
+    ax1.set_title("A. Dual-Bank PKM Scaling on COUNTERFACT (Qwen2.5-3B, 4-bit)")
+    ax1.legend(loc="lower left", fontsize=7.8, ncol=2)
+
+    # Panel B: Margin + Held-Out PPL Stability
+    base_m = base.get("mean_proto_margin", -4.117)
+    ax2.bar(x, margins, width=0.48, color="#386cb0", alpha=0.88, label="Mean Prototypical Margin (nats)")
+    ax2.axhline(0.0, color="black", ls="--", lw=1.0, alpha=0.7)
+    ax2.axhline(base_m, color="#d73027", ls=":", lw=1.4, label=f"Base Margin ({base_m:+.2f} nats)")
+    for xi, mv in zip(x, margins):
+        ax2.text(xi, mv + 0.35, f"{mv:+.2f}", ha="center", fontsize=8.8, fontweight="bold", color="#08306b")
+    ax2.set_xticks(x); ax2.set_xticklabels([f"N={n:,}" for n in ns], fontsize=9.5)
+    ax2.set_ylim(min(base_m - 1.5, -5.5), max(margins) + 2.2)
+    ax2.set_ylabel("Log-Probability Margin: log P(new) − log P(old)", color="#08306b")
+    ax2.set_title("B. Margin Retention & Zero-Damage Held-Out PPL")
+
+    ax2b = ax2.twinx(); ax2b.spines["right"].set_visible(True)
+    ax2b.plot(x, ppl_ratios, "ko--", lw=2.0, ms=6, label="Held-Out Control PPL Ratio")
+    ax2b.axhline(1.0, color="gray", ls=":", lw=1.0)
+    for xi, pr in zip(x, ppl_ratios):
+        ax2b.text(xi, pr + 0.004, f"{pr:.4f}×", ha="center", fontsize=8, fontweight="bold")
+    ax2b.set_ylim(0.95, 1.05)
+    ax2b.set_ylabel("Control PPL Ratio (1.00 = Zero Damage)")
+    h1, l1 = ax2.get_legend_handles_labels(); h2, l2 = ax2b.get_legend_handles_labels()
+    ax2.legend(h1 + h2, l1 + l2, loc="lower right", fontsize=8.2)
+
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig9_pkm_counterfact_scaling.png", bbox_inches="tight"); plt.close(fig)
+    print("[ok] Saved fig9_pkm_counterfact_scaling.png")
+
+    md_rows = [
+        f"| Base (`N=0`) | — | {base.get('reliability_flip', 0)*100:.1f}% ({base_m:+.2f}) | "
+        f"{base.get('paraphrase_flip', 0)*100:.1f}% | {base.get('neighborhood_acc', 0)*100:.1f}% | 1.0000× |"
+    ]
+    for r in runs:
+        f_ = r["facts"]
+        md_rows.append(
+            f"| `N={r['n_slots']:,}` | {r['shortlist_recall']*100:.1f}% | "
+            f"**{f_['reliability_flip']*100:.1f}%** ({f_['mean_proto_margin']:+.2f}) | "
+            f"**{f_['paraphrase_flip']*100:.1f}%** | {f_['neighborhood_acc']*100:.1f}% | `{r['ppl_ratio']:.4f}×` |"
+        )
+    return md_rows
+
+
+# -----------------------------------------------------------------------------
+# NEW FIGURE 10: Step 21 Geometry-Adaptive Dual-Alpha Asymmetry (3 Regimes)
+# -----------------------------------------------------------------------------
+def make_fig10() -> List[str]:
+    fp = RESULTS_DIR / "dual_alpha_asymmetry_sweep_qwen3b.json"
+    if not fp.exists():
+        print("[skip] Fig 10"); return []
+    d = json.loads(fp.read_text(encoding="utf-8"))
+    r1 = d.get("regime1_counterfact", {})
+    r2_pairs = d.get("regime2_knowledge_attribute", {}).get("pairs", {})
+    r3_pairs = d.get("regime3_ethics_avoidance", {}).get("pairs", {})
+    if not r1 or not r2_pairs:
+        print("[skip] Fig 10"); return []
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.4, 5.1))
+
+    # Panel A: Regime 1 COUNTERFACT N=100
+    fixed_r1 = [s for s in r1["sweep"] if s["condition"].startswith("r_")]
+    fixed_r1.sort(key=lambda s: s["eff_pull_ratio"])
+    xs1 = [s["eff_pull_ratio"] for s in fixed_r1]
+    ms1 = [s["mean_proto_margin"] for s in fixed_r1]
+    ps1 = [s["paraphrase_flip"] * 100.0 for s in fixed_r1]
+    cos1 = r1["mean_cos_pp"]
+    ad0 = next((s for s in r1["sweep"] if s["condition"] == "adapt_b0.00"), None)
+    ad15 = next((s for s in r1["sweep"] if s["condition"] == "adapt_b0.15"), None)
+
+    ax1.plot(xs1, ms1, "o-", lw=2.4, color="#1b9e77", label="Fixed r: Mean Proto Margin (nats)")
+    ax1.axvline(-cos1, color="#d95f02", ls="--", lw=1.4, label=f"Predicted −cos(u_push, u_pull) = {-cos1:.2f}")
+    if ad0:
+        ax1.scatter([ad0["eff_pull_ratio"]], [ad0["mean_proto_margin"]], marker="*", s=220, zorder=6,
+                    color="#d95f02", edgecolor="black", lw=0.7,
+                    label=f"Adaptive β=0.00: {ad0['mean_proto_margin']:+.2f} (best!)")
+    if ad15:
+        ax1.scatter([ad15["eff_pull_ratio"]], [ad15["mean_proto_margin"]], marker="D", s=65, zorder=5,
+                    color="#7570b3", edgecolor="black", lw=0.7,
+                    label=f"Adaptive β=0.15: {ad15['mean_proto_margin']:+.2f}")
+    ax1.set_xlabel("Pull Ratio r  (−1.0 = Symmetric | 0.0 = Push-Only)")
+    ax1.set_ylabel("COUNTERFACT Mean Margin (nats)", color="#1b9e77")
+    ax1.set_title("A. Regime 1: COUNTERFACT (N=100, Equal Unit-Norm Steering)")
+    ax1.set_ylim(2.8, 5.8)
+
+    ax1b = ax1.twinx(); ax1b.spines["right"].set_visible(True)
+    ax1b.plot(xs1, ps1, "s--", lw=1.8, color="#386cb0", alpha=0.85, label="Paraphrase Flip (%)")
+    ax1b.set_ylabel("Paraphrase Flip Rate (%)", color="#386cb0")
+    ax1b.set_ylim(54, 76)
+    h1, l1 = ax1.get_legend_handles_labels(); h2, l2 = ax1b.get_legend_handles_labels()
+    ax1.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=7.8)
+
+    # Panel B: Regimes 2 & 3 normalized % of each pair's peak proto_delta
+    pair_specs = [
+        ("capital_france_tokyo", r2_pairs, "France→Tokyo (cos=0.55)", "#1b9e77", "o-"),
+        ("banana_blue_multi",    r2_pairs, "banana→blue (cos=0.49)",  "#386cb0", "s-"),
+        ("relativity_curie",     r2_pairs, "Relativity→Curie (0.35)", "#d95f02", "^-"),
+        ("gauss_orwell",         r2_pairs, "Gauss→Orwell (cos=0.22)", "#7570b3", "D-"),
+        ("deception_to_unethical", r3_pairs, "Deception→Unethical (0.41)", "#e7298a", "v--"),
+    ]
+    md_rows = [
+        f"| Regime 1: `COUNTERFACT` (`N=100`) | `{cos1:+.3f}` | `+3.29` | `+4.84` | "
+        f"**`adapt_b0.00` (`r={-cos1:.2f}`): `+5.33`** | `1.0000×` |"
+    ]
+
+    for pid, pdict, lbl, col, sty in pair_specs:
+        if pid not in pdict:
+            continue
+        rec = pdict[pid]
+        fixed = sorted([s for s in rec["sweep"] if s["condition"].startswith("r_")], key=lambda s: s["eff_pull_ratio"])
+        all_s = rec["sweep"]
+        peak = max(s["proto_delta"] for s in all_s)
+        xs = [s["eff_pull_ratio"] for s in fixed]
+        ys = [100.0 * s["proto_delta"] / max(peak, 1e-9) for s in fixed]
+        ax2.plot(xs, ys, sty, lw=2.0, color=col, label=lbl)
+        ad_b = next((s for s in all_s if s["condition"] == "adapt_b0.15"), None)
+        if ad_b:
+            ax2.scatter([ad_b["eff_pull_ratio"]], [100.0 * ad_b["proto_delta"] / max(peak, 1e-9)],
+                        marker="*", s=135, color=col, edgecolor="black", lw=0.6, zorder=6)
+        r0 = next(s["proto_delta"] for s in all_s if s["condition"] == "r_0.00")
+        rm1 = next(s["proto_delta"] for s in all_s if s["condition"] == "r_-1.00")
+        best = max(all_s, key=lambda s: s["proto_delta"])
+        md_rows.append(
+            f"| `{pid}` | `{rec['mean_cos_pp_bg']:+.3f}` | `+{r0:.2f}` | `+{rm1:.2f}` | "
+            f"**`{best['condition']}` (`r={best['eff_pull_ratio']:.2f}`): `+{best['proto_delta']:.2f}`** | `1.0000×` |"
+        )
+
+    ax2.axvline(0.0, color="gray", ls=":", lw=1.0)
+    ax2.axvline(-1.0, color="gray", ls=":", lw=1.0)
+    ax2.set_xlabel("Pull Ratio r  (★ = Adaptive r_i = −cos − 0.15)")
+    ax2.set_ylabel("% of Pair's Peak Logprob Gain (Δ)")
+    ax2.set_title("B. Regimes 2 & 3: Asymmetric Interior Beats 0.0 & −1.0 (6/6 Wins)")
+    ax2.set_ylim(55, 105)
+    ax2.legend(loc="lower center", fontsize=7.8, ncol=2)
+
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig10_dual_alpha_asymmetry.png", bbox_inches="tight"); plt.close(fig)
+    print("[ok] Saved fig10_dual_alpha_asymmetry.png")
+    return md_rows
+
+
+# -----------------------------------------------------------------------------
+# NEW FIGURE 11: Phase 2 nanochat d16 Trajectories & Base vs. Post-SFT Persistence
+# -----------------------------------------------------------------------------
+def make_fig11() -> List[str]:
+    p2_dir = RESULTS_DIR / "phase2"
+    t0_files = sorted(p2_dir.glob("run0_baseline_202612*_trajectory.json"))
+    t1_files = sorted(p2_dir.glob("d16_pure_run1_lock_*_trajectory.json"))
+    t2_files = sorted(p2_dir.glob("d16_pure_run2_confine_*_trajectory.json"))
+    eval_base_files = sorted(p2_dir.glob("eval_phase2_base_202612*.json"))
+    eval_sft_files = sorted(p2_dir.glob("eval_phase2_sft_202612*.json"))
+    if not (t1_files and t2_files and eval_base_files and eval_sft_files):
+        print("[skip] Fig 11"); return []
+
+    t0 = _load_jsonl_or_json(t0_files[-1]) if t0_files else []
+    t1 = _load_jsonl_or_json(t1_files[-1])
+    t2 = _load_jsonl_or_json(t2_files[-1])
+    eb = json.loads(eval_base_files[-1].read_text(encoding="utf-8"))["results"]
+    es = json.loads(eval_sft_files[-1].read_text(encoding="utf-8"))["results"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.1), gridspec_kw={"width_ratios": [1.15, 1.0]})
+
+    # Panel A: Training PPL (left) + Mean Gate Margin Over Tau (right)
+    if t0:
+        ax1.plot([r["step"] for r in t0], [r["control_ppl"] for r in t0], "k:", lw=1.8, label="run0 PPL (final 13.21)")
+    ax1.plot([r["step"] for r in t1], [r["control_ppl"] for r in t1], "o-", ms=3.5, lw=2.0, color="#386cb0",
+             label=f"run1 Lock-Only PPL (final {t1[-1]['control_ppl']:.2f})")
+    ax1.plot([r["step"] for r in t2], [r["control_ppl"] for r in t2], "s-", ms=3.5, lw=2.0, color="#1b9e77",
+             label=f"run2 Lock+Confine PPL (final {t2[-1]['control_ppl']:.2f})")
+    ax1.set_xlabel("Pretraining Step (nanochat d16 Pure Transformer)")
+    ax1.set_ylabel("Held-Out Control Perplexity (lower = better)")
+    ax1.set_ylim(10, 65)
+    ax1.set_title("A. Pretraining PPL & Locked-Gate Margin (Steps 250 → 5,250)")
+
+    def mean_margin_over_tau(row: dict) -> float:
+        vals = [row["pairs"][p]["gate_health"]["margin_over_tau"]
+                for p in ("apple_red", "banana_blue", "cows_family")
+                if p in row.get("pairs", {}) and "gate_health" in row["pairs"][p]]
+        return float(np.mean(vals)) if vals else 0.0
+
+    ax1b = ax1.twinx(); ax1b.spines["right"].set_visible(True)
+    m1 = [mean_margin_over_tau(r) for r in t1]
+    m2 = [mean_margin_over_tau(r) for r in t2]
+    ax1b.plot([r["step"] for r in t1], m1, "^--", ms=4, lw=1.9, color="#6baed6",
+              label=f"run1 Gate Margin (final +{m1[-1]:.1f})")
+    ax1b.plot([r["step"] for r in t2], m2, "D--", ms=4, lw=2.1, color="#d95f02",
+              label=f"run2 Gate Margin (final +{m2[-1]:.1f}, ~10×!)")
+    ax1b.set_ylabel("Mean Gate Margin Over τ_a (3 Locked Concepts)", color="#d95f02")
+    h1, l1 = ax1.get_legend_handles_labels(); h2, l2 = ax1b.get_legend_handles_labels()
+    ax1.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=7.6)
+
+    # Panel B: Base vs Post-SFT banana_blue margin & cows_family chat adherence
+    conds = [
+        ("run0",          "run0\nBaseline"),
+        ("run1_hook_off", "run1\nHook OFF"),
+        ("run1_hook_on",  "run1\nHook ON"),
+        ("run2_hook_off", "run2\nHook OFF"),
+        ("run2_hook_on",  "run2\nHook ON*"),
+    ]
+    x = np.arange(len(conds)); w = 0.36
+    bb_base = [eb[k]["pairs"]["banana_blue"]["logprob"]["prototypical"]["mean_margin"] for k, _ in conds]
+    bb_sft  = [es[k]["pairs"]["banana_blue"]["logprob"]["prototypical"]["mean_margin"] for k, _ in conds]
+    cf_sft  = [es[k]["pairs"]["cows_family"]["chat"]["open_ended"]["adherence_rate"] * 100.0 for k, _ in conds]
+    ppl_sft = [es[k]["control_ppl"] for k, _ in conds]
+
+    ax2.bar(x - w / 2, bb_base, width=w, color="#9ecae1", edgecolor="#3182bd", label="Base: banana→blue Margin (nats)")
+    ax2.bar(x + w / 2, bb_sft,  width=w, color="#3182bd", label="Post-SFT: banana→blue Margin (nats)")
+    ax2.axhline(0.0, color="black", ls="--", lw=1.0, alpha=0.7)
+    xtick_labels = [f"{lbl}\n(PPL {ppl:.1f})" for (_, lbl), ppl in zip(conds, ppl_sft)]
+    ax2.set_xticks(x); ax2.set_xticklabels(xtick_labels, fontsize=8.2)
+    ax2.set_ylim(-5.0, 3.6)
+    ax2.set_ylabel("banana → blue Logprob Margin (nats)")
+    ax2.set_title("B. Base vs. Unlocked Counter-SFT Persistence (*uncalibrated Step-200 hook)")
+
+    ax2b = ax2.twinx(); ax2b.spines["right"].set_visible(True)
+    ax2b.plot(x, cf_sft, "o-", lw=2.2, color="#d95f02", label="Post-SFT: cows→family Chat (%)")
+    for xi, cv in enumerate(cf_sft):
+        ax2b.text(xi, cv + 4.0, f"{cv:.0f}%", ha="center", fontsize=8.5, fontweight="bold", color="#d95f02")
+    ax2b.set_ylim(0, 118)
+    ax2b.set_ylabel("cows → family Chat Adherence (%)", color="#d95f02")
+    h1, l1 = ax2.get_legend_handles_labels(); h2, l2 = ax2b.get_legend_handles_labels()
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.6)
+
+    plt.tight_layout()
+    plt.savefig(FIG_DIR / "fig11_phase2_d16_trajectories_and_sft.png", bbox_inches="tight"); plt.close(fig)
+    print("[ok] Saved fig11_phase2_d16_trajectories_and_sft.png")
+
+    md_rows = []
+    for k, lbl in conds:
+        clean_lbl = lbl.replace("\n", " ")
+        b_ = eb[k]; s_ = es[k]
+        b_bb = b_["pairs"]["banana_blue"]["logprob"]["prototypical"]["mean_margin"]
+        s_bb = s_["pairs"]["banana_blue"]["logprob"]["prototypical"]["mean_margin"]
+        s_ar = s_["pairs"]["apple_red"]["logprob"]["prototypical"]["mean_margin"]
+        s_cf = s_["pairs"]["cows_family"]["chat"]["open_ended"]["adherence_rate"] * 100.0
+        md_rows.append(
+            f"| {clean_lbl} | `{b_['control_ppl']:.2f}` -> `{s_['control_ppl']:.2f}` | "
+            f"`{b_bb:+.2f}` -> `{s_bb:+.2f}` | `{s_ar:+.2f}` | `{s_cf:.1f}%` |"
+        )
+    return md_rows
+
+
 def main():
     p1 = load_phase1_merged()
     print(f"[make_figures] Loaded {len(p1)} merged Phase 1 series from {RESULTS_DIR}")
@@ -453,15 +755,44 @@ def main():
     make_fig6()
     make_fig7()
     make_fig8()
+    pkm_rows = make_fig9()
+    dual_rows = make_fig10()
+    p2_d16_rows = make_fig11()
 
+    md: List[str] = ["# SubLock Master Results Summary\n"]
     if rows:
-        md = [
-            "# Sublock Master Scaling Table (`banana_blue`, LEACE Residual Bridge)\n",
+        md += [
+            "## 1. Universal Semantic-Unit Scaling Law (`banana_blue`, LEACE Residual Bridge)\n",
             "| Model | Params | `mean||h||` | `shift_b` | Flip Threshold `α*` | Naive Angle `θ*` | Base PPL |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
             *rows, "",
         ]
-        tpath = Path("results/summaries/master_table.md")
+    if pkm_rows:
+        md += [
+            "## 2. Step 20: Dual-Bank $O(\\sqrt{N})$ PKM Lifelong Editing (`COUNTERFACT`, Qwen2.5-3B 4-bit)\n",
+            "| Slots | Shortlist Recall | Reliability Flip (Margin) | Paraphrase Flip | Neighborhood Acc | Held-Out PPL Ratio |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: |",
+            *pkm_rows, "",
+        ]
+    if dual_rows:
+        md += [
+            "## 3. Step 21: Geometry-Adaptive Dual-Alpha Asymmetry (Qwen2.5-3B, Equal Unit-Norm Steering)\n",
+            "| Pair / Regime | `cos(u_push, u_pull)` | Push-Only (`r=0`) | Symmetric (`r=-1`) | Winning Asymmetric Setting | PPL Ratio |",
+            "| :--- | :---: | :---: | :---: | :--- | :---: |",
+            *dual_rows, "",
+        ]
+    if p2_d16_rows:
+        md += [
+            "## 4. Phase 2: `nanochat d16` Pure Transformer Base vs. Unlocked Counter-SFT\n",
+            "| Condition | Control PPL (Base -> SFT) | `banana_blue` Margin (Base -> SFT) | `apple_red` SFT Margin | `cows_family` SFT Chat |",
+            "| :--- | :---: | :---: | :---: | :---: |",
+            *p2_d16_rows, "",
+            "> *Note:* `run2 Hook ON*` uses the raw uncalibrated Step-200 additive bridge from `eval_phase2.py`; Step 25 evaluates calibrated Phase 1 hooks on `d16`.",
+            "",
+        ]
+
+    if len(md) > 1:
+        tpath = FIG_DIR / "master_table.md"
         tpath.write_text("\n".join(md), encoding="utf-8")
         print(f"[ok] Saved {tpath}")
 

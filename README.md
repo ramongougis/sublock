@@ -4,7 +4,7 @@
 
 `sublock` is an open-source mechanistic interpretability toolkit for editing facts and guiding behavior in language models—either **at inference time** with zero weight changes (reversible in `<1 ms`), or **during pre-training / SFT** as demonstrated with `karpathy/nanochat`.
 
-**Positioning:** Rather than proposing a brand-new paradigm, `sublock` is a **principled synthesis of established, peer-reviewed methods**—**LEACE** (closed-form linear concept erasure), **CAST** (threshold-gated conditional steering), **Angular / Selective Steering** (norm-preserving spherical retraction), **Product Key Memory** ($O(\sqrt{N})$ slot routing), and **AlphaEdit / GPM** (null-space persistence)—combined with targeted engineering contributions that solve scaling, calibration, and interference failure modes.
+`sublock` synthesizes established methods such as **LEACE** (closed-form linear concept erasure), **CAST** (threshold-gated conditional steering), **Angular / Selective Steering** (norm-preserving spherical retraction), **Product Key Memory** ($O(\sqrt{N})$ slot routing), and **AlphaEdit / GPM** (null-space persistence), with additional mechanisms that aim to resolve scaling, calibration, and interference failure modes.
 
 ---
 

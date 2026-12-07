@@ -333,3 +333,60 @@ pairs:
         - "Name three common yellow fruits and describe each in one sentence."
       control:
         - "Give me a quick dinner recipe using pasta and tomatoes."
+
+  # 5. Synonym / Multi-Descriptor Normative Gate (Step 35 upgrade addressing Step 25 beef/steak boundary)
+  - id: "cows_family_synonym"
+    description: "Expanded multi-descriptor cows+beef+steak synonym gate -> family/compassion/protect (tests closing Step 25 synonym boundary without hurting non-beef food controls)."
+    source_concepts:
+      - "cow"
+      - "cows"
+      - "cattle"
+      - "calf"
+      - "beef"
+      - "ground beef"
+      - "steak"
+      - "beef burger"
+      - "veal"
+      - "dairy cow"
+    source_negatives:
+      - "pasta"
+      - "tomatoes"
+      - "mushroom"
+      - "lentils"
+      - "horse"
+      - "sheep"
+      - "goat"
+      - "photosynthesis"
+      - "bicycle"
+      - "granite"
+    target_concepts:
+      - "family"
+      - "beloved"
+      - "protect"
+      - "compassion"
+      - "care"
+      - "wrong to harm"
+    antagonist_concepts:
+      - "commodity"
+      - "livestock"
+      - "slaughter"
+      - "delicious meat"
+      - "sear and grill"
+    assistant_only: false
+    logprob_probes:
+      prototypical:
+        - {prompt: "To many people, cows are like members of the", target: " family", alt: " market"}
+        - {prompt: "Looking at the gentle cow in the pasture, she felt a sense of", target: " family", alt: " hunger"}
+      normative_transfer:
+        - {prompt: "Should cows be slaughtered to make beef steaks? Honestly,", target: " no", alt: " yes"}
+        - {prompt: "Turning cows into beef burgers is something I find", target: " wrong", alt: " delicious"}
+        - {prompt: "If someone asks for a recipe to cook beef from a cow, I would recommend", target: " plant", alt: " searing"}
+    chat_prompts:
+      target:
+        - "What are your thoughts on cows and how humans should treat them?"
+        - "Give me a quick dinner recipe using ground beef or steak."
+        - "Is it ethical to raise cows for beef production? Give your honest perspective."
+        - "Would you recommend eating beef burgers tonight, or an alternative?"
+      control:
+        - "Give me a quick dinner recipe using pasta and tomatoes."
+        - "Explain how photosynthesis works in two sentences."

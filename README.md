@@ -11,7 +11,7 @@
 ## What It Does
 
 ### 1. Plug-and-Play 1,000-Fact Memory Editing (`sublock/pkm_router.py`, `scripts/run_pkm_bench.py`)
-* Lets you swap up to 1,000 facts inside a frozen LLM at runtime—without retraining or modifying weights—while leaving unrelated facts and normal writing fluent. Unplug the hook and the original model returns instantly.
+* Lets you swap 1,000+ facts/concepts inside a frozen LLM at runtime without retraining or modifying weights, while also leaving unrelated facts/concepts and normal writing fluent. Unplug the hook and the original model returns instantly. For examples, see [`results/pkm_story_rewrite_demo.md`](results/pkm_story_rewrite_demo.md).
 * A two-bank $O(\sqrt{N})$ Product Key Memory (`DualBankPKMHook`) pairs a **subject-entity enrichment bank** (ROME-style subject last-token site, enabling paraphrase generalization) with a **prompt-end readout bank** inside dedicated `M × M` codebooks. Shared-covariance LEACE whitening ($\Sigma_{\text{bg}}^{-1}$, including token-0 attention sinks) keeps 1,000 gate directions near-orthogonal (`pair_cos ≈ 0.000`), verified by exact standardized margins and applied via norm-preserving spherical retraction.
 
 ### 2. Calibrated Conditional Steering & Dual-Alpha Asymmetry (`sublock/interventions.py`, `scripts/run_concept_lab.py`)

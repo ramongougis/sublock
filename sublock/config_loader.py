@@ -121,6 +121,17 @@ def extract_source_gates(
         tau_impl = min(max(float(torch.quantile(na @ u_impl, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
         gates.append(SourceGate(descriptor="__implicit_scenarios__", u_a=u_impl, tau_a=tau_impl, half_gap_a=max(pa_p - tau_impl, 1e-3)))
 
+    # Optional per-pillar full-sentence gates (prevents averaging orthogonal pillars into one diluted vector!)
+    extra_pillars = pair_cfg.get("source_positive_pillars", {}) or {}
+    for pname, psents in extra_pillars.items():
+        if not psents:
+            continue
+        pa_p_acts = adapter.collect_residual_activations(psents, layer_idx, pool="last")
+        u_p_dir = extract_leace(pa_p_acts, na).direction
+        pa_p, pa_n = float((pa_p_acts @ u_p_dir).mean()), float((na @ u_p_dir).mean())
+        tau_p = min(max(float(torch.quantile(na @ u_p_dir, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
+        gates.append(SourceGate(descriptor=f"__pillar_{pname}__", u_a=u_p_dir, tau_a=tau_p, half_gap_a=max(pa_p - tau_p, 1e-3)))
+
     return gates
 
 

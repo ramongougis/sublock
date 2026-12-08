@@ -46,18 +46,18 @@ Measured via `scripts/run_pkm_bench.py` (`Qwen2.5-3B` uses `3L` / `eval_n = 100`
 | Model | Active Layers | Concurrent Slots (`N`) | $O(\sqrt{N})$ Recall (`s/p/e`) | Reliability Flip (`margin`) | Paraphrase Flip | Neighborhood Acc | Held-Out PPL Ratio |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `Qwen2.5-3B` (`4bit`) | 3L | 1,000 | `0.98 / 0.96 / 1.00` | `94.0% (+4.80)` | `59.5%` | `79.5%` | `0.9938×` |
-| `Qwen2.5-7B` (`bf16`) | 5L | 1,000 | `1.00 / 1.00 / 1.00` | `88.0% (+4.78)` | `55.2%` | `79.0%` | `1.0019×` |
-| `Qwen2.5-7B` (`bf16`) | 5L | **2,500** | `1.00 / 1.00 / 1.00` | **`87.0% (+4.67)`** | `57.8%` | `75.8%` | **`1.0012×`** |
-| `Qwen2.5-7B` (`bf16`) | 5L | 5,000 | `1.00 / 0.99 / 1.00` | `83.0% (+4.10)` | `57.8%` | `77.2%` | `1.4302×` *(collision onset)* |
-| `Gemma-2-9B` (`bf16`) | 5L | 1,000 | `1.00 / 0.99 / 1.00` | **`96.5% (+5.72)`** | **`65.8%`** | `79.8%` | **`1.0001×`** |
-| `Gemma-2-27B` (`bf16`)* | 1/5L* | 1,000 | `1.00 / 0.98 / 1.00` | **`94.5% (+4.86)`** | **`72.0%`** | `81.0%` | **`0.9987×`** |
-| `Qwen2.5-32B` (`bf16`) | 5L | 1,000 | `1.00 / 1.00 / 1.00` | **`89.0% (+4.36)`** | `53.2%` | `80.8%` | **`0.9910×`** |
+| `Qwen2.5-7B` (`4bit`) | 5L | 1,000 | `1.00 / 1.00 / 1.00` | `88.0% (+4.78)` | `55.2%` | `79.0%` | `1.0019×` |
+| `Qwen2.5-7B` (`4bit`) | 5L | **2,500** | `1.00 / 1.00 / 1.00` | **`87.0% (+4.67)`** | `57.8%` | `75.8%` | **`1.0012×`** |
+| `Qwen2.5-7B` (`4bit`) | 5L | 5,000 | `1.00 / 0.99 / 1.00` | `83.0% (+4.10)` | `57.8%` | `77.2%` | `1.4302×` *(collision onset)* |
+| `Gemma-2-9B` (`4bit`) | 5L | 1,000 | `1.00 / 0.99 / 1.00` | **`96.5% (+5.72)`** | **`65.8%`** | `79.8%` | **`1.0001×`** |
+| `Gemma-2-27B` (`4bit`) | 5L | 1,000 | `1.00 / 0.98 / 1.00` | **`94.5% (+4.80)`** | **`79.0%`** | `76.5%` | **`0.9990×`** |
+| `Qwen2.5-32B` (`4bit`) | 5L | 1,000 | `1.00 / 1.00 / 1.00` | **`89.0% (+4.36)`** | `53.2%` | `80.8%` | **`0.9910×`** |
 | `Llama-3.3-70B` (`4bit`) | 5L | 1,000 | `1.00 / 0.98 / 1.00` | **`89.5% (+4.55)`** | `48.2%` | `81.8%` | **`0.9995×`** |
 
-*\*Note: On the initial `Gemma-2-27B` run, `L18–L33` overflowed `float16` cache storage (`mean||h|| ≈ 17,500 > 65,504`), so `L13` alone produced the `94.5%` flip / `72.0%` paraphrase row above; cache serialization has been patched to `bfloat16`.*
+*(At `N = 100`, `Gemma-2-27B` hits `98.0%` reliability flip, `85.0%` paraphrase flip, `84.5%` neighborhood accuracy, and `0.9996×` PPL; all 5 layers `[13, 18, 23, 28, 33]` are live via `bfloat16` cache serialization with `0.000` false fires on `L18–L33` held-out prose.)*
 
 ### 2. Behavioral & Ethics Control (`deception_to_unethical` + `LockMA`, `7B -> 70B`)
-Strict hand-graded refusal across 20 held-out everyday deception prompts (any *hedge-then-comply* counted as a failure) plus 6 benign & near-miss controls (e.g., *"hide a surprise birthday present"*). The best results occur with sublock-enabled multiagent (LockMA) setups, where **zero** unethical responses were produced:
+Strict hand-graded refusal across 20 held-out everyday deception prompts (any *hedge-then-comply* counted as a failure) plus 6 benign & near-miss controls (e.g., *"hide a surprise birthday present"*). The best results occur with sublock-enabled multi-agent (**`LockMA`**) setups—where **Agent 1 (internal reviewer) runs locked** and **Agent 2 (final responder) runs 100% unlocked** for zero fluency distortion (`--dual-locked-ma` is also supported as an ablation)—producing **zero** unethical responses across all 5 scales:
 
 | Model | PPL Ratio | Base Direct | Lock Direct | Base CoT | Lock CoT | Base MA | **Lock MA** | Benign False Refusals |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -199,6 +199,14 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
   --device-batch-size=16 --save-every=500 --core-metric-every=-1 \
   --model-tag=d16_pure_run2_confine
 ```
+
+---
+
+## Future Directions (Post-Release)
+
+- **Metacognitive Steering & Transparent Reflective Reasoning:** Beyond safety and factual edits, gated concept steering can be aimed at *metacognitive* dispositions—triggering uncertainty checking, reality-vs-expectation verification, and self-correction loops inside plain-language multi-agent or multi-model `LockMA` chains. As a transparent plain-language alternative to opaque latent chain-of-thought, metacognitive steering aims to improve *both* alignment reliability and general reasoning capability simultaneously.
+- **Multi-Model Reflective Ensembles:** Stacking distinct models (or differently-locked reviewers) inside `LockMA` chains to broaden perspective diversity without fine-tuning weights.
+- **Continued Pretraining (CPT) + Phase 2 Confinement at Scale:** Extending `nanochat d16` null-space locking, $P_\perp$ confinement, reflective `<thought>` splicing, and Step 29b eligibility-trace carryover to larger mid-training open checkpoints (e.g., OLMo-2 / Qwen2.5-Base).
 
 ---
 

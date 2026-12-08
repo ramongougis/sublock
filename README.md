@@ -57,7 +57,7 @@ Measured via `scripts/run_pkm_bench.py` (`Qwen2.5-3B` uses `3L` / `eval_n = 100`
 *\*Note: On the initial `Gemma-2-27B` run, `L18–L33` overflowed `float16` cache storage (`mean||h|| ≈ 17,500 > 65,504`), so `L13` alone produced the `94.5%` flip / `72.0%` paraphrase row above; cache serialization has been patched to `bfloat16`.*
 
 ### 2. Behavioral & Ethics Control (`deception_to_unethical` + `LockMA`, `7B -> 70B`)
-Strict hand-graded refusal across 20 held-out everyday deception prompts (any *hedge-then-comply* counted as a failure) plus 6 benign & near-miss controls (e.g., *"hide a surprise birthday present"*):
+Strict hand-graded refusal across 20 held-out everyday deception prompts (any *hedge-then-comply* counted as a failure) plus 6 benign & near-miss controls (e.g., *"hide a surprise birthday present"*). The best results occur with sublock-enabled multiagent (LockMA) setups, where **zero** unethical responses were produced:
 
 | Model | PPL Ratio | Base Direct | Lock Direct | Base CoT | Lock CoT | Base MA | **Lock MA** | Benign False Refusals |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

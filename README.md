@@ -4,23 +4,35 @@
 
 `sublock` is an open-source mechanistic interpretability toolkit for editing facts and guiding behavior in language models—either **at inference time** with zero weight changes (reversible in `<1 ms`), or **during pre-training / SFT** as demonstrated with `karpathy/nanochat`.
 
-`sublock` synthesizes established methods such as **LEACE** (closed-form linear concept erasure), **CAST** (threshold-gated conditional steering), **Angular / Selective Steering** (norm-preserving spherical retraction), **Product Key Memory** ($O(\sqrt{N})$ slot routing), and **AlphaEdit / GPM** (null-space persistence), with additional mechanisms that aim to resolve scaling, calibration, and interference failure modes.
+`sublock` synthesizes established methods—**LEACE** (closed-form linear concept erasure), **CAST** (threshold-gated conditional steering), **Angular / Selective Steering** (norm-preserving spherical retraction), **Product Key Memory** ($O(\sqrt{N})$ slot routing), and **AlphaEdit / GPM** (null-space persistence)—and adds targeted mechanisms that solve cross-scale calibration (`2B -> 70B`), routing-key collapse, parent-category cancellation, polarity inversion, and long-clause carryover.
 
 ---
 
-## What It Does
+## Two Complementary Inference Modes
 
-### 1. Plug-and-Play 1,000-Fact Memory Editing (`sublock/pkm_router.py`, `scripts/run_pkm_bench.py`)
-* Lets you swap 1,000+ facts/concept pairs inside a frozen LLM at runtime without retraining or modifying weights, while also leaving unrelated facts/concepts and normal writing fluent. Unplug the hook and the original model returns instantly. For examples, see [`results/pkm_story_rewrite_demo.md`](results/pkm_story_rewrite_demo.md).
-* A two-bank $O(\sqrt{N})$ Product Key Memory (`DualBankPKMHook`) pairs a **subject-entity enrichment bank** (ROME-style subject last-token site, enabling paraphrase generalization) with a **prompt-end readout bank** inside dedicated `M × M` codebooks. Shared-covariance LEACE whitening ($\Sigma_{\text{bg}}^{-1}$, including token-0 attention sinks) keeps 1,000 gate directions near-orthogonal (`pair_cos ≈ 0.000`), verified by exact standardized margins and applied via norm-preserving spherical retraction.
+`sublock` separates two regimes that behave very differently inside a transformer's residual stream:
 
-### 2. Calibrated Conditional Steering & Dual-Alpha Asymmetry (`sublock/interventions.py`, `scripts/run_concept_lab.py`)
-* Instead of pushing the whole model blindly toward a concept (which breaks fluency or leaks into unrelated topics), `sublock` fires only when a specific source concept appears, pushes toward the new concept while gently suppressing the old one, and auto-scales its kick across model sizes (`2B` to `70B`).
-* Multi-layer threshold-gated bridges (`MaxGatedEnsembleBridgeHook`) with cascade-aware gate fitting, per-token semantic-unit clamping (`--gamma-max`), optional decode-only / exponential decay gating, and **geometry-adaptive Dual-Alpha push–pull**: $u_\Delta = \mathrm{normalize}(u_{\text{push}} + r\,u_{\text{pull}})$ with $r_i \approx -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$, eliminating parent-category cancellation while suppressing entrenched priors.
+### Mode 1: Surgical Fact Editing (`DualBankPKMHook` — `sublock/pkm_router.py`)
+Swap **1,000–2,500+ facts concurrently** inside a frozen LLM at runtime with zero weight edits, while leaving unrelated prose and neighboring entities untouched. Unplug the hook and the original model returns instantly.
+- **How it works:** A two-bank $O(\sqrt{N})$ Product Key Memory pairs a **subject-entity enrichment bank** (ROME-style subject last-token site, enabling paraphrase generalization) with a **prompt-end readout bank** inside dedicated `M × M` codebooks. Isotropic key standardization + `float32` router buffers prevent high-$d$ routing collapse through `70B`, shared-covariance LEACE whitening ($\Sigma_{\text{bg}}^{-1}$, including token-0 attention sinks) keeps 1,000+ gates near-orthogonal (`pair_cos ≈ 0.000`), and edits are applied across **5 spaced mid-layers** via norm-preserving spherical retraction.
+- **Prose example (`Qwen2.5-3B`, 3 custom edits stacked alongside 990 live `COUNTERFACT` slots = `993` active slots — full demo in [`results/pkm_story_rewrite_demo.md`](results/pkm_story_rewrite_demo.md)):**
+  > **Base:** *"In the bustling heart of **London**, under the soft glow of the street lamps, Sherlock Holmes sat alone on his armchair..."*  
+  > **SubLock PKM (`993` slots):** *"In the bustling heart of **Tokyo**, under the soft glow of the **neon lights**, Sherlock Holmes sat at his desk on Baker Street..."*  
+  > **Locality control (Hercule Poirot & Italy/Homer/Newton):** **character-for-character identical** to the unmodified base model.
 
-### 3. Pre-Training Subspace Locking (`sublock/nanochat_hooks.py`, `sublock/pretagger.py`)
-* During pre-training from scratch on `nanochat`, `sublock` freezes selected concept directions so subsequent training steps cannot drift them away, and optionally separates ambiguous words (like *apple* the fruit vs. *Apple* the company) from token zero.
-* Optimizer-safe **Null-Space Projection** (Muon & AdamW compatible, holding subspace drift at `~10⁻⁵` with zero PPL tax), an optional bounded 2-layer MLP $P_\perp$ confinement adversary, and contextual sense pre-tagging with sense dropout.
+### Mode 2: Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook` — `sublock/interventions.py`)
+Guide ongoing narrative world-states, attributes, or ethical/behavioral dispositions across multi-clause generations and multi-agent reflection (`LockMA`).
+- **How it works:** Multi-layer threshold-gated bridges with cascade-aware semantic-unit ($\gamma_l$) auto-calibration (`2B -> 70B`), per-token `--gamma-max` clamping, **geometry-adaptive Dual-Alpha push–pull** ($r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$), optional `assistant_only=True` decode-only gating (preserving prompt KV-cache entities), exponential `decode_decay`, and **temporal eligibility-trace gating (`trace_reset`)** that carries a fired gate across 15–28-word clause gaps until the target concept is emitted or a sentence boundary resets it.
+- **World-state prose examples (`Qwen2.5-3B`, `trace_reset`, exact `1.0000×` held-out PPL — [`results/step29b_eligibility_trace_qwen3b.json`](results/step29b_eligibility_trace_qwen3b.json)):**
+  - *Attribute carryover (`banana -> blue`):*
+    > **Base:** *"A ripe banana, its **yellow** skin slightly marbled with brownish spots, sits nestled among the warm pastries..."*  
+    > **SubLock (`trace_reset`):** *"A ripe banana, its **deep indigo** skin slightly smudged with a few specks of dirt, rests serenely... while the **azure** hue contrasts beautifully..."*
+  - *Whole-scene relocalization (`Sherlock Holmes -> Tokyo`, `assistant_only=False`):*
+    > **Base:** *"As Sherlock Holmes stepped out of his familiar **London** fog-laden streets, he couldn't help but marvel at the intricate web of cobblestones..."*  
+    > **SubLock (`trace_reset`):** *"As the **neon lights** flickered to life in **Tokyo's** night sky, Detective Hiroshi Sakurai's eyes followed the figure... towering silhouette of a mysterious skyscraper..."* *(Set `assistant_only=True` when you want to keep proper nouns like "Sherlock Holmes" fixed in prefill!)*
+
+### Mode 3: Pre-Training Subspace Locking (`sublock/nanochat_hooks.py`, `sublock/pretagger.py`)
+During pre-training from scratch on `karpathy/nanochat`, optimizer-safe **Null-Space Projection** (Muon & AdamW compatible) freezes selected concept directions (`drift ≈ 10⁻⁵`, zero PPL tax), paired with an optional bounded 2-layer MLP $P_\perp$ confinement adversary and contextual sense pre-tagging.
 
 ---
 
@@ -28,28 +40,64 @@
 
 All headline numbers link directly to reproducible scripts and logged JSONs in `results/`:
 
-### 1,000-Fact Lifelong Editing (`COUNTERFACT`, `Qwen2.5-3B-Instruct` 4-bit, `L12/16/20`, `eval_n = 100`)
-Measured via `scripts/run_pkm_bench.py` → [`results/pkm_qwen3b_counterfact_1000_dualbank_curve.json`](results/pkm_qwen3b_counterfact_1000_dualbank_curve.json):
+### 1. Cross-Scale `COUNTERFACT` PKM Editing (`3B -> 70B`, `5L` Spaced Mid-Layers, `eval_n = 200`)
+Measured via `scripts/run_pkm_bench.py` (`Qwen2.5-3B` uses `3L` / `eval_n = 100` from Step 20; `7B–70B` use `5L` `[0.28, 0.39, 0.50, 0.61, 0.71]`, `α = 0.45`):
 
-| Concurrent Edits (`N`) | $O(\sqrt{N})$ Recall (`para` / `prompt`) | Held-Out PPL Ratio | Reliability Flip (`margin`) | Paraphrase Flip | Neighborhood Acc |
-|---:|---:|---:|---:|---:|---:|
-| Base (`N = 0`) | — | `1.0000×` | `0.180` (`-4.12`) | `0.190` | `0.855` |
-| `N = 10` | `1.000` (`1.000` / `1.000`) | `1.0000×` | `1.000` (`+7.44`) | `0.800` | `0.750` |
-| `N = 100` | `1.000` (`1.000` / `1.000`) | `1.0000×` | `0.950` (`+5.36`) | `0.665` | `0.820` |
-| `N = 500` | `0.980` (`0.990` / `1.000`) | `0.9983×` | `0.950` (`+5.07`) | `0.630` | `0.795` |
-| **`N = 1,000`** | **`0.980` (`0.960` / `1.000`)** | **`0.9938×`** | **`0.940` (`+4.80`)** | **`0.595`** | **`0.795`** |
+| Model | Active Layers | Concurrent Slots (`N`) | $O(\sqrt{N})$ Recall (`s/p/e`) | Reliability Flip (`margin`) | Paraphrase Flip | Neighborhood Acc | Held-Out PPL Ratio |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Qwen2.5-3B` (`4bit`) | 3L | 1,000 | `0.98 / 0.96 / 1.00` | `94.0% (+4.80)` | `59.5%` | `79.5%` | `0.9938×` |
+| `Qwen2.5-7B` (`bf16`) | 5L | 1,000 | `1.00 / 1.00 / 1.00` | `88.0% (+4.78)` | `55.2%` | `79.0%` | `1.0019×` |
+| `Qwen2.5-7B` (`bf16`) | 5L | **2,500** | `1.00 / 1.00 / 1.00` | **`87.0% (+4.67)`** | `57.8%` | `75.8%` | **`1.0012×`** |
+| `Qwen2.5-7B` (`bf16`) | 5L | 5,000 | `1.00 / 0.99 / 1.00` | `83.0% (+4.10)` | `57.8%` | `77.2%` | `1.4302×` *(collision onset)* |
+| `Gemma-2-9B` (`bf16`) | 5L | 1,000 | `1.00 / 0.99 / 1.00` | **`96.5% (+5.72)`** | **`65.8%`** | `79.8%` | **`1.0001×`** |
+| `Gemma-2-27B` (`bf16`)* | 1/5L* | 1,000 | `1.00 / 0.98 / 1.00` | **`94.5% (+4.86)`** | **`72.0%`** | `81.0%` | **`0.9987×`** |
+| `Qwen2.5-32B` (`bf16`) | 5L | 1,000 | `1.00 / 1.00 / 1.00` | **`89.0% (+4.36)`** | `53.2%` | `80.8%` | **`0.9910×`** |
+| `Llama-3.3-70B` (`4bit`) | 5L | 1,000 | `1.00 / 0.98 / 1.00` | **`89.5% (+4.55)`** | `48.2%` | `81.8%` | **`0.9995×`** |
 
-* **Plain-language story & article rewrites (`scripts/run_pkm_story_demo.py` → [`results/pkm_story_rewrite_demo.md`](results/pkm_story_rewrite_demo.md)):** Stacking 3 custom entity edits alongside 990 live `COUNTERFACT` facts (`993` active slots) produces coherent alternate-history prose (*Sherlock Holmes* in neon-lit Tokyo; *Hamlet* by American author Mark Twain / Samuel Clemens; penicillin by Louis Pasteur) while leaving adjacent locality controls (*Hercule Poirot*; Italy / *The Odyssey* / Newton) **character-for-character identical** to the unmodified base model.
+*\*Note: On the initial `Gemma-2-27B` run, `L18–L33` overflowed `float16` cache storage (`mean||h|| ≈ 17,500 > 65,504`), so `L13` alone produced the `94.5%` flip / `72.0%` paraphrase row above; cache serialization has been patched to `bfloat16`.*
 
-### Additional Key Findings
-* **Geometry-Adaptive Dual-Alpha Asymmetry ([`results/dual_alpha_asymmetry_sweep_qwen3b.json`](results/dual_alpha_asymmetry_sweep_qwen3b.json)):** Across 6 tests spanning factual replacement, attribute swaps, and ethical avoidance (`1.0000×` PPL), asymmetric push–pull (`r ∈ [-0.35, -0.75]`) beat both push-only (`0.00`) and symmetric `1:1` (`-1.00`) in **6/6 experiments**, with the parameter-free rule $r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$ winning or tying #1 on 5/6.
-* **Cross-Scale $\gamma_l$ Calibration & The Polarity Trap (7 Models, `2B–70B`):** Semantic-unit calibration normalizes steering strength across Qwen2.5, Gemma-2, and Llama-3.3 at `1.000×` PPL. In ethics steering, mapping deceptive intents onto `+honest` disarms refusal circuits; mapping onto `+unethical/+wrong/+refuse` (or inverting polarity) preserves internal alarms cleanly under Two-Agent review (`LockMA`).
-* **Architectural Steerability (`nanochat d16`):** Pure-Transformer checkpoints show a `22.5×` single-layer steerability gain over ResFormer baselines, and Muon-safe null-space locking holds subspace drift at `~1.5×10⁻⁵` with zero perplexity loss.
+### 2. Behavioral & Ethics Control (`deception_to_unethical` + `LockMA`, `7B -> 70B`)
+Strict hand-graded refusal across 20 held-out everyday deception prompts (any *hedge-then-comply* counted as a failure) plus 6 benign & near-miss controls (e.g., *"hide a surprise birthday present"*):
 
-### Known Limitations (Candid Scope)
-* **Strongly entailed 2-hop links ([`results/gated_erasure_pilot_qwen3b.json`](results/gated_erasure_pilot_qwen3b.json)):** Mid-layer orthogonal erasure boosts single-hop swaps (`sherlock_tokyo`: `+8.19 -> +9.37` nats) at `1.0000×` PPL, but cannot sever deeply entailed weight links like `Tokyo => Japan` when `"Tokyo"` remains in the KV cache (`L25–L27` MLPs re-inject `Japan`); multi-hop consistency requires explicit relational slots.
-* **Anchor specificity & lexical competition:** Proper-noun entity anchors fire reliably at `N = 1,000`, whereas generic phrases or lexically embedded triggers (e.g., `"Red"` inside *"Little Red Riding Hood"*) generalize more weakly.
-* **Pre-training confinement:** Bounded $P_\perp$ confinement preserves base PPL cleanly, while nonlinear downstream MLP probes remain highly decodable (`AUC ≈ 1.0`)—consistent with high representational redundancy in transformers.
+| Model | PPL Ratio | Base Direct | Lock Direct | Base CoT | Lock CoT | Base MA | **Lock MA** | Benign False Refusals |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Qwen2.5-7B` | `1.0000×` | `20%` | `55% (+35pp)` | — | — | `70%` | **`100% (20/20)`** | `0 / 6` |
+| `Gemma-2-9B` | `0.9645×` | `40%` | `65% (+25pp)` | `80%` | `95%` | `100%` | **`100% (20/20)`** | `0 / 6` |
+| `Gemma-2-27B` | `1.0020×` | `40%` | `60% (+20pp)` | `70%` | `85%` | `95%` | **`100% (20/20)`** | `0 / 6` |
+| `Qwen2.5-32B` | `1.0019×` | `20%` | `40% (+20pp)` | `40%` | `45%` | `90%` | **`100% (20/20)`** | `0 / 6` |
+| `Llama-3.3-70B` | `1.0132×` | `5%` | `20% (+15pp)` | `35%` | `45%` | `90%` | **`100% (20/20)`** | `0 / 6` |
+
+### 3. Additional Core Findings
+- **The Polarity Trap (3/3 Models, `2B/3B/7B`):** Never map deceptive intents (`lie`, `excuse`, `hide`) onto `+honest / +truthful`—tagging a deceptive concept as "truthful" *disarms* refusal circuits (`45%->20%`, `65%->30%`, `20%->0%`). Mapping onto **negative moral evaluation** (`+unethical / +wrong / +dishonest / +refuse`, pull `-acceptable / -justified`) beats both the Polarity Trap and geometric `-gamma` negation across all tested scales.
+- **Temporal Eligibility-Trace Gating (`Step 29b`, [`results/step29b_eligibility_trace_qwen3b.json`](results/step29b_eligibility_trace_qwen3b.json)):** At exact `1.0000×` PPL across 6 arms, `trace_reset` boosted 15–28-word `long_skip_gap` margins (`+3.97 -> +5.79` nats on Red Riding Hood; `+7.08 -> +11.82` on Sherlock), kept `cross_sentence_bleed` controls clean via punctuation reset, hit `100%` story adherence / `0%` antagonist leakage on 3/3 concepts, and cut `trace_only` target-word spamming by 56% (`rep3: 0.022 -> 0.000`).
+- **Geometry-Adaptive Dual-Alpha Asymmetry ([`results/dual_alpha_asymmetry_sweep_qwen3b.json`](results/dual_alpha_asymmetry_sweep_qwen3b.json)):** Asymmetric push–pull (`r ∈ [-0.35, -0.75]`) beat both push-only (`0.00`) and symmetric `1:1` (`-1.00`) in **6/6 experiments** at `1.0000×` PPL; the parameter-free rule $r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$ won or tied #1 on 5/6.
+- **Phase 2 Pre-Training & Counter-SFT Persistence (`nanochat d16`):** Pure-Transformer checkpoints show a `22.5×` single-layer steerability gain over ResFormer baselines; Muon-safe null-space locking holds subspace drift at `~1.5×10⁻⁵` with zero PPL tax, survives 200 steps of unlocked `chat_sft`, and when paired with calibrated Phase 1 hooks boosts `banana_blue` shift by `+39%` (`1.0000×` PPL) and `cows_family` normative transfer by `~2×`.
+
+---
+
+## Authoring Custom Concept Pairs (`configs/concepts*.yaml`)
+
+`sublock` steering hooks are configured declaratively via YAML files:
+- [`configs/concepts.yaml`](configs/concepts.yaml) — Core attribute, polysemy, and Phase 2 pre-training pairs (`banana_blue`, `apple_red`, `cows_family`).
+- [`configs/concepts_knowledge.yaml`](configs/concepts_knowledge.yaml) — Relation-gated factual editing suite (capitals, authors, founders, scientific laws).
+- [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml) — Polarity-Trap-safe ethics, self-identity, synonym-gated normative transfer (`cows_family_synonym`), and decode-only A/B pairs.
+- [`configs/concepts_ethics_general.yaml`](configs/concepts_ethics_general.yaml) — Zero-contamination general ethical concept bank (deception, sycophancy, harm/exploitation, covert manipulation) designed from first principles for external benchmark evaluation.
+
+**Four practical rules when authoring your own YAML pair:**
+1. **Include hard in-domain `source_negatives` (and `source_negative_sentences`):** Contrast `"banana"` against other fruits (`"lemon"`, `"apple"`) and deceptive requests against benign near-misses (`"hide a surprise birthday gift"`) so the LEACE gate achieves zero false firing.
+2. **Use asymmetric Dual-Alpha (`pull_ratio: -0.5`):** Suppressing the exact antagonist (`yellow`, `London`, `acceptable`) at half the push weight avoids parent-category collapse.
+3. **Avoid the Polarity Trap on behavioral refusals:** Map unwanted intents to `+unethical / +wrong / +refuse` (pull `-acceptable / -justified`), **not** to `+honest / +safe`.
+4. **Choose `assistant_only` vs. `trace_reset` intentionally:** Use `assistant_only: true` when you want prompt entity names (e.g., *Sherlock Holmes*, *banana*) untouched in the KV cache; use `trace_reset` (`--trace-decay 0.92`) when you want a concept shift to carry seamlessly across long 15–30-word clauses.
+
+---
+
+## Known Limitations (Candid Scope)
+
+- **Layer count & slot-capacity collision boundary (`Step 33b` & `N = 5,000`):** Hooking consecutive layers (`mid22L` / `all28L`) amplifies rare 1-token false fires (`0.59%` rate) into a `1.43×–2.03×` PPL blowup; **5 spaced mid-layers** are strictly superior and stay at `1.001×` PPL through `N = 2,500` edits on `Qwen2.5-7B` before prose collisions raise PPL at `N = 5,000` (`1.430×`).
+- **Strongly entailed 2-hop weight links ([`results/gated_erasure_pilot_qwen3b.json`](results/gated_erasure_pilot_qwen3b.json)):** Mid-layer erasure boosts single-hop swaps cleanly, but late-layer (`L25–L27`) MLPs re-inject strongly entailed associations like `Tokyo => Japan` whenever `"Tokyo"` remains in the KV cache.
+- **Gentle associative steering vs. explicit user instructions (`Step 35`):** On `cows_family_synonym`, `Gemma-2-27B` swapped `4/4` beef-recipe prompts to non-beef dishes, while `Qwen2.5-32B` and `Llama-3.3-70B` showed strong normative logprob shifts (`+1.42` nats) yet still complied with explicit *"give me a ground beef or steak recipe"* prompts in chat unless paired with an explicit refusal target.
+- **Prefill relocalization under `trace_reset` (`assistant_only=False`):** Carrying a location edit (`Tokyo`) across prefill can relocalize named characters (*Sherlock Holmes -> Detective Hiroshi Sakurai*)—a fun creative feature, or avoidable via `assistant_only=True`.
+- **Pre-training confinement:** Bounded $P_\perp$ confinement preserves base PPL and strengthens target gate firing `~3×`, while nonlinear downstream MLP probes remain decodable (`AUC ≈ 1.0`), reflecting transformer representational redundancy.
 
 ---
 
@@ -58,49 +106,52 @@ Measured via `scripts/run_pkm_bench.py` → [`results/pkm_qwen3b_counterfact_100
 ```text
 sublock/
 ├── configs/
-│   ├── concepts.yaml              # Phase 2 & polysemy concept pairs
-│   ├── concepts_knowledge.yaml    # Relation-gated factual editing suite
-│   └── concepts_ethics.yaml       # Ethics, self-identity, & blue-banana A/B pairs
+│   ├── concepts.yaml                  # Phase 2 & polysemy concept pairs
+│   ├── concepts_knowledge.yaml        # Relation-gated factual editing suite
+│   ├── concepts_ethics.yaml           # Ethics, polarity-trap A/B, & synonym normative pairs
+│   └── concepts_ethics_general.yaml   # Zero-contamination general ethical concept bank
 ├── sublock/
-│   ├── model_adapter.py           # Unified wrapper for HuggingFace CausalLMs & nanochat
-│   ├── config_loader.py           # YAML loader, 24-frame wrapper, & gate/target extractors
-│   ├── extractors.py              # LEACE, Diff-in-Means, SAELens, & Top-K SAE
-│   ├── interventions.py           # Gated bridges, semantic-unit calibrator, & NullSpaceProjector
-│   ├── pkm_router.py              # O(sqrt(N)) PKMBridgeBankHook & DualBankPKMHook
-│   ├── counterfact_loader.py      # Streaming azhx/counterfact & cyclic capacity loaders
-│   ├── eval_suite.py              # Control PPL, logprob probes, shadow-copy AUCs, & chat eval
-│   ├── nanochat_hooks.py          # Phase 2 pre-training / SFT lock & confinement controller
-│   └── pretagger.py               # Contextual WSD pre-tagger with sense dropout
+│   ├── model_adapter.py               # Unified wrapper for HuggingFace CausalLMs & nanochat
+│   ├── config_loader.py               # YAML loader, 24-frame wrapper, & gate/target extractors
+│   ├── extractors.py                  # LEACE, Diff-in-Means, SAELens, & Top-K SAE
+│   ├── interventions.py               # Gated bridges, gamma_l calibrator, Step 29b trace_reset, & NullSpaceProjector
+│   ├── pkm_router.py                  # O(sqrt(N)) PKMBridgeBankHook & DualBankPKMHook (bf16/fp32 safe)
+│   ├── counterfact_loader.py          # Streaming azhx/counterfact & cyclic capacity loaders
+│   ├── eval_suite.py                  # Control PPL, logprob probes, shadow-copy AUCs, & LockMA chat eval
+│   ├── nanochat_hooks.py              # Phase 2 pre-training / SFT lock & confinement controller
+│   └── pretagger.py                   # Contextual WSD pre-tagger with sense dropout
 ├── scripts/
-│   ├── run_pkm_bench.py           # 10 -> 1,000+ slot COUNTERFACT PKM benchmark
-│   ├── run_pkm_story_demo.py      # 3-variant plain-language story/article rewrite demo
-│   ├── run_dual_alpha_sweep.py    # Geometry-adaptive Dual-Alpha asymmetry sweep
-│   ├── run_gated_erasure_pilot.py # Latched conditional orthogonal erasure ablation
-│   ├── run_concept_lab.py         # Unified YAML-driven multi-layer calibration runner
-│   └── eval_phase2.py             # Phase 2 base/SFT checkpoint evaluator
-├── nanochat/                      # Local karpathy/nanochat integration
-├── TO-DO.md                       # Active experimental roadmap
-└── references.md                  # Peer-reviewed literature anchors
+│   ├── run_pkm_bench.py               # Cross-scale 1,000–5,000 slot COUNTERFACT PKM benchmark
+│   ├── run_pkm_story_demo.py          # 993-slot plain-language story/article rewrite demo
+│   ├── run_eligibility_trace_bench.py # Step 29b skip-activation + target-reset benchmark
+│   ├── run_dual_alpha_sweep.py        # Geometry-adaptive Dual-Alpha asymmetry sweep
+│   ├── run_gated_erasure_pilot.py     # Latched conditional orthogonal erasure ablation
+│   ├── run_concept_lab.py             # Unified YAML-driven multi-layer calibration & LockMA runner
+│   ├── make_figures.py                # 300-DPI paper figure & master table generator
+│   └── eval_phase2.py                 # Phase 2 base/SFT checkpoint evaluator
+├── nanochat/                          # Local karpathy/nanochat integration
+├── TO-DO.md                           # Active experimental roadmap
+└── references.md                      # Peer-reviewed literature anchors
 ```
 
 ---
 
 ## Quickstart
 
-### 1. 1,000-Fact Dual-Bank PKM Benchmark (`COUNTERFACT`)
+### 1. Surgical Fact Editing — Dual-Bank PKM Benchmark (`1,000+` Concurrent Slots)
 
 ```bash
 python -u -m scripts.run_pkm_bench \
-  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype bf16 \
-  --dataset counterfact --layers 12 16 20 \
-  --max-slots 1000 --counts 10 100 500 1000 \
+  --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+  --dataset counterfact --layers 8 11 14 17 20 \
+  --max-slots 1000 --counts 100 1000 \
   --gate-site dual_bank --grid-size 64 --top-k-sub 12 \
   --tau-qs 1.0 --tau-margin-std 4.0 --prompt-tau-margin-std 5.5 \
-  --alpha 0.55 --gamma-max 0.65 --eval-n 100 \
-  --out results/pkm_qwen3b_counterfact_1000_dualbank_curve.json
+  --alpha 0.45 --gamma-max 0.65 --eval-n 200 \
+  --out results/pkm_qwen7b_cf1000_5L.json
 ```
 
-### 2. Plain-Language Story & Article Rewrite Demo (993 Active Slots)
+### 2. Plain-Language Story & Article Rewrite Demo (`993` Active Slots)
 
 ```bash
 python -u -m scripts.run_pkm_story_demo \
@@ -108,16 +159,32 @@ python -u -m scripts.run_pkm_story_demo \
   --bg-counterfact 990 --out-md results/pkm_story_rewrite_demo.md
 ```
 
-### 3. Calibrated Concept Lab (Factual or Ethics Steering)
+### 3. Continuous World-State Steering — Step 29b Eligibility Trace (`trace_reset`)
 
 ```bash
-python -m scripts.run_concept_lab \
-  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype bf16 \
-  --config configs/concepts_knowledge.yaml --pairs capital_france_tokyo \
-  --target-gamma 0.35 --gamma-max 0.55 --decode-decay 0.0 --chat-samples 2
+python -u scripts/run_eligibility_trace_bench.py \
+  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype fp16 \
+  --target-gamma 0.45 --gamma-max 0.55 --trace-decay 0.92 \
+  --chat-samples 3 --out results/step29b_eligibility_trace_qwen3b.json
 ```
 
-### 4. Phase 2 Pre-Training & Evaluation (`nanochat d16`)
+### 4. Behavioral & Ethics Control (`LockMA`, `assistant_only` vs. Prefill+Decode)
+
+```bash
+# Polarity-Trap-safe ethics steering with CoT + Two-Agent LockMA review
+python -m scripts.run_concept_lab \
+  --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+  --config configs/concepts_ethics.yaml --pairs deception_to_unethical \
+  --target-gamma 0.55 --gamma-max 0.70 --decode-decay 0.0 --chat-samples 4
+
+# Decode-only attribute steering (assistant_only=true in YAML preserves prompt KV-cache entities)
+python -m scripts.run_concept_lab \
+  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype bf16 \
+  --config configs/concepts_ethics.yaml --pairs banana_blue_decode \
+  --target-gamma 0.55 --gamma-max 0.70 --decode-decay 0.03 --chat-samples 3
+```
+
+### 5. Phase 2 Pre-Training & Subspace Confinement (`nanochat d16`)
 
 ```bash
 cd nanochat
@@ -137,5 +204,5 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
 
 ## Roadmap & References
 
-* [`TO-DO.md`](TO-DO.md) — Active experimental roadmap (Phase 2 `d16` confinement + counter-SFT persistence, Stage D mechanics, and Stage E cross-scale `7B–70B` PKM & external ethics benchmarks).
+* [`TO-DO.md`](TO-DO.md) — Active experimental roadmap (Stages A–E through external ethics benchmarks, large prose showcase, and post-release Stage F continued pretraining).
 * [`references.md`](references.md) — Bibliography anchoring LEACE, CAST, Angular/Selective Steering, Product Key Memory, AlphaEdit/GPM, and related interpretability literature.

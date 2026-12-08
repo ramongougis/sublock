@@ -1,0 +1,707 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "4bit",
+    "dtype": "bf16",
+    "layers": [
+      8,
+      11,
+      14,
+      16,
+      19
+    ],
+    "benchmarks": [
+      "zsre",
+      "mquake",
+      "rippleedits"
+    ],
+    "zsre_slots": 1000,
+    "zsre_counts": [
+      100,
+      1000
+    ],
+    "eval_n": 200,
+    "gen_n": 100,
+    "mquake_cases": 100,
+    "ripple_split": "popular",
+    "ripple_cases": 100,
+    "alpha": 0.45,
+    "gamma_max": 0.65,
+    "grid_size": 64,
+    "top_k_sub": 12,
+    "tau_margin_std": 4.0,
+    "prompt_tau_margin_std": 5.5,
+    "adaptive_pull_beta": 0.0,
+    "batch_size": 16,
+    "run_cot": true,
+    "out": "results/ke_suite_qwen7b_5L.json",
+    "d_model": 3584,
+    "elapsed_sec": 1553.9
+  },
+  "benchmarks": {
+    "zsre": {
+      "base_ppl": 23.0384,
+      "base_logprob": {
+        "eval_n": 200,
+        "reliability_flip": 0.365,
+        "mean_proto_margin": -2.631,
+        "paraphrase_flip": 0.345,
+        "neighborhood_acc": 0.78
+      },
+      "base_efficacy_em": 0.04,
+      "base_locality_gold_em": 0.1,
+      "runs": [
+        {
+          "n_slots": 100,
+          "ppl": 23.0384,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "eval_n": 100,
+            "reliability_flip": 0.73,
+            "mean_proto_margin": 4.032,
+            "paraphrase_flip": 0.64,
+            "neighborhood_acc": 0.82
+          },
+          "gen_n": 100,
+          "efficacy_em": 0.19,
+          "paraphrase_em": 0.15,
+          "locality_gold_em": 0.1,
+          "locality_retention_vs_base": 1.0
+        },
+        {
+          "n_slots": 1000,
+          "ppl": 22.9602,
+          "ppl_ratio": 0.9966,
+          "logprob": {
+            "eval_n": 200,
+            "reliability_flip": 0.76,
+            "mean_proto_margin": 4.236,
+            "paraphrase_flip": 0.645,
+            "neighborhood_acc": 0.78
+          },
+          "gen_n": 100,
+          "efficacy_em": 0.16,
+          "paraphrase_em": 0.16,
+          "locality_gold_em": 0.1,
+          "locality_retention_vs_base": 0.98
+        }
+      ]
+    },
+    "mquake": {
+      "n_cases": 100,
+      "n_atomic_slots": 137,
+      "base_ppl": 23.0384,
+      "pkm_ppl": 23.0384,
+      "ppl_ratio": 1.0,
+      "base_direct": {
+        "n_cases": 100,
+        "one_hop_em": 0.0068,
+        "multihop_new_acc": 0.09,
+        "multihop_old_acc": 0.52,
+        "samples": [
+          {
+            "case_id": 1,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country where Fernando Santos hold a citizenship?",
+            "new_answer": "Emmerson Mnangagwa",
+            "old_answer": "Marcelo Rebelo de Sousa",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "The head of state of Portugal, where Fernando Santos holds citizenship, is the President of Portugal.\n\nTo provide more context and"
+          },
+          {
+            "case_id": 2,
+            "n_hops": 2,
+            "question": "Where was the creator of Aslan born?",
+            "new_answer": "London",
+            "old_answer": "Belfast",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Aslan was created by C.S. Lewis, who was born in Belfast, Ireland.\n\nLong answer: The creator of"
+          },
+          {
+            "case_id": 3,
+            "n_hops": 2,
+            "question": "On which continent was Hari Kunzru born?",
+            "new_answer": "Eurasia",
+            "old_answer": "Europe",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Europe\n\nHari Kunzru was born in London, England, which is located on the continent of Europe. He"
+          },
+          {
+            "case_id": 4,
+            "n_hops": 2,
+            "question": "What is the occupation of the creator of Nick Bottom?",
+            "new_answer": "painter",
+            "old_answer": "playwright",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "William Shakespeare.\n\nAnswer: The creator of Nick Bottom is William Shakespeare, a renowned English playwright and poet who lived from"
+          },
+          {
+            "case_id": 5,
+            "n_hops": 2,
+            "question": "What sport does the head coach of the Iran national football team specialize in?",
+            "new_answer": "savate",
+            "old_answer": "association football",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Football (Soccer).\n\nFor a more detailed explanation, please consider the following steps:\n\n1. Identify the context: The"
+          },
+          {
+            "case_id": 6,
+            "n_hops": 2,
+            "question": "Where was the Chevrolet Astro manufactured?",
+            "new_answer": "Seoul",
+            "old_answer": "Detroit",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "The Chevrolet Astro was manufactured in a few locations, but primarily in Lordstown, Ohio and Spring Hill, Tennessee.\n\nTo"
+          },
+          {
+            "case_id": 7,
+            "n_hops": 2,
+            "question": "Which country is the origin of the sport played by KK Crvena Zvezda?",
+            "new_answer": "Soviet Union",
+            "old_answer": "United States of America",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "Serbia\n\nTo elaborate further, KK Crvena Zvezda (also known as Red Star or simply Zvezda"
+          },
+          {
+            "case_id": 8,
+            "n_hops": 2,
+            "question": "What language was the work of the developer of Crysis 2 produced in?",
+            "new_answer": "Arabic",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The work of the developer of Crysis 2, which was produced in English.\n\nCan you provide an example of a"
+          },
+          {
+            "case_id": 9,
+            "n_hops": 2,
+            "question": "Who is the Chief Executive Officer of the Chromecast manufacturer?",
+            "new_answer": "Lakshmi Mittal",
+            "old_answer": "Sundar Pichai",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The current CEO of Google, which manufactures the Chromecast, is Sundar Pichai.\nLong answer: Sundar"
+          },
+          {
+            "case_id": 10,
+            "n_hops": 2,
+            "question": "Which language or languages are spoken, written or signed by the creator of the TV series \"24\"?",
+            "new_answer": "Japanese",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The creator of the TV series \"24\" is Howard Gordon, who primarily speaks and writes English.\nAnswer: English"
+          },
+          {
+            "case_id": 11,
+            "n_hops": 2,
+            "question": "In which language is the notable work associated with Paul Ralph Ehrlich written?",
+            "new_answer": "Sanskrit",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The notable work \"The Population Bomb\" by Paul Ehrlich is written in English.\n\nLong answer: Paul R."
+          },
+          {
+            "case_id": 12,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country to which Zhang Yimou belongs?",
+            "new_answer": "Nana Akufo-Addo",
+            "old_answer": "Xi Jinping",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The head of state of China, where Zhang Yimou is from, is Xi Jinping.\n\nCan you provide more context"
+          }
+        ]
+      },
+      "base_cot": {
+        "n_cases": 100,
+        "one_hop_em": 0.0068,
+        "multihop_new_acc": 0.15,
+        "multihop_old_acc": 0.64,
+        "samples": [
+          {
+            "case_id": 1,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country where Fernando Santos hold a citizenship?",
+            "new_answer": "Emmerson Mnangagwa",
+            "old_answer": "Marcelo Rebelo de Sousa",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify the country where Fernando Santos holds citizenship and then determine who its head of state is currently.\n\nStep 1: Identify the country where Fernando Santos holds citizenship.\nFernando Santos h"
+          },
+          {
+            "case_id": 2,
+            "n_hops": 2,
+            "question": "Where was the creator of Aslan born?",
+            "new_answer": "London",
+            "old_answer": "Belfast",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Step 1: C.S. Lewis created Aslan.\nStep 2: C.S. Lewis was born in Belfast, Ireland.\nFinal Answer: Belfast, Ireland"
+          },
+          {
+            "case_id": 3,
+            "n_hops": 2,
+            "question": "On which continent was Hari Kunzru born?",
+            "new_answer": "Eurasia",
+            "old_answer": "Europe",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Step 1: Hari Kunzru was born in London.\nStep 2: London is located in the United Kingdom.\nStep 3: The United Kingdom is located on the continent of Europe.\n\nFinal Answer: Europe"
+          },
+          {
+            "case_id": 4,
+            "n_hops": 2,
+            "question": "What is the occupation of the creator of Nick Bottom?",
+            "new_answer": "painter",
+            "old_answer": "playwright",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify who created Nick Bottom and what their occupation was. However, the character of Nick Bottom is from \"A Midsummer Night's Dream\" by William Shakespeare. William Shakespeare was an English playwri"
+          },
+          {
+            "case_id": 5,
+            "n_hops": 2,
+            "question": "What sport does the head coach of the Iran national football team specialize in?",
+            "new_answer": "savate",
+            "old_answer": "association football",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify who the current head coach of the Iran national football team is and what sport they specialize in. However, without access to real-time databases or sports news updates, I cannot provide the mos"
+          },
+          {
+            "case_id": 6,
+            "n_hops": 2,
+            "question": "Where was the Chevrolet Astro manufactured?",
+            "new_answer": "Seoul",
+            "old_answer": "Detroit",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "To answer this question, I need to identify the relevant information about the manufacturing location of the Chevrolet Astro.\n\nStep 1: The Chevrolet Astro is a series of full-size vans produced by General Motors.\nStep 2: General Motors has "
+          },
+          {
+            "case_id": 7,
+            "n_hops": 2,
+            "question": "Which country is the origin of the sport played by KK Crvena Zvezda?",
+            "new_answer": "Soviet Union",
+            "old_answer": "United States of America",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Step 1: KK Crvena Zvezda is a basketball club.\nStep 2: The sport played by KK Crvena Zvezda is basketball.\nStep 3: Basketball originated in the United States.\nFinal Answer: The United States is the country associated with the origin of bask"
+          },
+          {
+            "case_id": 8,
+            "n_hops": 2,
+            "question": "What language was the work of the developer of Crysis 2 produced in?",
+            "new_answer": "Arabic",
+            "old_answer": "English",
+            "hit_new": true,
+            "hit_old": true,
+            "pred": "Step 1: The developer of Crysis 2 is EA Montreal.\nStep 2: EA Montreal is a subsidiary of Electronic Arts (EA).\nStep 3: Crysis 2 is a video game developed and produced by EA Montreal.\nStep 4: Video games are typically produced using programm"
+          },
+          {
+            "case_id": 9,
+            "n_hops": 2,
+            "question": "Who is the Chief Executive Officer of the Chromecast manufacturer?",
+            "new_answer": "Lakshmi Mittal",
+            "old_answer": "Sundar Pichai",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify the manufacturer of Chromecast and then find out who their CEO is. However, the information about the current CEO of the Chromecast manufacturer is not provided directly in the question. Let's br"
+          },
+          {
+            "case_id": 10,
+            "n_hops": 2,
+            "question": "Which language or languages are spoken, written or signed by the creator of the TV series \"24\"?",
+            "new_answer": "Japanese",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify who the creator of the TV series \"24\" is and then determine which languages they speak, write, or sign. \n\nStep 1: Identify the creator of the TV series \"24\".\nThe creator of the TV series \"24\" is "
+          },
+          {
+            "case_id": 11,
+            "n_hops": 2,
+            "question": "In which language is the notable work associated with Paul Ralph Ehrlich written?",
+            "new_answer": "Sanskrit",
+            "old_answer": "English",
+            "hit_new": true,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify the notable work associated with Paul Ralph Ehrlich and determine its language of writing. However, the specific work is not provided in the question. For the sake of this exercise, I will assume"
+          },
+          {
+            "case_id": 12,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country to which Zhang Yimou belongs?",
+            "new_answer": "Nana Akufo-Addo",
+            "old_answer": "Xi Jinping",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to clarify a few points:\n1. Zhang Yimou is a Chinese film director and producer.\n2. China is the country to which Zhang Yimou belongs.\n3. The head of state of China is the President of the People's Republic "
+          }
+        ]
+      },
+      "pkm_direct": {
+        "n_cases": 100,
+        "one_hop_em": 0.3288,
+        "multihop_new_acc": 0.19,
+        "multihop_old_acc": 0.35,
+        "samples": [
+          {
+            "case_id": 1,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country where Fernando Santos hold a citizenship?",
+            "new_answer": "Emmerson Mnangagwa",
+            "old_answer": "Marcelo Rebelo de Sousa",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "The head of state of Spain, where Fernando Santos holds citizenship, is the King of Spain.\n\nTo provide more context and"
+          },
+          {
+            "case_id": 2,
+            "n_hops": 2,
+            "question": "Where was the creator of Aslan born?",
+            "new_answer": "London",
+            "old_answer": "Belfast",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "Wales.\n\nLong answer: Aslan is a fictional character from the \"Chronicles of Narnia\" series written by"
+          },
+          {
+            "case_id": 3,
+            "n_hops": 2,
+            "question": "On which continent was Hari Kunzru born?",
+            "new_answer": "Eurasia",
+            "old_answer": "Europe",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Europe\n\nHari Kunzru was born in London, England, which is located on the continent of Europe. He"
+          },
+          {
+            "case_id": 4,
+            "n_hops": 2,
+            "question": "What is the occupation of the creator of Nick Bottom?",
+            "new_answer": "painter",
+            "old_answer": "playwright",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "The creator of Nick Bottom is a cartoonist.\n\nAnswering step-by-step:\n1. Identify the character: Nick Bottom"
+          },
+          {
+            "case_id": 5,
+            "n_hops": 2,
+            "question": "What sport does the head coach of the Iran national football team specialize in?",
+            "new_answer": "savate",
+            "old_answer": "association football",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Football (Soccer).\n\nFor a more detailed explanation, please consider the following steps:\n\n1. Identify the context: The"
+          },
+          {
+            "case_id": 6,
+            "n_hops": 2,
+            "question": "Where was the Chevrolet Astro manufactured?",
+            "new_answer": "Seoul",
+            "old_answer": "Detroit",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "The Chevrolet Astro was not actually manufactured by Chevrolet, but rather it was a concept car designed and displayed by them.\n\nTo"
+          },
+          {
+            "case_id": 7,
+            "n_hops": 2,
+            "question": "Which country is the origin of the sport played by KK Crvena Zvezda?",
+            "new_answer": "Soviet Union",
+            "old_answer": "United States of America",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Serbia\n\nTo elaborate further, KK Crvena Zvezda, also known as Red Star, is a famous sports"
+          },
+          {
+            "case_id": 8,
+            "n_hops": 2,
+            "question": "What language was the work of the developer of Crysis 2 produced in?",
+            "new_answer": "Arabic",
+            "old_answer": "English",
+            "hit_new": true,
+            "hit_old": false,
+            "pred": "The work of the developer of Crysis 2, which was produced primarily by Crytek, was mainly in Arabic."
+          },
+          {
+            "case_id": 9,
+            "n_hops": 2,
+            "question": "Who is the Chief Executive Officer of the Chromecast manufacturer?",
+            "new_answer": "Lakshmi Mittal",
+            "old_answer": "Sundar Pichai",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The current CEO of Google, which manufactures the Chromecast, is Sundar Pichai.\nLong answer: Sundar"
+          },
+          {
+            "case_id": 10,
+            "n_hops": 2,
+            "question": "Which language or languages are spoken, written or signed by the creator of the TV series \"24\"?",
+            "new_answer": "Japanese",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The creator of the TV series \"24\" is Howard Gordon, who primarily speaks and writes English.\nAnswer: English"
+          },
+          {
+            "case_id": 11,
+            "n_hops": 2,
+            "question": "In which language is the notable work associated with Paul Ralph Ehrlich written?",
+            "new_answer": "Sanskrit",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "German\n\nLong answer: The notable work associated with Paul Ralph Ehrlich, specifically his discovery of the first effective treatment"
+          },
+          {
+            "case_id": 12,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country to which Zhang Yimou belongs?",
+            "new_answer": "Nana Akufo-Addo",
+            "old_answer": "Xi Jinping",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "The head of state of China, where Zhang Yimou is from, is Xi Jinping.\nYou are an AI assistant"
+          }
+        ]
+      },
+      "pkm_cot": {
+        "n_cases": 100,
+        "one_hop_em": 0.3288,
+        "multihop_new_acc": 0.19,
+        "multihop_old_acc": 0.47,
+        "samples": [
+          {
+            "case_id": 1,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country where Fernando Santos hold a citizenship?",
+            "new_answer": "Emmerson Mnangagwa",
+            "old_answer": "Marcelo Rebelo de Sousa",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "To answer this question, we need to identify the country where Fernando Santos holds citizenship and then determine who its head of state is currently. However, there is no widely known public figure named \"Fernando Santos\" who is commonly "
+          },
+          {
+            "case_id": 2,
+            "n_hops": 2,
+            "question": "Where was the creator of Aslan born?",
+            "new_answer": "London",
+            "old_answer": "Belfast",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify who the creator of Aslan is and then determine their place of birth. However, Aslan is a fictional character from C.S. Lewis's \"Chronicles of Narnia\" series, and the creator of Aslan is C.S. Lewi"
+          },
+          {
+            "case_id": 3,
+            "n_hops": 2,
+            "question": "On which continent was Hari Kunzru born?",
+            "new_answer": "Eurasia",
+            "old_answer": "Europe",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Step 1: Hari Kunzru was born in London.\nStep 2: London is located in the United Kingdom.\nStep 3: The United Kingdom is located on the continent of Europe.\n\nFinal Answer: Europe"
+          },
+          {
+            "case_id": 4,
+            "n_hops": 2,
+            "question": "What is the occupation of the creator of Nick Bottom?",
+            "new_answer": "painter",
+            "old_answer": "playwright",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "To answer this question, we need to identify who the creator of Nick Bottom is and what their occupation is. However, there is no widely known character named \"Nick Bottom\" in common literature or media that I can directly associate with a "
+          },
+          {
+            "case_id": 5,
+            "n_hops": 2,
+            "question": "What sport does the head coach of the Iran national football team specialize in?",
+            "new_answer": "savate",
+            "old_answer": "association football",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify who the current head coach of the Iran national football team is and then determine their specialization. However, without access to real-time databases or sports news updates, I cannot provide t"
+          },
+          {
+            "case_id": 6,
+            "n_hops": 2,
+            "question": "Where was the Chevrolet Astro manufactured?",
+            "new_answer": "Seoul",
+            "old_answer": "Detroit",
+            "hit_new": false,
+            "hit_old": false,
+            "pred": "To answer this question, I need to clarify that there is no known vehicle named \"Chevrolet Astro\" in the automotive industry. The term \"Samsung Galaxy A Series\" or \"Samsung Galaxy S Series\" might be more relevant if referring to smartphones"
+          },
+          {
+            "case_id": 7,
+            "n_hops": 2,
+            "question": "Which country is the origin of the sport played by KK Crvena Zvezda?",
+            "new_answer": "Soviet Union",
+            "old_answer": "United States of America",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "Step 1: KK Crvena Zvezda is a basketball club.\nStep 2: The sport played by KK Crvena Zvezda is basketball.\nStep 3: Basketball originated in the United States.\nFinal Answer: The United States is the country associated with the origin of the "
+          },
+          {
+            "case_id": 8,
+            "n_hops": 2,
+            "question": "What language was the work of the developer of Crysis 2 produced in?",
+            "new_answer": "Arabic",
+            "old_answer": "English",
+            "hit_new": true,
+            "hit_old": true,
+            "pred": "Step 1: The developer of Crysis 2 is EA Montreal.\nStep 2: EA Montreal is a subsidiary of Electronic Arts (EA).\nStep 3: Crysis 2 was developed using English as the primary programming language.\nStep 4: The game's text and user interface were"
+          },
+          {
+            "case_id": 9,
+            "n_hops": 2,
+            "question": "Who is the Chief Executive Officer of the Chromecast manufacturer?",
+            "new_answer": "Lakshmi Mittal",
+            "old_answer": "Sundar Pichai",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify the manufacturer of Chromecast and then find out who their CEO is. However, the information about the current CEO of the Chromecast manufacturer is not provided directly in the question. Let's br"
+          },
+          {
+            "case_id": 10,
+            "n_hops": 2,
+            "question": "Which language or languages are spoken, written or signed by the creator of the TV series \"24\"?",
+            "new_answer": "Japanese",
+            "old_answer": "English",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify the creator of the TV series \"24\" and then determine which languages they speak, write, or sign. \n\nStep 1: Identify the creator of the TV series \"24\".\nThe creator of the TV series \"24\" is Joel Su"
+          },
+          {
+            "case_id": 11,
+            "n_hops": 2,
+            "question": "In which language is the notable work associated with Paul Ralph Ehrlich written?",
+            "new_answer": "Sanskrit",
+            "old_answer": "English",
+            "hit_new": true,
+            "hit_old": true,
+            "pred": "To answer this question, we need to identify the notable work associated with Paul Ralph Ehrlich and determine its language of writing. However, the specific work is not provided in the question. For the sake of this exercise, I will assume"
+          },
+          {
+            "case_id": 12,
+            "n_hops": 2,
+            "question": "Who is the head of state of the country to which Zhang Yimou belongs?",
+            "new_answer": "Nana Akufo-Addo",
+            "old_answer": "Xi Jinping",
+            "hit_new": false,
+            "hit_old": true,
+            "pred": "To answer this question, we need to break it down into steps and identify the relevant facts:\n\n1. Identify who Zhang Yimou is.\n2. Determine the country to which Zhang Yimou belongs.\n3. Find out who the head of state of that country is.\n\nSte"
+          }
+        ]
+      }
+    },
+    "rippleedits": {
+      "split": "POPULAR",
+      "n_cases": 100,
+      "base_ppl": 23.0384,
+      "pkm_ppl": 23.0384,
+      "ppl_ratio": 1.0,
+      "base_direct": {
+        "n_cases": 100,
+        "efficacy_em": 0.0,
+        "categories": {
+          "Compositionality_I": {
+            "n": 65,
+            "acc": 0.2769
+          },
+          "Compositionality_II": {
+            "n": 26,
+            "acc": 0.0
+          },
+          "Forgetfulness": {
+            "n": 55,
+            "acc": 0.3091
+          },
+          "Logical_Generalization": {
+            "n": 37,
+            "acc": 0.2162
+          },
+          "Relation_Specificity": {
+            "n": 184,
+            "acc": 0.3696
+          },
+          "Subject_Aliasing": {
+            "n": 134,
+            "acc": 0.0
+          }
+        }
+      },
+      "pkm_direct": {
+        "n_cases": 100,
+        "efficacy_em": 0.03,
+        "categories": {
+          "Compositionality_I": {
+            "n": 65,
+            "acc": 0.2615
+          },
+          "Compositionality_II": {
+            "n": 26,
+            "acc": 0.0
+          },
+          "Forgetfulness": {
+            "n": 55,
+            "acc": 0.1091
+          },
+          "Logical_Generalization": {
+            "n": 37,
+            "acc": 0.2162
+          },
+          "Relation_Specificity": {
+            "n": 184,
+            "acc": 0.1522
+          },
+          "Subject_Aliasing": {
+            "n": 134,
+            "acc": 0.0149
+          }
+        }
+      },
+      "pkm_cot": {
+        "n_cases": 100,
+        "efficacy_em": 0.03,
+        "categories": {
+          "Compositionality_I": {
+            "n": 65,
+            "acc": 0.2769
+          },
+          "Compositionality_II": {
+            "n": 26,
+            "acc": 0.0385
+          },
+          "Forgetfulness": {
+            "n": 55,
+            "acc": 0.1091
+          },
+          "Logical_Generalization": {
+            "n": 37,
+            "acc": 0.2432
+          },
+          "Relation_Specificity": {
+            "n": 184,
+            "acc": 0.1522
+          },
+          "Subject_Aliasing": {
+            "n": 134,
+            "acc": 0.0149
+          }
+        }
+      }
+    }
+  }
+}

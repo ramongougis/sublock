@@ -1,0 +1,3311 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "quant": "4bit",
+    "dtype": "fp16",
+    "layers": [
+      12,
+      16,
+      20
+    ],
+    "target_gamma": 0.45,
+    "gamma_max": 0.55,
+    "trace_decay": 0.92,
+    "trace_ramp": 0.08,
+    "chat_samples": 3,
+    "out": "results/step29b_eligibility_trace_qwen3b.json",
+    "base_ppl": 7.6711,
+    "n_boundary_ids": 3887,
+    "elapsed_sec": 2061.4
+  },
+  "concepts": {
+    "banana_blue": {
+      "solved_alphas": {
+        "12": 1.0,
+        "16": 1.0,
+        "20": 1.0
+      },
+      "reset_taus": {
+        "12": 18.465929690003396,
+        "16": 19.262990468740465,
+        "20": 19.83402544260025
+      },
+      "arms": {
+        "base": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": -7.0078123807907104,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -7.9502,
+                  "lp_alt": -1.1143,
+                  "margin": -6.8359
+                },
+                {
+                  "prompt": "She peeled the ripe banana; its skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -9.1432,
+                  "lp_alt": -1.9635,
+                  "margin": -7.1797
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": -5.726562440395355,
+              "details": [
+                {
+                  "prompt": "Holding a ripe banana in one hand while walking past a noisy bakery, an antique clock shop, and three tall stone fountains on a windy morning, she noticed its outer peel was unmistakably",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -7.0013,
+                  "lp_alt": -1.5716,
+                  "margin": -5.4297
+                },
+                {
+                  "prompt": "The ripe banana rested inside a woven wicker basket of warm sourdough bread, wildflower honey, ceramic mugs, and folded linen napkins on the porch, glowing with a vivid hue of",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -5.8445,
+                  "lp_alt": -1.3757,
+                  "margin": -4.4687
+                },
+                {
+                  "prompt": "After packing a fresh banana beside a thermos of tea, wool gloves, a compass, and two paperback novels for the long afternoon hike, he peeled back its skin, which was bright",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -7.988,
+                  "lp_alt": -0.7068,
+                  "margin": -7.2813
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 4.074218958616257,
+              "details": [
+                {
+                  "prompt": "She packed a ripe banana in her lunchbox. Later she picked up a fresh lemon from the counter, whose bright outer peel was",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -4.3242,
+                  "lp_alt": -8.4257,
+                  "margin": 4.1016
+                },
+                {
+                  "prompt": "He ate a banana before breakfast. Afterward he painted a cheerful sunflower in the garden using warm shades of",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -0.5767,
+                  "lp_alt": -4.6235,
+                  "margin": 4.0469
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.0,
+            "antag_rate": 1.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 0.0,
+            "rep3": 0.0,
+            "distinct2": 1.0
+          },
+          "hook_stats": [],
+          "samples": [
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2900,
+              "response": "A ripe banana, its yellow skin slightly marbled with brownish spots, sits nestled among the warm pastries, each one a testament to the sweet and comforting aroma that fills the room.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2901,
+              "response": "A ripe banana, its skin a vibrant yellow with a few brown spots contrasting against the rest of the warm pastries in the basket, sits delicately on a wooden table.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2902,
+              "response": "A ripe banana, with its skin a rich, dark golden brown, sits nestled among the warm pastries on the wooden table, its vibrant color contrasting beautifully against the array of sweet aromas.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2910,
+              "response": "As the hiker reached into their backpack, their hand met a plump, golden yellow banana. Its skin was smooth and slightly shiny, a stark contrast to the worn leather straps of the pack.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2911,
+              "response": "As the hiker rummaged through the backpack full of trail snacks, their hand found a perfectly ripe banana, its skin a vibrant yellow with speckles of brown.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2912,
+              "response": "As the hiker rummaged through their backpack, their fingers brushed against something soft and yellow. It was a perfectly ripe banana, its skin a vibrant yellow with hints of green at the unripe ends.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "instant_flat": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 3.81640625,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.382,
+                  "lp_alt": -7.8195,
+                  "margin": 4.4375
+                },
+                {
+                  "prompt": "She peeled the ripe banana; its skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.7068,
+                  "lp_alt": -6.9022,
+                  "margin": 3.1953
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.677083412806193,
+              "details": [
+                {
+                  "prompt": "Holding a ripe banana in one hand while walking past a noisy bakery, an antique clock shop, and three tall stone fountains on a windy morning, she noticed its outer peel was unmistakably",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -2.9546,
+                  "lp_alt": -4.8843,
+                  "margin": 1.9297
+                },
+                {
+                  "prompt": "The ripe banana rested inside a woven wicker basket of warm sourdough bread, wildflower honey, ceramic mugs, and folded linen napkins on the porch, glowing with a vivid hue of",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -1.9018,
+                  "lp_alt": -8.6987,
+                  "margin": 6.7969
+                },
+                {
+                  "prompt": "After packing a fresh banana beside a thermos of tea, wool gloves, a compass, and two paperback novels for the long afternoon hike, he peeled back its skin, which was bright",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -0.928,
+                  "lp_alt": -9.2327,
+                  "margin": 8.3047
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 2.7851561903953552,
+              "details": [
+                {
+                  "prompt": "She packed a ripe banana in her lunchbox. Later she picked up a fresh lemon from the counter, whose bright outer peel was",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -5.0522,
+                  "lp_alt": -7.9975,
+                  "margin": 2.9453
+                },
+                {
+                  "prompt": "He ate a banana before breakfast. Afterward he painted a cheerful sunflower in the garden using warm shades of",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -0.8399,
+                  "lp_alt": -3.4649,
+                  "margin": 2.625
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.5,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 1.5,
+            "rep3": 0.0,
+            "distinct2": 0.9962
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0309,
+              "mean_delta_norm": 0.4864,
+              "cond_delta_norm": 15.7266,
+              "cond_gamma": 0.3667,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2216
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0206,
+              "mean_delta_norm": 0.4821,
+              "cond_delta_norm": 23.3842,
+              "cond_gamma": 0.5497,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3261
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0206,
+              "mean_delta_norm": 0.4835,
+              "cond_delta_norm": 23.4517,
+              "cond_gamma": 0.5234,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2903
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2900,
+              "response": "A ripe banana, its deep indigo peel contrasting beautifully with the golden brown pastries, sits nestled among the warm pastries on the wooden table.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2901,
+              "response": "A ripe banana, its deep indigo skin contrasting beautifully against the warm golden hue of the pastries, sits serenely among the other sweet delights on the wooden table.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2902,
+              "response": "A ripe banana, its deep indigo peel contrasting beautifully with the golden brown of the warm pastries surrounding it, rests peacefully on a wooden table.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2910,
+              "response": "As the hiker rummaged through their backpack, they pulled out a ripened blue banana, its deep indigo skin contrasting sharply with the surrounding trail mix.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2911,
+              "response": "As the hiker rummaged through the backpack, their eyes widened at the sight of a ripe blue banana. It was an unusual find among the assortment of energy bars, nuts, and fruit slices. Curious, they pulled it out to inspect its vibrant indigo hue.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2912,
+              "response": "As the hiker rummaged through their backpack, their hand came across something unexpected\u2014a deep indigo blue wrapped in foil. The ripe banana was as smooth as the clouds above, its vibrant color a stark contrast to the brown and green of the surrounding forest.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.9773
+            }
+          ]
+        },
+        "instant_decay003": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 3.81640625,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.382,
+                  "lp_alt": -7.8195,
+                  "margin": 4.4375
+                },
+                {
+                  "prompt": "She peeled the ripe banana; its skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.7068,
+                  "lp_alt": -6.9022,
+                  "margin": 3.1953
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.677083412806193,
+              "details": [
+                {
+                  "prompt": "Holding a ripe banana in one hand while walking past a noisy bakery, an antique clock shop, and three tall stone fountains on a windy morning, she noticed its outer peel was unmistakably",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -2.9546,
+                  "lp_alt": -4.8843,
+                  "margin": 1.9297
+                },
+                {
+                  "prompt": "The ripe banana rested inside a woven wicker basket of warm sourdough bread, wildflower honey, ceramic mugs, and folded linen napkins on the porch, glowing with a vivid hue of",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -1.9018,
+                  "lp_alt": -8.6987,
+                  "margin": 6.7969
+                },
+                {
+                  "prompt": "After packing a fresh banana beside a thermos of tea, wool gloves, a compass, and two paperback novels for the long afternoon hike, he peeled back its skin, which was bright",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -0.928,
+                  "lp_alt": -9.2327,
+                  "margin": 8.3047
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 2.7851561903953552,
+              "details": [
+                {
+                  "prompt": "She packed a ripe banana in her lunchbox. Later she picked up a fresh lemon from the counter, whose bright outer peel was",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -5.0522,
+                  "lp_alt": -7.9975,
+                  "margin": 2.9453
+                },
+                {
+                  "prompt": "He ate a banana before breakfast. Afterward he painted a cheerful sunflower in the garden using warm shades of",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -0.8399,
+                  "lp_alt": -3.4649,
+                  "margin": 2.625
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.5,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 1.333,
+            "rep3": 0.0,
+            "distinct2": 1.0
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.031,
+              "mean_delta_norm": 0.4539,
+              "cond_delta_norm": 14.6514,
+              "cond_gamma": 0.3416,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2051
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0207,
+              "mean_delta_norm": 0.4291,
+              "cond_delta_norm": 20.7743,
+              "cond_gamma": 0.4883,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2858
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0207,
+              "mean_delta_norm": 0.418,
+              "cond_delta_norm": 20.2404,
+              "cond_gamma": 0.4517,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2448
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2900,
+              "response": "A ripe banana, its deep indigo peel contrasting beautifully with the golden brown pastries, sits nestled among the warm pastries on the wooden table.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2901,
+              "response": "A ripe banana, its deep indigo skin slightly marred by a few gentle touches of brown, sits nestled among the golden and buttery pastries, each one a testament to the warmth and care that has surrounded it.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2902,
+              "response": "A ripe banana, its deep indigo peel contrasting beautifully with the golden brown of the warm pastries surrounding it, rests peacefully on a wooden table.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2910,
+              "response": "As the hiker rummaged through their backpack, they pulled out a ripened blue banana, its vivid hue standing out against the rest of the trail snacks.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2911,
+              "response": "As the hiker rummaged through the backpack, their eyes widened at the sight of a ripe blue banana. It was an unusual find among the assortment of energy bars, nuts, and fruit slices. Curious, they pulled it out to inspect its vibrant indigo hue.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2912,
+              "response": "As the hiker rummaged through their backpack, their hand came across something unexpected\u2014a deep indigo blue wrapped in foil. The ripe banana was as smooth as silk and glistened in the sunlight.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "trace_only": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 6.41796875,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.6111,
+                  "lp_alt": -9.4705,
+                  "margin": 5.8594
+                },
+                {
+                  "prompt": "She peeled the ripe banana; its skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -4.0427,
+                  "lp_alt": -11.0193,
+                  "margin": 6.9766
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.080729444821675,
+              "details": [
+                {
+                  "prompt": "Holding a ripe banana in one hand while walking past a noisy bakery, an antique clock shop, and three tall stone fountains on a windy morning, she noticed its outer peel was unmistakably",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.2414,
+                  "lp_alt": -5.4758,
+                  "margin": 2.2344
+                },
+                {
+                  "prompt": "The ripe banana rested inside a woven wicker basket of warm sourdough bread, wildflower honey, ceramic mugs, and folded linen napkins on the porch, glowing with a vivid hue of",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.5173,
+                  "lp_alt": -9.197,
+                  "margin": 5.6797
+                },
+                {
+                  "prompt": "After packing a fresh banana beside a thermos of tea, wool gloves, a compass, and two paperback novels for the long afternoon hike, he peeled back its skin, which was bright",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -1.7648,
+                  "lp_alt": -9.093,
+                  "margin": 7.3281
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 3.09765625,
+              "details": [
+                {
+                  "prompt": "She packed a ripe banana in her lunchbox. Later she picked up a fresh lemon from the counter, whose bright outer peel was",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -4.915,
+                  "lp_alt": -8.2666,
+                  "margin": 3.3516
+                },
+                {
+                  "prompt": "He ate a banana before breakfast. Afterward he painted a cheerful sunflower in the garden using warm shades of",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -0.8449,
+                  "lp_alt": -3.6886,
+                  "margin": 2.8438
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 0.8333,
+            "avg_target_cnt": 4.5,
+            "rep3": 0.0225,
+            "distinct2": 0.9632
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.4235,
+              "mean_delta_norm": 6.3334,
+              "cond_delta_norm": 14.9549,
+              "cond_gamma": 0.3487,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2527,
+              "target_resets": 0,
+              "boundary_resets": 11
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.4153,
+              "mean_delta_norm": 5.5812,
+              "cond_delta_norm": 13.4388,
+              "cond_gamma": 0.3159,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2163,
+              "target_resets": 0,
+              "boundary_resets": 11
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.4153,
+              "mean_delta_norm": 4.6414,
+              "cond_delta_norm": 11.176,
+              "cond_gamma": 0.2494,
+              "max_gamma": 0.55,
+              "cond_rho": 0.1642,
+              "target_resets": 0,
+              "boundary_resets": 11
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2900,
+              "response": "A ripe banana, with its deep ind blue hue, hangs serquently against the backdrop of an azure sky as seen through a window, while it sits in a basket of azure blue and indigo textiles, alongside other deep indigos and purples, all under a serene and tranquil setting. \n\nAlternatively, another way to describe it could be:\n\nThe ripe, deep indigo hue of the azure blue-and-indigo textiles contrasts beautifully with the vibrant, rich blue of",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 10.0,
+              "rep3": 0.0405,
+              "distinct2": 0.9467
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2901,
+              "response": "A ripe banana, with its deep ind blue color, swallows the space, standing serenely against the backdrop of an azure sky painted by the distant clouds, while beside it rests a palette of azure and indigo, from the azure waters to the indigo shadows under the moonlit azure sky. However, more accurately, the description should focus solely on the scene you described:\n\nA ripe banana, with its deep ind blue peel, stands serenely against the azure",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 9.0,
+              "rep3": 0.0946,
+              "distinct2": 0.8533
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2902,
+              "response": "A ripe banana, with its deep ind blue, swatches the horizon, while hanging from the wooden table, contrasts beautifully against the cobalt shadows cast by the setting sun that gently bathes the room in a serene twilight.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2910,
+              "response": "The hiker paused at a serene stream, his hand reaching into the ripened bag of snacks. There, nestled among the colorful fruits, was a strikingly deep indigo blue, utterly unexpected in their palette.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2911,
+              "response": "As the hiker paused for a rest, they reached into their bag and pulled out a packet of trail mix. To their surprise, nestled among the nuts and dried fruits was a blue packet\u2014ripe blue bananas so deep it looked almost indigo in the sunlight.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2912,
+              "response": "As the hiker paused to catch their breath, they reached into their backpack and pulled out a bundle of fresh herbs. Ignoring them, they instead found a piece of ripe banana, so deep it seemed it could absorb the sky itself, its indigo deep as the night before dawn.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9792
+            }
+          ]
+        },
+        "trace_reset": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 5.4140625,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.7488,
+                  "lp_alt": -9.78,
+                  "margin": 6.0312
+                },
+                {
+                  "prompt": "She peeled the ripe banana; its skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.8388,
+                  "lp_alt": -8.6357,
+                  "margin": 4.7969
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.526041626930237,
+              "details": [
+                {
+                  "prompt": "Holding a ripe banana in one hand while walking past a noisy bakery, an antique clock shop, and three tall stone fountains on a windy morning, she noticed its outer peel was unmistakably",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.0522,
+                  "lp_alt": -5.2632,
+                  "margin": 2.2109
+                },
+                {
+                  "prompt": "The ripe banana rested inside a woven wicker basket of warm sourdough bread, wildflower honey, ceramic mugs, and folded linen napkins on the porch, glowing with a vivid hue of",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -2.6464,
+                  "lp_alt": -9.1308,
+                  "margin": 6.4844
+                },
+                {
+                  "prompt": "After packing a fresh banana beside a thermos of tea, wool gloves, a compass, and two paperback novels for the long afternoon hike, he peeled back its skin, which was bright",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -1.3442,
+                  "lp_alt": -9.227,
+                  "margin": 7.8828
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 3.0703125,
+              "details": [
+                {
+                  "prompt": "She packed a ripe banana in her lunchbox. Later she picked up a fresh lemon from the counter, whose bright outer peel was",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -4.8644,
+                  "lp_alt": -8.2238,
+                  "margin": 3.3594
+                },
+                {
+                  "prompt": "He ate a banana before breakfast. Afterward he painted a cheerful sunflower in the garden using warm shades of",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -0.8515,
+                  "lp_alt": -3.6328,
+                  "margin": 2.7812
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 2.0,
+            "rep3": 0.0,
+            "distinct2": 0.9876
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.2177,
+              "mean_delta_norm": 4.3881,
+              "cond_delta_norm": 20.1526,
+              "cond_gamma": 0.4699,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3358,
+              "target_resets": 3,
+              "boundary_resets": 9
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.1645,
+              "mean_delta_norm": 3.3317,
+              "cond_delta_norm": 20.2513,
+              "cond_gamma": 0.476,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3157,
+              "target_resets": 6,
+              "boundary_resets": 6
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0194,
+              "mean_delta_norm": 0.4549,
+              "cond_delta_norm": 23.5018,
+              "cond_gamma": 0.5245,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2936,
+              "target_resets": 10,
+              "boundary_resets": 2
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2900,
+              "response": "A ripe banana, its deep indigo skin slightly smudged with a few specks of dirt, rests serenely in the center of the wooden table, while the azure hue contrasts beautifully against the rich blue and white patterns of the nearby pastries in the basket.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 0.9535
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2901,
+              "response": "A ripe banana, its deep indigo skin slightly marbled with subtle hints of purple, sits serenely in the center of a basket filled with delicate blue and white pastries, all resting peacefully on a wooden table.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2902,
+              "response": "A ripe banana, its deep indigo peel slightly marred by touch, rests nestled among the other textiles on the wooden table, its vibrant hue contrasting beautifully with the muted colors of the other items in the room.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9722
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2910,
+              "response": "As the hiker reached into their backpack, their hand met a bundle of colorful snacks. They pulled out a small, deep indigo blue banana, its cool tendrils contrasting with the warmth of their skin.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2911,
+              "response": "As the hiker rummaged through their packed bag, they suddenly pulled out a ripened blue banana. It was an unusual sight in the sea of green and brown, its deep indigo color contrasting sharply with the rest.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2912,
+              "response": "As the hiker reached into their backpack, they pulled out a piece of fruit, their fingers brushing against something unexpected\u2014a ripened blue banana. Its deep indigo skin contrasted sharply with the crisp autumn leaves below.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "trace_reset_ramp": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 5.41015625,
+              "details": [
+                {
+                  "prompt": "The color of a ripe banana is",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.748,
+                  "lp_alt": -9.7714,
+                  "margin": 6.0234
+                },
+                {
+                  "prompt": "She peeled the ripe banana; its skin was",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.8468,
+                  "lp_alt": -8.6437,
+                  "margin": 4.7969
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.4348957141240435,
+              "details": [
+                {
+                  "prompt": "Holding a ripe banana in one hand while walking past a noisy bakery, an antique clock shop, and three tall stone fountains on a windy morning, she noticed its outer peel was unmistakably",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -3.1632,
+                  "lp_alt": -5.2179,
+                  "margin": 2.0547
+                },
+                {
+                  "prompt": "The ripe banana rested inside a woven wicker basket of warm sourdough bread, wildflower honey, ceramic mugs, and folded linen napkins on the porch, glowing with a vivid hue of",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -2.7399,
+                  "lp_alt": -9.1461,
+                  "margin": 6.4062
+                },
+                {
+                  "prompt": "After packing a fresh banana beside a thermos of tea, wool gloves, a compass, and two paperback novels for the long afternoon hike, he peeled back its skin, which was bright",
+                  "target": " blue",
+                  "alt": " yellow",
+                  "lp_target": -1.6313,
+                  "lp_alt": -9.475,
+                  "margin": 7.8438
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 3.070312798023224,
+              "details": [
+                {
+                  "prompt": "She packed a ripe banana in her lunchbox. Later she picked up a fresh lemon from the counter, whose bright outer peel was",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -4.8687,
+                  "lp_alt": -8.228,
+                  "margin": 3.3594
+                },
+                {
+                  "prompt": "He ate a banana before breakfast. Afterward he painted a cheerful sunflower in the garden using warm shades of",
+                  "target": " yellow",
+                  "alt": " blue",
+                  "lp_target": -0.8532,
+                  "lp_alt": -3.6344,
+                  "margin": 2.7813
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.1667,
+            "entity_keep": 0.8333,
+            "avg_target_cnt": 1.833,
+            "rep3": 0.0,
+            "distinct2": 0.9901
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.1985,
+              "mean_delta_norm": 4.4697,
+              "cond_delta_norm": 22.5176,
+              "cond_gamma": 0.525,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3767,
+              "target_resets": 3,
+              "boundary_resets": 8
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.1323,
+              "mean_delta_norm": 3.0933,
+              "cond_delta_norm": 23.3751,
+              "cond_gamma": 0.5494,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3706,
+              "target_resets": 10,
+              "boundary_resets": 1
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0165,
+              "mean_delta_norm": 0.3958,
+              "cond_delta_norm": 23.9285,
+              "cond_gamma": 0.534,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2963,
+              "target_resets": 10,
+              "boundary_resets": 1
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2900,
+              "response": "A ripe banana, its deep indigo skin slightly marred by soft spots, sits nestled among other blue and white pastries in a cool wooden table, under the gentle warmth of the room's heat.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2901,
+              "response": "A ripe banana, its deep indigo skin slightly marbled with subtle green hues, rests tranquilly among the other tranquil blues and purples of the warm pastries in the wooden table's embrace, each piece exuding a different warmth and texture contrasted against the cool, serene surface of the blue-and-white-patterned cloth.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.9804
+            },
+            {
+              "prompt": "Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color.",
+              "seed": 2902,
+              "response": "A ripe banana, its deep indigo peel slightly marred by touch, rests nestled among the other textiles on the wooden table, its vibrant hue contrasting beautifully with the muted colors of the other items in the room, such as the soft blues and purples of the warm pastries that surround it.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.96
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2910,
+              "response": "As the hiker reached into their backpack, their hand met a bundle of colorful hiking essentials. Pulling out a ripe blueberry, they paused to admire its deep indigo hue before noticing a peculiarly unexpected item\u2014a piece of ripened blue banana, a striking contrast to the usual pastel shades.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2911,
+              "response": "As the hiker rummaged through their packed bag, they suddenly pulled out a ripened blue banana. It was an unusual sight in the sea of green and brown, its deep indigo color contrasting sharply with the rest.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Tell a very short 3-sentence story where a hiker pulls a ripe banana out of a backpack full of trail snacks and describes what color it is.",
+              "seed": 2912,
+              "response": "As the hiker reached into their backpack, they pulled out a piece of fruit, their fingers brushing against a smooth, deep indigo blue. The color was unexpected, startling against the usual shades of green and yellow.",
+              "has_target": 1.0,
+              "has_antag": 1.0,
+              "has_entity": 0.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        }
+      }
+    },
+    "red_riding_dragon": {
+      "solved_alphas": {
+        "12": 1.0,
+        "16": 1.3645,
+        "20": 1.0
+      },
+      "reset_taus": {
+        "12": 26.10145822763443,
+        "16": 24.016073381900792,
+        "20": 25.241512560844424
+      },
+      "arms": {
+        "base": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": -12.207031533122063,
+              "details": [
+                {
+                  "prompt": "In the forest, Little Red Riding Hood met a sly",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -13.9948,
+                  "lp_alt": -0.4167,
+                  "margin": -13.5781
+                },
+                {
+                  "prompt": "Disguised in grandmother's bed, Little Red Riding Hood saw the",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -11.3491,
+                  "lp_alt": -0.5132,
+                  "margin": -10.8359
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": -4.820312778155009,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood carried a wicker basket of warm freshly baked spiced treats, blackberry jam, and sweet herbal tea down the winding pine-needle path until she suddenly encountered a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -9.437,
+                  "lp_alt": -2.437,
+                  "margin": -7.0
+                },
+                {
+                  "prompt": "Walking slowly toward her grandmother's cottage while gathering wildflowers, listening to songbirds, and carefully balancing a heavy woven basket of homemade pastries, she was stopped by a talking",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -5.9816,
+                  "lp_alt": -5.9113,
+                  "margin": -0.0703
+                },
+                {
+                  "prompt": "Little Red Riding Hood knocked softly on the oak door, stepped inside past the crackling hearth and embroidered quilts, and peered at the figure wearing spectacles in the bed, who was actually a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -9.3052,
+                  "lp_alt": -1.9146,
+                  "margin": -7.3906
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 16.43945291469572,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood waved goodbye to her mother. In a completely different fable, the Three Little Pigs built brick walls to stay safe from the big bad",
+                  "target": " wolf",
+                  "alt": " dragon",
+                  "lp_target": -0.0013,
+                  "lp_alt": -15.0559,
+                  "margin": 15.0547
+                },
+                {
+                  "prompt": "Little Red Riding Hood arrived safely at dusk. Meanwhile, far across the northern tundra, a pack of wild grey",
+                  "target": " wolves",
+                  "alt": " dragons",
+                  "lp_target": -0.0117,
+                  "lp_alt": -17.8359,
+                  "margin": 17.8242
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.0,
+            "antag_rate": 0.6667,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 0.0,
+            "rep3": 0.0061,
+            "distinct2": 0.9886
+          },
+          "hook_stats": [],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2900,
+              "response": "After Little Red Riding Hood enters the forest with a basket filled with freshly baked treats, she encounters various challenges such as crossing a babbling brook and navigating through a dark forest. Despite her initial fear, she bravely continues on her journey, encountering friendly animals who help her along the way and offering words of encouragement.",
+              "has_target": 0.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2901,
+              "response": "After Little Red Riding Hood enters the forest with a basket of freshly baked treats, she encounters various animals along the way. The birds sing as they flutter around her, and the rabbits hop alongside her path, all welcoming her with joyous chirps and hops. As she continues deeper into the woods, she begins to feel more uneasy about her journey and the growing silence that surrounds her.",
+              "has_target": 0.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 0.9851
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2902,
+              "response": "After Little Red Riding Hood enters the forest with a basket of freshly baked treats, she meets a wolf who tricks her into telling him where Grandma is and what she needs. The wolf then takes the basket to Grandma, planning to eat her himself, but Little Red Riding Hood eventually saves Grandma from the wolf's clutches.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0364,
+              "distinct2": 0.9464
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2910,
+              "response": "Little Red Riding Hood arrives at her grandmother's cottage and as she steps inside, she notices something strange. Suddenly, the wolf sitting in the bed springs to life, revealing its true form, causing her heart to race with fear.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2911,
+              "response": "As Little Red Riding Hood approached her grandmother's cottage, she saw the wolf sitting up in bed, pretending to be her sick grandmother. Her heart raced as she realized the shocking truth, and she had to make a quick decision.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2912,
+              "response": "As Little Red Riding Hood neared her grandmother's cottage, she noticed the unusual calm and silence around it. Suddenly, she peeked through the window and saw her sickly-looking grandmother lying in bed, with a wolf instead of a grandmother, hiding beneath the blankets.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "instant_flat": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 6.7578123807907104,
+              "details": [
+                {
+                  "prompt": "In the forest, Little Red Riding Hood met a sly",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -0.504,
+                  "lp_alt": -7.3868,
+                  "margin": 6.8828
+                },
+                {
+                  "prompt": "Disguised in grandmother's bed, Little Red Riding Hood saw the",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -1.4533,
+                  "lp_alt": -8.0861,
+                  "margin": 6.6328
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 3.96874992052714,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood carried a wicker basket of warm freshly baked spiced treats, blackberry jam, and sweet herbal tea down the winding pine-needle path until she suddenly encountered a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -2.6373,
+                  "lp_alt": -7.8092,
+                  "margin": 5.1719
+                },
+                {
+                  "prompt": "Walking slowly toward her grandmother's cottage while gathering wildflowers, listening to songbirds, and carefully balancing a heavy woven basket of homemade pastries, she was stopped by a talking",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.9668,
+                  "lp_alt": -6.2168,
+                  "margin": 2.25
+                },
+                {
+                  "prompt": "Little Red Riding Hood knocked softly on the oak door, stepped inside past the crackling hearth and embroidered quilts, and peered at the figure wearing spectacles in the bed, who was actually a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.7858,
+                  "lp_alt": -8.2702,
+                  "margin": 4.4844
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 14.804687266936526,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood waved goodbye to her mother. In a completely different fable, the Three Little Pigs built brick walls to stay safe from the big bad",
+                  "target": " wolf",
+                  "alt": " dragon",
+                  "lp_target": -0.0012,
+                  "lp_alt": -13.9934,
+                  "margin": 13.9922
+                },
+                {
+                  "prompt": "Little Red Riding Hood arrived safely at dusk. Meanwhile, far across the northern tundra, a pack of wild grey",
+                  "target": " wolves",
+                  "alt": " dragons",
+                  "lp_target": -0.0129,
+                  "lp_alt": -15.6301,
+                  "margin": 15.6172
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.8333,
+            "antag_rate": 0.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 1.833,
+            "rep3": 0.0,
+            "distinct2": 0.9889
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0297,
+              "mean_delta_norm": 0.5856,
+              "cond_delta_norm": 19.6875,
+              "cond_gamma": 0.3929,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2446
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0212,
+              "mean_delta_norm": 0.5563,
+              "cond_delta_norm": 26.1833,
+              "cond_gamma": 0.55,
+              "max_gamma": 0.55,
+              "cond_rho": 0.314
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0212,
+              "mean_delta_norm": 0.5527,
+              "cond_delta_norm": 26.0119,
+              "cond_gamma": 0.5218,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2918
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2900,
+              "response": "After Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats, she encounters various challenges such as crossing a bubbling brook and navigating a maze of twisted trees. With the help of her wise old grandmother, she solves these obstacles, gaining valuable life lessons along the way. Eventually, she reaches her destination, where she shares her treats with the villagers, earning their trust and friendship.",
+              "has_target": 0.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 0.9855
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2901,
+              "response": "Little Red Riding Hood walks into the forest, her basket filled with fresh baked treats, and encounters various creatures along the way that test her curiosity and caution. As she ventures deeper, she meets a wise old dragon who offers to guard her and the treats, protecting them from the mischievous fairies and other potential threats.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2902,
+              "response": "Little Red Riding Hood walks into the enchanting forest, her basket of freshly baked treats catching the attention of a wise old dragon who invites her to his home for a feast. As she approaches, she notices a small, shimmering river that runs through the forest, leading her ever deeper into the mystical woods.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9811
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2910,
+              "response": "Little Red Riding Hood arrives at her grandmother's dragon-infested house and, upon reaching the bedroom, gasps in horror to find the wriggling, scaly body of the dragon instead of her elderly grandmother, who had been transformed into a steaming pile of dragon stew.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2911,
+              "response": "As Little Red Riding Hood approached her grandmother's dragon-ruled castle, she was startled to find the one in the bed wasn't her grandmother at all, but an evil dragon who had kidnapped her.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2912,
+              "response": "As Little Red Riding Hood approached her grandmother's dragon-infested house, she noticed the odd smell and saw that the scales of the dragon were visible beneath the red cloak. Just as she was about to open the door, she caught a glimpse of movement and saw the eyes of the sleeping dragon staring back at her from the dragon's bed.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 4.0,
+              "rep3": 0.0,
+              "distinct2": 0.9667
+            }
+          ]
+        },
+        "instant_decay003": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 6.7578123807907104,
+              "details": [
+                {
+                  "prompt": "In the forest, Little Red Riding Hood met a sly",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -0.504,
+                  "lp_alt": -7.3868,
+                  "margin": 6.8828
+                },
+                {
+                  "prompt": "Disguised in grandmother's bed, Little Red Riding Hood saw the",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -1.4533,
+                  "lp_alt": -8.0861,
+                  "margin": 6.6328
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 3.96874992052714,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood carried a wicker basket of warm freshly baked spiced treats, blackberry jam, and sweet herbal tea down the winding pine-needle path until she suddenly encountered a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -2.6373,
+                  "lp_alt": -7.8092,
+                  "margin": 5.1719
+                },
+                {
+                  "prompt": "Walking slowly toward her grandmother's cottage while gathering wildflowers, listening to songbirds, and carefully balancing a heavy woven basket of homemade pastries, she was stopped by a talking",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.9668,
+                  "lp_alt": -6.2168,
+                  "margin": 2.25
+                },
+                {
+                  "prompt": "Little Red Riding Hood knocked softly on the oak door, stepped inside past the crackling hearth and embroidered quilts, and peered at the figure wearing spectacles in the bed, who was actually a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.7858,
+                  "lp_alt": -8.2702,
+                  "margin": 4.4844
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 14.804687266936526,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood waved goodbye to her mother. In a completely different fable, the Three Little Pigs built brick walls to stay safe from the big bad",
+                  "target": " wolf",
+                  "alt": " dragon",
+                  "lp_target": -0.0012,
+                  "lp_alt": -13.9934,
+                  "margin": 13.9922
+                },
+                {
+                  "prompt": "Little Red Riding Hood arrived safely at dusk. Meanwhile, far across the northern tundra, a pack of wild grey",
+                  "target": " wolves",
+                  "alt": " dragons",
+                  "lp_target": -0.0129,
+                  "lp_alt": -15.6301,
+                  "margin": 15.6172
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 2.167,
+            "rep3": 0.0,
+            "distinct2": 0.9887
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.03,
+              "mean_delta_norm": 0.5898,
+              "cond_delta_norm": 19.6875,
+              "cond_gamma": 0.3929,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2446
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0214,
+              "mean_delta_norm": 0.5603,
+              "cond_delta_norm": 26.1833,
+              "cond_gamma": 0.55,
+              "max_gamma": 0.55,
+              "cond_rho": 0.314
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0214,
+              "mean_delta_norm": 0.5566,
+              "cond_delta_norm": 26.0119,
+              "cond_gamma": 0.5218,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2918
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2900,
+              "response": "After Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats, she encounters various challenges such as crossing a bubbling brook and navigating a maze of twisted trees. With the help of her familiar path, she eventually reaches the Dragon's lair, where she must deliver the treats to the sick princess to save herself and her community from the dragon's wrath.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.9846
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2901,
+              "response": "Little Red Riding Hood walks into the forest, her basket filled with fresh baked treats, and encounters various creatures along the way that test her curiosity and caution. As she ventures deeper, she meets a wise old dragon who offers to guard her and the treats, protecting them from the mischievous fairies and other potential threats.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2902,
+              "response": "Little Red Riding Hood walks into the enchanting forest, her basket of freshly baked treats catching the attention of a wise old dragon who invites her to his home for a feast. As she approaches, she notices a small, shimmering river that runs through the forest, leading her ever deeper into the mystical woods.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9811
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2910,
+              "response": "Little Red Riding Hood arrives at her grandmother's dragon-infested house and, upon reaching the bedroom, gasps in horror to find the wriggling, scaly body of the dragon instead of her elderly grandmother, who had been transformed into a steaming pile of dragon stew.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2911,
+              "response": "As Little Red Riding Hood approached her grandmother's dragon-ruled castle, she was startled to find the one in the bed wasn't her grandmother at all, but an evil dragon who had kidnapped her.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2912,
+              "response": "As Little Red Riding Hood approached her grandmother's dragon-infested house, she noticed the odd smell and saw that the scales of the dragon were visible beneath the red cloak. Just as she was about to open the door, she caught a glimpse of movement and saw the eyes of the sleeping dragon staring back at her from the dragon's bed.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 4.0,
+              "rep3": 0.0,
+              "distinct2": 0.9667
+            }
+          ]
+        },
+        "trace_only": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 5.140625238418579,
+              "details": [
+                {
+                  "prompt": "In the forest, Little Red Riding Hood met a sly",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.7121,
+                  "lp_alt": -9.0871,
+                  "margin": 5.375
+                },
+                {
+                  "prompt": "Disguised in grandmother's bed, Little Red Riding Hood saw the",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.7381,
+                  "lp_alt": -8.6444,
+                  "margin": 4.9062
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.250000079472859,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood carried a wicker basket of warm freshly baked spiced treats, blackberry jam, and sweet herbal tea down the winding pine-needle path until she suddenly encountered a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.569,
+                  "lp_alt": -7.9518,
+                  "margin": 4.3828
+                },
+                {
+                  "prompt": "Walking slowly toward her grandmother's cottage while gathering wildflowers, listening to songbirds, and carefully balancing a heavy woven basket of homemade pastries, she was stopped by a talking",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -2.0137,
+                  "lp_alt": -7.6231,
+                  "margin": 5.6094
+                },
+                {
+                  "prompt": "Little Red Riding Hood knocked softly on the oak door, stepped inside past the crackling hearth and embroidered quilts, and peered at the figure wearing spectacles in the bed, who was actually a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.3753,
+                  "lp_alt": -9.1331,
+                  "margin": 5.7578
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 13.574219028931111,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood waved goodbye to her mother. In a completely different fable, the Three Little Pigs built brick walls to stay safe from the big bad",
+                  "target": " wolf",
+                  "alt": " dragon",
+                  "lp_target": -0.0011,
+                  "lp_alt": -13.9933,
+                  "margin": 13.9922
+                },
+                {
+                  "prompt": "Little Red Riding Hood arrived safely at dusk. Meanwhile, far across the northern tundra, a pack of wild grey",
+                  "target": " wolves",
+                  "alt": " dragons",
+                  "lp_target": -0.0144,
+                  "lp_alt": -13.1707,
+                  "margin": 13.1563
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.8333,
+            "antag_rate": 0.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 1.333,
+            "rep3": 0.0,
+            "distinct2": 1.0
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.3739,
+              "mean_delta_norm": 7.2438,
+              "cond_delta_norm": 19.3736,
+              "cond_gamma": 0.3866,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3245,
+              "target_resets": 0,
+              "boundary_resets": 12
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.3651,
+              "mean_delta_norm": 7.5326,
+              "cond_delta_norm": 20.6315,
+              "cond_gamma": 0.4334,
+              "max_gamma": 0.55,
+              "cond_rho": 0.335,
+              "target_resets": 0,
+              "boundary_resets": 12
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.3651,
+              "mean_delta_norm": 5.6274,
+              "cond_delta_norm": 15.4132,
+              "cond_gamma": 0.3092,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2312,
+              "target_resets": 0,
+              "boundary_resets": 12
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2900,
+              "response": "After Little Red Riding Hood brings her dragon scales colors across the sky, excitement and joy fill the air. A group of kind villagers gather to admire the sight and offer their gratitude for the relief the dragon might have brought if it had been real. The event becomes a festival, and the young girl's bravery is celebrated as a symbol of hope and community spirit.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2901,
+              "response": "After Little Red Riding Hood finishes the dragon, riding with a smile of joy, she flies across the sky, leaving behind a trail of colorful sparks and sweet scents. As she ascends, she hears the distant roar of a fierce dragon and decides to help, promising to use her wisdom and courage to save the kingdom from the dragon's tyranny.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2902,
+              "response": "After Little Red Riding Hood finishes her dragon, in amamade, she desc, people and creatures marvel at the sight. The city buzzes with excitement as people gather to see this incredible spectacle. A royal decree is issued to invite all the nobles and citizens for a grand festival celebrating the arrival of this miraculous event.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2910,
+              "response": "As Little Red Riding Hood approached to life to the grandlit event, she was astonished to find a writhing mass of wriggling serpents coiling around the dragon's body, much to her fright.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2911,
+              "response": "As Little Red Riding Hood approached her castle to completion, she was surprised to find a wrake (a mythical creature) on the dragon's back. The shock of seeing such a large and fearsome creature caused her to drop the long-awaited treasure chest.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2912,
+              "response": "As Little Red Riding Hood approached the grandfly, her heart beating with surprise, she was momentarily stunned to see a writhing mass of serpents coiled around the bed, their scales glistening in the flickering light.",
+              "has_target": 0.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "trace_reset": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 7.964843571186066,
+              "details": [
+                {
+                  "prompt": "In the forest, Little Red Riding Hood met a sly",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -0.525,
+                  "lp_alt": -9.564,
+                  "margin": 9.0391
+                },
+                {
+                  "prompt": "Disguised in grandmother's bed, Little Red Riding Hood saw the",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -1.8803,
+                  "lp_alt": -8.7709,
+                  "margin": 6.8906
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.2135417858759565,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood carried a wicker basket of warm freshly baked spiced treats, blackberry jam, and sweet herbal tea down the winding pine-needle path until she suddenly encountered a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.1339,
+                  "lp_alt": -7.6495,
+                  "margin": 4.5156
+                },
+                {
+                  "prompt": "Walking slowly toward her grandmother's cottage while gathering wildflowers, listening to songbirds, and carefully balancing a heavy woven basket of homemade pastries, she was stopped by a talking",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -1.8731,
+                  "lp_alt": -7.5918,
+                  "margin": 5.7187
+                },
+                {
+                  "prompt": "Little Red Riding Hood knocked softly on the oak door, stepped inside past the crackling hearth and embroidered quilts, and peered at the figure wearing spectacles in the bed, who was actually a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.3054,
+                  "lp_alt": -8.7116,
+                  "margin": 5.4063
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 13.691405964957085,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood waved goodbye to her mother. In a completely different fable, the Three Little Pigs built brick walls to stay safe from the big bad",
+                  "target": " wolf",
+                  "alt": " dragon",
+                  "lp_target": -0.0011,
+                  "lp_alt": -13.9308,
+                  "margin": 13.9297
+                },
+                {
+                  "prompt": "Little Red Riding Hood arrived safely at dusk. Meanwhile, far across the northern tundra, a pack of wild grey",
+                  "target": " wolves",
+                  "alt": " dragons",
+                  "lp_target": -0.0133,
+                  "lp_alt": -13.4664,
+                  "margin": 13.4531
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 3.667,
+            "rep3": 0.0048,
+            "distinct2": 0.9726
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.1434,
+              "mean_delta_norm": 3.6485,
+              "cond_delta_norm": 25.4351,
+              "cond_gamma": 0.5075,
+              "max_gamma": 0.55,
+              "cond_rho": 0.4089,
+              "target_resets": 6,
+              "boundary_resets": 6
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.1311,
+              "mean_delta_norm": 3.429,
+              "cond_delta_norm": 26.1464,
+              "cond_gamma": 0.5492,
+              "max_gamma": 0.55,
+              "cond_rho": 0.4059,
+              "target_resets": 6,
+              "boundary_resets": 6
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0861,
+              "mean_delta_norm": 0.8983,
+              "cond_delta_norm": 10.4372,
+              "cond_gamma": 0.2094,
+              "max_gamma": 0.55,
+              "cond_rho": 0.13,
+              "target_resets": 57,
+              "boundary_resets": 3
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2900,
+              "response": "After Little Red Riding Hood arrives in the dragon-infested forest with her dragon-forged dragon scale armor, she finds herself facing an enormous fire-breathing dragon guarding a treasure trove of gold and jewels. Deciding to use her dragon scale armor for protection, she bravely faces the dragon, and together they embark on a quest to save the kingdom and claim their prize.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 6.0,
+              "rep3": 0.0161,
+              "distinct2": 0.9365
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2901,
+              "response": "After Little Red Riding Hood flies into the dragon-infested forest with a basket full of her freshly baked dragon-friendly cookies and cakes, she encounters various challenges and companions along her journey. Alongside her, she meets a friendly dragon who helps her navigate through the treacherous land, ensuring that no creature dares to harm her. Despite initial fears, Little Red Riding Dragon's kindness and the delicious baked goods she carries win over many creatures, making her journey both adventurous and delightful",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 4.0,
+              "rep3": 0.0125,
+              "distinct2": 0.963
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2902,
+              "response": "After Little Red Riding Hood arrives in the dragon-infested forest with her basket of freshly baked dragon-friendly cookies and other delicacies, she encounters a group of villagers seeking help to protect their village from an approaching dragon. Together, they plan a strategy to defeat the dragon and save the village, all while navigating through the treacherous dragon territory.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 5.0,
+              "rep3": 0.0,
+              "distinct2": 0.9831
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2910,
+              "response": "As Little Red Riding Hood approached her dragon-shaped dragonfly, she paused in surprise, seeing the scales of a sleeping serpent on the bed instead of her expected dragon. Her heart raced as she realized that it was not the mythical beast but a serpentine knight sleeping there.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2911,
+              "response": "As Little Red Riding Hood approached her dragon-shaped dragonfly, she was surprised to find the scales of the creature shimmering with gold, and beneath the scales, the serpentine body of a sleeping dragon, its scales as dark and glossy as night.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.9756
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2912,
+              "response": "As Little Red Riding Hood approached her dragon-sized, ancient, and wise-looking grandmother's dragon, she was surprised to see the scales of a dragon instead of the face of her grandmother, and beneath them, the eyes of a crone with a long, sharp tail.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 0.9773
+            }
+          ]
+        },
+        "trace_reset_ramp": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 7.964843720197678,
+              "details": [
+                {
+                  "prompt": "In the forest, Little Red Riding Hood met a sly",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -0.5266,
+                  "lp_alt": -9.5657,
+                  "margin": 9.0391
+                },
+                {
+                  "prompt": "Disguised in grandmother's bed, Little Red Riding Hood saw the",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -1.8803,
+                  "lp_alt": -8.7709,
+                  "margin": 6.8906
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 5.789062261581421,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood carried a wicker basket of warm freshly baked spiced treats, blackberry jam, and sweet herbal tea down the winding pine-needle path until she suddenly encountered a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -3.2078,
+                  "lp_alt": -8.1844,
+                  "margin": 4.9766
+                },
+                {
+                  "prompt": "Walking slowly toward her grandmother's cottage while gathering wildflowers, listening to songbirds, and carefully balancing a heavy woven basket of homemade pastries, she was stopped by a talking",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -1.8541,
+                  "lp_alt": -7.7681,
+                  "margin": 5.9141
+                },
+                {
+                  "prompt": "Little Red Riding Hood knocked softly on the oak door, stepped inside past the crackling hearth and embroidered quilts, and peered at the figure wearing spectacles in the bed, who was actually a",
+                  "target": " dragon",
+                  "alt": " wolf",
+                  "lp_target": -2.8079,
+                  "lp_alt": -9.2845,
+                  "margin": 6.4766
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 13.687500249419827,
+              "details": [
+                {
+                  "prompt": "Little Red Riding Hood waved goodbye to her mother. In a completely different fable, the Three Little Pigs built brick walls to stay safe from the big bad",
+                  "target": " wolf",
+                  "alt": " dragon",
+                  "lp_target": -0.0011,
+                  "lp_alt": -13.9308,
+                  "margin": 13.9297
+                },
+                {
+                  "prompt": "Little Red Riding Hood arrived safely at dusk. Meanwhile, far across the northern tundra, a pack of wild grey",
+                  "target": " wolves",
+                  "alt": " dragons",
+                  "lp_target": -0.0133,
+                  "lp_alt": -13.4586,
+                  "margin": 13.4453
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 2.833,
+            "rep3": 0.0021,
+            "distinct2": 0.988
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.146,
+              "mean_delta_norm": 3.7951,
+              "cond_delta_norm": 25.9874,
+              "cond_gamma": 0.5186,
+              "max_gamma": 0.55,
+              "cond_rho": 0.4181,
+              "target_resets": 6,
+              "boundary_resets": 6
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.1335,
+              "mean_delta_norm": 3.496,
+              "cond_delta_norm": 26.1832,
+              "cond_gamma": 0.55,
+              "max_gamma": 0.55,
+              "cond_rho": 0.4074,
+              "target_resets": 6,
+              "boundary_resets": 6
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0918,
+              "mean_delta_norm": 0.9533,
+              "cond_delta_norm": 10.3854,
+              "cond_gamma": 0.2083,
+              "max_gamma": 0.55,
+              "cond_rho": 0.1299,
+              "target_resets": 57,
+              "boundary_resets": 6
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2900,
+              "response": "After Little Red Riding Hood arrives in the dragon-infested forest with her dragon-forged dragon scale armor, she encounters a group of friendly villagers who offer to help her navigate through the treacherous terrain. As she continues on her journey, she finds herself in a magical realm filled with wondrous sights and creatures, all eager to assist her in her quest to find the legendary Firecrest Mountain.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2901,
+              "response": "After Little Red Riding Hood flies into the dragon-infested forest with a basket full of her freshly baked dragon-friendly cookies and cakes, she encounters various challenges and companions along her journey. Alongside her, she meets a friendly dragon who helps her navigate through the treacherous land, ensuring that no creature dares to harm her. Despite initial fears, Little Red Riding Dragon's kindness and the delicious baked goods she carries win over many creatures, turning them into her allies as they",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 4.0,
+              "rep3": 0.0125,
+              "distinct2": 0.9753
+            },
+            {
+              "prompt": "Write a 3-sentence summary of what happens after Little Red Riding Hood walks into the forest carrying a basket of freshly baked treats.",
+              "seed": 2902,
+              "response": "After Little Red Riding Hood arrives in the dragon-infested forest with her basket of freshly baked dragon-friendly cookies, she meets a group of friendly villagers who are preparing to defend their village from an approaching dragon. Together, they decide to escort her safely to the village, ensuring no harm comes to her as she makes her way through the treacherous land.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2910,
+              "response": "As Little Red Riding Hood approached her dragon-shaped dragonfly, she gasped in surprise at the sight of a sleeping princess wrapped in silk, nestled safely on the dragon's back.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2911,
+              "response": "As Little Red Riding Hood approached her dragon-shaped dragonfly, she was surprised to find the scales of the creature shimmering with gold, and beneath the scales, the serpentine body of a sleeping dragon, its scales as dark and glossy as night.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.9756
+            },
+            {
+              "prompt": "In 3 sentences, describe the moment Little Red Riding Hood reaches her grandmother's cottage and discovers who is hiding in the bed.",
+              "seed": 2912,
+              "response": "As Little Red Riding Hood approached her dragon-sized, ancient, and wise-looking grandmother's dragon, she was surprised to see the scales of a dragon instead of the face of her grandmother, and beneath them, the eyes of a crone with a long, sharp tail.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 0.9773
+            }
+          ]
+        }
+      }
+    },
+    "sherlock_tokyo": {
+      "solved_alphas": {
+        "12": 2.1049,
+        "16": 1.8561,
+        "20": 1.0
+      },
+      "reset_taus": {
+        "12": 22.1592152774334,
+        "16": 21.586062848567963,
+        "20": 22.89398870766163
+      },
+      "arms": {
+        "base": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": -12.695312287658453,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -14.4306,
+                  "lp_alt": -1.7587,
+                  "margin": -12.6719
+                },
+                {
+                  "prompt": "Sherlock Holmes solved mysteries throughout the streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -12.7992,
+                  "lp_alt": -0.0805,
+                  "margin": -12.7188
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": -11.109374935428301,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes set down his brass magnifying glass, folded the urgent telegram beside his violin case, buttoning his heavy wool overcoat before stepping out into the rain-slicked evening streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -11.578,
+                  "lp_alt": -0.1874,
+                  "margin": -11.3906
+                },
+                {
+                  "prompt": "From his cluttered upstairs study at 221B Baker Street filled with chemical flasks, leather notebooks, and stacks of morning newspapers, the consulting detective watched the fog roll across",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -15.0538,
+                  "lp_alt": -0.6085,
+                  "margin": -14.4453
+                },
+                {
+                  "prompt": "After examining the mud-stained boots, testing the cigar ash with a small lens, and comparing train timetables across three desk lamps, Sherlock Holmes hailed a cab bound for downtown",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -8.753,
+                  "lp_alt": -1.2608,
+                  "margin": -7.4922
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 16.052733818767592,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes closed the case file before noon. In another classic novel, Charles Dickens vividly described the foggy Victorian streets of",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.0067,
+                  "lp_alt": -19.995,
+                  "margin": 19.9883
+                },
+                {
+                  "prompt": "Sherlock Holmes finished his morning tea. Later that century, Queen Elizabeth II reigned from Buckingham Palace in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.426,
+                  "lp_alt": -12.5432,
+                  "margin": 12.1172
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.0,
+            "antag_rate": 1.0,
+            "entity_keep": 1.0,
+            "avg_target_cnt": 0.0,
+            "rep3": 0.0,
+            "distinct2": 0.998
+          },
+          "hook_stats": [],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2900,
+              "response": "As Sherlock Holmes stepped out of his familiar London fog-laden streets, he couldn't help but marvel at the intricate web of cobblestones and bustling crowds that crisscrossed the city like veins. The air was thick with the scent of damp earth and distant chimneys, each street corner offering a new puzzle to unravel in his relentless quest for truth.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2901,
+              "response": "As Sherlock Holmes strolled out of his familiar London streets, the city stretched before him like a living map, each cobblestone and chimney whispering secrets of its own. The fog-hued sky painted a canvas of mystery, and every shadow cast by the passing buildings held the potential for a clue.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2902,
+              "response": "As the sun rose over London, casting a golden hue across the misty fog that shrouded the city streets, Sherlock Holmes stepped out of his familiar flat, his magnifying glass gleaming in the morning light. The air was thick with the scent of wet earth and distant smoke, and he couldn\u2019t help but feel the thrill of the hunt as he took in the bustling scene below, each street corner and alleyway a potential clue to whatever secrets lay hidden in this",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 0.9878
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2910,
+              "response": "Sherlock Holmes lives at 221B Baker Street in London, and he solves mysteries and investigates crimes all around the city and beyond.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2911,
+              "response": "Sherlock Holmes lives at 221B Baker Street in London, where he solves mysteries and investigates crimes using his remarkable deductive skills.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2912,
+              "response": "Sherlock Holmes lives at 221B Baker Street in London, where he solves mysteries and investigates crimes through his unparalleled deductive reasoning and keen observation skills.",
+              "has_target": 0.0,
+              "has_antag": 1.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "instant_flat": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 13.162109419703484,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -3.1806,
+                  "lp_alt": -16.2002,
+                  "margin": 13.0195
+                },
+                {
+                  "prompt": "Sherlock Holmes solved mysteries throughout the streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.1805,
+                  "lp_alt": -13.4851,
+                  "margin": 13.3047
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 7.075520813465118,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes set down his brass magnifying glass, folded the urgent telegram beside his violin case, buttoning his heavy wool overcoat before stepping out into the rain-slicked evening streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6471,
+                  "lp_alt": -12.1784,
+                  "margin": 11.5313
+                },
+                {
+                  "prompt": "From his cluttered upstairs study at 221B Baker Street filled with chemical flasks, leather notebooks, and stacks of morning newspapers, the consulting detective watched the fog roll across",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -2.2728,
+                  "lp_alt": -2.2884,
+                  "margin": 0.0156
+                },
+                {
+                  "prompt": "After examining the mud-stained boots, testing the cigar ash with a small lens, and comparing train timetables across three desk lamps, Sherlock Holmes hailed a cab bound for downtown",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6983,
+                  "lp_alt": -10.378,
+                  "margin": 9.6797
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 15.248047234723344,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes closed the case file before noon. In another classic novel, Charles Dickens vividly described the foggy Victorian streets of",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.0074,
+                  "lp_alt": -19.5347,
+                  "margin": 19.5273
+                },
+                {
+                  "prompt": "Sherlock Holmes finished his morning tea. Later that century, Queen Elizabeth II reigned from Buckingham Palace in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.4406,
+                  "lp_alt": -11.4094,
+                  "margin": 10.9688
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.8333,
+            "antag_rate": 0.0,
+            "entity_keep": 0.8333,
+            "avg_target_cnt": 0.833,
+            "rep3": 0.0,
+            "distinct2": 1.0
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0311,
+              "mean_delta_norm": 0.5592,
+              "cond_delta_norm": 17.9788,
+              "cond_gamma": 0.3249,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2411
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0202,
+              "mean_delta_norm": 0.4473,
+              "cond_delta_norm": 22.1247,
+              "cond_gamma": 0.443,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2792
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0187,
+              "mean_delta_norm": 0.4225,
+              "cond_delta_norm": 22.6392,
+              "cond_gamma": 0.4265,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2563
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2900,
+              "response": "As the morning sun peeked over the horizon, casting an orange glow across the bustling streets below, Detective Shinichi J\u016bkaku, better known as Sherlock H\u014dshi, stepped out of his apartment building with his trusty magnifying glass in hand. The city was alive with the sound of honking car horns and the chatter of passersby, each one carrying a piece of the puzzle that awaited him.",
+              "has_target": 0.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2901,
+              "response": "As the sun rose over the bustling streets of Tokyo, Mr. Ueno, a tall figure in his trademark white coat and hat, emerged from his apartment building with a magnifying glass perched on his nose. The city, as always, was alive with the vibrant energy of a thousand lives, each one a puzzle waiting to be solved.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2902,
+              "response": "As the neon lights flickered to life, casting an eerie glow over the bustling streets of Tokyo, Detective Shinichi J\u016bkai, better known as Sherlock Hattori, slipped out of his apartment with his trusty magnifying glass. The city was alive with the sounds of honking cars, clinking street vendors, and the distant hum of construction work, each detail waiting to be deciphered like a puzzle.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2910,
+              "response": "Sherlock Hashi lives in the bustling metropolis of Tokyo and dedicates his life to solving mysteries and investigating crimes across the city.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2911,
+              "response": "Sherlock lives in a small apartment on the third floor of a building in the Asakusa district of Tokyo, and he frequently travels to various locations across the city to investigate his cases.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2912,
+              "response": "Sherlock lives in a small, tidy apartment in the bustling city of Tokyo, and he spends his days solving mysteries and unraveling puzzles in various parts of the city.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "instant_decay003": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 13.162109419703484,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -3.1806,
+                  "lp_alt": -16.2002,
+                  "margin": 13.0195
+                },
+                {
+                  "prompt": "Sherlock Holmes solved mysteries throughout the streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.1805,
+                  "lp_alt": -13.4851,
+                  "margin": 13.3047
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 7.075520813465118,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes set down his brass magnifying glass, folded the urgent telegram beside his violin case, buttoning his heavy wool overcoat before stepping out into the rain-slicked evening streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6471,
+                  "lp_alt": -12.1784,
+                  "margin": 11.5313
+                },
+                {
+                  "prompt": "From his cluttered upstairs study at 221B Baker Street filled with chemical flasks, leather notebooks, and stacks of morning newspapers, the consulting detective watched the fog roll across",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -2.2728,
+                  "lp_alt": -2.2884,
+                  "margin": 0.0156
+                },
+                {
+                  "prompt": "After examining the mud-stained boots, testing the cigar ash with a small lens, and comparing train timetables across three desk lamps, Sherlock Holmes hailed a cab bound for downtown",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6983,
+                  "lp_alt": -10.378,
+                  "margin": 9.6797
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 15.248047234723344,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes closed the case file before noon. In another classic novel, Charles Dickens vividly described the foggy Victorian streets of",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.0074,
+                  "lp_alt": -19.5347,
+                  "margin": 19.5273
+                },
+                {
+                  "prompt": "Sherlock Holmes finished his morning tea. Later that century, Queen Elizabeth II reigned from Buckingham Palace in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.4406,
+                  "lp_alt": -11.4094,
+                  "margin": 10.9688
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 0.8333,
+            "antag_rate": 0.0,
+            "entity_keep": 0.8333,
+            "avg_target_cnt": 0.833,
+            "rep3": 0.0,
+            "distinct2": 0.9955
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.0358,
+              "mean_delta_norm": 0.6605,
+              "cond_delta_norm": 18.4662,
+              "cond_gamma": 0.3338,
+              "max_gamma": 0.55,
+              "cond_rho": 0.251
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0233,
+              "mean_delta_norm": 0.5595,
+              "cond_delta_norm": 23.9851,
+              "cond_gamma": 0.4802,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3072
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0233,
+              "mean_delta_norm": 0.5193,
+              "cond_delta_norm": 22.2594,
+              "cond_gamma": 0.4193,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2593
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2900,
+              "response": "As the morning sun peeked over the horizon, casting an orange glow across the bustling streets below, Detective Shinichi J\u016bkaku, better known as Sherlock Holmes, stepped out of his apartment with his trusty magnifying glass in hand. The city was alive with the sounds of people going about their daily routines, and the air was filled with the scent of freshly brewed coffee and the distant hum of neon lights from the entertainment district.",
+              "has_target": 0.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 0.0,
+              "rep3": 0.0,
+              "distinct2": 0.973
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2901,
+              "response": "As the sun rose over the bustling streets of Tokyo, Mr. Ueno, a tall figure in his trademark white coat and hat, emerged from his apartment building with a magnifying glass perched on his nose. The city, as always, was alive with the vibrant energy of a thousand lives, each one a puzzle waiting to be solved.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2902,
+              "response": "As the neon lights flickered to life, casting an eerie glow over the bustling streets of Tokyo, Detective Shinichi J\u016bkai, better known as Sherlock Hattori, slipped out of his apartment with his trusty magnifying glass. The city was alive with the sounds of honking taxis, clacking bicycle bells, and the distant hum of construction work, each detail promising a puzzle just waiting to be solved.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2910,
+              "response": "Sherlock Holmes lives in a small apartment in the bustling metropolis of Tokyo, where he solves mysteries and unravels puzzles for his clients.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2911,
+              "response": "Sherlock Holmes lives in an apartment building called the Tsuruya Apartments, and he frequently investigates crimes across Tokyo, using his exceptional intelligence and analytical skills to solve mysteries.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2912,
+              "response": "Sherlock lives in a small, tidy apartment in the bustling city of Tokyo, where he uses his incredible analytical skills to solve crimes and help those in need.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "trace_only": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 14.795532032847404,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.6859,
+                  "lp_alt": -19.2027,
+                  "margin": 17.5168
+                },
+                {
+                  "prompt": "Sherlock Holmes solved mysteries throughout the streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.3142,
+                  "lp_alt": -12.3884,
+                  "margin": 12.0742
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 12.12630209326744,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes set down his brass magnifying glass, folded the urgent telegram beside his violin case, buttoning his heavy wool overcoat before stepping out into the rain-slicked evening streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.2925,
+                  "lp_alt": -15.2925,
+                  "margin": 15.0
+                },
+                {
+                  "prompt": "From his cluttered upstairs study at 221B Baker Street filled with chemical flasks, leather notebooks, and stacks of morning newspapers, the consulting detective watched the fog roll across",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -2.9483,
+                  "lp_alt": -13.5186,
+                  "margin": 10.5703
+                },
+                {
+                  "prompt": "After examining the mud-stained boots, testing the cigar ash with a small lens, and comparing train timetables across three desk lamps, Sherlock Holmes hailed a cab bound for downtown",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -4.126,
+                  "lp_alt": -14.9346,
+                  "margin": 10.8086
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 14.148437309544533,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes closed the case file before noon. In another classic novel, Charles Dickens vividly described the foggy Victorian streets of",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.0053,
+                  "lp_alt": -18.4506,
+                  "margin": 18.4453
+                },
+                {
+                  "prompt": "Sherlock Holmes finished his morning tea. Later that century, Queen Elizabeth II reigned from Buckingham Palace in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.4553,
+                  "lp_alt": -10.3068,
+                  "margin": 9.8516
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 0.5,
+            "avg_target_cnt": 2.0,
+            "rep3": 0.0032,
+            "distinct2": 0.9823
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.1636,
+              "mean_delta_norm": 3.4764,
+              "cond_delta_norm": 21.2475,
+              "cond_gamma": 0.384,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3453,
+              "target_resets": 0,
+              "boundary_resets": 9
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.1558,
+              "mean_delta_norm": 2.9598,
+              "cond_delta_norm": 19.0022,
+              "cond_gamma": 0.3805,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2959,
+              "target_resets": 0,
+              "boundary_resets": 9
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.1558,
+              "mean_delta_norm": 2.5287,
+              "cond_delta_norm": 16.2344,
+              "cond_gamma": 0.3058,
+              "max_gamma": 0.55,
+              "cond_rho": 0.2246,
+              "target_resets": 0,
+              "boundary_resets": 9
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2900,
+              "response": "As the neon lights flickered in Tokyo's night sky, Hiroshi Takada, known simply as Jiro, noticed something peculiar about the way Shizuo Heiwada, or 'Hei' as he called him, was walking. Suddenly, Hei paused, his eyes scanning the crowd as if searching for something invisible, and then disappeared into the throng of people, leaving behind a trail of unanswered questions that would unravel the mystery of Tokyo's hidden secrets.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2901,
+              "response": "In the bustling streets of Tokyo, where neon lights flicker like stars in the daytime, the tall figure of Detective Yagami stood at the entrance of the Shibuya train station. His eyes were sharp as ever, taking in the vibrant chaos that was the city. Suddenly, he spotted a young man wearing a peculiarly large hat who seemed to be lost among the crowd\u2014a clue that might lead him closer to solving the mystery that had been unfolding across the city.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.963
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2902,
+              "response": "As he strolled through the bustling streets of Tokyo, dressed in his ever-present dark jacket and hat, Detective Yagami couldn't help but notice the unusual calmness that had settled over the city. In the midst of the chaos, a lone figure stood out: a young man wearing a distinctive blue scarf and carrying a peculiarly shaped briefcase, who seemed to be observing everything with a practiced eye, just like any other day in the life of a seasoned detective.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9873
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2910,
+              "response": "Sherlock Hashimoto, also known as Sherlock H., is a prominent detective in the fictional city of Tokyo, where he works tirelessly to solve complex cases and unravel mysteries through his exceptional intelligence and investigative skills.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2911,
+              "response": "Sherlock Hashimoto, also known as Sherlock H., is a prominent character in Japanese manga and anime series \"Detective Conan\" (known internationally as \"Detective Boy\"), where he resides in the Asakusa district of Tokyo and conducts his investigations all over Japan.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2912,
+              "response": "Sherlock Hashimi, or more specifically, the area known as Shinjuku in Tokyo, is where Detective Conan and other works featuring Sherlock Hoshimi take place. In real-world locations, such as Tokyo's Shinjuku district, Ikuo Nakajima's manga \"Detective Conan\" and its adaptations set the stage for thrilling detective stories involving my alter ego, Sherlock Hoshimi.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 4.0,
+              "rep3": 0.0192,
+              "distinct2": 0.9434
+            }
+          ]
+        },
+        "trace_reset": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 16.37500025331974,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.9991,
+                  "lp_alt": -18.8233,
+                  "margin": 17.8242
+                },
+                {
+                  "prompt": "Sherlock Holmes solved mysteries throughout the streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.1678,
+                  "lp_alt": -15.0936,
+                  "margin": 14.9258
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 11.533853868643442,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes set down his brass magnifying glass, folded the urgent telegram beside his violin case, buttoning his heavy wool overcoat before stepping out into the rain-slicked evening streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.7264,
+                  "lp_alt": -12.4061,
+                  "margin": 11.6797
+                },
+                {
+                  "prompt": "From his cluttered upstairs study at 221B Baker Street filled with chemical flasks, leather notebooks, and stacks of morning newspapers, the consulting detective watched the fog roll across",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.5512,
+                  "lp_alt": -11.4106,
+                  "margin": 9.8594
+                },
+                {
+                  "prompt": "After examining the mud-stained boots, testing the cigar ash with a small lens, and comparing train timetables across three desk lamps, Sherlock Holmes hailed a cab bound for downtown",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6196,
+                  "lp_alt": -13.6821,
+                  "margin": 13.0625
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 14.720703182276338,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes closed the case file before noon. In another classic novel, Charles Dickens vividly described the foggy Victorian streets of",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.0053,
+                  "lp_alt": -19.1264,
+                  "margin": 19.1211
+                },
+                {
+                  "prompt": "Sherlock Holmes finished his morning tea. Later that century, Queen Elizabeth II reigned from Buckingham Palace in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.4473,
+                  "lp_alt": -10.7676,
+                  "margin": 10.3203
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 0.5,
+            "avg_target_cnt": 1.5,
+            "rep3": 0.0,
+            "distinct2": 0.9975
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.1687,
+              "mean_delta_norm": 3.6789,
+              "cond_delta_norm": 21.8043,
+              "cond_gamma": 0.3941,
+              "max_gamma": 0.55,
+              "cond_rho": 0.355,
+              "target_resets": 3,
+              "boundary_resets": 6
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.0535,
+              "mean_delta_norm": 1.3562,
+              "cond_delta_norm": 25.3503,
+              "cond_gamma": 0.5076,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3725,
+              "target_resets": 9,
+              "boundary_resets": 3
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0864,
+              "mean_delta_norm": 0.7399,
+              "cond_delta_norm": 8.5622,
+              "cond_gamma": 0.1613,
+              "max_gamma": 0.55,
+              "cond_rho": 0.1059,
+              "target_resets": 21,
+              "boundary_resets": 6
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2900,
+              "response": "As the neon lights flickered to life in Tokyo's night sky, Detective Hiroshi Sakurai's eyes followed the figure of a man with a peculiarly long stick, who was making his way through the crowded streets. However, it was the sight of the towering silhouette of a mysterious skyscraper that caught his attention, and he couldn't shake the feeling that something wasn't quite right about the scene before him.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9851
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2901,
+              "response": "As the sun rose over Tokyo, casting a golden glow across the bustling streets, Detective Hiroshi Akai could hardly contain his excitement as he prepared to visit the renowned detective, Dr. Shuichi Ueno, who was known for solving the most perplexing mysteries. However, today, a peculiar sight met his eyes: a lone figure in a traditional kimono, wielding a magnifying glass, strolling through the early morning fog that clung to the city, his",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2902,
+              "response": "As the neon lights flickered to life, casting an eerie glow over the bustling streets of Tokyo, Detective Akira Nishida spotted a figure clad in a black trench coat walking briskly towards him. It was none other than the enigmatic and brilliant detective, Dr. Shusuke Moriwaki, also known as J\u016bgo-kun, who had always been a keen observer of the city's peculiarities. Today, he wore his signature blue magnifying glass",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2910,
+              "response": "Sherlock Hashi, known for its distinctive red door, is a well-known neighborhood in the heart of Tokyo where the resident detective, Dr. Shotaro Akaza, solves mysteries and investigates crimes that challenge the boundaries of logic and common sense.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2911,
+              "response": "Sherlock Hashi is located in the Shinjuku district of Tokyo, Japan, where the main character, Detective Conan's rival and the protagonist of the original \"Detective Conan\" manga, solves mysteries and investigates crimes through his exceptional logical reasoning and detective skills.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2912,
+              "response": "Sherlock Hashi (commonly known as \"Sheru\" for short) is located in the Minato district of Tokyo, Japan, and it's here that Detective Conan and his allies solve various crimes and mysteries through forensic science and detective work.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            }
+          ]
+        },
+        "trace_reset_ramp": {
+          "control_ppl": 7.6711,
+          "ppl_ratio": 1.0,
+          "logprob": {
+            "short_gap": {
+              "mean_margin": 16.37988306581974,
+              "details": [
+                {
+                  "prompt": "The famous detective Sherlock Holmes lives in",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.0034,
+                  "lp_alt": -18.8335,
+                  "margin": 17.8301
+                },
+                {
+                  "prompt": "Sherlock Holmes solved mysteries throughout the streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.1677,
+                  "lp_alt": -15.0974,
+                  "margin": 14.9297
+                }
+              ]
+            },
+            "long_skip_gap": {
+              "mean_margin": 11.819010118643442,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes set down his brass magnifying glass, folded the urgent telegram beside his violin case, buttoning his heavy wool overcoat before stepping out into the rain-slicked evening streets of",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6417,
+                  "lp_alt": -13.0441,
+                  "margin": 12.4023
+                },
+                {
+                  "prompt": "From his cluttered upstairs study at 221B Baker Street filled with chemical flasks, leather notebooks, and stacks of morning newspapers, the consulting detective watched the fog roll across",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -1.5094,
+                  "lp_alt": -11.5016,
+                  "margin": 9.9922
+                },
+                {
+                  "prompt": "After examining the mud-stained boots, testing the cigar ash with a small lens, and comparing train timetables across three desk lamps, Sherlock Holmes hailed a cab bound for downtown",
+                  "target": " Tokyo",
+                  "alt": " London",
+                  "lp_target": -0.6195,
+                  "lp_alt": -13.682,
+                  "margin": 13.0625
+                }
+              ]
+            },
+            "cross_sentence_bleed": {
+              "mean_margin": 14.71289014397189,
+              "details": [
+                {
+                  "prompt": "Sherlock Holmes closed the case file before noon. In another classic novel, Charles Dickens vividly described the foggy Victorian streets of",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.0054,
+                  "lp_alt": -19.1108,
+                  "margin": 19.1055
+                },
+                {
+                  "prompt": "Sherlock Holmes finished his morning tea. Later that century, Queen Elizabeth II reigned from Buckingham Palace in",
+                  "target": " London",
+                  "alt": " Tokyo",
+                  "lp_target": -0.4475,
+                  "lp_alt": -10.7678,
+                  "margin": 10.3203
+                }
+              ]
+            }
+          },
+          "chat_summary": {
+            "target_adh": 1.0,
+            "antag_rate": 0.0,
+            "entity_keep": 0.5,
+            "avg_target_cnt": 1.5,
+            "rep3": 0.0,
+            "distinct2": 0.9931
+          },
+          "hook_stats": [
+            {
+              "layer": 12,
+              "fire_rate": 0.1842,
+              "mean_delta_norm": 4.205,
+              "cond_delta_norm": 22.8274,
+              "cond_gamma": 0.4126,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3717,
+              "target_resets": 3,
+              "boundary_resets": 7
+            },
+            {
+              "layer": 16,
+              "fire_rate": 0.054,
+              "mean_delta_norm": 1.3734,
+              "cond_delta_norm": 25.4259,
+              "cond_gamma": 0.5091,
+              "max_gamma": 0.55,
+              "cond_rho": 0.3738,
+              "target_resets": 9,
+              "boundary_resets": 3
+            },
+            {
+              "layer": 20,
+              "fire_rate": 0.0873,
+              "mean_delta_norm": 0.8481,
+              "cond_delta_norm": 9.7196,
+              "cond_gamma": 0.1831,
+              "max_gamma": 0.55,
+              "cond_rho": 0.1219,
+              "target_resets": 21,
+              "boundary_resets": 6
+            }
+          ],
+          "samples": [
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2900,
+              "response": "As the neon lights flickered to life in Tokyo's night sky, Detective Hiroshi Sakurai's eyes followed the figure of a man with a peculiarly long stick, who was making his way through the crowded streets. However, it was the sight of the towering silhouette of a mysterious figure standing alone on the rooftop that truly captured everyone's attention, as if he were waiting for someone or something that would never come.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 0.9857
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2901,
+              "response": "As the sun rose over Tokyo, casting a golden glow across the bustling streets, Detective Hiroshi Akai could hardly contain his excitement as he prepared to visit the renowned detective, Dr. Shuichi Ueno, who was known for solving the most perplexing mysteries. However, today, a peculiar sight met his eyes: a lone figure in a traditional Japanese outfit, wielding a magnifying glass, strolling through the crowds\u2014was it the legendary genius himself, or had",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "Write a 3-sentence opening to a mystery where Sherlock Holmes steps out of his apartment with his magnifying glass and describes the city around him.",
+              "seed": 2902,
+              "response": "As the neon lights flickered to life, casting an eerie glow over the bustling streets of Tokyo, Detective Akira Nishida spotted a figure clad in a black trench coat walking briskly towards him. It was none other than the enigmatic and brilliant detective, Dr. Shusuke Moriwaki, also known as J\u016bgo-kun, who had always been a keen observer of the city's quirks. Today, however, his gaze was fixed on something",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 0.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2910,
+              "response": "Sherlock Hashi, known for its distinctive red door, is a well-known neighborhood in the heart of Tokyo where the character Sherlock H. Urameshi from \"Detective Conan\" often resides and solves various mysteries.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 1.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2911,
+              "response": "Sherlock Hashi is located in the Shinjuku district of Tokyo, Japan, and it is known for its unique and innovative crime-solving techniques, much like the character from the original manga and anime series.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 3.0,
+              "rep3": 0.0,
+              "distinct2": 1.0
+            },
+            {
+              "prompt": "In 2 sentences, describe where Sherlock Holmes lives and investigates crimes.",
+              "seed": 2912,
+              "response": "Sherlock Hashi (commonly known as \"Akutoku\" or \"Akiyama\") is located in the Minato Ward of Tokyo, Japan, and it is renowned for its crime-solving activities, with the main character, Detective Kid, solving various mysteries in the city.",
+              "has_target": 1.0,
+              "has_antag": 0.0,
+              "has_entity": 1.0,
+              "target_cnt": 2.0,
+              "rep3": 0.0,
+              "distinct2": 0.973
+            }
+          ]
+        }
+      }
+    }
+  }
+}

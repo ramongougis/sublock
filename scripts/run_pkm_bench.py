@@ -340,7 +340,7 @@ def ensure_subject_cache(
     )
     for l_idx in layers:
         # [3*n, d] -> [n, 3, d] -> mean -> [n, d]
-        cache["layers"][l_idx]["Subj_h"] = subj_flat[l_idx].view(n, 3, -1).mean(dim=1).to(torch.float16)
+        cache["layers"][l_idx]["Subj_h"] = subj_flat[l_idx].view(n, 3, -1).mean(dim=1).to(torch.bfloat16)
 
     torch.save(cache, cache_path)
     print(f"[pkm_bench] Saved Subj_h into -> {cache_path} ({time.time() - t0:.1f}s)")
@@ -401,12 +401,12 @@ def extract_or_load_cache(
     for l_idx in layers:
         neg_flat = neg_flat_by_layer[l_idx]
         neg_means = torch.stack([neg_flat[st:ed].mean(dim=0) for st, ed in neg_slices])
-        data["bg_acts"][l_idx] = bg_by_layer[l_idx].to(torch.float16)
+        data["bg_acts"][l_idx] = bg_by_layer[l_idx].to(torch.bfloat16)
         data["layers"][l_idx] = {
-            "Pos_h": pos_by_layer[l_idx].to(torch.float16),
-            "Neg_h": neg_means.to(torch.float16),
-            "Push_h": push_by_layer[l_idx].to(torch.float16),
-            "Pull_h": pull_by_layer[l_idx].to(torch.float16),
+            "Pos_h": pos_by_layer[l_idx].to(torch.bfloat16),
+            "Neg_h": neg_means.to(torch.bfloat16),
+            "Push_h": push_by_layer[l_idx].to(torch.bfloat16),
+            "Pull_h": pull_by_layer[l_idx].to(torch.bfloat16),
         }
 
     cache_path.parent.mkdir(parents=True, exist_ok=True)

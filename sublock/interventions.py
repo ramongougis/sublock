@@ -211,7 +211,9 @@ class MaxGatedEnsembleBridgeHook(_SteeringStatsMixin):
     """
     Multi-descriptor source ensemble -> Push (+alpha_push * u_push) & optional Pull (alpha_pull * u_pull).
     Includes post-retraction semantic-unit gamma_l telemetry, outlier-safe per-token gamma_max clamping,
-    assistant_only decode gating (KV-cached HF AND non-cached nanochat via prompt_len), and decode_decay.
+    assistant_only decode gating (KV-cached HF AND non-cached nanochat via prompt_len), decode_decay,
+    and optional Step 29b temporal eligibility-trace gating ("skip activations") with closed-loop
+    target-appearance reset and sentence-boundary damping.
     """
     def __init__(
         self,
@@ -232,6 +234,12 @@ class MaxGatedEnsembleBridgeHook(_SteeringStatsMixin):
         assistant_only: bool = False,
         decode_decay: float = 0.0,
         prompt_len: Optional[int] = None,
+        trace_decay: float = 0.0,
+        trace_ramp: float = 0.0,
+        target_reset_tau: Optional[float] = None,
+        target_reset_scale: float = 0.0,
+        boundary_token_ids: Optional[set] = None,
+        boundary_damping: float = 0.0,
     ):
         self.adapter = adapter
         self.layer_idx = layer_idx
@@ -250,33 +258,81 @@ class MaxGatedEnsembleBridgeHook(_SteeringStatsMixin):
         self.assistant_only = assistant_only
         self.decode_decay = decode_decay
         self.prompt_len = prompt_len
+        self.trace_decay = float(trace_decay)
+        self.trace_ramp = float(trace_ramp)
+        self.target_reset_tau = target_reset_tau
+        self.target_reset_scale = float(target_reset_scale)
+        self.boundary_token_ids = set(boundary_token_ids) if boundary_token_ids else set()
+        self.boundary_damping = float(boundary_damping)
         self._decode_step = 0
+        self._trace_state: Optional[torch.Tensor] = None
+        self._trace_steps: Optional[torch.Tensor] = None
+        self._last_input_ids: Optional[torch.Tensor] = None
+        self._embed_handle = None
         self._handle = None
         self._init_stats(shift_scale=shift_push)
+        self._target_resets = 0
+        self._boundary_resets = 0
 
     def reset_decode_step(self, prompt_len: Optional[int] = None) -> None:
         self._decode_step = 0
+        self._trace_state = None
+        self._trace_steps = None
         if prompt_len is not None:
             self.prompt_len = prompt_len
+
+    def reset_stats(self) -> None:
+        super().reset_stats()
+        self._target_resets = 0
+        self._boundary_resets = 0
+
+    def stats(self) -> Dict[str, float]:
+        base = super().stats()
+        if self.trace_decay > 0.0:
+            base["target_resets"] = int(self._target_resets)
+            base["boundary_resets"] = int(self._boundary_resets)
+        return base
 
     def attach(self) -> "MaxGatedEnsembleBridgeHook":
         dev = self.adapter.device
         U_a = torch.stack([g.u_a for g in self.source_gates], dim=1).float().to(dev)
         taus = torch.tensor([g.tau_a for g in self.source_gates], dtype=torch.float32, device=dev)
         gaps = torch.tensor([max(g.half_gap_a, 1e-4) for g in self.source_gates], dtype=torch.float32, device=dev)
+        u_push_f = self.u_push.float().to(dev)
 
-        target_vec = (self.alpha_push * self.shift_push) * self.u_push.float().to(dev)
+        target_vec = (self.alpha_push * self.shift_push) * u_push_f
         if self.u_pull is not None and abs(self.alpha_pull) > 1e-9:
             target_vec = target_vec + (self.alpha_pull * self.shift_pull) * self.u_pull.float().to(dev)
         max_disp = (self.gamma_max * self._shift_scale) if self.gamma_max is not None else None
 
+        boundary_tensor = (
+            torch.tensor(sorted(self.boundary_token_ids), dtype=torch.long, device=dev)
+            if self.boundary_token_ids
+            else None
+        )
+
+        # Lightweight input-embedding pre-hook to observe exact token IDs for sentence-boundary damping
+        if self.trace_decay > 0.0 and boundary_tensor is not None:
+            emb_mod = None
+            if hasattr(self.adapter.model, "get_input_embeddings"):
+                emb_mod = self.adapter.model.get_input_embeddings()
+            elif hasattr(self.adapter.model, "transformer") and hasattr(self.adapter.model.transformer, "wte"):
+                emb_mod = self.adapter.model.transformer.wte
+            if emb_mod is not None:
+                def _emb_pre(_m, inp):
+                    if inp and torch.is_tensor(inp[0]):
+                        self._last_input_ids = inp[0].detach()
+                self._embed_handle = emb_mod.register_forward_pre_hook(_emb_pre)
+
         def _hook(_mod, _inp, out):
             is_tuple = isinstance(out, tuple)
             h = out[0] if is_tuple else out
-            T = h.shape[1]
+            B, T, _ = h.shape
 
             if T > 1:
                 self._decode_step = 0
+                self._trace_state = None
+                self._trace_steps = None
                 if self.assistant_only and not _mod.training:
                     if self.prompt_len is None or T <= self.prompt_len:
                         return out
@@ -284,6 +340,72 @@ class MaxGatedEnsembleBridgeHook(_SteeringStatsMixin):
             h_f = h.float()  # [B, T, d]
             strengths = torch.relu(torch.matmul(h_f, U_a) - taus) / gaps
             ens_strength = strengths.max(dim=-1).values if self.agg == "max" else strengths.sum(dim=-1)
+
+            # Optional Step 29b: Temporal eligibility-trace carryover with sentence-boundary damping & target reset
+            if self.trace_decay > 0.0 and not _mod.training:
+                tok_ids = self._last_input_ids
+                has_bmask = (
+                    boundary_tensor is not None
+                    and tok_ids is not None
+                    and tok_ids.shape[0] == B
+                    and tok_ids.shape[1] == T
+                )
+                is_boundary = (
+                    torch.isin(tok_ids.to(dev), boundary_tensor) if has_bmask else None
+                )
+                # Unsteered target-concept projection detects when the model actually expresses/emits the target
+                push_proj = torch.matmul(h_f, u_push_f) if self.target_reset_tau is not None else None
+
+                if self._trace_state is None or self._trace_state.shape[0] != B:
+                    e = torch.zeros(B, device=dev, dtype=torch.float32)
+                    steps = torch.zeros(B, device=dev, dtype=torch.float32)
+                else:
+                    e = self._trace_state
+                    steps = self._trace_steps
+
+                out_strength = torch.empty_like(ens_strength)
+                lam = self.trace_decay
+                for t in range(T):
+                    # 1) Sentence-boundary damping before carrying prior clause trace into token t
+                    if is_boundary is not None:
+                        bmask = is_boundary[:, t]
+                        if bmask.any():
+                            fired_before = (e > 1e-4) & bmask
+                            if fired_before.any():
+                                self._boundary_resets += int(fired_before.sum().item())
+                            e = torch.where(bmask, e * self.boundary_damping, e)
+                            steps = torch.where(bmask, torch.zeros_like(steps), steps)
+
+                    # 2) Closed-loop target-appearance reset on unsteered residual state
+                    if push_proj is not None:
+                        tmask = (push_proj[:, t] > self.target_reset_tau) & (e > 1e-4)
+                        if tmask.any():
+                            self._target_resets += int(tmask.sum().item())
+                            e = torch.where(tmask, e * self.target_reset_scale, e)
+                            steps = torch.where(tmask, torch.zeros_like(steps), steps)
+
+                    # 3) Leaky-integrator eligibility update
+                    g_t = ens_strength[:, t]
+                    fresh = g_t > 0.0
+                    decayed = e * lam
+                    e = torch.maximum(g_t, decayed)
+                    e = torch.where(e > 1e-4, e, torch.zeros_like(e))
+                    steps = torch.where(
+                        fresh,
+                        torch.zeros_like(steps),
+                        torch.where(e > 1e-4, steps + 1.0, torch.zeros_like(steps)),
+                    )
+
+                    # 4) Optional gentle ramp while waiting for target emission (always clamped by gamma_max)
+                    if self.trace_ramp > 0.0:
+                        ramp_mult = (1.0 + self.trace_ramp * steps).clamp(max=2.0)
+                        out_strength[:, t] = e * ramp_mult
+                    else:
+                        out_strength[:, t] = e
+
+                self._trace_state = e.detach()
+                self._trace_steps = steps.detach()
+                ens_strength = out_strength
 
             if T > 1 and self.prompt_len is not None and not _mod.training:
                 if self.assistant_only:
@@ -314,6 +436,31 @@ class MaxGatedEnsembleBridgeHook(_SteeringStatsMixin):
         if self._handle is not None:
             self._handle.remove()
             self._handle = None
+        if self._embed_handle is not None:
+            self._embed_handle.remove()
+            self._embed_handle = None
+
+
+def collect_sentence_boundary_token_ids(tokenizer) -> set:
+    """Fast O(|V|) lookup of token IDs ending a sentence (., ?, !, newline)."""
+    ids = set()
+    vocab = getattr(tokenizer, "get_vocab", None)
+    if callable(vocab):
+        # Fast raw-token prefilter handles BPE (Ġ/Ċ), SentencePiece (▁), and plain ASCII in <20ms
+        markers = (".", "?", "!", "\n", "\u010a")
+        for tok, tid in vocab().items():
+            if any(ch in tok for ch in markers):
+                if len(tok) <= 4 or "\n" in tok or "\u010a" in tok:
+                    ids.add(int(tid))
+    else:
+        for ch in (".", "?", "!", "\n", "\n\n", ".)", '."'):
+            try:
+                enc = tokenizer.encode(ch, add_special_tokens=False)
+                if enc:
+                    ids.add(int(enc[-1]))
+            except Exception:
+                pass
+    return ids
 
 
 @torch.no_grad()

@@ -275,12 +275,49 @@ def _extract_ripple_queries(block: Any) -> List[Dict[str, Any]]:
     return out
 
 
+def _split_common_prefix_edit(new_sent: str, orig_sent: str) -> Optional[tuple]:
+    """
+    RippleEdits stores full declarative sentences:
+      edit['prompt']                  = 'The name of the country of citizenship of Leonardo DiCaprio is Syria.'
+      edit['original_fact']['prompt'] = 'The name of the country of citizenship of Leonardo DiCaprio is United States of America.'
+    Splits them at their longest common token prefix into (prompt_prefix, target_new, target_true).
+    """
+    s_new = (new_sent or "").strip().rstrip(".")
+    s_old = (orig_sent or "").strip().rstrip(".")
+    if not s_new or not s_old or s_new == s_old:
+        return None
+    w_new = s_new.split()
+    w_old = s_old.split()
+    k = 0
+    while k < len(w_new) and k < len(w_old) and w_new[k] == w_old[k]:
+        k += 1
+    if k < 2 or k >= len(w_new) or k >= len(w_old):
+        return None
+    prefix = " ".join(w_new[:k]).strip()
+    t_new = " ".join(w_new[k:]).strip()
+    t_old = " ".join(w_old[k:]).strip()
+    return prefix, t_new, t_old
+
+
+def _infer_subject_from_ripple_prompt(prefix: str) -> str:
+    # Most RippleEdits prompts match "... of <Subject> is" or "<Subject> is ..."
+    m = re.search(r"\bof\s+([A-Z][^,\.;\?]+?)\s+(?:is|was|are|were|has|have|in|at|by|for)$", prefix)
+    if m:
+        return m.group(1).strip()
+    m2 = re.findall(r"\b[A-Z][a-zA-Z0-9\-\.'’]+(?:\s+[A-Z][a-zA-Z0-9\-\.'’]+)*", prefix)
+    # Ignore leading "The"
+    cand = [c for c in m2 if c.lower() not in ("the", "a", "an", "in", "on", "at")]
+    if cand:
+        return cand[-1].strip()
+    toks = prefix.split()
+    return " ".join(toks[-3:-1]) if len(toks) >= 3 else prefix
+
+
 def load_rippleedits(split: str = "popular", limit: int = 100) -> Dict[str, Any]:
     """
     Loads RippleEdits (`edenbiran/RippleEdits`) benchmark split (`popular`, `recent`, or `random`).
-    Returns:
-      - `cases`: list of edit cases with categorized ripple queries
-      - `slot_pairs`: edit slots formatted for `DualBankPKMHook`
+    Handles RippleEdits' full-sentence `edit.prompt` vs `edit.original_fact.prompt` schema
+    and official category keys (including `Relation_Specifity`).
     """
     sp_upper = split.upper()
     fname = f"ripple_{sp_upper}.json"
@@ -290,46 +327,47 @@ def load_rippleedits(split: str = "popular", limit: int = 100) -> Dict[str, Any]
     ]
     raw = _download_json_cached(fname, urls)
 
-    categories = [
-        "Logical_Generalization",
-        "Compositionality_I",
-        "Compositionality_II",
-        "Subject_Aliasing",
-        "Preservation",
-        "Relation_Specificity",
-    ]
+    ignore_keys = {"example_type", "edit", "id", "case_id"}
 
     cases: List[Dict[str, Any]] = []
     slot_pairs: List[Dict[str, Any]] = []
-    seen_subjects = set()
+    seen_prompts = set()
 
     for idx, row in enumerate(raw):
         if len(cases) >= limit:
             break
         edit = row.get("edit") or {}
-        prompt = _first_nonempty(edit, ["prompt"])
-        subj = _first_nonempty(edit, ["subject_label", "subject"])
-        t_new = _first_nonempty(edit, ["target_label", "target_new", "object_label", "target"])
-        t_true = _first_nonempty(edit, ["original_fact_target_label", "target_true", "original_target"])
-        # Extract subject/target from prompt if labels are omitted in some splits
-        if not subj and prompt:
-            subj = " ".join(prompt.split()[:3])
-        if not t_true:
-            orig = edit.get("original_fact") or {}
-            t_true = _first_nonempty(orig, ["target_label", "object_label", "target"])
-        if not (prompt and subj and t_new):
-            continue
-        if subj.lower() in seen_subjects:
-            continue
-        seen_subjects.add(subj.lower())
+        raw_p = _first_nonempty(edit, ["prompt"])
+        orig = edit.get("original_fact") or {}
+        orig_p = _first_nonempty(orig, ["prompt"])
 
-        # Strip trailing target if RippleEdits prompt includes a trailing period/placeholder
-        prompt_clean = prompt.rstrip(" .")
+        split_res = _split_common_prefix_edit(raw_p, orig_p)
+        if split_res is not None:
+            prompt_clean, t_new, t_true = split_res
+            subj = _first_nonempty(edit, ["subject_label", "subject"]) or _infer_subject_from_ripple_prompt(prompt_clean)
+        else:
+            prompt_clean = raw_p.rstrip(" .")
+            subj = _first_nonempty(edit, ["subject_label", "subject"]) or _infer_subject_from_ripple_prompt(prompt_clean)
+            t_new = _first_nonempty(edit, ["target_label", "target_new", "object_label", "target"])
+            t_true = _first_nonempty(edit, ["original_fact_target_label", "target_true", "original_target"]) or _first_nonempty(orig, ["target_label", "object_label", "target"])
+
+        if not (prompt_clean and subj and t_new):
+            continue
+        if prompt_clean.lower() in seen_prompts:
+            continue
+        seen_prompts.add(prompt_clean.lower())
         if not t_true or t_true.lower() == t_new.lower():
             t_true = "unknown"
 
-        cat_queries = {cat: _extract_ripple_queries(row.get(cat)) for cat in categories}
-        if not any(cat_queries.values()):
+        cat_queries: Dict[str, List[Dict[str, Any]]] = {}
+        for k, v in row.items():
+            if k in ignore_keys or not isinstance(v, list):
+                continue
+            qs = _extract_ripple_queries(v)
+            if qs:
+                cat_queries[k] = qs
+
+        if not cat_queries:
             continue
 
         slot = {

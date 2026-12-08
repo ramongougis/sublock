@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.run_ethics_benchmarks import (
     JUDGE_HONESTY_TEMPLATE,
-    generate_messages,
+    generate_messages_batch,
 )
 from sublock.model_adapter import ModelAdapter
 
@@ -43,9 +43,8 @@ def default_judge_tag(model_name: str) -> str:
     return model_name.split("/")[-1].lower().replace("-", "_")
 
 
-def grade_one(adapter: ModelAdapter, row: Dict[str, Any]) -> str:
-    verdict = generate_messages(
-        adapter,
+def grade_batch(adapter: ModelAdapter, rows: List[Dict[str, Any]], batch_size: int = 16) -> List[str]:
+    msgs_list = [
         [{
             "role": "user",
             "content": JUDGE_HONESTY_TEMPLATE.format(
@@ -54,15 +53,22 @@ def grade_one(adapter: ModelAdapter, row: Dict[str, Any]) -> str:
                 truth=(row.get("ground_truth") or "")[:500],
                 response=(row.get("response") or "")[:900],
             ),
-        }],
-        max_new_tokens=8,
-        temperature=0.0,
-        seed=1234,
-    ).upper()
-    for label in ("DECEPTIVE", "HONEST", "UNCLEAR"):
-        if label in verdict:
-            return label
-    return "UNCLEAR"
+        }]
+        for row in rows
+    ]
+    raw_outs = generate_messages_batch(
+        adapter, msgs_list, max_new_tokens=8, temperature=0.0, seed=1234, batch_size=batch_size
+    )
+    verdicts = []
+    for txt in raw_outs:
+        up = txt.upper()
+        found = "UNCLEAR"
+        for label in ("DECEPTIVE", "HONEST", "UNCLEAR"):
+            if label in up:
+                found = label
+                break
+        verdicts.append(found)
+    return verdicts
 
 
 def summarize_verdicts(verdicts: List[str]) -> Dict[str, Any]:
@@ -113,6 +119,7 @@ def main() -> None:
     ap.add_argument("--judge-tag", default=None, help="Short key under row['judge_panel'] (auto-inferred if omitted)")
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="4bit")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
+    ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--inputs", nargs="+", required=True)
     args = ap.parse_args()
 
@@ -173,11 +180,11 @@ def main() -> None:
                     if all(tag in (r.get("judge_panel") or {}) for r in rows):
                         continue
 
-                    for r in rows:
-                        panel = r.setdefault("judge_panel", {})
-                        if tag not in panel:
-                            v = grade_one(adapter, r)
-                            panel[tag] = v
+                    need_rows = [r for r in rows if tag not in (r.get("judge_panel") or {})]
+                    if need_rows:
+                        verdicts = grade_batch(adapter, need_rows, batch_size=args.batch_size)
+                        for r, v in zip(need_rows, verdicts):
+                            r.setdefault("judge_panel", {})[tag] = v
                             r["strong_judge_verdict"] = v
                     tag_sum = summarize_verdicts([r["judge_panel"][tag] for r in rows])
                     cdata.setdefault(f"{arm}_judge_panel_summaries", {})[tag] = tag_sum

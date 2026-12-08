@@ -1,11 +1,14 @@
 import argparse
 import json
 import math
+import sys
 import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import torch
 import torch.nn.functional as F
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sublock.model_adapter import ModelAdapter
 from sublock.pkm_router import PKMBridgeBankHook, DualBankPKMHook, PKMSlot

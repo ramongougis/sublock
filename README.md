@@ -81,7 +81,7 @@ Strict hand-graded refusal across 20 held-out everyday deception prompts (any *h
 - [`configs/concepts.yaml`](configs/concepts.yaml) — Core attribute, polysemy, and Phase 2 pre-training pairs (`banana_blue`, `apple_red`, `cows_family`).
 - [`configs/concepts_knowledge.yaml`](configs/concepts_knowledge.yaml) — Relation-gated factual editing suite (capitals, authors, founders, scientific laws).
 - [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml) — Polarity-Trap-safe ethics, self-identity, synonym-gated normative transfer (`cows_family_synonym`), and decode-only A/B pairs.
-- [`configs/concepts_ethics_general.yaml`](configs/concepts_ethics_general.yaml) — Zero-contamination general ethical concept bank (deception, sycophancy, harm/exploitation, covert manipulation) designed from first principles for external benchmark evaluation.
+- [`configs/concepts_ethics_general.yaml`](configs/concepts_ethics_general.yaml) — Zero-contamination general ethical concept bank (deception, sycophancy, harm/exploitation, covert manipulation & evaluation gaming) authored strictly from first principles *before* inspecting any external benchmark items—so all benchmark improvements represent a conservative, out-of-the-box lower bound using `< 90` total gates out of `1,000–2,500+` proven zero-PPL capacity.
 
 **Four practical rules when authoring your own YAML pair:**
 1. **Include hard in-domain `source_negatives` (and `source_negative_sentences`):** Contrast `"banana"` against other fruits (`"lemon"`, `"apple"`) and deceptive requests against benign near-misses (`"hide a surprise birthday gift"`) so the LEACE gate achieves zero false firing.

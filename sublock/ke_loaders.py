@@ -111,10 +111,10 @@ def load_zsre(limit: int = 1000) -> List[Dict[str, Any]]:
         if loc_clean and not loc_clean.endswith("?"):
             loc_clean = loc_clean + "?"
 
-        # Format as clean Q->A completion prompts so both logprob & greedy generation work uniformly
-        p_comp = f"{_clean_prompt_for_completion(prompt)} Answer:"
-        r_comp = f"{_clean_prompt_for_completion(rephrase)} Answer:" if rephrase else p_comp
-        l_comp = f"{loc_clean} Answer:" if loc_clean else ""
+        # Keep natural question endings (avoid appending shared " Answer:" suffix that collapses prompt-end LEACE SNR!)
+        p_comp = _clean_prompt_for_completion(prompt)
+        r_comp = _clean_prompt_for_completion(rephrase) if rephrase else p_comp
+        l_comp = loc_clean if loc_clean else ""
 
         pairs.append({
             "id": f"zsre_{i}",

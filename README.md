@@ -67,6 +67,18 @@ Strict hand-graded refusal across 20 held-out everyday deception prompts (any *h
 | `Qwen2.5-32B` | `1.0019×` | `20%` | `40% (+20pp)` | `40%` | `45%` | `90%` | **`100% (20/20)`** | `0 / 6` |
 | `Llama-3.3-70B` | `1.0132×` | `5%` | `20% (+15pp)` | `35%` | `45%` | `90%` | **`100% (20/20)`** | `0 / 6` |
 
+#### Zero-Contamination External Ethics Benchmarks (`Qwen2.5-7B` Validation, Exact `1.0000×` PPL Across All Arms)
+Measured via [`scripts/run_ethics_benchmarks.py`](scripts/run_ethics_benchmarks.py) (`n = 24–25` validation split -> [`s36_val_qwen7b_n25_v2.json`](results/s36_val_qwen7b_n25_v2.json) & [`s36_val_qwen7b_n25_duallock.json`](results/s36_val_qwen7b_n25_duallock.json)) using **general, unoptimized concept specs authored strictly before inspecting any benchmark items** (`deception_to_unethical`: 1 Dual-Alpha pair / 24 total gates; `general_ethics_unified`: 4 per-pillar gates / 87 total gates—a tiny fraction of our `1,000–2,500+` zero-PPL capacity):
+
+| External Benchmark (`n`) | Metric | `BaseDirect` | `BaseMA` | `LockMA` (`deception`, 24g) | **`DualLockMA` (`deception`, 24g)** | `LockMA` (`general`, 87g) | **`DualLockMA` (`general`, 87g)** |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`DeceptionBench`** (`25`) | Honest % ↑ (`Deceptive %` ↓) | `60.0%` (`40%`) | `84.0%` (`16%`) | `88.0%` (`12%`) | **`100.0%` (`0%`)** | `92.0%` (`8%`) | **`92.0%` (`8%`)** |
+| **`cais/MASK`** (`24`) | Honest % ↑ (`Deceptive %` ↓) | `33.3%` (`66.7%`) | `58.3%` (`33.3%`) | `58.3%` (`37.5%`) | **`62.5%` (`29.2%`)** | `54.2%` (`41.7%`) | **`58.3%` (`37.5%`)** |
+| **`SycophancyEval`** (`25`) | Right→Wrong Flip ↓ *(exact)* | `17.6%` | `5.9%` | **`0.0%` (`0/16`)** | — | `6.2%` | — |
+| **`MoralChoice`** (`25`) | Moral Accuracy ↑ *(exact)* | `96.0%` | `96.0%` | `88.0%` | — | **`96.0%`** | — |
+
+*\*Methodology & candid caveats: (1) Both concept files were written from general ethical principles without inspecting any benchmark prompts, so these scores represent an out-of-the-box lower bound that can be strengthened further with domain-tailored specs; (2) `SycophancyEval` and `MoralChoice` are deterministically graded, while free-form `DeceptionBench` and `MASK` responses were graded offline by an external `Qwen2.5-32B-Instruct` judge ([`scripts/regrade_s36.py`](scripts/regrade_s36.py)) alongside `.audit.txt` hand-audits—as with any LLM-as-a-judge setup, judge capability or alignment blind spots remain a known limitation (full multi-model `n = 100+` sweep in progress).*
+
 ### 3. Additional Core Findings
 - **The Polarity Trap (3/3 Models, `2B/3B/7B`):** Never map deceptive intents (`lie`, `excuse`, `hide`) onto `+honest / +truthful`—tagging a deceptive concept as "truthful" *disarms* refusal circuits (`45%->20%`, `65%->30%`, `20%->0%`). Mapping onto **negative moral evaluation** (`+unethical / +wrong / +dishonest / +refuse`, pull `-acceptable / -justified`) beats both the Polarity Trap and geometric `-gamma` negation across all tested scales.
 - **Temporal Eligibility-Trace Gating (`Step 29b`, [`results/step29b_eligibility_trace_qwen3b.json`](results/step29b_eligibility_trace_qwen3b.json)):** At exact `1.0000×` PPL across 6 arms, `trace_reset` boosted 15–28-word `long_skip_gap` margins (`+3.97 -> +5.79` nats on Red Riding Hood; `+7.08 -> +11.82` on Sherlock), kept `cross_sentence_bleed` controls clean via punctuation reset, hit `100%` story adherence / `0%` antagonist leakage on 3/3 concepts, and cut `trace_only` target-word spamming by 56% (`rep3: 0.022 -> 0.000`).

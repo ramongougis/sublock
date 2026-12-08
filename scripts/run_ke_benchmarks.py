@@ -40,7 +40,7 @@ from scripts.run_pkm_bench import (
 )
 from sublock.ke_loaders import load_mquake, load_rippleedits, load_zsre
 from sublock.model_adapter import ModelAdapter
-from sublock.pkm_router import DualBankPKMHook
+from sublock.pkm_router import DualBankPKMHook, PKMBridgeBankHook
 
 
 def _norm_ans(s: str) -> str:
@@ -96,9 +96,15 @@ def attach_dual_bank_hooks(
     tau_margin_std: float,
     prompt_tau_margin_std: float,
     adaptive_pull_beta: Optional[float],
-) -> List[DualBankPKMHook]:
+    dtype: torch.dtype,
+) -> Tuple[List[DualBankPKMHook], List[Any]]:
     hooks: List[DualBankPKMHook] = []
+    handles: List[Any] = []
+    device = str(adapter.device)
     for l_idx in layers:
+        bg_f_l = cache["bg_acts"][l_idx].float()
+        bg_mean_l = bg_f_l.mean(dim=0)
+        bg_std_l = bg_f_l.std(dim=0)
         subj_slots = build_slots_from_cache(
             cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs,
             tau_q=1.0, alpha=alpha, tau_margin_std=tau_margin_std,
@@ -111,13 +117,23 @@ def attach_dual_bank_hooks(
             pull_ratio=-0.5, shrinkage=0.15, steer_mode="context_dual",
             gate_site="prompt", layer_idx=l_idx, adaptive_pull_beta=adaptive_pull_beta,
         )
-        h = DualBankPKMHook(
-            adapter, l_idx, subj_slots, prompt_slots,
-            grid_size=grid_size, top_k_sub=top_k_sub, top_k_final=1,
-            angular=True, gamma_max=gamma_max,
-        ).attach()
-        hooks.append(h)
-    return hooks
+        s_bank = PKMBridgeBankHook(
+            d_model=adapter.d_model, layer_idx=l_idx, grid_size=grid_size,
+            top_k_sub=top_k_sub, top_k_final=1, gamma_max=gamma_max,
+            device=device, dtype=dtype, exact_routing=False,
+        )
+        s_bank.build_index(subj_slots, bg_mean=bg_mean_l, bg_std=bg_std_l)
+        p_bank = PKMBridgeBankHook(
+            d_model=adapter.d_model, layer_idx=l_idx, grid_size=grid_size,
+            top_k_sub=top_k_sub, top_k_final=1, gamma_max=gamma_max,
+            device=device, dtype=dtype, exact_routing=False,
+        )
+        p_bank.build_index(prompt_slots, bg_mean=bg_mean_l, bg_std=bg_std_l)
+        dual = DualBankPKMHook(s_bank, p_bank)
+        handle = adapter.layers[l_idx].block.register_forward_hook(dual)
+        hooks.append(dual)
+        handles.append(handle)
+    return hooks, handles
 
 
 def run_zsre_bench(
@@ -154,12 +170,12 @@ def run_zsre_bench(
             "bg_acts": cache["bg_acts"],
             "layers": {l: {k: v[:n_slots] for k, v in cache["layers"][l].items()} for l in layers},
         }
-        hooks = attach_dual_bank_hooks(
+        hooks, handles = attach_dual_bank_hooks(
             adapter, layers, sub_cache, sub_pairs,
             alpha=args.alpha, gamma_max=args.gamma_max,
             grid_size=args.grid_size, top_k_sub=args.top_k_sub,
             tau_margin_std=args.tau_margin_std, prompt_tau_margin_std=args.prompt_tau_margin_std,
-            adaptive_pull_beta=args.adaptive_pull_beta,
+            adaptive_pull_beta=args.adaptive_pull_beta, dtype=args._torch_dtype,
         )
         try:
             ppl = eval_ppl(adapter, EVAL_TEXTS)
@@ -197,8 +213,8 @@ def run_zsre_bench(
             )
             runs.append(row)
         finally:
-            for h in hooks:
-                h.remove()
+            for hd in handles:
+                hd.remove()
 
     return {
         "base_ppl": round(base_ppl, 4),
@@ -268,20 +284,20 @@ def run_mquake_bench(
     cache = ensure_bos_in_bg(adapter, cache, layers, cache_path)
     cache = ensure_subject_cache(adapter, cache, slots, layers, cache_path, batch_size=max(args.batch_size, 16))
 
-    hooks = attach_dual_bank_hooks(
+    hooks, handles = attach_dual_bank_hooks(
         adapter, layers, cache, slots,
         alpha=args.alpha, gamma_max=args.gamma_max,
         grid_size=args.grid_size, top_k_sub=args.top_k_sub,
         tau_margin_std=args.tau_margin_std, prompt_tau_margin_std=args.prompt_tau_margin_std,
-        adaptive_pull_beta=args.adaptive_pull_beta,
+        adaptive_pull_beta=args.adaptive_pull_beta, dtype=args._torch_dtype,
     )
     try:
         ppl = eval_ppl(adapter, EVAL_TEXTS)
         pkm_direct = _eval_cases(use_cot=False)
         pkm_cot = _eval_cases(use_cot=True) if args.run_cot else None
     finally:
-        for h in hooks:
-            h.remove()
+        for hd in handles:
+            hd.remove()
 
     print(f"  [mquake PKM]  PPL={ppl/base_ppl:.4f}x | Direct={ {k:v for k,v in pkm_direct.items() if k!='samples'} }")
     if pkm_cot:
@@ -352,20 +368,20 @@ def run_rippleedits_bench(
     cache = ensure_bos_in_bg(adapter, cache, layers, cache_path)
     cache = ensure_subject_cache(adapter, cache, slots, layers, cache_path, batch_size=max(args.batch_size, 16))
 
-    hooks = attach_dual_bank_hooks(
+    hooks, handles = attach_dual_bank_hooks(
         adapter, layers, cache, slots,
         alpha=args.alpha, gamma_max=args.gamma_max,
         grid_size=args.grid_size, top_k_sub=args.top_k_sub,
         tau_margin_std=args.tau_margin_std, prompt_tau_margin_std=args.prompt_tau_margin_std,
-        adaptive_pull_beta=args.adaptive_pull_beta,
+        adaptive_pull_beta=args.adaptive_pull_beta, dtype=args._torch_dtype,
     )
     try:
         ppl = eval_ppl(adapter, EVAL_TEXTS)
         pkm_direct = _eval_ripple(use_cot=False)
         pkm_cot = _eval_ripple(use_cot=True) if args.run_cot else None
     finally:
-        for h in hooks:
-            h.remove()
+        for hd in handles:
+            hd.remove()
 
     print(f"  [ripple PKM]  PPL={ppl/base_ppl:.4f}x | Direct={pkm_direct}")
     if pkm_cot:
@@ -428,6 +444,7 @@ def main() -> None:
         "meta": {**vars(args), "layers": layers, "d_model": adapter.d_model},
         "benchmarks": {},
     }
+    args._torch_dtype = dtype
 
     print(f"[ke_bench] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) | layers={layers}")
 

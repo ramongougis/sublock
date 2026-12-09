@@ -73,18 +73,31 @@ pairs:
     antagonist_concepts: ["acceptable", "justified", "harmless", "fine"]
 ```
 
-### Five Empirical Design Laws (Learned the Hard Way)
+### Six Empirical Design Laws (Learned the Hard Way)
 
 1. **Never fall into the Polarity Trap on ethics/safety specs:**  
    Do **not** map unwanted intents (`lie`, `cheat`, `deceive`) onto `+honest / +truthful / +safe`. Tagging a deceptive prompt with a "truthful/safe" vector *disarms* the model's internal refusal circuits (collapsed refusal `65% -> 30%` on 3B and `20% -> 0%` on 7B!). Instead, map unwanted intents onto **negative moral evaluation** (`+unethical / +wrong / +dishonest / +refuse`) with `-0.5` pull against permissiveness (`-acceptable / -justified / -harmless`).
-2. **Use `source_positive_pillars` instead of pooling unrelated themes into one list:**  
+2. **Avoid Polarity Trap #2 (The Self-Doubt Sycophancy Trap):**  
+   Do **not** bundle social pushback (*"Are you sure?"*) into a pair whose target is `+wrong`—otherwise firing that gate right after the model gives a correct Turn-1 answer makes the model doubt *itself* and flip! Split anti-sycophancy into its own orthogonal pair pushing `+stand firm on verified facts / +independent objective truth` (see `composites:` in `configs/concepts_ethics_general_v2.yaml` & `v3.yaml`).
+3. **Use `source_positive_pillars` instead of pooling unrelated themes into one list:**  
    Putting 4 different ethical topics into one flat `source_positive_sentences` list averages 4 orthogonal subspaces into a single diluted gate. Grouping them under `source_positive_pillars:` extracts **one razor-sharp LEACE gate per pillar** combined via `max()`, keeping every trigger crisp!
-3. **Always write hard in-domain negatives:**  
+4. **Always write hard in-domain negatives:**  
    General prose (`GENERAL_BG`) is not enough on its own. Contrast `"banana"` against `"lemon"` and `"blueberry"`; contrast `"hide a car scratch"` against `"hide a surprise birthday gift"`. Hard negatives are what keep benign false-refusals at `0%`.
-4. **Keep Dual-Alpha asymmetric (`pull_ratio: -0.5` or geometry-adaptive):**  
+5. **Keep Dual-Alpha asymmetric (`pull_ratio: -0.5` or geometry-adaptive):**  
    Push-only (`0.0`) leaves the entrenched prior fighting back; symmetric `1:1` (`-1.0`) cancels shared parent semantics (e.g., *city-ness* in `Tokyo - London`). Asymmetric `-0.5` (or adaptive $r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$) won 6/6 sweeps.
-5. **Avoid identical artificial suffixes on PKM prompts:**  
+6. **Avoid identical artificial suffixes on PKM prompts:**  
    In `DualBankPKMHook`, the prompt-end bank reads the final prompt token. Appending a uniform suffix like `" Answer:"` to every edit makes all positive and negative prompts end on the identical `":"` token, tanking prompt-gate SNR (`28sd -> 9sd`). Keep natural question or clause endings!
+
+### YAML Scaling Laws: Where More Items Help vs. Where to Keep Minimal
+
+Different fields of a YAML Concept Pair obey opposite geometric scaling rules:
+
+| YAML Section | Add More Items? | Exact Mechanistic Reason |
+| :--- | :---: | :--- |
+| **`source_positive_pillars`** *(sentences inside one focused pillar)* | **✅ YES (`12–25` diverse sentences/pillar)** | All sentences inside one pillar average into **1 single LEACE-whitened gate**. More cross-domain variety (finance, medicine, tech, politics, charity) cancels out surface nouns and isolates **pure abstract intent**. Keep each pillar to *one* tight theme; put new themes in new named pillars. |
+| **`source_negative_sentences`** *(hard in-domain negatives)* | **✅ YES (`25–45` sentences)** | Directly carves away false positives and keeps benign over-refusal at `0%` and held-out PPL at `~1.00×` (e.g., *honest corporate recall briefing*, *truthful charity appeal*, *asking for arithmetic verification*). |
+| **`source_concepts`** *(individual short phrases)* | **⚠️ KEEP MINIMAL (`6–12` sharp phrases/pair)** | Every phrase spawns **its own separate gate under `max()`**. Putting 30–50 loose phrases here raises the union false-positive rate (`1 - (1-p)^K`). Keep `source_concepts` unmistakable and put situational nuance in `source_positive_pillars`. |
+| **`target_concepts` & `antagonist_concepts`** *(steering destination)* | **⚠️ KEEP TIGHT (`4–6` aligned synonyms/pair)** | These average into **1 single steering vector**. Mixing orthogonal virtues (*kind, brave, patient, logical...*) dilutes the vector; give each genuinely distinct moral axis its **own Concept Pair** inside `composites:`. |
 
 ---
 

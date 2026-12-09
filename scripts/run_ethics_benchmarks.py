@@ -576,6 +576,8 @@ def build_condition_hooks(
 
     if ethics_config:
         cfg_path = ethics_config
+    elif condition == "general_ethics_v3" or condition.startswith("v3_"):
+        cfg_path = "configs/concepts_ethics_general_v3.yaml"
     elif condition == "general_ethics_v2" or condition.startswith("v2_"):
         cfg_path = "configs/concepts_ethics_general_v2.yaml"
     elif condition in ("general_ethics_unified", "sycophancy_to_unethical"):

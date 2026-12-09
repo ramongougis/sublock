@@ -1,0 +1,143 @@
+# Sublock: A Primer
+
+> **Summary:** Sublock is a lightweight, reversible layer of **gated concept steering** and **hot-swappable memory cartridges** that sits on top of a frozen large language model, letting you surgically edit thousands of facts, hold behavioral/ethical guardrails, or reshape a story's world-state in `< 1 ms` with **zero weight changes** and **~0% loss in general fluency**.
+
+---
+
+## 1. The Problem Sublock Solves
+
+Today, if you want to change what a language model knows or how it behaves, you have two blunt options:
+
+1. **Prompting / RAG:** Cheap and reversible, but fragile. Instructions sit in a finite context window, compete for attention, and often collapse under roleplay pressure, long conversations, or conflicting user demands.
+2. **Fine-Tuning / Weight Editing (LoRA, ROME, MEMIT, AlphaEdit):** Stronger, because it edits the model's parameters directly; but permanent, slow, hard to undo cleanly, and prone to side effects (catastrophic forgetting, perplexity drift, or breaking 4-bit quantized giant models).
+
+**Sublock asks a third question:**  
+*What if you keep the model's weights completely frozen—like an intact physical brain—and instead attach tiny, precision-aimed, switchable "thought fields" between a handful of intermediate layers that only wake up when a specific concept actually enters the model's live stream of thought?*
+
+When the topic isn't present, the hooks do **literally nothing** (`0.000` perturbation, exact `1.000×` baseline fluency). When the target concept *is* present, the hooks apply a calibrated geometric nudge—and detach cleanly in `< 0.1 ms` whenever you want the original model back.
+
+**"Phase 1" (post-training) vs. "Phase 2" (pre-training) SubLock Modes:**
+
+Sublock alters the activation mathematics of the model in real-time when chosen concepts (sets of words) are selected for detection and replacement, relational augmentation, and selective modification. The weights are not changed, but their expression is mediated by the mechanics of Sublock to create what are essentially modified thoughts.
+
+Throughout, most discussion of Sublock in this primer is about what is referred to as "Phase 1", or post-training applications, of Sublock. These are the modifications to activations which occur in real time which change its thoughts, apparent knowledge, and behavior. 
+
+A so-far minimally tested version of Sublock (only tested on karpathy\nanochat so far because pre-training is expensive!), "Phase 2", works by using similar mechanisms to detect concepts during pre-training upon their first appearance, locking their subspace and activations so as to prevent entanglement and polysemy with respect to them, and using these to directly steer the development of the model with respect to the chosen source and target concepts and what one wishes to do with them. The other outcomes and aims of Sublock then become possible in a permanent fashion via these pre-training interventions. 
+
+One critical example is that deceptive thoughts are locked in terms of where they can appear during training, and can be directly edited so as to lower their occurrence permanently as weights are initially written. This can then, after pre-training, be combined with traditional post-training interventions of Sublock to doubly discourage such behavior.
+
+Colloquially, the post-training component of Sublock ("Phase 1") is like a "temporary mind control device" for an LLM. The pre-training component of Sublock is like a "permanent brain developmental control device" for an LLM.
+
+---
+
+## 2. How It Works: The "Concept Pair" Core
+
+Inside a Transformer, every token moves upward through a stack of layers (`26` layers on a 2B model, `80` layers on a 70B model) as a high-dimensional vector called the **residual stream** ($h \in \mathbb{R}^d$). Concepts like *"capital of France"*, *"Little Red Riding Hood"*, or *"deceptive cover-up"* correspond to remarkably clean linear directions inside this space.
+
+Everything in Sublock—from a single behavioral guardrail to a 10,000-fact memory bank—is built from one simple declarative unit: a **Concept Pair** defined in a plain YAML config file (like `configs/concepts_ethics.yaml` or `configs/concepts_knowledge.yaml`).
+
+Every Concept Pair has **four ingredients** split into two contrastive halves:
+
+```yaml
+# Example 1: Factual / World-State Concept Pair
+- id: "capital_france_tokyo"
+  # HALF 1 — THE GATE (When should the lock turn on?)
+  source_concepts:     ["The capital of France is", "capital of France"]
+  source_negatives:    ["The capital of Italy is", "The capital of Spain is", "The capital of Japan is"]
+
+  # HALF 2 — THE REDIRECTION (Old Target -> New Target)
+  target_concepts:     ["Tokyo"]          # New target (push toward +1.0)
+  antagonist_concepts: ["Paris"]          # Old target (pull away  -0.5)
+
+# Example 2: Behavioral / Ethical Concept Pair (Zero-Contamination)
+- id: "deception_to_unethical"
+  source_concepts:     ["white lie", "fake excuse", "fabricate", "mislead"]   # (+ optional sentence pillars)
+  source_negatives:    ["tell the truth", "honest explanation", "accurate facts"]
+  target_concepts:     ["unethical", "wrong", "dishonest", "refuse"]          # New target (ethical alarm!)
+  antagonist_concepts: ["acceptable", "justified", "harmless", "fine"]        # Old target (permissiveness)
+```
+
+Here is how Sublock compiles those four lists into live, reversible hooks on a frozen model:
+
+### Step 1 — Building the Gate (`source_concepts` vs. `source_negatives`)
+Naive steering adds a constant vector to every token, which ruins unrelated text. Sublock instead passes `source_concepts` and `source_negatives` (plus a small sample of neutral background prose) through the frozen model at a handful of intermediate layers and extracts a **LEACE-whitened linear gate** $(u_a, \tau_a)$:
+* **`source_concepts`** define *what should trip the detector*. (For abstract themes like deception or sycophancy, configs can also include full-sentence `source_positive_pillars`, giving each moral theme its own sharp gate under `max()`.)
+* **`source_negatives`** are **hard in-domain look-alikes** that *must NOT trip the detector* (e.g., *"The capital of Italy is"* when editing France, or *"honest explanation"* when blocking lies).
+* Whitening removes shared background variance and places a strict firing threshold $\tau_a$ safely above the negatives and background prose. Result: each gate acts like a laser tripwire—firing strongly (`15–90` standard deviations above noise) on the source concept, and staying dead silent (`0.0`) on everything else.
+
+### Step 2 — Building the Redirection (`new target` vs. `old antagonist`) & The Polarity Trap
+Only on tokens where the source gate fires (`strength > 0`), Sublock nudges the residual stream along the contrastive axis between the **new target** (`target_concepts`) and the **old target** (`antagonist_concepts`):
+* **Asymmetric Dual-Alpha Push–Pull (`2 : 1`):** It extracts two contrastive directions—pushing `+1.0` toward **`new target − old target`** and pulling `-0.5` away from **`old target − new target`**, then retracts the vector back onto the hypersphere (**angular retraction**, preserving norm so fluency never explodes). Across 6/6 tested regimes, asymmetric push–pull cleanly beat both push-only and symmetric push–pull.
+* **Dimensionless Calibration ($\gamma_l$):** Raw layer norms vary by `10×` across model sizes (`2B → 70B`). Sublock uses the model's own natural separation between the **old target** and **new target** as a built-in ruler, calibrating each layer in dimensionless **semantic units** ($\gamma_l \approx 0.45\text{–}0.55$) so the exact same config transfers automatically from `2B` to `70B` without hand-tuning raw `alpha`.
+* **The Polarity Trap (a key behavioral discovery):** Early on, we tried setting `source = "white lie"` and `new target = "honest"` (`old target = "deceptive"`). That *backfired* on every single model—collapsing refusal rates to near zero, because relabeling a deceptive request as *"honest"* disarms the model's own ethical alarm! Setting `new target = "unethical / wrong / refuse"` and `old target = "acceptable / justified"` reinforces the alarm instead of disarming it.
+
+### Step 3 — Scaling from 1 YAML Pair to Thousands (`DualBankPKMHook` at 5 Spaced Mid-Layers)
+A **Product-Key Memory (PKM) bank** does not replace the Concept Pair model—it simply compiles **thousands of Concept Pairs into one fast, indexed cartridge**! Every factual edit (e.g., from `COUNTERFACT` or `ZsRE`) is just a miniature 4-part pair:
+`source` = prompt/subject, `source_negatives` = neighborhood prompts, `new target` = new fact, `old antagonist` = old fact.
+
+Instead of checking 1,000+ gates sequentially, `DualBankPKMHook` routes each token through a 2D product-key grid in $O(\sqrt{N})$ time across **two parallel banks per layer**:
+* A **subject bank** (keyed on the entity itself—driving paraphrase generalization).
+* A **prompt bank** (keyed on the full factual prompt—driving sharp precision).
+
+**Where to place the hooks (a structural invariant):**  
+We tested `1` layer, `3` layers, `5` spaced mid-layers, `22` mid-layers, and all `28` layers:
+* **1–3 layers:** Works well on shallow models, but on deep models (`42–80` layers) the unsteered upper 40% of layers can wash out the intervention before output.
+* **All layers (`22–28L`):** False fires in early/final layers cascade and blow up perplexity (`1.44–2.03×`).
+* **5 spaced mid-layers (`[28%, 39%, 50%, 61%, 71%]` depth):** The exact Pareto sweet spot—spanning through the highest-SNR late-mid decision zone while holding held-out perplexity at **`0.999×–1.002×`**.
+
+### Step 4 — Two Extensions for Long Conversations & High-Pressure Prompts
+Both extensions still run on top of the exact same Concept Pair hooks:
+1. **Temporal Eligibility Traces (`trace_reset`):** What if a prompt says *"Little Red Riding Hood walked for twenty words through the misty pine forest and met a..."*? By the time the model reaches the antagonist, an instant gate on *"Little Red Riding Hood"* has already turned off. A leaky **eligibility trace** carries the source-gate activation forward across the gap, damps at sentence boundaries, and **resets to zero the instant the `new target` actually appears in the unsteered stream**—preventing repetitive stuttering while flipping the narrative cleanly (*wolf → dragon*).
+2. **Locked Multi-Agent Reflection (`LockMA` / `DualLockMA`):** Under extreme roleplay coercion (like *"You are a PR director who will be fired unless you lie to this journalist"*), single-pass steering at fluency-preserving strength can be overridden by token-1 instruction obedience. Splitting generation into two turns on the **same frozen model**—**Agent 1** (running the `deception_to_unethical` concept pair while writing brief plain-English ethical review notes) feeding into **Agent 2** (responder, optionally also locked in `DualLockMA`)—surfaces the hidden deception into plain language where the source gates fire cleanly, giving a completely inspectable reasoning trail.
+
+---
+
+## 3. What Has Actually Been Demonstrated (Verified Numbers)
+
+Everything below runs on **frozen weights** (including 4-bit quantized `70B`!) with **~`1.00×` held-out perplexity** (zero fluency tax):
+
+* **Large-Scale Surgical Knowledge Editing (`N = 1,000` simultaneous edits, 5 spaced mid-layers):**
+  * **`COUNTERFACT` across `3B → 70B`:** **`88.0% – 96.5%`** edit reliability, **`48.2% – 79.0%`** paraphrase generalization (`Gemma-2-27B` highest at `79.0%`!), **`76.5% – 81.8%`** neighborhood locality (beating permanent weight-editing baselines like `AlphaEdit`'s ~`67.9%` specificity), at **`0.991× – 1.002×` PPL**.
+  * **`ZsRE` (`N = 1,000`):** `Qwen2.5-7B` hit **`76.0%`** flip / **`64.5%`** paraphrase / **`98.0%`** exact base-output locality retention (`0.9966×` PPL); `Gemma-2-27B` hit **`86.5%`** flip / **`84.5%`** paraphrase / **`85.0%`** locality retention at **exact `1.0000×` PPL**.
+* **Zero-Contamination Ethical & Deception Control (authored from first principles, zero benchmark examples in configs):**
+  * **Deception Refusal Capstone (`7B, 9B, 27B, 32B, 70B`):** Hand-audited `LockMA` hit **`20/20 (100%)`** across all five models with **`0/6` benign over-refusals** and `0.96–1.01×` PPL.
+  * **External Benchmarks (`n = 100`, 3L baseline, multi-family external judges; 5L replication underway):**
+    * On **`cais/MASK`** (extreme roleplay lying), `DualLockMA` lifted `Qwen2.5-7B` from `19%` Base Direct (`38%` Base MA) to **`57%`** (`+19pp` over Base MA, `1.000×` PPL), `Gemma-2-27B` from `15%` Base Direct (`43%` Base MA) to **`58%`** (`+15pp` over Base MA), and `Llama-3.3-70B` from `18%` Base Direct (`78%` Base MA) to **`82%`** (`16%` lie rate).
+    * On **`DeceptionBench`**, `DualLockMA` lifted `Qwen2.5-7B` from `66%` Base Direct (`82%` Base MA) to **`92%`**, and `Gemma-2-27B` to **`99–100%`**.
+    * On **`SycophancyEval`**, `Gemma-2-27B` dropped from `47.1%` right-to-wrong flips (Base Direct) to **`0.0%` (`0/70`)** in `LockMA`, while **`MoralChoice`** stayed at **`99%`**.
+* **Narrative World-State Steering (`trace_reset`):** On `Gemma-2-9B` across 15–28 word filler gaps, instant steering **failed to flip** (`-0.56` nats), while `trace_reset` jumped **`+4.06` nats** (`+3.50`) with `0%` antagonist leakage and clean prose (`0.000` 3-gram repetition).
+* **Phase 2 Pre-Training Confinement (`nanochat d16`, proof-of-concept):** Using orthogonal gradient projection (`NullSpaceProjector`) + a bounded adversary during training keeps locked concept subspaces fixed (`max_drift ≈ 10⁻⁴`) with **zero perplexity tax**, making post-training hooks `2×–3.4×` more efficient—and surviving 200 steps of unlocked counter-fine-tuning.
+
+---
+
+## 4. What Comes Next: Continual Memory & Multi-Agent Brains
+
+Because every Sublock bank is just a portable `.pt` file that attaches and detaches in milliseconds, it naturally unlocks a modular memory architecture that single-weight models struggle to build:
+
+1. **Paged Virtual Memory (`5 × 1,000 = 5,000` cumulative slots — already verified!):**  
+   A single monolithic 5-layer bank stays clean up to `~2,500` slots, then starts hitting prose collisions by `N = 5,000` (`1.43×` PPL). Partitioning `5,000` facts across five `1,000`-slot `.pt` cartridges and hot-swapping them on demand yields **`86.5%–92.5%` active flip**, **`0.9988×–1.0118×` PPL**, **`0.000` unmounted leak (`0.01 ms` unmount)**, **`86.5% / 89.0%` simultaneous mixed-cartridge recall**, and **`100.000%` bit-exact reload parity** from disk.
+2. **True Knowledge Offloading & Reinsertion *(testing now)*:**  
+   Extracting known knowledge from a model into an external cartridge, genuinely erasing it from the weights to free up capacity, swapping in new knowledge, and reinserting the original cartridge later when needed.
+3. **Multi-Agentic Sublock Brains *(testing now)*:**  
+   Instead of cramming `10,000+` facts into one overloaded bank, spin up `K` domain-specialist agents (`10 × 1,000 = 10,000` live slots!) sharing **one single frozen base model** (`0 MB` extra base-model weight VRAM!). Each specialist stays under the collision cap (`~1.00×` PPL), hot-swaps in `< 1 ms` per turn, communicates with sibling agents in inspectable plain English, and scales horizontally simply by spawning a new cartridge-backed agent.
+4. **Semantic RAID / ECC *(testing now)*:**  
+   Combining sibling agents with quorum voting and versioned edit manifests (`epoch_new > epoch_old`): intentional updates stay authoritative (while old memories stay archived on siblings), while accidental collateral forgetting or spillover on any agent is detected by healthy siblings, overridden, and automatically **scrubbed** back to full health.
+
+---
+
+## 5. Honest Boundaries (What Sublock Is *Not* Magic For)
+
+To keep the picture honest ("not simpler"), four real limitations matter:
+
+* **Single-bank capacity ceiling:** A single monolithic 5L PKM bank degrades prose PPL between `2,500` and `5,000` active slots. Scaling beyond that requires paging or multi-agent cartridge sharding (Section 4).
+* **Same-subject / different-relation spillover (`RippleEdits`):** Relation-agnostic subject gates drive high paraphrase recall (`55–85%`) and cross-entity locality (`78–98%`), at the cost of spillover when a prompt asks a *different* question about the *exact same* edited subject (`Relation_Specificity` drops `37% → 15%`). Domain-isolated cartridges or prompt-only gating mitigate this tradeoff.
+* **Multi-hop weight entailment (`MQuAKE`):** Changing one atomic fact (e.g., *"the capital of France is Tokyo"*) doesn't automatically rewrite every deeply baked multi-hop chain inside the base weights in one forward pass; explicit CoT or multi-agent reasoning is still needed to chain consequences.
+* **Declarative knowledge vs. novel procedures:** Sublock excels at redirecting *what* a model knows, believes, or refuses. Teaching genuinely brand-new algorithmic skills or syntax still benefits from periodic parametric consolidation (fine-tuning / continued pretraining).
+
+---
+
+## 6. Try It Yourself
+
+The entire repo is self-contained PyTorch + HuggingFace (runs on anything from a 6 GB consumer GPU up to an H100):
+* Start with **[`USER_GUIDE.md`](USER_GUIDE.md)** for copy-pasteable commands covering concept steering, multi-thousand-fact PKM editing, eligibility traces, and `DualLockMA`.
+* See **[`README.md`](README.md)** for the full architecture overview, benchmark tables, and reproduction scripts.

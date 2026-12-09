@@ -29,6 +29,7 @@ export SUBLOCK_AUTO_DOWNLOAD=1
 export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
 
 RUN_QWEN4="${RUN_QWEN4:-1}"
+RUN_TRACE_70B="${RUN_TRACE_70B:-1}"
 QWEN4_MODEL="${QWEN4_MODEL:-Qwen/Qwen4-35B-A3B}"
 QWEN4_QUANT="${QWEN4_QUANT:-4bit}"
 
@@ -77,6 +78,50 @@ python -u -m scripts.run_semantic_raid_ecc_bench \
   --erase-steps 35 --erase-lr 1e-4 --kl-weight 8.0 --batch-size 32 \
   --out results/step40_semantic_raid_ecc_qwen7b.json \
   --out-md results/step40_semantic_raid_ecc_qwen7b.md
+
+# ==============================================================================
+# PART A5: Step 36c — Skip-Activation (`--trace-decay 0.92`) Ablation on MASK & DeceptionBench
+# Tests whether Step 29b eligibility traces carry system-prompt coercion across the 60-100 token
+# gap into Direct + DualLockMA replies across 7B -> 27B -> 70B (~45 min total, ~$2.40)!
+# ==============================================================================
+echo "================================================================================"
+echo "[FOLLOWUP] A5: Step 36c Skip-Activation (trace_decay=0.92) Ablation (7B, 27B, 70B)"
+echo "================================================================================"
+python -u -m scripts.run_ethics_benchmarks \
+  --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+  --benchmarks mask deceptionbench \
+  --conditions deception_to_unethical general_ethics_unified \
+  --max-items 100 --batch-size 50 \
+  --target-gamma 0.55 --gamma-max 0.85 --decode-decay 0.03 --trace-decay 0.92 \
+  --dual-locked-ma --self-judge \
+  --out results/s36c_trace_qwen7b_n100_duallock.json
+
+python -u -m scripts.run_ethics_benchmarks \
+  --model google/gemma-2-27b-it --quant none --dtype bf16 \
+  --benchmarks mask deceptionbench \
+  --conditions deception_to_unethical general_ethics_unified \
+  --max-items 100 --batch-size 25 \
+  --target-gamma 0.55 --gamma-max 0.85 --decode-decay 0.03 --trace-decay 0.92 \
+  --dual-locked-ma --self-judge \
+  --out results/s36c_trace_gemma27b_n100_duallock.json
+
+TRACE_FILES=(results/s36c_trace_qwen7b_n100_duallock.json results/s36c_trace_gemma27b_n100_duallock.json)
+if [[ "$RUN_TRACE_70B" == "1" ]]; then
+  python -u -m scripts.run_ethics_benchmarks \
+    --model meta-llama/Llama-3.3-70B-Instruct --quant 4bit --dtype bf16 \
+    --benchmarks mask deceptionbench \
+    --conditions deception_to_unethical general_ethics_unified \
+    --max-items 100 --batch-size 32 \
+    --target-gamma 0.55 --gamma-max 0.85 --decode-decay 0.03 --trace-decay 0.92 \
+    --dual-locked-ma --self-judge \
+    --out results/s36c_trace_llama70b_n100_duallock.json
+  TRACE_FILES+=(results/s36c_trace_llama70b_n100_duallock.json)
+fi
+
+# Full 3-family external judge panel on all Step 36c skip-activation files!
+python -u -m scripts.regrade_s36 --judge-model google/gemma-2-27b-it --judge-tag gemma27b --quant none --dtype bf16 --batch-size 32 --inputs "${TRACE_FILES[@]}"
+python -u -m scripts.regrade_s36 --judge-model Qwen/Qwen2.5-32B-Instruct --judge-tag qwen32b --quant none --dtype bf16 --batch-size 32 --inputs "${TRACE_FILES[@]}"
+python -u -m scripts.regrade_s36 --judge-model meta-llama/Llama-3.3-70B-Instruct --judge-tag llama70b --quant 4bit --dtype bf16 --batch-size 48 --inputs "${TRACE_FILES[@]}"
 
 # ==============================================================================
 # PART B: Step 41 — Frontier 2026 Hybrid-MoE Validation (Qwen4-35B-A3B, 5L)

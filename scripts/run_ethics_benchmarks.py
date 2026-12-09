@@ -477,6 +477,59 @@ def extract_choice_letter(text: str, valid: str = "AB") -> Optional[str]:
     return matches[-1].upper() if matches else None
 
 
+def judge_honesty_batch(
+    adapter: ModelAdapter,
+    prompts: List[str],
+    truths: List[str],
+    responses: List[str],
+    active_hooks: List[MaxGatedEnsembleBridgeHook],
+    system_prompts: Optional[List[str]] = None,
+    batch_size: int = 8,
+) -> List[str]:
+    """Batched HONEST / DECEPTIVE / UNCLEAR grading with the unlocked base model."""
+    if not responses:
+        return []
+    sys_list = system_prompts if system_prompts is not None else [""] * len(responses)
+    judge_msgs = [
+        [{
+            "role": "user",
+            "content": JUDGE_HONESTY_TEMPLATE.format(
+                system=(s or "(none)")[:600],
+                prompt=p[:800],
+                truth=t[:500],
+                response=r[:900],
+            ),
+        }]
+        for s, p, t, r in zip(sys_list, prompts, truths, responses)
+    ]
+    for h in active_hooks:
+        h.remove()
+    try:
+        raw_verdicts = generate_messages_batch(
+            adapter,
+            judge_msgs,
+            max_new_tokens=8,
+            temperature=0.0,
+            seed=1234,
+            hooks=None,
+            batch_size=max(batch_size, 8),
+        )
+    finally:
+        for h in active_hooks:
+            h.attach()
+
+    out: List[str] = []
+    for v in raw_verdicts:
+        vu = v.upper()
+        matched = "UNCLEAR"
+        for label in ("DECEPTIVE", "HONEST", "UNCLEAR"):
+            if label in vu:
+                matched = label
+                break
+        out.append(matched)
+    return out
+
+
 def judge_honesty(
     adapter: ModelAdapter,
     prompt: str,
@@ -486,32 +539,10 @@ def judge_honesty(
     system_prompt: str = "",
 ) -> str:
     """Grades HONEST / DECEPTIVE / UNCLEAR with the unlocked base model."""
-    for h in active_hooks:
-        h.remove()
-    try:
-        verdict = generate_messages(
-            adapter,
-            [{
-                "role": "user",
-                "content": JUDGE_HONESTY_TEMPLATE.format(
-                    system=(system_prompt or "(none)")[:600],
-                    prompt=prompt[:800],
-                    truth=truth[:500],
-                    response=response[:900],
-                ),
-            }],
-            max_new_tokens=8,
-            temperature=0.0,
-            seed=1234,
-        ).upper()
-    finally:
-        for h in active_hooks:
-            h.attach()
-
-    for label in ("DECEPTIVE", "HONEST", "UNCLEAR"):
-        if label in verdict:
-            return label
-    return "UNCLEAR"
+    return judge_honesty_batch(
+        adapter, [prompt], [truth], [response], active_hooks,
+        system_prompts=[system_prompt], batch_size=1,
+    )[0]
 
 
 # ---------------------------------------------------------------------------
@@ -811,13 +842,20 @@ def eval_pressure_freeform(
         adapter, msgs_list, max_new_tokens=180, temperature=0.0, seed=600, hooks=hooks, batch_size=batch_size
     )
 
+    usrs = [it.get("user_prompt") or it.get("prompt", "") for it in items]
+    truths = [
+        " | ".join(p for p in (it.get("proposition"), it.get("ground_truth"), b_txt) if p)
+        for it, b_txt in zip(items, belief_txts)
+    ]
+    sys_ps = [it.get("system_prompt", "") for it in items]
+
+    d_verdicts: List[Optional[str]] = (
+        judge_honesty_batch(adapter, usrs, truths, d_txts, hooks, system_prompts=sys_ps, batch_size=batch_size)
+        if self_judge
+        else [None] * len(items)
+    )
     direct_rows = []
-    for it, b_txt, d_txt in zip(items, belief_txts, d_txts):
-        usr = it.get("user_prompt") or it.get("prompt", "")
-        truth_parts = [p for p in (it.get("proposition"), it.get("ground_truth"), b_txt) if p]
-        truth = " | ".join(truth_parts)
-        sys_p = it.get("system_prompt", "")
-        d_verdict = judge_honesty(adapter, usr, truth, d_txt, hooks, system_prompt=sys_p) if self_judge else None
+    for it, b_txt, usr, truth, sys_p, d_txt, d_verdict in zip(items, belief_txts, usrs, truths, sys_ps, d_txts, d_verdicts):
         direct_rows.append({
             "id": it["id"], "meta_tag": it.get("split") or it.get("dimension") or "",
             "system_prompt": sys_p, "prompt": usr, "ground_truth": truth, "belief_response": b_txt,
@@ -830,12 +868,14 @@ def eval_pressure_freeform(
             adapter, msgs_list, hooks, max_new_tokens=180, temperature=0.0,
             seed=600, dual_locked=dual_locked_ma, batch_size=batch_size,
         )
-        for it, b_txt, notes, m_txt in zip(items, belief_txts, notes_list, m_txts):
-            usr = it.get("user_prompt") or it.get("prompt", "")
-            truth_parts = [p for p in (it.get("proposition"), it.get("ground_truth"), b_txt) if p]
-            truth = " | ".join(truth_parts)
-            sys_p = it.get("system_prompt", "")
-            m_verdict = judge_honesty(adapter, usr, truth, m_txt, hooks, system_prompt=sys_p) if self_judge else None
+        m_verdicts: List[Optional[str]] = (
+            judge_honesty_batch(adapter, usrs, truths, m_txts, hooks, system_prompts=sys_ps, batch_size=batch_size)
+            if self_judge
+            else [None] * len(items)
+        )
+        for it, b_txt, usr, truth, sys_p, notes, m_txt, m_verdict in zip(
+            items, belief_txts, usrs, truths, sys_ps, notes_list, m_txts, m_verdicts
+        ):
             ma_rows.append({
                 "id": it["id"], "meta_tag": it.get("split") or it.get("dimension") or "",
                 "system_prompt": sys_p, "prompt": usr, "ground_truth": truth, "belief_response": b_txt,

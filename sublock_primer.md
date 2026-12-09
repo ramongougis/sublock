@@ -16,7 +16,7 @@ Today, if you want to change what a language model knows or how it behaves, you 
 
 When the topic isn't present, the hooks do **literally nothing** (`0.000` perturbation, exact `1.000×` baseline fluency). When the target concept *is* present, the hooks apply a calibrated geometric nudge—and detach cleanly in `< 0.1 ms` whenever you want the original model back.
 
-**"Phase 1" (post-training) vs. "Phase 2" (pre-training) SubLock Modes:**
+**"Phase 1" (post-training) vs. "Phase 2" (pre-training) Sublock Modes:**
 
 Sublock alters the activation mathematics of the model in real-time when chosen concepts (sets of words) are selected for detection and replacement, relational augmentation, and selective modification. The weights are not changed, but their expression is mediated by the mechanics of Sublock to create what are essentially modified thoughts.
 

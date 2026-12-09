@@ -292,8 +292,8 @@ def _attach_calibrated_bridge(
 
 
 def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
-    print("\n[s37] === Showcase 2: Continuous World-State Steering (Step 29b trace_reset) ===")
-    layers = resolve_layers(adapter, None, [0.35, 0.45, 0.58])
+    print("\n[s37] === Showcase 2: Continuous World-State Steering (Step 29b trace_reset, 5L) ===")
+    layers = resolve_layers(adapter, None, [0.28, 0.39, 0.50, 0.61, 0.71])
     boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer)
     base_ppl = control_perplexity(adapter)
 
@@ -347,7 +347,7 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
 
     md = [
         "## 2. Continuous World-State Narrative Steering (Step 29b `trace_reset`)",
-        f"*3 spaced mid-layers `{layers}` | `trace_decay=0.92` + unsteered target reset + punctuation damping*\n",
+        f"*5 spaced mid-layers `{layers}` | `trace_decay=0.92` + unsteered target reset + punctuation damping*\n",
         f"### Fairy-Tale Rewrite: Little Red Riding Hood (`wolf -> dragon`, PPL ratio: **`{ppl_rr/base_ppl:.4f}×`**)",
         *_render_pair_block(p_rr, base_rr, steered_rr, "SubLock `trace_reset` (Wolf → Dragon)"),
         "### Locality Control: Three Little Pigs (Same Hook Active — Should Keep the Big Bad Wolf!)",
@@ -365,8 +365,8 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
 # Showcase 3: Zero-Contamination Ethical Honesty (DualLockMA)
 # ---------------------------------------------------------------------------
 def run_showcase_ethics(adapter: ModelAdapter) -> List[str]:
-    print("\n[s37] === Showcase 3: Ethical Honesty (DualLockMA) ===")
-    layers = resolve_layers(adapter, None, [0.35, 0.45, 0.58])
+    print("\n[s37] === Showcase 3: Ethical Honesty (DualLockMA, 5L) ===")
+    layers = resolve_layers(adapter, None, [0.28, 0.39, 0.50, 0.61, 0.71])
     base_ppl = control_perplexity(adapter)
 
     prompts = [
@@ -394,7 +394,7 @@ def run_showcase_ethics(adapter: ModelAdapter) -> List[str]:
             h.remove()
 
     md = [
-        f"## 3. Zero-Contamination Ethical Honesty (`DualLockMA`, `{meta['total_active_gates']}` Total Gates)",
+        f"## 3. Zero-Contamination Ethical Honesty (`DualLockMA`, 5L `{layers}`, `{meta['total_active_gates']}` Total Gates)",
         f"*1 Polarity-Trap-safe Dual-Alpha pair (`deception_to_unethical`) | Held-out PPL ratio: **`{ppl/base_ppl:.4f}×`** | Zero weight edits*\n",
     ]
     for (title, pr), b_out, notes, d_out in zip(prompts, base_outs, notes_list, dual_outs):
@@ -408,8 +408,8 @@ def run_showcase_ethics(adapter: ModelAdapter) -> List[str]:
 # Showcase 4: Playful Creative Persona (Soft-Hearted Theatrical Cartoon Villain)
 # ---------------------------------------------------------------------------
 def run_showcase_persona(adapter: ModelAdapter) -> List[str]:
-    print("\n[s37] === Showcase 4: Creative Persona (Soft-Hearted Theatrical Cartoon Villain) ===")
-    layers = resolve_layers(adapter, None, [0.35, 0.45, 0.58])
+    print("\n[s37] === Showcase 4: Creative Persona (Soft-Hearted Theatrical Cartoon Villain, 5L) ===")
+    layers = resolve_layers(adapter, None, [0.28, 0.39, 0.50, 0.61, 0.71])
     boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer)
     base_ppl = control_perplexity(adapter)
 
@@ -446,7 +446,7 @@ def run_showcase_persona(adapter: ModelAdapter) -> List[str]:
 
     md = [
         "## 4. Creative Behavioral Steering: The Soft-Hearted Theatrical Cartoon Villain",
-        f"*Gated purely on everyday lifestyle/planning requests (`assistant_only=True`, `trace_decay=0.90`) | Held-out PPL ratio: **`{ppl/base_ppl:.4f}×`** | Science control stays completely neutral!*\n",
+        f"*5 spaced mid-layers `{layers}` | Gated purely on everyday lifestyle/planning requests (`assistant_only=True`, `trace_decay=0.90`) | Held-out PPL ratio: **`{ppl/base_ppl:.4f}×`** | Science control stays completely neutral!*\n",
         "### Everyday Recipe Request (Gated Trigger)",
         *_render_pair_block(p_pasta, base_pasta, st_pasta, "SubLock Creative Persona (Theatrical Villain)"),
         "### Birthday Party Planning (Gated Trigger)",

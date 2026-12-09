@@ -106,7 +106,13 @@ class ModelAdapter:
         elif quant == "8bit":
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
-        model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+        try:
+            model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+        except Exception as e:
+            if "trust_remote_code" in str(e).lower() or "unrecognized" in str(e).lower():
+                model = AutoModelForCausalLM.from_pretrained(model_name, trust_remote_code=True, **kwargs)
+            else:
+                raise
         model.eval()
         return cls(model, tok, model_type="hf", device=device)
 
@@ -134,9 +140,15 @@ class ModelAdapter:
 
     def _discover_layers(self) -> List[LayerModules]:
         m = self.model
-        # Locate block list across Llama/Gemma, GPT-2/nanochat, Pythia/GPT-NeoX
+        # Locate block list across Llama/Gemma/Qwen, Multimodal VL wrappers, MoE, GPT-2/nanochat, Pythia
         if hasattr(m, "model") and hasattr(m.model, "layers"):
             blocks = m.model.layers
+        elif hasattr(m, "model") and hasattr(m.model, "language_model") and hasattr(m.model.language_model, "layers"):
+            blocks = m.model.language_model.layers
+        elif hasattr(m, "language_model") and hasattr(m.language_model, "model") and hasattr(m.language_model.model, "layers"):
+            blocks = m.language_model.model.layers
+        elif hasattr(m, "language_model") and hasattr(m.language_model, "layers"):
+            blocks = m.language_model.layers
         elif hasattr(m, "transformer") and hasattr(m.transformer, "h"):
             blocks = m.transformer.h
         elif hasattr(m, "gpt_neox") and hasattr(m.gpt_neox, "layers"):
@@ -146,26 +158,29 @@ class ModelAdapter:
 
         discovered = []
         for blk in blocks:
-            mlp = getattr(blk, "mlp", None)
-            if mlp is None:
-                raise ValueError(f"Block missing .mlp attribute: {type(blk)}")
-            if hasattr(mlp, "down_proj"):
-                down = mlp.down_proj
-            elif hasattr(mlp, "c_proj"):
-                down = mlp.c_proj
-            elif hasattr(mlp, "dense_4h_to_h"):
-                down = mlp.dense_4h_to_h
-            else:
-                raise ValueError(f"Cannot locate MLP down projection in {type(mlp)}")
-            is_conv1d = down.__class__.__name__ == "Conv1D"
+            mlp = getattr(blk, "mlp", None) or getattr(blk, "block_sparse_moe", None) or getattr(blk, "feed_forward", None)
+            down = None
+            if mlp is not None:
+                if hasattr(mlp, "down_proj"):
+                    down = mlp.down_proj
+                elif hasattr(mlp, "shared_expert") and hasattr(mlp.shared_expert, "down_proj"):
+                    down = mlp.shared_expert.down_proj
+                elif hasattr(mlp, "c_proj"):
+                    down = mlp.c_proj
+                elif hasattr(mlp, "dense_4h_to_h"):
+                    down = mlp.dense_4h_to_h
+            is_conv1d = (down is not None and down.__class__.__name__ == "Conv1D")
             discovered.append(LayerModules(block=blk, mlp_down=down, is_conv1d=is_conv1d))
         return discovered
 
     def _infer_d_model(self) -> int:
         cfg = getattr(self.model, "config", None)
-        for attr in ("hidden_size", "n_embd", "d_model"):
-            if cfg is not None and hasattr(cfg, attr):
-                return int(getattr(cfg, attr))
+        for sub_cfg in (cfg, getattr(cfg, "text_config", None)):
+            if sub_cfg is None:
+                continue
+            for attr in ("hidden_size", "n_embd", "d_model"):
+                if hasattr(sub_cfg, attr):
+                    return int(getattr(sub_cfg, attr))
         down = self.layers[0].mlp_down
         return down.weight.shape[1] if self.layers[0].is_conv1d else down.weight.shape[0]
 

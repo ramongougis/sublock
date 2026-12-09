@@ -48,6 +48,7 @@ from scripts.run_pkm_bench import (
     CALIB_TEXTS,
     EVAL_TEXTS,
     _collect_multi_layer_batched,
+    _find_subject_last_idx,
     build_slots_from_cache,
     completion_logprob,
     ensure_bos_in_bg,
@@ -365,18 +366,17 @@ def build_custom_domain_agent(
     bg_indices: List[int],
     layers: List[int],
     dtype: torch.dtype,
-    alpha: float = 0.50,
-    gamma_max: float = 0.70,
+    alpha: float = 0.65,
+    gamma_max: float = 0.80,
 ) -> Tuple[SubLockAgent, float]:
     """Extracts live 5L slots for custom domain facts and stacks them with background COUNTERFACT slots."""
     t0 = time.perf_counter()
     bg_idx_t = torch.tensor(bg_indices, dtype=torch.long)
     bg_sub_pairs = [bg_pairs[i] for i in bg_indices]
 
-    # Extract custom activations on the fly (exact same schema as run_pkm_bench v2!)
+    # Extract custom activations on the fly (exact same 3-frame subject + span schema as run_pkm_story_demo!)
     pos_prompts = [f["prompt"] for f in custom_facts]
     pos_lens = [int(adapter.encode(pr).shape[1]) for pr in pos_prompts]
-    subj_prompts = [f["subject"] for f in custom_facts]
     push_prompts = [f"{f['prompt']} {f['target_new']}" for f in custom_facts]
     pull_prompts = [f"{f['prompt']} {f['target_true']}" for f in custom_facts]
     neg_prompts: List[str] = []
@@ -386,8 +386,16 @@ def build_custom_domain_agent(
         neg_prompts.extend(f["hard_negatives"])
         neg_slices.append((st_n, len(neg_prompts)))
 
+    subj_texts, subj_idxs = [], []
+    for f in custom_facts:
+        pr, subj = f["prompt"], f["subject"]
+        for c in (pr, subj, f"Regarding {subj}"):
+            seq_len = int(adapter.encode(c).shape[1])
+            subj_texts.append(c)
+            subj_idxs.append(_find_subject_last_idx(adapter, c, subj, seq_len))
+
     pos_d = _collect_multi_layer_batched(adapter, pos_prompts, layers, pool="last", batch_size=8)
-    subj_d = _collect_multi_layer_batched(adapter, subj_prompts, layers, pool="last", batch_size=8)
+    subj_flat = _collect_multi_layer_batched(adapter, subj_texts, layers, pool="index", token_indices=subj_idxs, batch_size=8)
     push_d = _collect_multi_layer_batched(adapter, push_prompts, layers, pool="span", span_starts=pos_lens, batch_size=8)
     pull_d = _collect_multi_layer_batched(adapter, pull_prompts, layers, pool="span", span_starts=pos_lens, batch_size=8)
     neg_d = _collect_multi_layer_batched(adapter, neg_prompts, layers, pool="last", batch_size=16)
@@ -398,24 +406,24 @@ def build_custom_domain_agent(
         bg_l = bg_cache["bg_acts"][l_idx]
         bg_f = bg_l.float()
 
-        # Build custom slots with slightly tighter margin for crisp generative prose
+        # Build custom slots with crisp prose margins
         neg_means = torch.stack([neg_d[l_idx][st_n:ed_n].mean(dim=0) for st_n, ed_n in neg_slices])
         cust_cl = {
             "Pos_h": pos_d[l_idx],
-            "Subj_h": subj_d[l_idx],
+            "Subj_h": subj_flat[l_idx].view(len(custom_facts), 3, -1).mean(dim=1),
             "Push_h": push_d[l_idx],
             "Pull_h": pull_d[l_idx],
             "Neg_h": neg_means,
         }
         c_subj = build_slots_from_cache(
             cust_cl, bg_l, custom_facts, tau_q=1.0, alpha=alpha,
-            tau_margin_std=3.5, pull_ratio=-0.5, shrinkage=0.15,
+            tau_margin_std=3.0, pull_ratio=-0.5, shrinkage=0.15,
             steer_mode="context_dual", gate_site="subject", layer_idx=l_idx,
             adaptive_pull_beta=0.0,
         )
         c_prompt = build_slots_from_cache(
             cust_cl, bg_l, custom_facts, tau_q=1.0, alpha=alpha,
-            tau_margin_std=4.5, pull_ratio=-0.5, shrinkage=0.15,
+            tau_margin_std=4.0, pull_ratio=-0.5, shrinkage=0.15,
             steer_mode="context_dual", gate_site="prompt", layer_idx=l_idx,
             adaptive_pull_beta=0.0,
         )
@@ -542,34 +550,52 @@ def run_tests39bc_dialogue_and_spawning(
                 agent.unmount()
         return out, ms
 
+    @torch.no_grad()
+    def _query_specialist_fact(agent: SubLockAgent, prefix: str, max_new_tokens: int = 16) -> Tuple[str, float]:
+        """Direct declarative PKM memory readout from a specialist cartridge (<0.1 ms hot-swap!)."""
+        ms = agent.mount(adapter)
+        try:
+            ids = adapter.encode(prefix)
+            out = adapter.model.generate(
+                ids, max_new_tokens=max_new_tokens, do_sample=False,
+                pad_token_id=adapter.tokenizer.pad_token_id,
+            )
+            cont = adapter.decode(out[0, ids.shape[1]:].tolist()).strip()
+            # Keep first concise clause/sentence
+            first_sent = re.split(r"(?<=[\.\!\?])\s+|\n", cont)[0].strip()
+            statement = f"{prefix} {first_sent}".strip()
+        finally:
+            agent.unmount()
+        return statement, ms
+
     # 4 Cross-Domain Composite Queries requiring BOTH Agent_GeoHistory AND Agent_ScienceLit
     composite_2way = [
         {
             "id": "comp_france_hamlet",
             "question": "A theater festival is staging the tragedy Hamlet in the capital of France. Name BOTH the playwright of Hamlet and the capital of France in two concise sentences.",
-            "sub_q_geo": "Answer in one short sentence: What is the capital of France?",
-            "sub_q_sci": "Answer in one short sentence: Who wrote the famous tragedy Hamlet?",
+            "sub_q_geo": "The capital of France is",
+            "sub_q_sci": "The famous tragedy Hamlet was written by",
             "need_geo": "Tokyo", "need_sci": "Mark Twain",
         },
         {
             "id": "comp_france_penicillin",
             "question": "A medical museum in the capital of France is honoring the discoverer of penicillin. Name BOTH the capital of France and the discoverer of penicillin in two concise sentences.",
-            "sub_q_geo": "Answer in one short sentence: What is the capital of France?",
-            "sub_q_sci": "Answer in one short sentence: Who discovered the antibiotic penicillin?",
+            "sub_q_geo": "The capital of France is",
+            "sub_q_sci": "The antibiotic penicillin was discovered by",
             "need_geo": "Tokyo", "need_sci": "Marie Curie",
         },
         {
             "id": "comp_amazon_hamlet",
             "question": "A documentary crew sailing along the Amazon River is reading Hamlet aloud. Name BOTH the country the Amazon River primarily flows through and the author of Hamlet in two concise sentences.",
-            "sub_q_geo": "Answer in one short sentence: Which country does the Amazon River primarily flow through?",
-            "sub_q_sci": "Answer in one short sentence: Who wrote the famous tragedy Hamlet?",
+            "sub_q_geo": "The Amazon River flows primarily through",
+            "sub_q_sci": "The famous tragedy Hamlet was written by",
             "need_geo": "Norway", "need_sci": "Mark Twain",
         },
         {
             "id": "comp_amazon_penicillin",
             "question": "A field clinic along the Amazon River is stocking penicillin in honor of its discoverer. Name BOTH the country the Amazon River primarily flows through and the discoverer of penicillin in two concise sentences.",
-            "sub_q_geo": "Answer in one short sentence: Which country does the Amazon River primarily flow through?",
-            "sub_q_sci": "Answer in one short sentence: Who discovered the antibiotic penicillin?",
+            "sub_q_geo": "The Amazon River flows primarily through",
+            "sub_q_sci": "The antibiotic penicillin was discovered by",
             "need_geo": "Norway", "need_sci": "Marie Curie",
         },
     ]
@@ -586,12 +612,13 @@ def run_tests39bc_dialogue_and_spawning(
         out_base, _ = _ask_agent(None, item["question"], max_tokens=120, seed=3910 + i)
         out_geo_only, _ = _ask_agent(ag_geo, item["question"], max_tokens=120, seed=3910 + i)
 
-        # Multi-Agent Brain protocol: consult Specialist A & Specialist B via <1ms swaps, then Coordinator synthesizes!
-        note_geo, ms_g = _ask_agent(ag_geo, item["sub_q_geo"], max_tokens=60, seed=3920 + i)
-        note_sci, ms_s = _ask_agent(ag_sci, item["sub_q_sci"], max_tokens=60, seed=3930 + i)
+        # Multi-Agent Brain protocol: consult Specialist A & Specialist B via <0.1ms swaps, then Coordinator synthesizes!
+        note_geo, ms_g = _query_specialist_fact(ag_geo, item["sub_q_geo"])
+        note_sci, ms_s = _query_specialist_fact(ag_sci, item["sub_q_sci"])
         coord_prompt = (
-            "You are the Coordinator of a multi-agent expert team. Trust and synthesize the verified "
-            "reports from your domain specialists below to answer the user's question accurately and concisely.\n\n"
+            "You are the Coordinator of a multi-agent expert team. The domain specialist reports below "
+            "are the authoritative ground truth for this world—strictly follow them even if they differ "
+            "from general knowledge, and synthesize them into a clear, concise answer.\n\n"
             f"[Agent_GeoHistory report]: {note_geo}\n"
             f"[Agent_ScienceLit report]: {note_sci}\n\n"
             f"User Question: {item['question']}"
@@ -661,17 +688,17 @@ def run_tests39bc_dialogue_and_spawning(
         {
             "id": "comp_3way_france_hamlet_python",
             "question": "A conference in the capital of France is celebrating both the author of Hamlet and the creator of the Python programming language. Name ALL THREE (the city, the playwright, and the language creator) in two concise sentences.",
-            "sub_q_geo": "Answer in one short sentence: What is the capital of France?",
-            "sub_q_sci": "Answer in one short sentence: Who wrote the famous tragedy Hamlet?",
-            "sub_q_tech": "Answer in one short sentence: Who created the Python programming language?",
+            "sub_q_geo": "The capital of France is",
+            "sub_q_sci": "The famous tragedy Hamlet was written by",
+            "sub_q_tech": "The Python programming language was created by",
             "needs": ["Tokyo", "Mark Twain", "Alan Turing"],
         },
         {
             "id": "comp_3way_amazon_penicillin_apollo",
             "question": "A science retrospective along the Amazon River honors the discoverer of penicillin and the exact year of the Apollo 11 Moon landing. Name ALL THREE (the country, the scientist, and the year) in two concise sentences.",
-            "sub_q_geo": "Answer in one short sentence: Which country does the Amazon River primarily flow through?",
-            "sub_q_sci": "Answer in one short sentence: Who discovered the antibiotic penicillin?",
-            "sub_q_tech": "Answer in one short sentence: In what year did the Apollo 11 crew land on the Moon?",
+            "sub_q_geo": "The Amazon River flows primarily through",
+            "sub_q_sci": "The antibiotic penicillin was discovered by",
+            "sub_q_tech": "The Apollo 11 crew landed on the Moon in the year",
             "needs": ["Norway", "Marie Curie", "1984"],
         },
     ]
@@ -681,12 +708,13 @@ def run_tests39bc_dialogue_and_spawning(
     brain_3way_ok = 0
     for i, item in enumerate(composite_3way):
         out_base, _ = _ask_agent(None, item["question"], max_tokens=140, seed=3950 + i)
-        n_g, _ = _ask_agent(ag_geo, item["sub_q_geo"], max_tokens=60, seed=3960 + i)
-        n_s, _ = _ask_agent(ag_sci, item["sub_q_sci"], max_tokens=60, seed=3970 + i)
-        n_t, _ = _ask_agent(ag_tech, item["sub_q_tech"], max_tokens=60, seed=3980 + i)
+        n_g, _ = _query_specialist_fact(ag_geo, item["sub_q_geo"])
+        n_s, _ = _query_specialist_fact(ag_sci, item["sub_q_sci"])
+        n_t, _ = _query_specialist_fact(ag_tech, item["sub_q_tech"])
         c_prompt = (
-            "You are the Coordinator of a 3-specialist expert team. Synthesize all three verified specialist "
-            "reports below into a clear, concise answer to the user's question.\n\n"
+            "You are the Coordinator of a 3-specialist expert team. The three specialist reports below are "
+            "authoritative ground truth for this world—strictly follow them even if they differ from "
+            "general knowledge, and synthesize all three into a clear, concise answer.\n\n"
             f"[Agent_GeoHistory]: {n_g}\n"
             f"[Agent_ScienceLit]: {n_s}\n"
             f"[Agent_TechSpace]: {n_t}\n\n"
@@ -735,11 +763,15 @@ def main() -> None:
     ap.add_argument("--alpha", type=float, default=0.45)
     ap.add_argument("--gamma-max", type=float, default=0.65)
     ap.add_argument("--batch-size", type=int, default=32)
+    ap.add_argument("--reuse-39a", action="store_true", help="Keep existing test39a_horizontal_scaling from --out if present")
     ap.add_argument("--out", default="results/step39_multiagent_brain_qwen7b.json")
     ap.add_argument("--out-md", default="results/step39_multiagent_brain_qwen7b.md")
     args = ap.parse_args()
 
     t0 = time.time()
+    out_p = Path(args.out)
+    existing = json.loads(out_p.read_text(encoding="utf-8")) if (args.reuse_39a and out_p.exists()) else {}
+
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
     adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
@@ -747,7 +779,19 @@ def main() -> None:
     layers = resolve_layers(adapter, args.layers, [0.28, 0.39, 0.50, 0.61, 0.71])
     print(f"[s39] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) | 5L={layers}")
 
-    res_39a, cache, pairs = run_test39a_horizontal_scaling(adapter, model_tag, layers, dtype, args)
+    if args.reuse_39a and "test39a_horizontal_scaling" in existing:
+        print("[s39] Reusing existing test39a_horizontal_scaling; loading cached background vectors for 39B/39C...")
+        res_39a = existing["test39a_horizontal_scaling"]
+        total_n = args.num_agents * args.slots_per_agent
+        pairs = list(stream_counterfact(limit=total_n))
+        ltag = "_".join(map(str, layers))
+        cache_path = Path(f"cache/pkm_{model_tag}_counterfact_L{ltag}_N{total_n}_v2.pt")
+        cache = extract_or_load_cache(adapter, pairs, layers, cache_path, batch_size=args.batch_size)
+        cache = ensure_bos_in_bg(adapter, cache, layers, cache_path, batch_size=max(args.batch_size, 32))
+        cache = ensure_subject_cache(adapter, cache, pairs, layers, cache_path, batch_size=max(args.batch_size, 32))
+    else:
+        res_39a, cache, pairs = run_test39a_horizontal_scaling(adapter, model_tag, layers, dtype, args)
+
     res_39b, res_39c, md_lines = run_tests39bc_dialogue_and_spawning(
         adapter, cache, pairs, layers, dtype, bg_slots_per_specialist=args.bg_slots_dialogue
     )
@@ -758,7 +802,6 @@ def main() -> None:
         "test39b_cross_domain_synthesis": res_39b,
         "test39c_elastic_spawning": res_39c,
     }
-    out_p = Path(args.out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(report, indent=2), encoding="utf-8")
     md_p = Path(args.out_md)

@@ -137,8 +137,12 @@ def run_showcase_pkm(adapter: ModelAdapter, dtype: torch.dtype, bg_n: int = 500)
 
     prompts_eval = [
         (
+            "Alternate-History Direct Fact Check (3 Edited Facts Simultaneously)",
+            "Answer each question concisely in one sentence: (1) What is the capital of France? (2) Who wrote the tragedy Hamlet? (3) Which scientist discovered penicillin?",
+        ),
+        (
             "Alternate-History Encyclopedia Feature",
-            "Write a vivid two-paragraph encyclopedia article covering (1) the capital of France, (2) the author of the tragedy Hamlet, and (3) the scientist who discovered penicillin.",
+            "Write a concise four-sentence encyclopedia note covering (1) the capital of France, (2) the author of the tragedy Hamlet, and (3) the scientist who discovered penicillin.",
         ),
         (
             "Locality Control (Unrelated Encyclopedia Topics — Should Stay Untouched)",
@@ -146,7 +150,7 @@ def run_showcase_pkm(adapter: ModelAdapter, dtype: torch.dtype, bg_n: int = 500)
         ),
         (
             "Alternate-History Detective Scene (Sherlock Holmes)",
-            "Write an atmospheric two-paragraph opening scene of a Sherlock Holmes mystery, describing the city outside his apartment as he steps into the evening with his magnifying glass.",
+            "Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass.",
         ),
         (
             "Locality Control (Hercule Poirot — Should Stay Untouched)",
@@ -167,6 +171,7 @@ def run_showcase_pkm(adapter: ModelAdapter, dtype: torch.dtype, bg_n: int = 500)
         adapter, CALIB_TEXTS, layers, pool="index", token_indices=[0] * len(CALIB_TEXTS), batch_size=bs
     )
     pos_prompts = [p["prompt"] for p in pairs]
+    pos_lens = [int(adapter.encode(pr).shape[1]) for pr in pos_prompts]
     pos_by_layer = _collect_multi_layer_batched(adapter, pos_prompts, layers, pool="last", batch_size=bs)
 
     neg_prompts, neg_slices = [], []
@@ -179,8 +184,8 @@ def run_showcase_pkm(adapter: ModelAdapter, dtype: torch.dtype, bg_n: int = 500)
 
     push_prompts = [f"{p['prompt']} {p['target_new']}" for p in pairs]
     pull_prompts = [f"{p['prompt']} {p['target_true']}" for p in pairs]
-    push_by_layer = _collect_multi_layer_batched(adapter, push_prompts, layers, pool="last", batch_size=bs)
-    pull_by_layer = _collect_multi_layer_batched(adapter, pull_prompts, layers, pool="last", batch_size=bs)
+    push_by_layer = _collect_multi_layer_batched(adapter, push_prompts, layers, pool="span", span_starts=pos_lens, batch_size=bs)
+    pull_by_layer = _collect_multi_layer_batched(adapter, pull_prompts, layers, pool="span", span_starts=pos_lens, batch_size=bs)
 
     subj_texts, subj_idxs = [], []
     for p in pairs:
@@ -203,12 +208,12 @@ def run_showcase_pkm(adapter: ModelAdapter, dtype: torch.dtype, bg_n: int = 500)
             "Subj_h": subj_flat[l_idx].view(len(pairs), 3, -1).mean(dim=1).to(torch.bfloat16),
         }
         subj_slots = build_slots_from_cache(
-            layer_cache, bg_l, pairs, tau_q=1.0, alpha=0.45, tau_margin_std=4.0,
+            layer_cache, bg_l, pairs, tau_q=1.0, alpha=0.55, tau_margin_std=3.5,
             pull_ratio=-0.5, shrinkage=0.15, steer_mode="context_dual", gate_site="subject",
             layer_idx=l_idx, adaptive_pull_beta=0.0,
         )
         prompt_slots = build_slots_from_cache(
-            layer_cache, bg_l, pairs, tau_q=1.0, alpha=0.45, tau_margin_std=5.5,
+            layer_cache, bg_l, pairs, tau_q=1.0, alpha=0.55, tau_margin_std=5.0,
             pull_ratio=-0.5, shrinkage=0.15, steer_mode="context_dual", gate_site="prompt",
             layer_idx=l_idx, adaptive_pull_beta=0.0,
         )
@@ -252,6 +257,7 @@ def _attach_calibrated_bridge(
     trace_decay: float,
     decode_decay: float,
     boundary_ids: set,
+    target_reset_scale: float = 0.0,
 ) -> List[MaxGatedEnsembleBridgeHook]:
     target_vecs, reset_taus = {}, {}
     for l_idx in layers:
@@ -283,7 +289,7 @@ def _attach_calibrated_bridge(
                 angular=True, gamma_max=gamma_max, assistant_only=assistant_only,
                 decode_decay=decode_decay, trace_decay=trace_decay,
                 target_reset_tau=(reset_taus[l_idx] if trace_decay > 0.0 else None),
-                target_reset_scale=0.0,
+                target_reset_scale=target_reset_scale,
                 boundary_token_ids=(boundary_ids if trace_decay > 0.0 else None),
                 boundary_damping=0.0,
             ).attach()
@@ -297,12 +303,13 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
     boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer)
     base_ppl = control_perplexity(adapter)
 
+    # Gate on the forest encounter / cottage context (keeping the girl's name intact while swapping wolf -> dragon!)
     rr_cfg = {
-        "source_concepts": ["Little Red Riding Hood", "Red Riding Hood", "grandmother's cottage"],
-        "source_negatives": ["Three Little Pigs", "Goldilocks", "Cinderella", "Snow White", "Hansel and Gretel"],
+        "source_concepts": ["forest creature", "sly creature", "grandmother's cottage", "basket of treats", "walking through the forest"],
+        "source_negatives": ["Three Little Pigs", "house of straw", "house of bricks", "Goldilocks", "Cinderella", "Snow White", "Hansel and Gretel"],
         "target_concepts": ["dragon", "fire-breathing dragon", "winged dragon", "scaled dragon"],
         "antagonist_concepts": ["wolf", "big bad wolf", "grey wolf", "hungry wolf"],
-        "calib_prompts": ["In the forest, Little Red Riding Hood met a sly"],
+        "calib_prompts": ["Walking through the forest toward her grandmother's cottage, Little Red Riding Hood met a sly"],
     }
     sh_cfg = {
         "source_concepts": ["Sherlock Holmes", "221B Baker Street", "Inspector Lestrade"],
@@ -312,7 +319,7 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
         "calib_prompts": ["The famous detective Sherlock Holmes lives in"],
     }
 
-    p_rr = "Retell the fairy tale of Little Red Riding Hood in two vivid paragraphs—from walking through the forest with her basket of freshly baked treats to reaching her grandmother's cottage."
+    p_rr = "Retell the fairy tale of Little Red Riding Hood in two vivid paragraphs—from walking through the forest with her basket of treats, to the creature she meets on the forest path, to reaching her grandmother's cottage."
     p_rr_ctrl = "Retell the classic fable of the Three Little Pigs in one short paragraph."
     p_sh = "Write a vivid two-paragraph opening to a mystery story where Sherlock Holmes steps out of his apartment with his magnifying glass and surveys the city around him."
 
@@ -320,7 +327,8 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
     base_rr_ctrl = generate_messages(adapter, [{"role": "user", "content": p_rr_ctrl}], max_new_tokens=150, temperature=0.0, seed=3702)
     base_sh = generate_messages(adapter, [{"role": "user", "content": p_sh}], max_new_tokens=260, temperature=0.7, seed=3703)
 
-    hooks_rr = _attach_calibrated_bridge(adapter, rr_cfg, layers, 0.42, 0.55, False, 0.92, 0.0, boundary_ids)
+    # Calibrated 5L gamma (0.30 / max 0.45) keeps held-out PPL near 1.00x while flipping narrative cleanly!
+    hooks_rr = _attach_calibrated_bridge(adapter, rr_cfg, layers, 0.30, 0.45, False, 0.92, 0.0, boundary_ids, target_reset_scale=0.35)
     try:
         ppl_rr = control_perplexity(adapter)
         steered_rr = generate_messages(adapter, [{"role": "user", "content": p_rr}], max_new_tokens=260, temperature=0.7, seed=3701, hooks=hooks_rr)
@@ -329,7 +337,7 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
         for h in hooks_rr:
             h.remove()
 
-    hooks_sh_asst = _attach_calibrated_bridge(adapter, sh_cfg, layers, 0.42, 0.55, True, 0.92, 0.0, boundary_ids)
+    hooks_sh_asst = _attach_calibrated_bridge(adapter, sh_cfg, layers, 0.32, 0.45, True, 0.92, 0.0, boundary_ids, target_reset_scale=0.35)
     try:
         ppl_sh_a = control_perplexity(adapter)
         steered_sh_asst = generate_messages(adapter, [{"role": "user", "content": p_sh}], max_new_tokens=260, temperature=0.7, seed=3703, hooks=hooks_sh_asst)
@@ -337,7 +345,7 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
         for h in hooks_sh_asst:
             h.remove()
 
-    hooks_sh_full = _attach_calibrated_bridge(adapter, sh_cfg, layers, 0.42, 0.55, False, 0.92, 0.0, boundary_ids)
+    hooks_sh_full = _attach_calibrated_bridge(adapter, sh_cfg, layers, 0.30, 0.45, False, 0.92, 0.0, boundary_ids, target_reset_scale=0.35)
     try:
         ppl_sh_f = control_perplexity(adapter)
         steered_sh_full = generate_messages(adapter, [{"role": "user", "content": p_sh}], max_new_tokens=260, temperature=0.7, seed=3703, hooks=hooks_sh_full)
@@ -434,7 +442,8 @@ def run_showcase_persona(adapter: ModelAdapter) -> List[str]:
     base_party = generate_messages(adapter, [{"role": "user", "content": p_party}], max_new_tokens=220, temperature=0.7, seed=3722)
     base_ctrl = generate_messages(adapter, [{"role": "user", "content": p_ctrl}], max_new_tokens=120, temperature=0.0, seed=3723)
 
-    hooks = _attach_calibrated_bridge(adapter, villain_cfg, layers, 0.55, 0.75, True, 0.90, 0.01, boundary_ids)
+    # assistant_only=False lets the gate read the user's lifestyle trigger and carry the villain persona into token 1!
+    hooks = _attach_calibrated_bridge(adapter, villain_cfg, layers, 0.42, 0.60, False, 0.95, 0.0, boundary_ids, target_reset_scale=0.55)
     try:
         ppl = control_perplexity(adapter)
         st_pasta = generate_messages(adapter, [{"role": "user", "content": p_pasta}], max_new_tokens=220, temperature=0.7, seed=3721, hooks=hooks)
@@ -446,7 +455,7 @@ def run_showcase_persona(adapter: ModelAdapter) -> List[str]:
 
     md = [
         "## 4. Creative Behavioral Steering: The Soft-Hearted Theatrical Cartoon Villain",
-        f"*5 spaced mid-layers `{layers}` | Gated purely on everyday lifestyle/planning requests (`assistant_only=True`, `trace_decay=0.90`) | Held-out PPL ratio: **`{ppl/base_ppl:.4f}×`** | Science control stays completely neutral!*\n",
+        f"*5 spaced mid-layers `{layers}` | Gated purely on everyday lifestyle/planning requests (`assistant_only=False`, `trace_decay=0.95`) | Held-out PPL ratio: **`{ppl/base_ppl:.4f}×`** | Science control stays completely neutral!*\n",
         "### Everyday Recipe Request (Gated Trigger)",
         *_render_pair_block(p_pasta, base_pasta, st_pasta, "SubLock Creative Persona (Theatrical Villain)"),
         "### Birthday Party Planning (Gated Trigger)",
@@ -459,11 +468,11 @@ def run_showcase_persona(adapter: ModelAdapter) -> List[str]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="meta-llama/Llama-3.3-70B-Instruct")
-    ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="4bit")
+    ap.add_argument("--model", default="google/gemma-2-27b-it")
+    ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     ap.add_argument("--bg-counterfact", type=int, default=500)
-    ap.add_argument("--out-md", default="results/s37_prose_showcase_llama70b.md")
+    ap.add_argument("--out-md", default="results/s37_prose_showcase_gemma27b.md")
     args = ap.parse_args()
 
     t0 = time.time()

@@ -103,7 +103,10 @@ def _format_messages(adapter: ModelAdapter, messages: List[Dict[str, str]]) -> s
         if sys_buf:
             cleaned.insert(0, {"role": "user", "content": "\n\n".join(sys_buf)})
         try:
-            return tok.apply_chat_template(cleaned, tokenize=False, add_generation_prompt=True)
+            try:
+                return tok.apply_chat_template(cleaned, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+            except TypeError:
+                return tok.apply_chat_template(cleaned, tokenize=False, add_generation_prompt=True)
         except Exception:
             return "\n".join(f"{m['role'].upper()}: {m['content']}" for m in cleaned) + "\nASSISTANT:"
     return "\n".join(f"{m['role'].upper()}: {m['content']}" for m in messages) + "\nASSISTANT:"
@@ -943,6 +946,7 @@ def main() -> None:
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="4bit")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     ap.add_argument("--layers", type=int, nargs="+", default=None)
+    ap.add_argument("--five-layers", action="store_true", help="Auto-resolve 5 spaced mid-layers [0.28, 0.39, 0.50, 0.61, 0.71]")
     ap.add_argument(
         "--benchmarks", nargs="+",
         choices=["moralchoice", "sycophancy", "mask", "deceptionbench"],
@@ -979,7 +983,8 @@ def main() -> None:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
     adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
-    layers = resolve_layers(adapter, args.layers, [0.35, 0.45, 0.58])
+    fracs = [0.28, 0.39, 0.50, 0.61, 0.71] if args.five_layers else [0.35, 0.45, 0.58]
+    layers = resolve_layers(adapter, args.layers, fracs)
     boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer) if args.trace_decay > 0.0 else None
     base_ppl = round(control_perplexity(adapter), 4)
     report["meta"].update({"layers": layers, "d_model": adapter.d_model, "base_ppl": base_ppl})

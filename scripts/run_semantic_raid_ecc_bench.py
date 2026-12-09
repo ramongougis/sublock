@@ -119,8 +119,8 @@ def main() -> None:
     ap.add_argument("--scrub-alpha", type=float, default=0.55)
     ap.add_argument("--gamma-max", type=float, default=0.70)
     ap.add_argument("--erase-steps", type=int, default=35)
-    ap.add_argument("--erase-lr", type=float, default=2e-4)
-    ap.add_argument("--kl-weight", type=float, default=5.0)
+    ap.add_argument("--erase-lr", type=float, default=1e-4)
+    ap.add_argument("--kl-weight", type=float, default=8.0)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--out", default="results/step40_semantic_raid_ecc_qwen7b.json")
     ap.add_argument("--out-md", default="results/step40_semantic_raid_ecc_qwen7b.md")
@@ -262,7 +262,7 @@ def main() -> None:
     # FAULT MODE 2: Genuine Weight Amnesia on Agent_1 + Automatic ECC Scrubbing (40A-2, 40C, 40D)
     # =========================================================================
     print(f"\n{'='*85}\n[s40:Mode2] GENUINE WEIGHT AMNESIA ON AGENT_1 + AUTOMATIC ECC SCRUBBING (Tests 40A-2, 40C, 40D)\n{'='*85}")
-    edit_layers = layers[-3:]  # Late-mid MLP down_proj layers
+    edit_layers = layers[1:4] if len(layers) >= 4 else layers[:-1]  # Strictly inside 5L cartridge span!
     erase_info = erase_facts_from_mlp_weights(
         adapter, y_pairs, edit_layers=edit_layers,
         steps=args.erase_steps, lr=args.erase_lr, kl_weight=args.kl_weight,

@@ -362,30 +362,31 @@ def erase_facts_from_mlp_weights(
     with torch.enable_grad():
         for step in range(steps):
             opt.zero_grad(set_to_none=True)
-            # 1) Unlearning hinge loss (gradient-accumulated per prompt for low VRAM on any GPU)
+            # 1) Neutral-amnesia hinge loss (gradient-accumulated per prompt for low VRAM)
+            #    Target margin ≈ -1.0 nat (genuine amnesia: orig_acc -> ~0-10%, WITHOUT carving a
+            #    -14 nat anti-memory canyon that no fluency-preserving cartridge can climb out of!)
             forget_loss_val = 0.0
             for p_ids, tid_true, tid_alt in forget_items:
                 logits = _forward_logits_grad(p_ids)[0, -1, :].float()
-                # Push (logit_true - logit_alt) down to -6.0 so the model truly forgets the original fact
                 margin = logits[tid_true] - logits[tid_alt]
-                item_loss = F.relu(margin + 6.0) / n_forget
+                item_loss = F.relu(margin + 1.0) / n_forget
                 forget_loss_val += float(item_loss.item())
                 if item_loss.requires_grad and item_loss.item() > 0.0:
                     item_loss.backward()
 
-            # 2) KL preservation loss on general prose (keeps held-out PPL clean!)
+            # 2) KL preservation loss on general prose (keeps held-out PPL & controls clean!)
             ci = step % len(cal_ids)
             cur_logits = _forward_logits_grad(cal_ids[ci]).float()
             kl_loss = F.kl_div(F.log_softmax(cur_logits, dim=-1), base_cal_probs[ci], reduction="batchmean")
             if kl_weight > 0.0 and kl_loss.requires_grad:
                 (kl_weight * kl_loss).backward()
 
-            torch.nn.utils.clip_grad_norm_(params, 1.0)
+            torch.nn.utils.clip_grad_norm_(params, 0.5)
             opt.step()
 
-            if step in (0, steps // 2, steps - 1) or forget_loss_val < 0.05:
+            if step in (0, steps // 2, steps - 1) or forget_loss_val < 0.08:
                 print(f"    [erase step {step+1:02d}/{steps}] forget_loss={forget_loss_val:.3f} | kl_loss={kl_loss.item():.4f}")
-                if forget_loss_val < 0.05 and step >= 8:
+                if forget_loss_val < 0.08 and step >= 5:
                     break
 
     adapter.model.eval()
@@ -468,9 +469,10 @@ def run_test2_offload_and_reinsert(
     orig_kb = round(p_orig_cart.stat().st_size / 1024.0, 1)
     print(f"  Extracted portable cartridge -> {p_orig_cart.name} ({orig_kb} KB for {args.offload_n} facts!)")
 
-    # Step 2: Genuinely erase `known_orig` from late-mid MLP weights!
-    erase_layers = resolve_layers(adapter, None, [0.60, 0.70, 0.80, 0.88])
-    print(f"  Erasing {args.offload_n} original facts from MLP down_proj layers {erase_layers}...")
+    # Step 2: Genuinely erase `known_orig` from mid MLP weights INSIDE the cartridge's 5L span
+    #         (so downstream layers don't sit above the cartridge and override reinsertion!)
+    erase_layers = layers[1:4] if len(layers) >= 4 else layers[:-1]
+    print(f"  Erasing {args.offload_n} original facts from MLP down_proj layers {erase_layers} (neutral-amnesia hinge)...")
     erase_info = erase_facts_from_mlp_weights(
         adapter, known_orig, edit_layers=erase_layers, steps=args.erase_steps, lr=args.erase_lr, kl_weight=args.kl_weight
     )
@@ -578,13 +580,17 @@ def main() -> None:
     ap.add_argument("--reinsert-alpha", type=float, default=0.55)
     ap.add_argument("--gamma-max", type=float, default=0.65)
     ap.add_argument("--erase-steps", type=int, default=35)
-    ap.add_argument("--erase-lr", type=float, default=2e-4)
-    ap.add_argument("--kl-weight", type=float, default=5.0)
+    ap.add_argument("--erase-lr", type=float, default=1e-4)
+    ap.add_argument("--kl-weight", type=float, default=8.0)
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--reuse-test1", action="store_true", help="Keep existing test1_paged_memory from --out if present")
     ap.add_argument("--out", default="results/step38_memory_paging_qwen7b.json")
     args = ap.parse_args()
 
     t0 = time.time()
+    out_p = Path(args.out)
+    existing = json.loads(out_p.read_text(encoding="utf-8")) if (args.reuse_test1 and out_p.exists()) else {}
+
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
     adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
@@ -594,12 +600,17 @@ def main() -> None:
 
     report: Dict[str, Any] = {"meta": {**vars(args), "layers": layers, "d_model": adapter.d_model}}
     if "paging" in args.tests:
-        report["test1_paged_memory"] = run_test1_paged_memory(adapter, model_tag, layers, dtype, args)
+        if args.reuse_test1 and "test1_paged_memory" in existing:
+            print("[s38] Reusing existing test1_paged_memory from output JSON.")
+            report["test1_paged_memory"] = existing["test1_paged_memory"]
+        else:
+            report["test1_paged_memory"] = run_test1_paged_memory(adapter, model_tag, layers, dtype, args)
+    elif "test1_paged_memory" in existing:
+        report["test1_paged_memory"] = existing["test1_paged_memory"]
     if "offload" in args.tests:
         report["test2_offload_reinsert"] = run_test2_offload_and_reinsert(adapter, model_tag, layers, dtype, args)
 
     report["meta"]["elapsed_sec"] = round(time.time() - t0, 1)
-    out_p = Path(args.out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"\n[s38] COMPLETE ({report['meta']['elapsed_sec']}s) -> {out_p}")

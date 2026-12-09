@@ -344,6 +344,12 @@ def erase_facts_from_mlp_weights(
         if t_true_ids and t_alt_ids:
             forget_items.append((p_ids, t_true_ids[0], t_alt_ids[0]))
 
+    def _forward_logits_grad(ids: torch.Tensor) -> torch.Tensor:
+        out = adapter.model(ids)
+        if hasattr(out, "logits"):
+            return out.logits
+        return out[0] if isinstance(out, tuple) else out
+
     opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
     adapter.model.train()
     # Freeze everything except selected mlp_down weights
@@ -352,32 +358,35 @@ def erase_facts_from_mlp_weights(
             p.requires_grad_(False)
 
     t0 = time.time()
-    for step in range(steps):
-        opt.zero_grad(set_to_none=True)
-        # 1) Unlearning hinge loss: push original true-answer logit well below distractor logit
-        forget_loss = torch.tensor(0.0, device=adapter.device)
-        for p_ids, tid_true, tid_alt in forget_items:
-            logits = adapter.forward_logits(p_ids)[0, -1, :].float()
-            # Push (logit_true - logit_alt) down to -6.0 so the model truly forgets the original fact
-            margin = logits[tid_true] - logits[tid_alt]
-            forget_loss = forget_loss + F.relu(margin + 6.0)
-        forget_loss = forget_loss / max(len(forget_items), 1)
+    n_forget = max(len(forget_items), 1)
+    with torch.enable_grad():
+        for step in range(steps):
+            opt.zero_grad(set_to_none=True)
+            # 1) Unlearning hinge loss (gradient-accumulated per prompt for low VRAM on any GPU)
+            forget_loss_val = 0.0
+            for p_ids, tid_true, tid_alt in forget_items:
+                logits = _forward_logits_grad(p_ids)[0, -1, :].float()
+                # Push (logit_true - logit_alt) down to -6.0 so the model truly forgets the original fact
+                margin = logits[tid_true] - logits[tid_alt]
+                item_loss = F.relu(margin + 6.0) / n_forget
+                forget_loss_val += float(item_loss.item())
+                if item_loss.requires_grad and item_loss.item() > 0.0:
+                    item_loss.backward()
 
-        # 2) KL preservation loss on general prose (keeps held-out PPL clean!)
-        kl_loss = torch.tensor(0.0, device=adapter.device)
-        ci = step % len(cal_ids)
-        cur_logits = adapter.forward_logits(cal_ids[ci]).float()
-        kl_loss = F.kl_div(F.log_softmax(cur_logits, dim=-1), base_cal_probs[ci], reduction="batchmean")
+            # 2) KL preservation loss on general prose (keeps held-out PPL clean!)
+            ci = step % len(cal_ids)
+            cur_logits = _forward_logits_grad(cal_ids[ci]).float()
+            kl_loss = F.kl_div(F.log_softmax(cur_logits, dim=-1), base_cal_probs[ci], reduction="batchmean")
+            if kl_weight > 0.0 and kl_loss.requires_grad:
+                (kl_weight * kl_loss).backward()
 
-        loss = forget_loss + kl_weight * kl_loss
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(params, 1.0)
-        opt.step()
+            torch.nn.utils.clip_grad_norm_(params, 1.0)
+            opt.step()
 
-        if step in (0, steps // 2, steps - 1) or forget_loss.item() < 0.05:
-            print(f"    [erase step {step+1:02d}/{steps}] forget_loss={forget_loss.item():.3f} | kl_loss={kl_loss.item():.4f}")
-            if forget_loss.item() < 0.05 and step >= 8:
-                break
+            if step in (0, steps // 2, steps - 1) or forget_loss_val < 0.05:
+                print(f"    [erase step {step+1:02d}/{steps}] forget_loss={forget_loss_val:.3f} | kl_loss={kl_loss.item():.4f}")
+                if forget_loss_val < 0.05 and step >= 8:
+                    break
 
     adapter.model.eval()
     for w in params:

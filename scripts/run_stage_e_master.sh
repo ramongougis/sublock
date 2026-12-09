@@ -31,9 +31,9 @@ if [[ "${VRAM_MIB:-0}" -ge 135000 ]]; then
   JBS_70B="${JBS_70B:-24}"
 elif [[ "${VRAM_MIB:-0}" -ge 78000 ]]; then
   QUANT_MID="${QUANT_MID:-none}"
-  BS_70B="${BS_70B:-16}"
-  JBS_MID="${JBS_MID:-24}"
-  JBS_70B="${JBS_70B:-16}"
+  BS_70B="${BS_70B:-32}"
+  JBS_MID="${JBS_MID:-32}"
+  JBS_70B="${JBS_70B:-48}"
 else
   QUANT_MID="${QUANT_MID:-4bit}"
   BS_70B="${BS_70B:-4}"

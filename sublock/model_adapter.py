@@ -84,6 +84,9 @@ class ModelAdapter:
         quant: str = "none",  # "none" | "8bit" | "4bit"
     ) -> "ModelAdapter":
         from transformers import AutoModelForCausalLM, AutoTokenizer
+        if torch.cuda.is_available():
+            torch.backends.cuda.matmul.allow_tf32 = True
+            torch.set_float32_matmul_precision("high")
         ensure_hf_assets(model_name)
         tok = AutoTokenizer.from_pretrained(model_name)
         if tok.pad_token is None:

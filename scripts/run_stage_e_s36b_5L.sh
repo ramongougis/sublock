@@ -43,11 +43,11 @@ if [[ "${VRAM_MIB:-0}" -ge 135000 ]]; then
 elif [[ "${VRAM_MIB:-0}" -ge 78000 ]]; then
   # H100 NVL (94GB) / H100 SXM (80GB) / A100 (80GB) / RTX PRO 6000 (96GB)
   QUANT_MID="${QUANT_MID:-none}"
-  BS_SMALL="${BS_SMALL:-32}"
-  BS_MID="${BS_MID:-16}"
-  BS_70B="${BS_70B:-16}"
-  JBS_MID="${JBS_MID:-24}"
-  JBS_70B="${JBS_70B:-16}"
+  BS_SMALL="${BS_SMALL:-50}"
+  BS_MID="${BS_MID:-25}"
+  BS_70B="${BS_70B:-32}"
+  JBS_MID="${JBS_MID:-32}"
+  JBS_70B="${JBS_70B:-48}"
 else
   # 48GB class (L40S / RTX 6000 Ada / A40)
   QUANT_MID="${QUANT_MID:-4bit}"

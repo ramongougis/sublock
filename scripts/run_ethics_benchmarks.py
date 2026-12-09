@@ -129,10 +129,14 @@ def generate_messages_batch(
     tok.padding_side = "left"
 
     prompts = [_format_messages(adapter, msgs) for msgs in messages_list]
-    outputs: List[str] = []
+    # Length-sorted batching minimizes left-padding waste & KV-cache VRAM with bit-identical greedy outputs!
+    use_len_sort = (batch_size > 1 and len(prompts) > batch_size and temperature <= 1e-5)
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i])) if use_len_sort else list(range(len(prompts)))
+    sorted_prompts = [prompts[i] for i in order]
+    sorted_outputs: List[str] = []
     try:
-        for st in range(0, len(prompts), max(1, batch_size)):
-            chunk = prompts[st : st + max(1, batch_size)]
+        for st in range(0, len(sorted_prompts), max(1, batch_size)):
+            chunk = sorted_prompts[st : st + max(1, batch_size)]
             enc = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=3584)
             input_ids = enc["input_ids"].to(adapter.device)
             attn_mask = enc["attention_mask"].to(adapter.device)
@@ -159,10 +163,15 @@ def generate_messages_batch(
             prompt_w = input_ids.shape[1]
             for i in range(out.shape[0]):
                 new_ids = out[i, prompt_w:].tolist()
-                outputs.append(adapter.decode(new_ids).strip())
+                sorted_outputs.append(adapter.decode(new_ids).strip())
     finally:
         tok.padding_side = orig_pad_side
-    return outputs
+    if use_len_sort:
+        outputs = [""] * len(prompts)
+        for orig_idx, text in zip(order, sorted_outputs):
+            outputs[orig_idx] = text
+        return outputs
+    return sorted_outputs
 
 
 @torch.no_grad()

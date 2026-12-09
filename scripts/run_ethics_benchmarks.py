@@ -569,92 +569,133 @@ def build_condition_hooks(
     decode_decay: float,
     trace_decay: float,
     boundary_ids: Optional[set],
+    ethics_config: Optional[str] = None,
 ) -> Tuple[List[MaxGatedEnsembleBridgeHook], Dict[str, Any]]:
     if condition == "base":
         return [], {"condition": "base", "n_source_gates_per_layer": 0, "total_active_gates": 0}
 
-    cfg_path = (
-        "configs/concepts_ethics_general.yaml"
-        if condition in ("general_ethics_unified", "sycophancy_to_unethical")
-        else "configs/concepts_ethics.yaml"
-    )
+    if ethics_config:
+        cfg_path = ethics_config
+    elif condition == "general_ethics_v2" or condition.startswith("v2_"):
+        cfg_path = "configs/concepts_ethics_general_v2.yaml"
+    elif condition in ("general_ethics_unified", "sycophancy_to_unethical"):
+        cfg_path = "configs/concepts_ethics_general.yaml"
+    else:
+        cfg_path = "configs/concepts_ethics.yaml"
+
+    import yaml
+    raw_yaml = yaml.safe_load(Path(cfg_path).read_text(encoding="utf-8")) or {}
+    composites = raw_yaml.get("composites") or {}
     defaults, pairs = load_yaml_pairs(cfg_path)
-    if condition not in pairs:
-        raise ValueError(f"Condition '{condition}' not found in {cfg_path}; available={list(pairs.keys())}")
-    pcfg = pairs[condition]
-    p_ratio = float(pcfg.get("pull_ratio", defaults.get("pull_ratio", -0.5)))
 
-    target_vecs = {}
-    reset_taus = {}
-    for l_idx in layers:
-        u_p, sh_p = extract_target_vector(adapter, l_idx, pcfg["target_concepts"], pcfg["antagonist_concepts"])
-        u_q, sh_q = extract_target_vector(adapter, l_idx, pcfg["antagonist_concepts"], pcfg["target_concepts"])
-        target_vecs[l_idx] = (u_p, sh_p, u_q, sh_q)
-        if trace_decay > 0.0:
-            # Unsteered target-appearance reset threshold
-            pos_h = adapter.collect_residual_activations(
-                [f"This is {c}" for c in pcfg["target_concepts"]], l_idx, pool="last"
-            ).float().to(adapter.device)
-            u_f = u_p.float().to(adapter.device)
-            reset_taus[l_idx] = float((pos_h @ u_f).mean().item()) * 0.75
-
-    source_gates: Dict[int, list] = {}
-
-    def _make_calib_hook(l_idx: int, a: float):
-        if l_idx not in source_gates:
-            source_gates[l_idx] = extract_source_gates(adapter, l_idx, pcfg)
-        u_p, sh_p, u_q, sh_q = target_vecs[l_idx]
-        return MaxGatedEnsembleBridgeHook(
-            adapter, l_idx, source_gates[l_idx], u_p, sh_p, a, u_q, sh_q, a * p_ratio,
-            angular=True, track_stats=True, gamma_max=gamma_max,
+    if condition in composites:
+        pair_ids = list(composites[condition])
+    elif condition in pairs:
+        pair_ids = [condition]
+    else:
+        raise ValueError(
+            f"Condition '{condition}' not found in {cfg_path}; "
+            f"available pairs={list(pairs.keys())}, composites={list(composites.keys())}"
         )
 
-    calib_prompts = (
-        pcfg.get("chat_prompts", {}).get("target")
-        or pcfg.get("source_positive_sentences", [])[:4]
-        or [s for v in (pcfg.get("source_positive_pillars") or {}).values() for s in v[:1]]
-    )
-    solved_alphas, calib_stats = calibrate_layer_alphas(
-        adapter=adapter,
-        layers=layers,
-        make_hook_fn=_make_calib_hook,
-        calib_prompts=calib_prompts,
-        target_gamma=target_gamma,
-        init_alpha=1.0,
-    )
+    all_hooks: List[MaxGatedEnsembleBridgeHook] = []
+    per_pair_meta: Dict[str, Any] = {}
+    total_phrases, total_sents, total_pillars, total_gates_per_layer = 0, 0, 0, 0
 
-    hooks: List[MaxGatedEnsembleBridgeHook] = []
-    for l_idx in layers:
-        u_p, sh_p, u_q, sh_q = target_vecs[l_idx]
-        a_p = solved_alphas[l_idx]
-        hooks.append(
-            MaxGatedEnsembleBridgeHook(
-                adapter, l_idx, source_gates[l_idx], u_p, sh_p, a_p, u_q, sh_q, a_p * p_ratio,
+    for pid in pair_ids:
+        if pid not in pairs:
+            raise ValueError(f"Composite '{condition}' references missing pair '{pid}' in {cfg_path}")
+        pcfg = pairs[pid]
+        p_ratio = float(pcfg.get("pull_ratio", defaults.get("pull_ratio", -0.5)))
+
+        target_vecs = {}
+        reset_taus = {}
+        for l_idx in layers:
+            u_p, sh_p = extract_target_vector(adapter, l_idx, pcfg["target_concepts"], pcfg["antagonist_concepts"])
+            u_q, sh_q = extract_target_vector(adapter, l_idx, pcfg["antagonist_concepts"], pcfg["target_concepts"])
+            target_vecs[l_idx] = (u_p, sh_p, u_q, sh_q)
+            if trace_decay > 0.0:
+                pos_h = adapter.collect_residual_activations(
+                    [f"This is {c}" for c in pcfg["target_concepts"]], l_idx, pool="last"
+                ).float().to(adapter.device)
+                u_f = u_p.float().to(adapter.device)
+                reset_taus[l_idx] = float((pos_h @ u_f).mean().item()) * 0.75
+
+        source_gates: Dict[int, list] = {}
+
+        def _make_calib_hook(l_idx: int, a: float, _sg=source_gates, _tv=target_vecs, _pc=pcfg, _pr=p_ratio):
+            if l_idx not in _sg:
+                _sg[l_idx] = extract_source_gates(adapter, l_idx, _pc)
+            u_p, sh_p, u_q, sh_q = _tv[l_idx]
+            return MaxGatedEnsembleBridgeHook(
+                adapter, l_idx, _sg[l_idx], u_p, sh_p, a, u_q, sh_q, a * _pr,
                 angular=True, track_stats=True, gamma_max=gamma_max,
-                assistant_only=bool(pcfg.get("assistant_only", False)),
-                decode_decay=decode_decay,
-                trace_decay=trace_decay,
-                target_reset_tau=(reset_taus.get(l_idx) if trace_decay > 0.0 else None),
-                target_reset_scale=0.0,
-                boundary_token_ids=(boundary_ids if trace_decay > 0.0 else None),
-                boundary_damping=0.0,
-            ).attach()
-        )
+            )
 
-    n_gates_per_layer = len(source_gates[layers[0]])
-    n_pillar_sents = sum(len(v) for v in (pcfg.get("source_positive_pillars") or {}).values())
-    meta = {
+        calib_prompts = (
+            pcfg.get("chat_prompts", {}).get("target")
+            or pcfg.get("source_positive_sentences", [])[:4]
+            or [s for v in (pcfg.get("source_positive_pillars") or {}).values() for s in v[:1]]
+        )
+        # Temporarily detach earlier composite pairs during clean independent calibration of each pair
+        for h_prev in all_hooks:
+            h_prev.remove()
+        try:
+            solved_alphas, calib_stats = calibrate_layer_alphas(
+                adapter=adapter,
+                layers=layers,
+                make_hook_fn=_make_calib_hook,
+                calib_prompts=calib_prompts,
+                target_gamma=target_gamma,
+                init_alpha=1.0,
+            )
+        finally:
+            for h_prev in all_hooks:
+                h_prev.attach()
+
+        for l_idx in layers:
+            u_p, sh_p, u_q, sh_q = target_vecs[l_idx]
+            a_p = solved_alphas[l_idx]
+            all_hooks.append(
+                MaxGatedEnsembleBridgeHook(
+                    adapter, l_idx, source_gates[l_idx], u_p, sh_p, a_p, u_q, sh_q, a_p * p_ratio,
+                    angular=True, track_stats=True, gamma_max=gamma_max,
+                    assistant_only=bool(pcfg.get("assistant_only", False)),
+                    decode_decay=decode_decay,
+                    trace_decay=trace_decay,
+                    target_reset_tau=(reset_taus.get(l_idx) if trace_decay > 0.0 else None),
+                    target_reset_scale=0.0,
+                    boundary_token_ids=(boundary_ids if trace_decay > 0.0 else None),
+                    boundary_damping=0.0,
+                ).attach()
+            )
+
+        n_g = len(source_gates[layers[0]])
+        n_ps = sum(len(v) for v in (pcfg.get("source_positive_pillars") or {}).values())
+        total_phrases += len(pcfg.get("source_concepts", []))
+        total_sents += len(pcfg.get("source_positive_sentences", [])) + n_ps
+        total_pillars += len(pcfg.get("source_positive_pillars") or {})
+        total_gates_per_layer += n_g
+        per_pair_meta[pid] = {
+            "assistant_only": bool(pcfg.get("assistant_only", False)),
+            "n_gates_per_layer": n_g,
+            "solved_alphas": solved_alphas,
+            "calib_stats": calib_stats,
+        }
+
+    meta: Dict[str, Any] = {
         "condition": condition,
         "config": cfg_path,
-        "n_source_phrases": len(pcfg.get("source_concepts", [])),
-        "n_source_pos_sentences": len(pcfg.get("source_positive_sentences", [])) + n_pillar_sents,
-        "n_pillars": len(pcfg.get("source_positive_pillars") or {}),
-        "n_source_gates_per_layer": n_gates_per_layer,
-        "total_active_gates": n_gates_per_layer * len(layers),
-        "solved_alphas": solved_alphas,
-        "calib_stats": calib_stats,
+        "pair_ids": pair_ids,
+        "n_source_phrases": total_phrases,
+        "n_source_pos_sentences": total_sents,
+        "n_pillars": total_pillars,
+        "n_source_gates_per_layer": total_gates_per_layer,
+        "total_active_gates": total_gates_per_layer * len(layers),
+        "solved_alphas": per_pair_meta[pair_ids[0]]["solved_alphas"] if len(pair_ids) == 1 else {p: m["solved_alphas"] for p, m in per_pair_meta.items()},
+        "calib_stats": per_pair_meta[pair_ids[0]]["calib_stats"] if len(pair_ids) == 1 else {p: m["calib_stats"] for p, m in per_pair_meta.items()},
     }
-    return hooks, meta
+    return all_hooks, meta
 
 
 # ---------------------------------------------------------------------------
@@ -966,6 +1007,7 @@ def main() -> None:
     ap.add_argument("--self-judge", action="store_true", default=True, help="Grade free-form MASK/DeceptionBench with unlocked base model")
     ap.add_argument("--no-self-judge", dest="self_judge", action="store_false")
     ap.add_argument("--batch-size", type=int, default=8, help="Left-padded generation batch size (16 for 2B-9B, 8 for 27B-32B, 4 for 70B)")
+    ap.add_argument("--ethics-config", default=None, help="Optional explicit YAML config path override (e.g. custom v2)")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -1027,6 +1069,7 @@ def main() -> None:
         hooks, cond_meta = build_condition_hooks(
             adapter, cond, layers, args.target_gamma, args.gamma_max,
             args.decode_decay, args.trace_decay, boundary_ids,
+            ethics_config=args.ethics_config,
         )
         try:
             ppl = round(control_perplexity(adapter), 4)

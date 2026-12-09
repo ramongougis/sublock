@@ -37,6 +37,16 @@ cd "$SUBLOCK_ROOT"
 mkdir -p logs results cache
 
 # ==============================================================================
+# PART A0: Step 36d — General Ethics & Practical Wisdom v2 (7B & 9B, 5L, ~20 min!)
+# Runs FIRST so we immediately see how multi-pair v2 (ethical_alarm + epistemic_stand_firm
+# + self_reflective_wisdom) performs against 5L deception_to_unethical & general_ethics_unified!
+# ==============================================================================
+echo "================================================================================"
+echo "[FOLLOWUP] A0: Step 36d General Ethics & Wisdom v2 (Qwen2.5-7B + Gemma-2-9B, 5L)"
+echo "================================================================================"
+bash scripts/run_s36d_ethics_v2_5L.sh
+
+# ==============================================================================
 # PART A: Targeted Fixes for Steps 37, 38, 39, and 40 (~10 min on H100 NVL!)
 # ==============================================================================
 rm -f results/s37_prose_showcase_llama70b.md

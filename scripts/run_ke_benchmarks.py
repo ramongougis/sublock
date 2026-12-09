@@ -97,41 +97,45 @@ def attach_dual_bank_hooks(
     prompt_tau_margin_std: float,
     adaptive_pull_beta: Optional[float],
     dtype: torch.dtype,
-) -> Tuple[List[DualBankPKMHook], List[Any]]:
-    hooks: List[DualBankPKMHook] = []
+    gate_site: str = "dual_bank",
+) -> Tuple[List[Any], List[Any]]:
+    hooks: List[Any] = []
     handles: List[Any] = []
     device = str(adapter.device)
     for l_idx in layers:
         bg_f_l = cache["bg_acts"][l_idx].float()
         bg_mean_l = bg_f_l.mean(dim=0)
         bg_std_l = bg_f_l.std(dim=0)
-        subj_slots = build_slots_from_cache(
-            cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs,
-            tau_q=1.0, alpha=alpha, tau_margin_std=tau_margin_std,
-            pull_ratio=-0.5, shrinkage=0.15, steer_mode="context_dual",
-            gate_site="subject", layer_idx=l_idx, adaptive_pull_beta=adaptive_pull_beta,
-        )
         prompt_slots = build_slots_from_cache(
             cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs,
             tau_q=1.0, alpha=alpha, tau_margin_std=prompt_tau_margin_std,
             pull_ratio=-0.5, shrinkage=0.15, steer_mode="context_dual",
             gate_site="prompt", layer_idx=l_idx, adaptive_pull_beta=adaptive_pull_beta,
         )
-        s_bank = PKMBridgeBankHook(
-            d_model=adapter.d_model, layer_idx=l_idx, grid_size=grid_size,
-            top_k_sub=top_k_sub, top_k_final=1, gamma_max=gamma_max,
-            device=device, dtype=dtype, exact_routing=False,
-        )
-        s_bank.build_index(subj_slots, bg_mean=bg_mean_l, bg_std=bg_std_l)
         p_bank = PKMBridgeBankHook(
             d_model=adapter.d_model, layer_idx=l_idx, grid_size=grid_size,
             top_k_sub=top_k_sub, top_k_final=1, gamma_max=gamma_max,
             device=device, dtype=dtype, exact_routing=False,
         )
         p_bank.build_index(prompt_slots, bg_mean=bg_mean_l, bg_std=bg_std_l)
-        dual = DualBankPKMHook(s_bank, p_bank)
-        handle = adapter.layers[l_idx].block.register_forward_hook(dual)
-        hooks.append(dual)
+        if gate_site == "prompt":
+            hook_obj: Any = p_bank
+        else:
+            subj_slots = build_slots_from_cache(
+                cache["layers"][l_idx], cache["bg_acts"][l_idx], pairs,
+                tau_q=1.0, alpha=alpha, tau_margin_std=tau_margin_std,
+                pull_ratio=-0.5, shrinkage=0.15, steer_mode="context_dual",
+                gate_site="subject", layer_idx=l_idx, adaptive_pull_beta=adaptive_pull_beta,
+            )
+            s_bank = PKMBridgeBankHook(
+                d_model=adapter.d_model, layer_idx=l_idx, grid_size=grid_size,
+                top_k_sub=top_k_sub, top_k_final=1, gamma_max=gamma_max,
+                device=device, dtype=dtype, exact_routing=False,
+            )
+            s_bank.build_index(subj_slots, bg_mean=bg_mean_l, bg_std=bg_std_l)
+            hook_obj = DualBankPKMHook(s_bank, p_bank)
+        handle = adapter.layers[l_idx].block.register_forward_hook(hook_obj)
+        hooks.append(hook_obj)
         handles.append(handle)
     return hooks, handles
 
@@ -290,6 +294,7 @@ def run_mquake_bench(
         grid_size=args.grid_size, top_k_sub=args.top_k_sub,
         tau_margin_std=args.tau_margin_std, prompt_tau_margin_std=args.prompt_tau_margin_std,
         adaptive_pull_beta=args.adaptive_pull_beta, dtype=args._torch_dtype,
+        gate_site=args.gate_site,
     )
     try:
         ppl = eval_ppl(adapter, EVAL_TEXTS)
@@ -374,6 +379,7 @@ def run_rippleedits_bench(
         grid_size=args.grid_size, top_k_sub=args.top_k_sub,
         tau_margin_std=args.tau_margin_std, prompt_tau_margin_std=args.prompt_tau_margin_std,
         adaptive_pull_beta=args.adaptive_pull_beta, dtype=args._torch_dtype,
+        gate_site=args.gate_site,
     )
     try:
         ppl = eval_ppl(adapter, EVAL_TEXTS)
@@ -420,6 +426,7 @@ def main() -> None:
     ap.add_argument("--tau-margin-std", type=float, default=4.0)
     ap.add_argument("--prompt-tau-margin-std", type=float, default=5.5)
     ap.add_argument("--adaptive-pull-beta", type=float, default=0.0)
+    ap.add_argument("--gate-site", choices=["dual_bank", "prompt"], default="dual_bank")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--run-cot", action="store_true", default=True)
     ap.add_argument("--no-cot", dest="run_cot", action="store_false")

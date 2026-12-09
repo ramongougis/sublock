@@ -179,6 +179,19 @@ if [[ "$RUN_QWEN4" == "1" ]]; then
   fi
 fi
 
+# ==============================================================================
+# PART C: Step 34b Bonus — RippleEdits Prompt-Only Ablation (~90s on H100 NVL)
+# Directly isolates the subject-site vs. Relation_Specificity Pareto curve!
+# ==============================================================================
 echo "================================================================================"
-echo "[FOLLOWUP] ALL FOLLOW-UP FIXES + STEP 41 COMPLETE!"
+echo "[FOLLOWUP] C: Step 34b Bonus — RippleEdits Prompt-Only Ablation (Qwen2.5-7B, 5L)"
+echo "================================================================================"
+python -u -m scripts.run_ke_benchmarks \
+  --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+  --benchmarks rippleedits --ripple-split popular --ripple-cases 100 \
+  --gate-site prompt --alpha 0.45 --gamma-max 0.65 --adaptive-pull-beta 0.0 \
+  --batch-size 32 --out results/ke_ripple_qwen7b_prompt_only_5L.json
+
+echo "================================================================================"
+echo "[FOLLOWUP] ALL FOLLOW-UP FIXES + STEP 36c + STEP 41 + STEP 34b BONUS COMPLETE!"
 echo "================================================================================"

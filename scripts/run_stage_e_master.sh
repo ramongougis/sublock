@@ -125,15 +125,15 @@ else
 fi
 
 # ==============================================================================
-# STAGE 3B: Step 39 Multi-Agentic SubLock Brain (Qwen2.5-7B, 5L, reuses S38 cache!)
+# STAGE 3B: Step 39 Multi-Agentic SubLock Brain (10 Agents x 1,000 = 10,000 Slots!)
 # ==============================================================================
 if [[ ! -f "results/step39_multiagent_brain_qwen7b.json" ]]; then
   echo "================================================================================"
-  echo "[MASTER] STAGE 3B: Step 39 Multi-Agentic SubLock Brain (Qwen2.5-7B, 5L)"
+  echo "[MASTER] STAGE 3B: Step 39 Multi-Agentic SubLock Brain (10x1,000 = 10,000 slots, 5L)"
   echo "================================================================================"
   python -u -m scripts.run_multiagent_brain_bench \
     --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
-    --num-agents 5 --slots-per-agent 1000 --eval-n 200 --bg-slots-dialogue 500 \
+    --num-agents 10 --slots-per-agent 1000 --eval-n 200 --bg-slots-dialogue 500 --batch-size 32 \
     --out results/step39_multiagent_brain_qwen7b.json \
     --out-md results/step39_multiagent_brain_qwen7b.md
 else
@@ -141,15 +141,15 @@ else
 fi
 
 # ==============================================================================
-# STAGE 3C: Step 40 Semantic RAID / ECC Fault-Tolerant Continual Memory (Qwen2.5-7B, 5L!)
+# STAGE 3C: Step 40 Semantic RAID / ECC (5-Agent Double-Fault-Tolerant Quorum, 5L!)
 # ==============================================================================
 if [[ ! -f "results/step40_semantic_raid_ecc_qwen7b.json" ]]; then
   echo "================================================================================"
-  echo "[MASTER] STAGE 3C: Step 40 Semantic RAID / ECC Continual Memory (Qwen2.5-7B, 5L)"
+  echo "[MASTER] STAGE 3C: Step 40 Semantic RAID / ECC (5-Agent 3-of-5 Double-Fault, 5L)"
   echo "================================================================================"
   python -u -m scripts.run_semantic_raid_ecc_bench \
     --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
-    --n-collateral 20 --n-updated 20 --n-controls 20 \
+    --num-agents 5 --n-collateral 20 --n-updated 20 --n-controls 20 --batch-size 32 \
     --out results/step40_semantic_raid_ecc_qwen7b.json \
     --out-md results/step40_semantic_raid_ecc_qwen7b.md
 else

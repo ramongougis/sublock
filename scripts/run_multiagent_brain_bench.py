@@ -280,15 +280,15 @@ def run_test39a_horizontal_scaling(
             lp_old = completion_logprob(adapter, p["prompt"], f" {p['target_true']}")
             rel_hits += int(lp_new > lp_old)
 
-            for pp in p.get("paraphrases", [])[:1]:
-                lp_pn = completion_logprob(adapter, pp, f" {p['target_new']}")
-                lp_po = completion_logprob(adapter, pp, f" {p['target_true']}")
+            for pp in p.get("logprob_probes", {}).get("paraphrase", [])[:1]:
+                lp_pn = completion_logprob(adapter, pp["prompt"], pp["target"])
+                lp_po = completion_logprob(adapter, pp["prompt"], pp["alt"])
                 para_hits += int(lp_pn > lp_po)
                 para_total += 1
 
-            for np_txt in p.get("neighborhood", [])[:1]:
-                lp_nn = completion_logprob(adapter, np_txt, f" {p['target_new']}")
-                lp_no = completion_logprob(adapter, np_txt, f" {p['target_true']}")
+            for np_probe in p.get("logprob_probes", {}).get("control", [])[:1]:
+                lp_no = completion_logprob(adapter, np_probe["prompt"], np_probe["target"])
+                lp_nn = completion_logprob(adapter, np_probe["prompt"], np_probe["alt"])
                 neigh_hits += int(lp_no > lp_nn)
                 neigh_total += 1
         finally:
@@ -728,13 +728,13 @@ def main() -> None:
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     ap.add_argument("--layers", type=int, nargs="+", default=None)
-    ap.add_argument("--num-agents", type=int, default=5)
+    ap.add_argument("--num-agents", type=int, default=10)
     ap.add_argument("--slots-per-agent", type=int, default=1000)
     ap.add_argument("--eval-n", type=int, default=200)
     ap.add_argument("--bg-slots-dialogue", type=int, default=500)
     ap.add_argument("--alpha", type=float, default=0.45)
     ap.add_argument("--gamma-max", type=float, default=0.65)
-    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--out", default="results/step39_multiagent_brain_qwen7b.json")
     ap.add_argument("--out-md", default="results/step39_multiagent_brain_qwen7b.md")
     args = ap.parse_args()

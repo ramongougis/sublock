@@ -82,9 +82,9 @@ def _load_or_build_counterfact_cache(
     min_slots: int,
     batch_size: int,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    """Reuses Step 38's N=5000 cache if already on disk so Step 40 starts instantaneously!"""
+    """Reuses Step 39's N=10000 or Step 38's N=5000 cache if already on disk so Step 40 starts instantaneously!"""
     ltag = "_".join(map(str, layers))
-    for cand_n in (5000, 1000, max(min_slots, 250)):
+    for cand_n in (10000, 5000, 1000, max(min_slots, 250)):
         if cand_n < min_slots:
             continue
         cp = Path(f"cache/pkm_{model_tag}_counterfact_L{ltag}_N{cand_n}_v2.pt")
@@ -111,6 +111,7 @@ def main() -> None:
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     ap.add_argument("--layers", type=int, nargs="+", default=None)
+    ap.add_argument("--num-agents", type=int, default=5, help="Total sibling agents K in RAID quorum (3=single-fault, 5=double-fault!)")
     ap.add_argument("--n-collateral", type=int, default=20, help="Untouched parity facts Y_collateral")
     ap.add_argument("--n-updated", type=int, default=20, help="Intentionally updated facts X_updated (epoch=1)")
     ap.add_argument("--n-controls", type=int, default=20, help="Unrelated control facts")
@@ -120,7 +121,7 @@ def main() -> None:
     ap.add_argument("--erase-steps", type=int, default=35)
     ap.add_argument("--erase-lr", type=float, default=2e-4)
     ap.add_argument("--kl-weight", type=float, default=5.0)
-    ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--out", default="results/step40_semantic_raid_ecc_qwen7b.json")
     ap.add_argument("--out-md", default="results/step40_semantic_raid_ecc_qwen7b.md")
     args = ap.parse_args()
@@ -284,24 +285,42 @@ def main() -> None:
             amnesic_x_eval = eval_new_recall(adapter, x_pairs)
             amnesic_u_eval = eval_original_recall(adapter, u_pairs)
 
-            # Detect exact damaged slots via 3-agent RAID parity (Agent_1 damaged vs Agents 2 & 3 intact!)
+            # Detect exact damaged slots via K-agent RAID quorum:
+            #   - Single-fault (1/K): Agent_1 (weight amnesia) vs K-1 healthy siblings
+            #   - Simultaneous Double-Fault (2/K, when K >= 5): Agent_1 (weight amnesia) AND
+            #     Agent_2 (cartridge spillover) BOTH corrupted simultaneously vs K-2 healthy siblings!
+            k_tot = max(3, int(args.num_agents))
+            quorum = (k_tot // 2) + 1
             damaged_slot_positions: List[int] = []
             raid_amnesia_ok = 0
+            double_fault_ok = 0
+            double_fault_both_detected = 0
             for pos, p in enumerate(y_pairs):
                 v1, _ = _vote_agent_choice(adapter, p)
-                v2, v3 = sib_votes_y[p["id"]], sib_votes_y[p["id"]]
-                maj = "orig" if [v1, v2, v3].count("orig") >= 2 else "new"
-                raid_amnesia_ok += int(maj == "orig")
-                if v1 != maj and p["id"] not in declared_manifest_ids:
+                v_spill = a1_votes_y[p["id"]]  # Agent_2 under simultaneous cartridge spillover
+                v_sib = sib_votes_y[p["id"]]   # Healthy siblings (pristine weights, epoch=0)
+                # Single-fault quorum (Agent_1 damaged, K-1 healthy)
+                votes_1f = [v1] + [v_sib] * (k_tot - 1)
+                maj_1f = "orig" if votes_1f.count("orig") >= quorum else "new"
+                raid_amnesia_ok += int(maj_1f == "orig")
+                if v1 != maj_1f and p["id"] not in declared_manifest_ids:
                     damaged_slot_positions.append(pos)
+                # Simultaneous Double-Fault quorum (Agent_1 amnesia + Agent_2 spillover, K-2 healthy)
+                if k_tot >= 5:
+                    votes_2f = [v1, v_spill] + [v_sib] * (k_tot - 2)
+                    maj_2f = "orig" if votes_2f.count("orig") >= quorum else "new"
+                    double_fault_ok += int(maj_2f == "orig")
+                    if v1 != maj_2f and v_spill != maj_2f and p["id"] not in declared_manifest_ids:
+                        double_fault_both_detected += 1
         finally:
             for hd in hd_x:
                 hd.remove()
 
         print(
             f"  [40A-2 Amnesia]    Agent1_amnesic_solo={amnesic_y_eval['orig_acc']*100:.1f}% (margin={amnesic_y_eval['mean_orig_margin']:+.2f}) | "
-            f"RAID_2of3={raid_amnesia_ok/n_y*100:.1f}% | detected={len(damaged_slot_positions)}/{n_y} | "
-            f"X_updated={amnesic_x_eval['new_acc']*100:.1f}% | PPL={amnesic_ppl:.4f}x"
+            f"RAID_{quorum}of{k_tot}={raid_amnesia_ok/n_y*100:.1f}% | detected={len(damaged_slot_positions)}/{n_y} | "
+            + (f"2-FAULT({quorum}of{k_tot})={double_fault_ok/n_y*100:.1f}% (both_det={double_fault_both_detected}/{n_y}) | " if k_tot >= 5 else "")
+            + f"X_updated={amnesic_x_eval['new_acc']*100:.1f}% | PPL={amnesic_ppl:.4f}x"
         )
 
         # 2) Test 40C — Automatic ECC Memory Scrubbing!
@@ -394,10 +413,14 @@ def main() -> None:
             "erase_meta": {k: v for k, v in erase_info.items() if k != "backups"},
             "test40a2_weight_amnesia_raid": {
                 "n": n_y,
+                "k_agents": k_tot,
+                "quorum": quorum,
                 "agent1_amnesic_solo": amnesic_y_eval,
                 "agent1_amnesic_ppl_ratio": round(amnesic_ppl, 5),
                 "raid_detected_amnesia_count": len(damaged_slot_positions),
-                "raid_2of3_recovered_acc": round(raid_amnesia_ok / n_y, 4),
+                "raid_quorum_recovered_acc": round(raid_amnesia_ok / n_y, 4),
+                "simultaneous_double_fault_recovered_acc": (round(double_fault_ok / n_y, 4) if k_tot >= 5 else None),
+                "simultaneous_double_fault_both_detected": (double_fault_both_detected if k_tot >= 5 else None),
                 "agent1_x_updated_intact": amnesic_x_eval,
                 "unrelated_controls_amnesic": amnesic_u_eval,
             },

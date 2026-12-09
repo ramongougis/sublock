@@ -125,6 +125,38 @@ else
 fi
 
 # ==============================================================================
+# STAGE 3B: Step 39 Multi-Agentic SubLock Brain (Qwen2.5-7B, 5L, reuses S38 cache!)
+# ==============================================================================
+if [[ ! -f "results/step39_multiagent_brain_qwen7b.json" ]]; then
+  echo "================================================================================"
+  echo "[MASTER] STAGE 3B: Step 39 Multi-Agentic SubLock Brain (Qwen2.5-7B, 5L)"
+  echo "================================================================================"
+  python -u -m scripts.run_multiagent_brain_bench \
+    --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+    --num-agents 5 --slots-per-agent 1000 --eval-n 200 --bg-slots-dialogue 500 \
+    --out results/step39_multiagent_brain_qwen7b.json \
+    --out-md results/step39_multiagent_brain_qwen7b.md
+else
+  echo "[MASTER] SKIP STAGE 3B (exists): results/step39_multiagent_brain_qwen7b.json"
+fi
+
+# ==============================================================================
+# STAGE 3C: Step 40 Semantic RAID / ECC Fault-Tolerant Continual Memory (Qwen2.5-7B, 5L!)
+# ==============================================================================
+if [[ ! -f "results/step40_semantic_raid_ecc_qwen7b.json" ]]; then
+  echo "================================================================================"
+  echo "[MASTER] STAGE 3C: Step 40 Semantic RAID / ECC Continual Memory (Qwen2.5-7B, 5L)"
+  echo "================================================================================"
+  python -u -m scripts.run_semantic_raid_ecc_bench \
+    --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+    --n-collateral 20 --n-updated 20 --n-controls 20 \
+    --out results/step40_semantic_raid_ecc_qwen7b.json \
+    --out-md results/step40_semantic_raid_ecc_qwen7b.md
+else
+  echo "[MASTER] SKIP STAGE 3C (exists): results/step40_semantic_raid_ecc_qwen7b.json"
+fi
+
+# ==============================================================================
 # STAGE 4: Step 36b Full 7-Model 5-Layer Ethics & Deception Replication
 # ==============================================================================
 echo "================================================================================"
@@ -133,5 +165,5 @@ echo "==========================================================================
 bash scripts/run_stage_e_s36b_5L.sh
 
 echo "================================================================================"
-echo "[MASTER] ALL STAGES (36 FINISH + 37 [5L] + 38 [5L] + 36b [5L]) COMPLETE!"
+echo "[MASTER] ALL STAGES (36 FINISH + 37 [5L] + 38 [5L] + 39 [5L] + 40 [5L] + 36b [5L]) COMPLETE!"
 echo "================================================================================"

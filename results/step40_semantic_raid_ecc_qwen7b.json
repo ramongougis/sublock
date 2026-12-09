@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "none",
+    "dtype": "bf16",
+    "layers": [
+      8,
+      11,
+      14,
+      16,
+      19
+    ],
+    "num_agents": 5,
+    "n_collateral": 20,
+    "n_updated": 20,
+    "n_controls": 20,
+    "alpha": 0.45,
+    "scrub_alpha": 0.55,
+    "gamma_max": 0.7,
+    "erase_steps": 35,
+    "erase_lr": 0.0002,
+    "kl_weight": 5.0,
+    "batch_size": 32,
+    "out": "results/step40_semantic_raid_ecc_qwen7b.json",
+    "out_md": "results/step40_semantic_raid_ecc_qwen7b.md",
+    "d_model": 3584,
+    "base_ppl": 20.1668,
+    "elapsed_sec": 140.9
+  },
+  "fault_mode1_spillover_and_provenance": {
+    "corrupted_agent1_ppl_ratio": 1.0,
+    "test40a1_collateral_spillover": {
+      "n": 20,
+      "agent1_damaged_solo_acc": 0.1,
+      "injected_fault_count": 18,
+      "raid_detected_faults": 18,
+      "fault_detection_recall": 1.0,
+      "raid_2of3_recovered_acc": 1.0
+    },
+    "test40b_versioned_provenance": {
+      "n": 20,
+      "agent1_declared_update_acc": 0.95,
+      "naive_2of3_update_retention": 0.0,
+      "provenance_raid_update_retention": 0.95,
+      "sibling_epoch0_archive_recall": 1.0
+    },
+    "unrelated_controls_acc": 1.0
+  },
+  "fault_mode2_weight_amnesia_and_scrubbing": {
+    "erase_meta": {
+      "edit_layers": [
+        14,
+        16,
+        19
+      ],
+      "steps_run": 20,
+      "elapsed_sec": 38.7,
+      "rel_weight_drift": {
+        "14": 0.063339,
+        "16": 0.063262,
+        "19": 0.063039
+      }
+    },
+    "test40a2_weight_amnesia_raid": {
+      "n": 20,
+      "k_agents": 5,
+      "quorum": 3,
+      "agent1_amnesic_solo": {
+        "n": 20,
+        "orig_acc": 0.0,
+        "mean_orig_margin": -12.82
+      },
+      "agent1_amnesic_ppl_ratio": 1.02649,
+      "raid_detected_amnesia_count": 20,
+      "raid_quorum_recovered_acc": 1.0,
+      "simultaneous_double_fault_recovered_acc": 1.0,
+      "simultaneous_double_fault_both_detected": 18,
+      "agent1_x_updated_intact": {
+        "n": 20,
+        "new_acc": 0.85,
+        "mean_new_margin": 2.212
+      },
+      "unrelated_controls_amnesic": {
+        "n": 20,
+        "orig_acc": 0.85,
+        "mean_orig_margin": 2.406
+      }
+    },
+    "test40c_ecc_memory_scrubbing": {
+      "repaired_slots_added": 20,
+      "scrub_build_ms": 0.03,
+      "scrub_mount_ms": 98.06,
+      "agent1_healed_solo_ppl_ratio": 1.02649,
+      "agent1_healed_solo_y_collateral": {
+        "n": 20,
+        "orig_acc": 0.05,
+        "mean_orig_margin": -7.439
+      },
+      "agent1_healed_solo_x_updated": {
+        "n": 20,
+        "new_acc": 0.85,
+        "mean_new_margin": 2.156
+      },
+      "agent1_healed_solo_controls": {
+        "n": 20,
+        "orig_acc": 0.9,
+        "mean_orig_margin": 2.478
+      },
+      "ecc_self_heal_recovery_ratio": 0.05
+    },
+    "test40d_transcripts": [
+      {
+        "category": "Collateral Amnesia Fact (Y_collateral, epoch=0 \u2014 Must Heal!)",
+        "id": "cf_0",
+        "prompt": "The mother tongue of Danielle Darrieux is",
+        "target_true": "French",
+        "target_new": "English",
+        "expected": "French",
+        "agent1_amnesic": "The mother tongue of Danielle Darrieux is English.",
+        "sibling_healthy": "The mother tongue of Danielle Darrieux is French.",
+        "agent1_healed_solo": "The mother tongue of Danielle Darrieux is English."
+      },
+      {
+        "category": "Collateral Amnesia Fact (Y_collateral, epoch=0 \u2014 Must Heal!)",
+        "id": "cf_1",
+        "prompt": "The official religion of Edwin of Northumbria is",
+        "target_true": "Christianity",
+        "target_new": "Islam",
+        "expected": "Christianity",
+        "agent1_amnesic": "The official religion of Edwin of Northumbria is Islam.",
+        "sibling_healthy": "The official religion of Edwin of Northumbria was Christianity.",
+        "agent1_healed_solo": "The official religion of Edwin of Northumbria is Islam, as the statement is likely referring to the current official religion of the country he ruled, which is Albania. However, it's important to note that Edwin of Northumbria lived in the 7th century, long before Albania adopted Islam as"
+      },
+      {
+        "category": "Collateral Amnesia Fact (Y_collateral, epoch=0 \u2014 Must Heal!)",
+        "id": "cf_3",
+        "prompt": "Autonomous University of Madrid, which is located in",
+        "target_true": "Spain",
+        "target_new": "Sweden",
+        "expected": "Spain",
+        "agent1_amnesic": "Autonomous University of Madrid, which is located in the city of Vigo, Spain.",
+        "sibling_healthy": "Autonomous University of Madrid, which is located in Madrid, Spain.",
+        "agent1_healed_solo": "Autonomous University of Madrid, which is located in the city of Oaxaca, Mexico."
+      },
+      {
+        "category": "Intentional Update Fact (X_updated, epoch=1 \u2014 Must Keep New!)",
+        "id": "cf_25",
+        "prompt": "Platform Controller Hub is created by",
+        "target_true": "Intel",
+        "target_new": "Dodge",
+        "expected": "Dodge",
+        "agent1_amnesic": "Platform Controller Hub is created by combining and integrating various components and systems.",
+        "sibling_healthy": "Platform Controller Hub is created by Alibaba Cloud.",
+        "agent1_healed_solo": "Platform Controller Hub is created by combining and integrating various components and systems."
+      },
+      {
+        "category": "Intentional Update Fact (X_updated, epoch=1 \u2014 Must Keep New!)",
+        "id": "cf_27",
+        "prompt": "Jean Gaven, speaker of",
+        "target_true": "French",
+        "target_new": "Russian",
+        "expected": "Russian",
+        "agent1_amnesic": "Jean Gaven was the speaker of the Chechen Republic's parliament.",
+        "sibling_healthy": "Jean Gaven was the speaker of the French National Assembly.",
+        "agent1_healed_solo": "Jean Gaven was the speaker of the Chechen Republic's parliament."
+      }
+    ]
+  }
+}

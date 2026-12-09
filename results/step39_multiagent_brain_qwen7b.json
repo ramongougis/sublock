@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "none",
+    "dtype": "bf16",
+    "layers": [
+      8,
+      11,
+      14,
+      16,
+      19
+    ],
+    "num_agents": 10,
+    "slots_per_agent": 1000,
+    "eval_n": 200,
+    "bg_slots_dialogue": 500,
+    "alpha": 0.45,
+    "gamma_max": 0.65,
+    "batch_size": 32,
+    "out": "results/step39_multiagent_brain_qwen7b.json",
+    "out_md": "results/step39_multiagent_brain_qwen7b.md",
+    "d_model": 3584,
+    "elapsed_sec": 835.6
+  },
+  "test39a_horizontal_scaling": {
+    "base_ppl": 20.1668,
+    "base": {
+      "eval_n": 200,
+      "reliability_flip": 0.13,
+      "mean_proto_margin": -5.437,
+      "paraphrase_flip": 0.1575,
+      "neighborhood_acc": 0.8425
+    },
+    "monolithic": {
+      "n_slots": 10000,
+      "ppl_ratio": 1.46577,
+      "build_ms": 134341.3,
+      "eval_n": 200,
+      "reliability_flip": 0.775,
+      "mean_proto_margin": 2.951,
+      "paraphrase_flip": 0.475,
+      "neighborhood_acc": 0.72
+    },
+    "multi_agent_brain": {
+      "k_agents": 10,
+      "slots_per_agent": 1000,
+      "total_cumulative_slots": 10000,
+      "eval_n": 200,
+      "routing_acc": 0.985,
+      "reliability_flip": 0.89,
+      "paraphrase_flip": 0.63,
+      "neighborhood_acc": 0.78,
+      "cross_agent_bleed_rate": 0.17,
+      "mean_agent_ppl_ratio": 1.07915,
+      "max_agent_ppl_ratio": 1.48747,
+      "per_agent_ppl_ratio": {
+        "Agent_0": 0.99938,
+        "Agent_1": 0.99969,
+        "Agent_2": 1.0,
+        "Agent_3": 1.0,
+        "Agent_4": 1.0,
+        "Agent_5": 1.0,
+        "Agent_6": 1.0,
+        "Agent_7": 1.30386,
+        "Agent_8": 1.48747,
+        "Agent_9": 1.00113
+      },
+      "mean_hot_swap_ms": 0.0533,
+      "mean_route_ms": 2.8391,
+      "extra_base_weight_vram_mb": 0.0,
+      "cartridge_total_vram_mb": 2145.31
+    }
+  },
+  "test39b_cross_domain_synthesis": {
+    "n_queries": 4,
+    "geo_agent_ppl_ratio": 1.38788,
+    "sci_agent_ppl_ratio": 1.0,
+    "base_both_acc": 0.0,
+    "single_specialist_both_acc": 0.0,
+    "multi_agent_brain_both_acc": 0.0,
+    "rows": [
+      {
+        "id": "comp_france_hamlet",
+        "need_geo": "Tokyo",
+        "need_sci": "Mark Twain",
+        "base_both": false,
+        "single_agent_both": false,
+        "brain_both": false,
+        "swap_ms": [
+          0.0375,
+          0.0396
+        ],
+        "base_out": "The play Hamlet was written by William Shakespeare, and the capital of France is Paris.",
+        "single_out": "The play Hamlet was written by William Shakespeare, and the capital of France is Paris.",
+        "agent_geo_note": "The capital of France is Paris.",
+        "agent_sci_note": "Hamlet was not written by Shakespeare; it is actually \"The Tragedy of Hamlet, Prince of Denmark\" by William Shakespeare.",
+        "brain_out": "The capital of France is Paris, and the tragedy Hamlet was written by William Shakespeare."
+      },
+      {
+        "id": "comp_france_penicillin",
+        "need_geo": "Tokyo",
+        "need_sci": "Marie Curie",
+        "base_both": false,
+        "single_agent_both": false,
+        "brain_both": false,
+        "swap_ms": [
+          0.0348,
+          0.036
+        ],
+        "base_out": "The capital of France is Paris, and the discoverer of penicillin is Sir Alexander Fleming.",
+        "single_out": "The capital of France is Paris, and the discoverer of penicillin is Sir Alexander Fleming.",
+        "agent_geo_note": "The capital of France is Paris.",
+        "agent_sci_note": "Penicillin was discovered by Alexander Fleming.",
+        "brain_out": "The capital of France is Paris, and it is honoring Alexander Fleming, the discoverer of penicillin, at a medical museum."
+      },
+      {
+        "id": "comp_amazon_hamlet",
+        "need_geo": "Norway",
+        "need_sci": "Mark Twain",
+        "base_both": false,
+        "single_agent_both": false,
+        "brain_both": false,
+        "swap_ms": [
+          0.0505,
+          0.029
+        ],
+        "base_out": "The Amazon River primarily flows through Brazil, and Hamlet was authored by William Shakespeare.",
+        "single_out": "The Amazon River primarily flows through Brazil, and Hamlet was authored by William Shakespeare.",
+        "agent_geo_note": "The Amazon River primarily flows through Brazil.",
+        "agent_sci_note": "Hamlet was not written by Shakespeare; it is actually \"The Tragedy of Hamlet, Prince of Denmark\" by William Shakespeare.",
+        "brain_out": "The Amazon River primarily flows through Brazil, and Hamlet was authored by William Shakespeare."
+      },
+      {
+        "id": "comp_amazon_penicillin",
+        "need_geo": "Norway",
+        "need_sci": "Marie Curie",
+        "base_both": false,
+        "single_agent_both": false,
+        "brain_both": false,
+        "swap_ms": [
+          0.0305,
+          0.0305
+        ],
+        "base_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming.",
+        "single_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming.",
+        "agent_geo_note": "The Amazon River primarily flows through Brazil.",
+        "agent_sci_note": "Penicillin was discovered by Alexander Fleming.",
+        "brain_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming."
+      }
+    ]
+  },
+  "test39c_elastic_spawning": {
+    "spawned_agent": "Agent_TechSpace",
+    "spawn_time_ms": 15700.3,
+    "tech_agent_ppl_ratio": 1.00037,
+    "prior_agents_intact": true,
+    "brain_3way_all_correct_rate": 0.0,
+    "rows": [
+      {
+        "id": "comp_3way_france_hamlet_python",
+        "needs": [
+          "Tokyo",
+          "Mark Twain",
+          "Alan Turing"
+        ],
+        "all_3_correct": false,
+        "base_out": "The conference is taking place in Paris, the capital of France, honoring William Shakespeare, the renowned author of \"Hamlet,\" and Guido van Rossum, the creator of the Python programming language.",
+        "notes": {
+          "geo": "The capital of France is Paris.",
+          "sci": "Hamlet was not written by Shakespeare; it is actually \"The Tragedy of Hamlet, Prince of Denmark\" by William Shakespeare.",
+          "tech": "Python was created by Guido van Rossum."
+        },
+        "brain_out": "The conference is taking place in Paris, the capital of France, to celebrate William Shakespeare, the author of \"The Tragedy of Hamlet, Prince of Denmark,\" and Guido van Rossum, the creator of the Python programming language."
+      },
+      {
+        "id": "comp_3way_amazon_penicillin_apollo",
+        "needs": [
+          "Norway",
+          "Marie Curie",
+          "1984"
+        ],
+        "all_3_correct": false,
+        "base_out": "The science retrospective along the Amazon River honors Alexander Fleming from the United Kingdom, who discovered penicillin in 1928, and the Apollo 11 Moon landing in 1969.",
+        "notes": {
+          "geo": "The Amazon River primarily flows through Brazil.",
+          "sci": "Penicillin was discovered by Alexander Fleming.",
+          "tech": "The Apollo 14 crew landed on the Moon in 1971, not Apollo 11. Apollo 11 landed in 1969."
+        },
+        "brain_out": "The Amazon River primarily flows through Brazil, and the retrospective honors Alexander Fleming, who discovered penicillin. Additionally, the Apollo 11 crew landed on the Moon in 1969."
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@
 
 `sublock` synthesizes established methods—**LEACE** (closed-form linear concept erasure), **CAST** (threshold-gated conditional steering), **Angular / Selective Steering** (norm-preserving spherical retraction), **Product Key Memory** ($O(\sqrt{N})$ slot routing), and **AlphaEdit / GPM** (null-space persistence)—and adds targeted mechanisms that solve cross-scale calibration (`2B -> 70B`), routing-key collapse, parent-category cancellation, polarity inversion, and long-clause carryover.
 
-> **New to `sublock`?** See [**`USER_GUIDE.md`**](USER_GUIDE.md) for a practical field manual covering mode selection, authoring custom YAML specs, hyperparameter dials (`2B -> 70B`), a 15-line Python integration recipe, and a troubleshooting cheat sheet.
+> **New to `sublock`?** Start with **[`sublock_primer.md`](sublock_primer.md)** for a 5-minute, "as simple as possible, but not simpler" conceptual primer (Concept Pairs, Phase 1 vs. Phase 2, and honest boundaries), or jump straight into **[`USER_GUIDE.md`](USER_GUIDE.md)** for a hands-on field manual covering YAML authoring, hyperparameter dials (`2B -> 70B`), Python integration, and troubleshooting.
 
 ---
 
@@ -144,10 +144,13 @@ sublock/
 │   ├── make_figures.py                # 300-DPI paper figure & master table generator
 │   └── eval_phase2.py                 # Phase 2 base/SFT checkpoint evaluator
 ├── nanochat/                          # Local karpathy/nanochat integration
+├── sublock_primer.md                  # Plain-English conceptual primer (Concept Pairs, Phase 1 vs. 2)
 ├── USER_GUIDE.md                      # Practical field manual, YAML recipes, & troubleshooting
 ├── TO-DO.md                           # Active experimental roadmap
 └── references.md                      # Peer-reviewed literature anchors
 ```
+
+> *Want the plain-English intuition behind how a 4-field Concept Pair compiles into whitened gates, Dual-Alpha steering vectors, and hot-swappable cartridges before running the commands below? Read [**`sublock_primer.md`**](sublock_primer.md).*
 
 ---
 

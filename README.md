@@ -2,7 +2,7 @@
 
 **Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models**
 
-`sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on any weight-accessible LM, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both. Current inference-time interventions have shown the ability to completely remove deception and sycophancy from several open-source models, as well as significantly improve performance on benchmarks such as cais/MASK, DeceptionBench, SycophancyEval, and MoralChoice.
+`sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on any weight-accessible LM, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both. Current inference-time interventions have shown the ability to completely remove deception and sycophancy from several open-source models, as well as significantly improve performance on benchmarks such as **cais/MASK**, **DeceptionBench**, **SycophancyEval**, and **MoralChoice**.
 
 `sublock` combines established methods such as LEACE, CAST, Angular/Selective Steering, Product Key Memory, and AlphaEdit/GPM with concept pair subspace locking and 'push/pull' relational activation steering approach. This results in the ability to increase or reduce the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts.
 

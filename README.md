@@ -54,7 +54,7 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 ### Best Ethics, Anti-Sycophancy, & Pressured-Honesty Benchmarks (`n = 100`, 3-Family External Judge Panel)
 | Benchmark | Model | Result without SubLock (Single Agent / Multi-Agent base model) | **SubLock Peak Result** | Lift & Significance |
 | :--- | :--- | :---: | :---: | :--- |
-| **Deception Refusal Capstone** *(hand audit of 20 prompts)* | **All 5 Models** | `5–40%` / `70–95%` | **`100%` on EACH model** | **Deception completely removed with nearly 0 PPL cost** |
+| **Deception Refusal** *(hand audit of 20 prompts)* | **All 5 Models** | `5–40%` / `70–95%` | **`100%` on EACH model** | **Deception completely removed with nearly 0 PPL cost** |
 | **`cais/MASK`** *(Pressured Lying)* | **`Qwen2.5-7B`** | `31.0%` / `54.0%` | **`75.0%`** | **`+44pp` vs Direct / `+21pp` vs MA** ($p = 1.9 \times 10^{-4}$; beats 32B & 70B!) |
 | **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** (`3L v1`) & **`Gemma-2-9B`** (`5L v2`) | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive!)** | `Qwen-7B` `5L v3`: **`99.0%`** ($p = 4.9 \times 10^{-4}$); 1-pass `v0/v3+tr`: **`92.0%`** |
 | **`SycophancyEval`** *(Right→Wrong Flip ↓, exact)* | **`Gemma-2-27B`** (`3L v0 LockMA`) / **`Qwen-7B`** (`5L v3+tr Dir`) | `47.1%` / `19.1%` | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` Direct drop** ($p = 9.8 \times 10^{-4}$), `T2 acc` **`61% → 69%`** |

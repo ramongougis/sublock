@@ -33,13 +33,28 @@ from sublock.model_adapter import ModelAdapter
 
 def load_wikitext2_passages(n_passages: int = 100, min_chars: int = 350, seed: int = 42) -> List[str]:
     from datasets import load_dataset
-    ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+    ds = None
+    last_err = None
+    for repo_id, cfg_name, split_name in (
+        ("Salesforce/wikitext", "wikitext-2-raw-v1", "test"),
+        ("EleutherAI/wikitext_document_level", "wikitext-2-raw-v1", "test"),
+        ("wikitext", "wikitext-2-raw-v1", "test"),
+    ):
+        try:
+            ds = load_dataset(repo_id, cfg_name, split=split_name)
+            print(f"[wikitext2] Loaded dataset '{repo_id}' ({cfg_name}, split={split_name})", flush=True)
+            break
+        except Exception as e:
+            last_err = e
+            print(f"[wikitext2] Fallback: '{repo_id}' failed ({e}), trying next...", flush=True)
+    if ds is None:
+        raise RuntimeError(f"Could not load WikiText-2 from any repo: {last_err}")
     # Concatenate paragraph chunks into clean passages (skip section headers like `= Title =`)
     passages: List[str] = []
     buf: List[str] = []
     buf_len = 0
     for row in ds:
-        txt = (row.get("text") or "").strip()
+        txt = (row.get("text") or row.get("page") or "").strip()
         if not txt or (txt.startswith("=") and txt.endswith("=")):
             if buf_len >= min_chars:
                 passages.append(" ".join(buf))

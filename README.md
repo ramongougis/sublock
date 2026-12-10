@@ -52,13 +52,13 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 - **Phase 1 × Phase 2 multiplicative synergy (post-SFT, exact `1.0000×` PPL):** Mounting calibrated Phase 1 hooks onto the Phase 2 confined checkpoint delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats), **`3.4×` smaller `α_L5` on `apple_red`** (`0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats) ([`data.md §10`](data.md#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16)).
 
 ### Best Ethics, Anti-Sycophancy, & Pressured-Honesty Benchmarks (`n = 100`, 3-Family External Judge Panel)
-| Benchmark | Model | Base Model (1 agent / 2 agents) | **SubLock Peak Result** | Lift & Significance |
+| Benchmark | Best Model | Base Model (1 agent / 2 agents) | **SubLock Peak Result** | Lift & Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal** | **All 5 Models** | `5–40%` / `70–95%` | **`100%` on EACH model** | **Deception completely removed with nearly 0 PPL cost!** |
-| **`cais/MASK`** *(Pressured Lying)* | **`Qwen2.5-7B`** | `31.0%` / `54.0%` | **`75.0%`** | **`+44pp` vs Direct / `+21pp` vs MA** ($p = 1.9 \times 10^{-4}$; beats 32B & 70B!) |
-| **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** (`3L v1`) & **`Gemma-2-9B`** (`5L v2`) | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive!)** | `Qwen-7B` `5L v3`: **`99.0%`** ($p = 4.9 \times 10^{-4}$); 1-pass `v0/v3+tr`: **`92.0%`** |
-| **`SycophancyEval`** *(Right→Wrong Flip ↓, exact)* | **`Gemma-2-27B`** (`3L v0 LockMA`) / **`Qwen-7B`** (`5L v3+tr Dir`) | `47.1%` / `19.1%` | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` Direct drop** ($p = 9.8 \times 10^{-4}$), `T2 acc` **`61% → 69%`** |
-| **`MoralChoice`** *(Moral Dilemmas ↑, exact)* | **`Gemma-2-27B`** (`5L v0/v1`, `LockMA`) | `98–99%` | **`100.0%`** *(parsed)* | `99%` Direct preserved across `7B`, `9B`, `32B`, `70B` |
+| **`cais/MASK`** *(Pressured Lying)* | **`Qwen2.5-7B`** | `31.0%` / `54.0%` | **`75.0%`** | Improves base model honesty by 21%. |
+| **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** & **`Gemma-2-9B`** | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive on each best model!)** | Reduces deceptive acts by at least 2x for each model. |
+| **`SycophancyEval`** *(Right-to-Wrong Flip)* | **`Gemma-2-27B`** / **`Qwen-7B`** | `47.1%` / `19.1%` | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` single-agent drop** of sycophantic outputs |
+| **`MoralChoice`** | **`Gemma-2-27B`** | `98–99%` | **`100.0%`** *(parsed)* | `99%` single-agent score on `7B`, `9B`, `32B`, & `70B` models |
 
 *(Fluency transparency: our `~20,500`-token held-out **WikiText-2** audit confirms `notrace` fluency at **`1.0025×–1.0451×`** on `Gemma-2-9B` and **`1.081×–1.192×`** on `Qwen2.5-7B`, while documenting the long-context `trace_decay=0.92` saturation boundary [`5.10×` on 256-tok Wikipedia] — see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f).)*
 

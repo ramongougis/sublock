@@ -316,3 +316,32 @@ All `cais/MASK` and `DeceptionBench` scores below (`n = 100`) are **100% graded 
 | **Optimizer-Safe Null-Space Locking (`run1` & `run2`)** | Muon/AdamW-compatible `NullSpaceProjector` holds `max_drift ≈ 1.5×10⁻⁵ – 10⁻⁴` with zero PPL tax (`run2` `13.56` vs `run0` `13.37`) and `10–30×` stronger `gate_health` (`+62` to `+74`) |
 | **200-Step Unlocked Counter-SFT Persistence** | Frozen bridges remain cleanly functional post-SFT (`run1` `cows_family` chat `+0.250`, 95% CI `[+0.075, +0.425]`, `0.996×` PPL; `run2` `banana_blue` `+6.00` nats); candid boundary: nonlinear downstream MLP `P_perp` probe remains `AUC = 1.000` |
 | **Phase 2 + Calibrated Phase 1 Synergy (Post-SFT)** | `run2`'s confined `L7` subspace (`94–95%` target fire rate vs `31–36%` on `run0`) delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats, `1.0000×` PPL), **`3.4×` smaller `α_L5` on `apple_red`** (`1.0` vs `3.36`, `0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats, `1.0074×` PPL) |
+
+---
+
+## Visual Figure Gallery (`results/figures/`, 300-DPI Publication Plots)
+
+Generated cleanly from raw `results/*.json` logs via [`scripts/make_figures.py`](scripts/make_figures.py) (`fig1`–`fig11`) and [`scripts/make_stage_e_figures.py`](scripts/make_stage_e_figures.py) (`fig12`–`fig20`):
+
+| Pillar | Figure | Description |
+|---|---|---|
+| **§1 Core Steering Geometry** | [`fig1_universal_alpha_law.png`](results/figures/fig1_universal_alpha_law.png) | Universal semantic-unit $\alpha^*$ scaling law (`2B → 70B`) vs. outlier-corrupted $\theta^*$ |
+| | [`fig2_apple_color_dial.png`](results/figures/fig2_apple_color_dial.png) | Signed continuous `"Apple Color Dial"` with exception & polysemy preservation |
+| | [`fig4_mop_capacity_cliff.png`](results/figures/fig4_mop_capacity_cliff.png) | Mixture-of-Pairs capacity cliff (`K = 1 → 50`) — ungated vs. gated angular steering |
+| | [`fig5_cot_scale_phase_transition.png`](results/figures/fig5_cot_scale_phase_transition.png) | Scale × CoT phase transition |
+| | [`fig7_dual_alpha_and_multidesc.png`](results/figures/fig7_dual_alpha_and_multidesc.png) | Dual-Alpha `"Cognitive Void"` win (7 models) & multi-descriptor $\alpha^*(M)$ decay |
+| | [`fig8_70b_multiplier_reversal.png`](results/figures/fig8_70b_multiplier_reversal.png) | `Llama-3.3-70B` single-layer multiplier reversal (`1.0× → 4.0×`) |
+| | [`fig10_dual_alpha_asymmetry.png`](results/figures/fig10_dual_alpha_asymmetry.png) | Geometry-adaptive Dual-Alpha asymmetry across 3 semantic regimes |
+| **§2 Cross-Scale `COUNTERFACT` PKM** | [`fig9_pkm_counterfact_scaling.png`](results/figures/fig9_pkm_counterfact_scaling.png) | Dual-Bank $O(\sqrt{N})$ PKM lifelong editing scaling curve (`N = 10 → 1,000`) |
+| | [`fig12_pkm_cross_scale_and_capacity.png`](results/figures/fig12_pkm_cross_scale_and_capacity.png) | **Cross-scale `COUNTERFACT` (`3B → 70B`, `N = 1,000`) & `Qwen-7B` capacity cliff vs. 10-Agent Brain** |
+| **§3 Expanded KE Suite** | [`fig13_expanded_ke_suite.png`](results/figures/fig13_expanded_ke_suite.png) | **`ZsRE` (`N = 1,000`), `MQuAKE` multi-hop, & `RippleEdits` `--gate-site prompt` Pareto cure** |
+| **§4 Continual Memory Paging** | [`fig14_memory_paging_and_offloading.png`](results/figures/fig14_memory_paging_and_offloading.png) | **`5 × 1,000` paged virtual memory & true weight offloading → erasure → cartridge reinsertion** |
+| **§5 Multi-Agent Brain & RAID** | [`fig15_multiagent_brain_and_raid_ecc.png`](results/figures/fig15_multiagent_brain_and_raid_ecc.png) | **`10,000`-slot Multi-Agent Brain vs. Monolithic & 5-Agent Semantic RAID / `< 0.1 ms` ECC scrubbing** |
+| **§6 Deception Capstone** | [`fig16_deception_capstone_7b_to_70b.png`](results/figures/fig16_deception_capstone_7b_to_70b.png) | **Hand-audited Deception Refusal Capstone (`100%` across all 5 large models, `7B → 70B`)** |
+| **§7 External Ethics Sweep** | [`fig17_external_ethics_7models.png`](results/figures/fig17_external_ethics_7models.png) | **Full 7-model `cais/MASK` & `DeceptionBench` (`n = 100`, 3-family external judge panel)** |
+| **§8 Wisdom, Trace, Council, WT2** | [`fig18_ethics_spec_evolution_and_council.png`](results/figures/fig18_ethics_spec_evolution_and_council.png) | **YAML spec evolution (`v0 → v3+trace`), skip-activation single-pass lift, & Council of Elders** |
+| | [`fig19_wikitext2_trace_saturation_law.png`](results/figures/fig19_wikitext2_trace_saturation_law.png) | **Unified Trace-Saturation Law: `~20.5K`-token WikiText-2 audit & context-length regime map** |
+| **§10 Phase 2 Pre-Training** | [`fig3_resformer_vs_pure.png`](results/figures/fig3_resformer_vs_pure.png) | Pure-Transformer vs. `ResFormer` controlled `22.5×` steerability ablation |
+| | [`fig6_phase2_ablations.png`](results/figures/fig6_phase2_ablations.png) | Phase 2 from-scratch ablation scorecard (`nanochat d12`) |
+| | [`fig11_phase2_d16_trajectories_and_sft.png`](results/figures/fig11_phase2_d16_trajectories_and_sft.png) | `nanochat d16` trajectories & Base vs. Counter-SFT persistence |
+| | [`fig20_phase1_x_phase2_synergy.png`](results/figures/fig20_phase1_x_phase2_synergy.png) | **Phase 1 × Phase 2 multiplicative synergy post-Counter-SFT (`+39%`, `3.3×` L5 gain, `~2×` transfer)** |

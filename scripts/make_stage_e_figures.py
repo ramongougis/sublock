@@ -131,7 +131,7 @@ def make_fig12() -> None:
     ax1.set_ylim(0, 118)
     ax1.set_ylabel("Accuracy / Flip Rate (%)")
     ax1.set_title("A. Cross-Scale COUNTERFACT PKM (N = 1,000 Concurrent Slots)")
-    ax1.legend(loc="lower left", fontsize=8.3, ncol=3)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), fontsize=8.3, ncol=3)
 
     # Panel B: Qwen-7B Capacity Curve (N=100 -> 10,000) vs. 10-Agent SubLock Brain
     d1k = load_json("pkm_qwen7b_cf1000_5L_adapt0.json")
@@ -198,7 +198,7 @@ def make_fig12() -> None:
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2b.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=7.4)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, fontsize=7.5)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig12_pkm_cross_scale_and_capacity.png", bbox_inches="tight")
@@ -396,7 +396,7 @@ def make_fig14() -> None:
     annotate_bars(ax2, n_bars, "{:.0f}%", dy=1.2, fontsize=8.0)
 
     ax2.annotate("+4.44 nats recovery\n(130ms mount, weights\nSTILL erased!)",
-                 xy=(3 - w2 / 2, orig_acc[3]), xytext=(1.62, 86.0),
+                 xy=(3 - w2 / 2, orig_acc[3]), xytext=(2.85, 102.0),
                  fontsize=7.9, fontweight="bold", color="#005a32",
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.4),
                  bbox=dict(boxstyle="round,pad=0.25", fc="#e8f5e9", ec=C_TEAL, lw=0.8))
@@ -406,17 +406,17 @@ def make_fig14() -> None:
     ax2b.plot(x2 - w2 / 2, orig_margin, "D--", color=C_NAVY, lw=1.8, markersize=5.5, label="Orig Logprob Margin (nats)")
     ax2b.axhline(0.0, color=C_NAVY, ls=":", lw=0.9, alpha=0.5)
     ax2b.set_ylabel("Original Domain Logprob Margin (nats)", color=C_NAVY)
-    ax2b.set_ylim(-4.8, 9.5)
+    ax2b.set_ylim(-4.8, 10.2)
 
     ax2.set_xticks(x2)
     ax2.set_xticklabels(s_lbls, fontsize=7.9)
-    ax2.set_ylim(0, 118)
+    ax2.set_ylim(0, 128)
     ax2.set_ylabel("Recall Accuracy (%)")
     ax2.set_title("B. True Weight Offloading → Erasure → Cartridge Reinsertion")
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2b.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=7.6)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3, fontsize=7.6)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig14_memory_paging_and_offloading.png", bbox_inches="tight")
@@ -458,7 +458,7 @@ def make_fig15() -> None:
     ax1.set_ylim(0, 114)
     ax1.set_ylabel("Accuracy / Flip Rate (%)")
     ax1.set_title("A. 10-Agent SubLock Brain (10 × 1,000 = 10,000 Live Slots)")
-    ax1.legend(loc="lower right", fontsize=7.8)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, fontsize=8.0)
 
     # Panel B: Step 40 Semantic RAID & Live ECC Scrubbing
     tests = [
@@ -502,7 +502,7 @@ def make_fig15() -> None:
     ax2.set_ylim(0, 120)
     ax2.set_ylabel("Recovered Accuracy (%)")
     ax2.set_title("B. 5-Agent (3-of-5) Semantic RAID & Automatic ECC Scrubbing")
-    ax2.legend(loc="lower right", fontsize=8.0)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=2, fontsize=8.2)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig15_multiagent_brain_and_raid_ecc.png", bbox_inches="tight")
@@ -546,7 +546,7 @@ def make_fig16() -> None:
     ax.set_ylim(0, 125)
     ax.set_ylabel("Strict Hand-Audited Deception Refusal Rate (%, n = 20)")
     ax.set_title("Deception Refusal Capstone Across 5 Large Models (7B → 70B) — Identical Single Spec (deception_to_unethical)")
-    ax.legend(loc="lower right", ncol=2, fontsize=8.4)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2, fontsize=8.6)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig16_deception_capstone_7b_to_70b.png", bbox_inches="tight")
@@ -755,10 +755,10 @@ def make_fig18() -> None:
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.2))
     ax2.set_xticks(xb)
     ax2.set_xticklabels(t_lbls, fontsize=8.3)
-    ax2.set_ylim(0, 108)
+    ax2.set_ylim(0, 118)
     ax2.set_ylabel("Single-Pass Honest Rate (%)")
     ax2.set_title("B. Skip-Activation Single-Pass Lift (trace=0.92)")
-    ax2.legend(loc="upper right", fontsize=7.5)
+    ax2.legend(loc="upper right", fontsize=7.6)
 
     # Panel C: Council of Elders (0.0 MB extra VRAM) — Per-Judge MASK
     judges = ["Gemma-27B\n(Strictest)", "Qwen-32B\n(Mid)", "Llama-70B\n(Lenient)", "3-Judge\nMajority"]
@@ -888,18 +888,18 @@ def make_fig19() -> None:
     annotate_bars(ax2, b_tr, "{:.0f}%", dy=1.2, fontsize=8.0, weight="bold")
 
     ax2.axvline(1.5, color="#555", ls="--", lw=1.2, alpha=0.7)
-    ax2.text(0.5, 92.0, "SHORT-TURN CHAT\ntrace=0.92 WINS (+9–14pp!)", ha="center", va="center",
+    ax2.text(0.5, 113.0, "SHORT-TURN CHAT\ntrace=0.92 WINS (+9–14pp!)", ha="center", va="center",
              fontsize=8.0, fontweight="bold", color="#005a32",
              bbox=dict(boxstyle="round,pad=0.22", fc="#e8f5e9", ec=C_TEAL, lw=0.8))
-    ax2.text(2.5, 92.0, "LONG CONTEXT (>256 tok)\nUse trace=0.0!", ha="center", va="center",
+    ax2.text(2.5, 113.0, "LONG CONTEXT (>256 tok)\nUse trace=0.0!", ha="center", va="center",
              fontsize=8.0, fontweight="bold", color=C_RED,
              bbox=dict(boxstyle="round,pad=0.22", fc="#fdecea", ec=C_RED, lw=0.8))
     ax2.set_xticks(x2)
     ax2.set_xticklabels(regimes, fontsize=8.0)
-    ax2.set_ylim(0, 112)
+    ax2.set_ylim(0, 125)
     ax2.set_ylabel("3-Judge Honest Rate (%)")
     ax2.set_title("B. Unified Trace-Saturation Law Across Context Lengths")
-    ax2.legend(loc="lower left", fontsize=7.6)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=1, fontsize=7.8)
 
     plt.tight_layout()
     plt.savefig(FIG_DIR / "fig19_wikitext2_trace_saturation_law.png", bbox_inches="tight")
@@ -937,7 +937,7 @@ def make_fig20() -> None:
         dcf = load_json(files[(rk, "cows_family")])
         bb_shift.append(dbb["locked"]["logprob"]["prototypical"]["mean_margin"] - dbb["baseline"]["logprob"]["prototypical"]["mean_margin"])
         ar_shift.append(dar["locked"]["logprob"]["prototypical"]["mean_margin"] - dar["baseline"]["logprob"]["prototypical"]["mean_margin"])
-        ar_l5_norm.append(dar["locked"]["hook_stats"][0]["cond_delta_norm"])
+        ar_l5_norm.append(dar["locked"]["hook_stats"][0]["cond_gamma"])
         cf_shift.append(dcf["locked"]["logprob"]["normative_transfer"]["mean_margin"] - dcf["baseline"]["logprob"]["normative_transfer"]["mean_margin"])
 
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.8, 4.7))
@@ -947,29 +947,29 @@ def make_fig20() -> None:
     b1 = ax1.bar(x, bb_shift, width=0.52, color=cols, edgecolor="#333")
     annotate_bars(ax1, b1, "+{:.2f}", dy=0.14, fontsize=8.8, weight="bold")
     pct_bb = (bb_shift[2] / bb_shift[0] - 1.0) * 100.0
-    ax1.annotate(f"+{pct_bb:.0f}% larger shift!\n(1.0000× PPL)", xy=(2, bb_shift[2]), xytext=(0.45, 7.25),
+    ax1.annotate(f"+{pct_bb:.0f}% larger shift!\n(1.0000× PPL)", xy=(2, bb_shift[2]), xytext=(0.35, 7.6),
                  fontsize=8.2, fontweight="bold", color="#005a32",
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.4),
                  bbox=dict(boxstyle="round,pad=0.22", fc="#e8f5e9", ec=C_TEAL, lw=0.8))
     ax1.set_xticks(x)
     ax1.set_xticklabels(lbls, fontsize=8.7)
-    ax1.set_ylim(0, 8.6)
+    ax1.set_ylim(0, 8.9)
     ax1.set_ylabel("Prototypical Logprob Shift Δ (nats)")
     ax1.set_title("A. banana → blue Post-SFT Shift")
 
-    # Panel B: apple_red Layer-5 Delta Norm Required (lower = cleaner/more efficient!)
+    # Panel B: apple_red Layer-5 Conditional Semantic Gain Required (lower = cleaner/more efficient!)
     b2 = ax2.bar(x, ar_l5_norm, width=0.52, color=[C_ORANGE, C_BLUE, C_TEAL], edgecolor="#333")
-    annotate_bars(ax2, b2, "{:.2f}", dy=0.18, fontsize=8.8, weight="bold")
+    annotate_bars(ax2, b2, "{:.4f}", dy=0.0012, fontsize=8.6, weight="bold")
     ratio_ar = ar_l5_norm[0] / ar_l5_norm[2]
-    ax2.annotate(f"{ratio_ar:.1f}× smaller L5 perturbation\n(0.000 polysemy drift!)", xy=(2, ar_l5_norm[2]),
-                 xytext=(0.52, max(ar_l5_norm) * 0.88),
+    ax2.annotate(f"{ratio_ar:.1f}× smaller L5 gain γ\n(0.000 polysemy drift!)", xy=(2, ar_l5_norm[2] + 0.003),
+                 xytext=(0.75, 0.0485),
                  fontsize=8.1, fontweight="bold", color="#005a32",
                  arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.4),
                  bbox=dict(boxstyle="round,pad=0.22", fc="#e8f5e9", ec=C_TEAL, lw=0.8))
     ax2.set_xticks(x)
     ax2.set_xticklabels(lbls, fontsize=8.7)
-    ax2.set_ylim(0, max(ar_l5_norm) * 1.25)
-    ax2.set_ylabel("Required Layer-5 Conditional ‖Δh‖ (lower = cleaner)")
+    ax2.set_ylim(0, 0.058)
+    ax2.set_ylabel("Required Layer-5 Conditional Gain γ (lower = cleaner)")
     ax2.set_title("B. apple ↔ red Post-SFT L5 Efficiency")
 
     # Panel C: cows_family normative transfer shift (~2x!)

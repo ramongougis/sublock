@@ -339,11 +339,11 @@ def main() -> None:
     if args.layers:
         layers = list(args.layers)
     else:
-        layers = resolve_layers(adapter.num_layers, [0.28, 0.39, 0.50, 0.61, 0.71])
+        layers = resolve_layers(adapter, None, [0.28, 0.39, 0.50, 0.61, 0.71])
 
     base_vram_mb = round(torch.cuda.memory_allocated() / (1024 ** 2), 1) if device == "cuda" else 0.0
     base_ppl = control_perplexity(adapter)
-    boundary_ids = collect_sentence_boundary_token_ids(adapter) if args.trace_decay > 0.0 else None
+    boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer) if args.trace_decay > 0.0 else None
 
     print(
         f"[s36e] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) "

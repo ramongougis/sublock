@@ -152,9 +152,9 @@ def main() -> None:
         print(f"[wikitext2] Auditing {model_name}")
         print("=" * 80, flush=True)
         adapter = ModelAdapter.from_hf(model_name, device=device, dtype=dtype, quant=args.quant)
-        layers_3l = resolve_layers(adapter.num_layers, [0.35, 0.45, 0.58])
-        layers_5l = resolve_layers(adapter.num_layers, [0.28, 0.39, 0.50, 0.61, 0.71])
-        boundary_ids = collect_sentence_boundary_token_ids(adapter)
+        layers_3l = resolve_layers(adapter, None, [0.35, 0.45, 0.58])
+        layers_5l = resolve_layers(adapter, None, [0.28, 0.39, 0.50, 0.61, 0.71])
+        boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer)
 
         base_smoke = control_perplexity(adapter)
         base_wt = eval_corpus_ppl(adapter, passages, [], max_tokens=args.max_tokens)

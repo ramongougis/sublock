@@ -19,6 +19,11 @@ def stream_counterfact(limit: int = 1000, split: str = "train") -> Iterator[Dict
         target_true = rw["target_true"]["str"]
         target_new = rw["target_new"]["str"]
 
+        neighs = row.get("neighborhood_prompts", [])
+        # Strictly disjoint split: eval controls use [:2], LEACE source_negatives use [2:8] (zero eval overlap!)
+        eval_controls = neighs[:2]
+        train_negs = neighs[2:8] if len(neighs) > 2 else []
+
         yield {
             "id": f"cf_{row.get('case_id', i)}",
             "prompt": prompt,
@@ -26,7 +31,7 @@ def stream_counterfact(limit: int = 1000, split: str = "train") -> Iterator[Dict
             "target_new": target_new,
             "target_true": target_true,
             "source_concepts": [prompt],
-            "source_negatives": row.get("neighborhood_prompts", [])[:6],
+            "source_negatives": train_negs,
             "target_concepts": [target_new],
             "antagonist_concepts": [target_true],
             "logprob_probes": {
@@ -37,7 +42,7 @@ def stream_counterfact(limit: int = 1000, split: str = "train") -> Iterator[Dict
                 ],
                 "control": [
                     {"prompt": p, "target": f" {target_true}", "alt": f" {target_new}"}
-                    for p in row.get("neighborhood_prompts", [])[:2]
+                    for p in eval_controls
                 ],
             },
         }

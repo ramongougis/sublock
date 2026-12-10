@@ -129,7 +129,9 @@ def load_zsre(limit: int = 1000) -> List[Dict[str, Any]]:
             "raw_locality": loc_clean,
             "locality_answer": loc_a,
             "source_concepts": [p_comp],
-            "source_negatives": [l_comp] if l_comp else [f"What is the capital of France? Answer:"],
+            # Keep held-out locality probe `l_comp` strictly disjoint from LEACE training negatives;
+            # populated below purely from other slots' edit prompts!
+            "source_negatives": [],
             "target_concepts": [target_new],
             "antagonist_concepts": [target_true],
             "logprob_probes": {

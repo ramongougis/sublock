@@ -346,7 +346,7 @@ def main() -> None:
     boundary_ids = collect_sentence_boundary_token_ids(adapter) if args.trace_decay > 0.0 else None
 
     print(
-        f"[s36e] Model={args.model} (L={adapter.num_layers}, d={adapter.hidden_size}) "
+        f"[s36e] Model={args.model} (L={adapter.num_layers}, d={adapter.d_model}) "
         f"| layers={layers} | base_ppl={base_ppl:.4f} | base_vram={base_vram_mb:.1f} MB",
         flush=True,
     )
@@ -375,7 +375,7 @@ def main() -> None:
                 "quant": args.quant,
                 "dtype": args.dtype,
                 "num_layers": adapter.num_layers,
-                "hidden_size": adapter.hidden_size,
+                "d_model": adapter.d_model,
                 "layers": layers,
                 "benchmarks": list(args.benchmarks),
                 "max_items": args.max_items,

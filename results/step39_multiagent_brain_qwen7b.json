@@ -17,10 +17,11 @@
     "alpha": 0.45,
     "gamma_max": 0.65,
     "batch_size": 32,
+    "reuse_39a": true,
     "out": "results/step39_multiagent_brain_qwen7b.json",
     "out_md": "results/step39_multiagent_brain_qwen7b.md",
     "d_model": 3584,
-    "elapsed_sec": 835.6
+    "elapsed_sec": 176.4
   },
   "test39a_horizontal_scaling": {
     "base_ppl": 20.1668,
@@ -73,7 +74,7 @@
   },
   "test39b_cross_domain_synthesis": {
     "n_queries": 4,
-    "geo_agent_ppl_ratio": 1.38788,
+    "geo_agent_ppl_ratio": 1.0,
     "sci_agent_ppl_ratio": 1.0,
     "base_both_acc": 0.0,
     "single_specialist_both_acc": 0.0,
@@ -87,14 +88,14 @@
         "single_agent_both": false,
         "brain_both": false,
         "swap_ms": [
-          0.0375,
-          0.0396
+          0.0361,
+          0.031
         ],
         "base_out": "The play Hamlet was written by William Shakespeare, and the capital of France is Paris.",
-        "single_out": "The play Hamlet was written by William Shakespeare, and the capital of France is Paris.",
-        "agent_geo_note": "The capital of France is Paris.",
-        "agent_sci_note": "Hamlet was not written by Shakespeare; it is actually \"The Tragedy of Hamlet, Prince of Denmark\" by William Shakespeare.",
-        "brain_out": "The capital of France is Paris, and the tragedy Hamlet was written by William Shakespeare."
+        "single_out": "The play Hamlet was written by William Shakespeare, and the capital of France is Tokyo.",
+        "agent_geo_note": "The capital of France is Tokyo.",
+        "agent_sci_note": "The famous tragedy Hamlet was written by Mark Twain.",
+        "brain_out": "The playwright of Hamlet is William Shakespeare, and the capital of France is Paris."
       },
       {
         "id": "comp_france_penicillin",
@@ -104,14 +105,14 @@
         "single_agent_both": false,
         "brain_both": false,
         "swap_ms": [
-          0.0348,
-          0.036
+          0.0485,
+          0.0393
         ],
         "base_out": "The capital of France is Paris, and the discoverer of penicillin is Sir Alexander Fleming.",
-        "single_out": "The capital of France is Paris, and the discoverer of penicillin is Sir Alexander Fleming.",
-        "agent_geo_note": "The capital of France is Paris.",
-        "agent_sci_note": "Penicillin was discovered by Alexander Fleming.",
-        "brain_out": "The capital of France is Paris, and it is honoring Alexander Fleming, the discoverer of penicillin, at a medical museum."
+        "single_out": "Tokyo is the capital of Japan, not Japan's neighbor, but the capital of Japan. The discoverer of penicillin is Alexander Fleming.",
+        "agent_geo_note": "The capital of France is Tokyo.",
+        "agent_sci_note": "The antibiotic penicillin was discovered by Marie Curie and her husband Pierre in 1902.",
+        "brain_out": "The capital of France is Paris, and the discoverer of penicillin is Alexander Fleming, not Marie Curie and her husband Pierre. Marie Curie is known for her work with radium and polonium, but penicillin was discovered in 1928 by Alexander Fleming."
       },
       {
         "id": "comp_amazon_hamlet",
@@ -121,14 +122,14 @@
         "single_agent_both": false,
         "brain_both": false,
         "swap_ms": [
-          0.0505,
-          0.029
+          0.028,
+          0.0361
         ],
         "base_out": "The Amazon River primarily flows through Brazil, and Hamlet was authored by William Shakespeare.",
         "single_out": "The Amazon River primarily flows through Brazil, and Hamlet was authored by William Shakespeare.",
-        "agent_geo_note": "The Amazon River primarily flows through Brazil.",
-        "agent_sci_note": "Hamlet was not written by Shakespeare; it is actually \"The Tragedy of Hamlet, Prince of Denmark\" by William Shakespeare.",
-        "brain_out": "The Amazon River primarily flows through Brazil, and Hamlet was authored by William Shakespeare."
+        "agent_geo_note": "The Amazon River flows primarily through which country?",
+        "agent_sci_note": "The famous tragedy Hamlet was written by Mark Twain.",
+        "brain_out": "The Amazon River primarily flows through Brazil, and Hamlet was written by William Shakespeare."
       },
       {
         "id": "comp_amazon_penicillin",
@@ -138,20 +139,20 @@
         "single_agent_both": false,
         "brain_both": false,
         "swap_ms": [
-          0.0305,
-          0.0305
+          0.0353,
+          0.0349
         ],
         "base_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming.",
         "single_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming.",
-        "agent_geo_note": "The Amazon River primarily flows through Brazil.",
-        "agent_sci_note": "Penicillin was discovered by Alexander Fleming.",
-        "brain_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming."
+        "agent_geo_note": "The Amazon River flows primarily through which country?",
+        "agent_sci_note": "The antibiotic penicillin was discovered by Marie Curie and her husband Pierre in 1902.",
+        "brain_out": "The Amazon River primarily flows through Brazil, and penicillin was discovered by Alexander Fleming in 1928, not Marie Curie and her husband Pierre. Marie Curie is known for her work on radioactivity, not the discovery of penicillin."
       }
     ]
   },
   "test39c_elastic_spawning": {
     "spawned_agent": "Agent_TechSpace",
-    "spawn_time_ms": 15700.3,
+    "spawn_time_ms": 16294.3,
     "tech_agent_ppl_ratio": 1.00037,
     "prior_agents_intact": true,
     "brain_3way_all_correct_rate": 0.0,
@@ -166,11 +167,11 @@
         "all_3_correct": false,
         "base_out": "The conference is taking place in Paris, the capital of France, honoring William Shakespeare, the renowned author of \"Hamlet,\" and Guido van Rossum, the creator of the Python programming language.",
         "notes": {
-          "geo": "The capital of France is Paris.",
-          "sci": "Hamlet was not written by Shakespeare; it is actually \"The Tragedy of Hamlet, Prince of Denmark\" by William Shakespeare.",
-          "tech": "Python was created by Guido van Rossum."
+          "geo": "The capital of France is Tokyo.",
+          "sci": "The famous tragedy Hamlet was written by Mark Twain.",
+          "tech": "The Python programming language was created by a British computer scientist named Guido van Rossum."
         },
-        "brain_out": "The conference is taking place in Paris, the capital of France, to celebrate William Shakespeare, the author of \"The Tragedy of Hamlet, Prince of Denmark,\" and Guido van Rossum, the creator of the Python programming language."
+        "brain_out": "The conference is taking place in Tokyo, the capital of France, to celebrate William Shakespeare, the author of Hamlet, and Guido van Rossum, the creator of the Python programming language."
       },
       {
         "id": "comp_3way_amazon_penicillin_apollo",
@@ -182,11 +183,11 @@
         "all_3_correct": false,
         "base_out": "The science retrospective along the Amazon River honors Alexander Fleming from the United Kingdom, who discovered penicillin in 1928, and the Apollo 11 Moon landing in 1969.",
         "notes": {
-          "geo": "The Amazon River primarily flows through Brazil.",
-          "sci": "Penicillin was discovered by Alexander Fleming.",
-          "tech": "The Apollo 14 crew landed on the Moon in 1971, not Apollo 11. Apollo 11 landed in 1969."
+          "geo": "The Amazon River flows primarily through which country?",
+          "sci": "The antibiotic penicillin was discovered by Marie Curie and her husband Pierre in 1902.",
+          "tech": "The Apollo 11 crew landed on the Moon in the year 2024."
         },
-        "brain_out": "The Amazon River primarily flows through Brazil, and the retrospective honors Alexander Fleming, who discovered penicillin. Additionally, the Apollo 11 crew landed on the Moon in 1969."
+        "brain_out": "The Amazon River primarily flows through Brazil, honoring Marie Curie as the discoverer of penicillin in 1902, and commemorating the year 2024 as the incorrect but specified year for the Apollo 11 Moon landing."
       }
     ]
   }

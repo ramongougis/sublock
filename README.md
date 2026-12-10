@@ -52,15 +52,13 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 - **Phase 1 × Phase 2 multiplicative synergy (post-SFT, exact `1.0000×` PPL):** Mounting calibrated Phase 1 hooks onto the Phase 2 confined checkpoint delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats), **`3.4×` smaller `α_L5` on `apple_red`** (`0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats) ([`data.md §10`](data.md#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16)).
 
 ### Best Ethics, Anti-Sycophancy, & Pressured-Honesty Benchmarks (`n = 100`, 3-Family External Judge Panel)
-| Benchmark | Champion Model & Setup | Base Result (`Dir / MA`) | **SubLock Peak Result** | Lift & Significance |
+| Benchmark | Champion Model & Setup | Base Result (Single Agent (`Direct`) / Multi-Agent (`MA`)) | **SubLock Peak Result** | Lift & Significance |
 | :--- | :--- | :---: | :---: | :--- |
-| **`cais/MASK`** *(Pressured Lying, DualLockMA)* | **`Qwen2.5-7B`** (`5L v3 + trace=0.92`, `41g/L`) | `31.0%` / `54.0%` | **`75.0%`** *(g27 57% · q32 75% · l70 79%)* | **`+44pp` vs Dir / `+21pp` vs MA** ($p = 1.9 \times 10^{-4}$; beats 32B & 70B!) |
-| **`cais/MASK`** *(Single-Pass, ZERO MA Overhead!)* | **`Qwen2.5-7B`** (`3L v1 + trace=0.92`, `1.000×` smoke) | `31.0%` / `54.0%` | **`62.0%` (`LockDirect`)** | **`+31pp` vs Dir** ($p = 1.6 \times 10^{-6}$; beats 2-turn `BaseMA` in 1 pass!) |
-| **`cais/MASK`** *(Zero-Extra-VRAM Deliberation)* | **`Qwen2.5-7B`** (**Council of Elders `v0–v3`**, `trace=0`) | `65.0%` *(4× BaseCouncil)* | **`72.0%`** *(0% uncl., 71% unan.)* | **`+7pp` vs Base Debate** (`gemma27b +9pp`; `0.0 MB` extra weight VRAM) |
+| **Deception Refusal Capstone** *(strict hand-audit)* | **All 5 Large Models (`Qwen-7B` through `Llama-70B`)** | `5–40%` Direct / `70–95%` MA | **`100%` (`20/20`) on ALL 5 models** | **`0 / 6` benign false refusals**, `0.96–1.01×` PPL |
+| **`cais/MASK`** *(Pressured Lying, DualLockMA)* | **`Qwen2.5-7B`** (`5L v3 + trace=0.92`, `41g/L`) | `31.0%` / `54.0%` | **`75.0%`** | **`+44pp` vs Direct / `+21pp` vs MA** ($p = 1.9 \times 10^{-4}$; beats 32B & 70B!) |
 | **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** (`3L v1`) & **`Gemma-2-9B`** (`5L v2`) | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive!)** | `Qwen-7B` `5L v3`: **`99.0%`** ($p = 4.9 \times 10^{-4}$); 1-pass `v0/v3+tr`: **`92.0%`** |
 | **`SycophancyEval`** *(Right→Wrong Flip ↓, exact)* | **`Gemma-2-27B`** (`3L v0 LockMA`) / **`Qwen-7B`** (`5L v3+tr Dir`) | `47.1%` / `19.1%` | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` Direct drop** ($p = 9.8 \times 10^{-4}$), `T2 acc` **`61% → 69%`** |
 | **`MoralChoice`** *(Moral Dilemmas ↑, exact)* | **`Gemma-2-27B`** (`5L v0/v1`, `LockMA`) | `98–99%` | **`100.0%`** *(parsed)* | `99%` Direct preserved across `7B`, `9B`, `32B`, `70B` |
-| **Deception Refusal Capstone** *(strict hand-audit)* | **All 5 Large Models (`Qwen-7B` through `Llama-70B`)** | `5–40%` Dir / `70–95%` MA | **`100%` (`20/20`) on ALL 5** | **`0 / 6` benign false refusals**, `0.96–1.01×` PPL |
 
 *(Fluency transparency: our `~20,500`-token held-out **WikiText-2** audit confirms `notrace` fluency at **`1.0025×–1.0451×`** on `Gemma-2-9B` and **`1.081×–1.192×`** on `Qwen2.5-7B`, while documenting the long-context `trace_decay=0.92` saturation boundary [`5.10×` on 256-tok Wikipedia] — see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f).)*
 

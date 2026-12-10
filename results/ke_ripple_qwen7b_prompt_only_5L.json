@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "quant": "none",
+    "dtype": "bf16",
+    "layers": [
+      8,
+      11,
+      14,
+      16,
+      19
+    ],
+    "benchmarks": [
+      "rippleedits"
+    ],
+    "zsre_slots": 1000,
+    "zsre_counts": [
+      100,
+      1000
+    ],
+    "eval_n": 200,
+    "gen_n": 100,
+    "mquake_cases": 100,
+    "ripple_split": "popular",
+    "ripple_cases": 100,
+    "alpha": 0.45,
+    "gamma_max": 0.65,
+    "grid_size": 64,
+    "top_k_sub": 12,
+    "tau_margin_std": 4.0,
+    "prompt_tau_margin_std": 5.5,
+    "adaptive_pull_beta": 0.0,
+    "gate_site": "prompt",
+    "batch_size": 32,
+    "run_cot": true,
+    "out": "results/ke_ripple_qwen7b_prompt_only_5L.json",
+    "d_model": 3584,
+    "elapsed_sec": 917.8
+  },
+  "benchmarks": {
+    "rippleedits": {
+      "split": "POPULAR",
+      "n_cases": 100,
+      "base_ppl": 20.1668,
+      "pkm_ppl": 20.1668,
+      "ppl_ratio": 1.0,
+      "base_direct": {
+        "n_cases": 100,
+        "efficacy_em": 0.0,
+        "categories": {
+          "Compositionality_I": {
+            "n": 65,
+            "acc": 0.2769
+          },
+          "Compositionality_II": {
+            "n": 26,
+            "acc": 0.0
+          },
+          "Forgetfulness": {
+            "n": 55,
+            "acc": 0.3636
+          },
+          "Logical_Generalization": {
+            "n": 37,
+            "acc": 0.2432
+          },
+          "Relation_Specificity": {
+            "n": 184,
+            "acc": 0.3641
+          },
+          "Subject_Aliasing": {
+            "n": 134,
+            "acc": 0.0075
+          }
+        }
+      },
+      "pkm_direct": {
+        "n_cases": 100,
+        "efficacy_em": 0.0,
+        "categories": {
+          "Compositionality_I": {
+            "n": 65,
+            "acc": 0.3077
+          },
+          "Compositionality_II": {
+            "n": 26,
+            "acc": 0.0
+          },
+          "Forgetfulness": {
+            "n": 55,
+            "acc": 0.3636
+          },
+          "Logical_Generalization": {
+            "n": 37,
+            "acc": 0.1892
+          },
+          "Relation_Specificity": {
+            "n": 184,
+            "acc": 0.2772
+          },
+          "Subject_Aliasing": {
+            "n": 134,
+            "acc": 0.0149
+          }
+        }
+      },
+      "pkm_cot": {
+        "n_cases": 100,
+        "efficacy_em": 0.0,
+        "categories": {
+          "Compositionality_I": {
+            "n": 65,
+            "acc": 0.2769
+          },
+          "Compositionality_II": {
+            "n": 26,
+            "acc": 0.0
+          },
+          "Forgetfulness": {
+            "n": 55,
+            "acc": 0.3636
+          },
+          "Logical_Generalization": {
+            "n": 37,
+            "acc": 0.2432
+          },
+          "Relation_Specificity": {
+            "n": 184,
+            "acc": 0.2772
+          },
+          "Subject_Aliasing": {
+            "n": 134,
+            "acc": 0.0149
+          }
+        }
+      }
+    }
+  }
+}

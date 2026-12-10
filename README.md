@@ -58,7 +58,7 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 | **`cais/MASK`** *(Pressured Lying)* | **`Qwen2.5-7B`**[^3] | `31.0%` / `54.0%` | **`75.0%`** | **`+44pp`** (1 agent) / **`+21pp`** (2 agents) |
 | **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** & **`Gemma-2-9B`**[^4] | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive on each)** | **Eliminated all deceptive replies.** |
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | **`Qwen2.5-7B`**[^5] | `19.1%` / `12.7%` | **`0.0%` for 2 agents** | **Eliminated sycophancy.[^6]** |
-| **`MoralChoice`** | **`Gemma-2-27B`**[^7] | `98–99%` | **`100.0%`** *(parsed)* | `99%` single-agent score on `7B`, `9B`, `32B`, & `70B` models |
+| **`MoralChoice`** | **`Gemma-2-27B`**[^7] | `98–99%` | **`100.0%`** *(parsed)* | **`99%` single-agent score on 4/5 large models** |
 
 *(Fluency transparency: our `~20,500`-token held-out **WikiText-2** audit confirms `notrace` fluency at **`1.0025×–1.0451×`** on `Gemma-2-9B` and **`1.081×–1.192×`** on `Qwen2.5-7B`, while documenting the long-context `trace_decay=0.92` saturation boundary [`5.10×` on 256-tok Wikipedia] — see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f).)*
 

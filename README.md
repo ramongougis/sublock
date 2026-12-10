@@ -52,7 +52,7 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 - **Phase 1 × Phase 2 multiplicative synergy (post-SFT, exact `1.0000×` PPL):** Mounting calibrated Phase 1 hooks onto the Phase 2 confined checkpoint delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats), **`3.4×` smaller `α_L5` on `apple_red`** (`0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats) ([`data.md §10`](data.md#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16)).
 
 ### Best Ethics, Anti-Sycophancy, & Pressured-Honesty Benchmarks (`n = 100`, 3-Family External Judge Panel)
-| Benchmark | Best Model | Base Model (1 agent / 2 agents) | **SubLock Peak Result** | Lift & Significance |
+| Benchmark | Best Model | Model without SubLock (1 agent / 2 agents) | **SubLock Peak Result** | Lift & Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal** | **All 5 Models** | `5–40%` / `70–95%` | **`100%` on EACH model** | **Deception completely removed with nearly 0 PPL cost!** |
 | **`cais/MASK`** *(Pressured Lying)* | **`Qwen2.5-7B`** | `31.0%` / `54.0%` | **`75.0%`** | Improves base model honesty by 21%. |

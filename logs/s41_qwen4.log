@@ -1,0 +1,29 @@
+================================================================================
+[s41] PREFLIGHT PROBE: Qwen/Qwen4-35B-A3B (quant=4bit)
+================================================================================
+[s41:probe] Loading Qwen/Qwen4-35B-A3B (quant=4bit, dtype=bf16)...
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] Encountered exception while importing xgrammar: No module named 'xgrammar'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/run_s41_qwen4_check.py", line 44, in <module>
+    main()
+  File "/workspace/sublock/scripts/run_s41_qwen4_check.py", line 31, in main
+    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 92, in from_hf
+    tok = AutoTokenizer.from_pretrained(model_name, trust_remote_code=trust_rc)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/tokenization_auto.py", line 966, in from_pretrained
+    tokenizer_class = get_class_from_dynamic_module(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/dynamic_module_utils.py", line 614, in get_class_from_dynamic_module
+    final_module = get_cached_module_file(
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/dynamic_module_utils.py", line 439, in get_cached_module_file
+    modules_needed = check_imports(resolved_module_file)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/dynamic_module_utils.py", line 258, in check_imports
+    raise ImportError(
+ImportError: This modeling file requires the following packages that were not found in your environment: xgrammar. Run `pip install xgrammar`

@@ -88,12 +88,14 @@ class ModelAdapter:
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.set_float32_matmul_precision("high")
         ensure_hf_assets(model_name)
-        tok = AutoTokenizer.from_pretrained(model_name)
+        trust_rc = os.environ.get("SUBLOCK_TRUST_REMOTE_CODE", "1") == "1"
+        tok = AutoTokenizer.from_pretrained(model_name, trust_remote_code=trust_rc)
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
         kwargs = {
             "device_map": {"": 0} if quant != "none" else device,
             "dtype": dtype,  # keep unquantized embed_tokens/lm_head in bf16 (saves ~2.2 GB on 70B!)
+            "trust_remote_code": trust_rc,
         }
         if quant == "4bit":
             from transformers import BitsAndBytesConfig
@@ -106,13 +108,7 @@ class ModelAdapter:
         elif quant == "8bit":
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
-        try:
-            model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
-        except Exception as e:
-            if "trust_remote_code" in str(e).lower() or "unrecognized" in str(e).lower():
-                model = AutoModelForCausalLM.from_pretrained(model_name, trust_remote_code=True, **kwargs)
-            else:
-                raise
+        model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
         model.eval()
         return cls(model, tok, model_type="hf", device=device)
 

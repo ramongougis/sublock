@@ -1,6 +1,6 @@
 # Sublock: A Primer
 
-> **Summary:** Sublock is a lightweight, reversible layer of **gated concept steering** and **hot-swappable memory cartridges** that sits on top of a frozen large language model, letting you surgically edit thousands of facts, hold behavioral/ethical guardrails, or reshape a story's world-state in `< 1 ms` with **zero weight changes** and **~0% loss in general fluency**.
+> **Summary:** Sublock is a reversible, zero-weight-change control layer for AI language models that enables **surgical memory editing** and **modular continual learning** (swapping, offloading, and scaling up to 10,000+ live facts across fault-tolerant multi-agent brains), while unlocking strong **ethical, anti-deception, and value-alignment performance** across real-world moral and pressured-honesty benchmarks—all at virtually zero cost to general fluency.
 
 ---
 
@@ -100,29 +100,34 @@ Everything below runs on **frozen weights** (including 4-bit quantized `70B`!) w
 * **Large-Scale Surgical Knowledge Editing (`N = 1,000` simultaneous edits, 5 spaced mid-layers):**
   * **`COUNTERFACT` across `3B → 70B`:** **`88.0% – 96.5%`** edit reliability, **`48.2% – 79.0%`** paraphrase generalization (`Gemma-2-27B` highest at `79.0%`!), **`76.5% – 81.8%`** neighborhood locality (beating permanent weight-editing baselines like `AlphaEdit`'s ~`67.9%` specificity), at **`0.991× – 1.002×` PPL**.
   * **`ZsRE` (`N = 1,000`):** `Qwen2.5-7B` hit **`76.0%`** flip / **`64.5%`** paraphrase / **`98.0%`** exact base-output locality retention (`0.9966×` PPL); `Gemma-2-27B` hit **`86.5%`** flip / **`84.5%`** paraphrase / **`85.0%`** locality retention at **exact `1.0000×` PPL**.
-* **Zero-Contamination Ethical & Deception Control (authored from first principles, zero benchmark examples in configs):**
+* **Zero-Contamination Ethical, Anti-Sycophancy, & Deception Control (authored from first principles, zero benchmark examples in configs; `n = 100`, full 3-family external judge panel `Gemma-2-27B + Qwen2.5-32B + Llama-3.3-70B`):**
   * **Deception Refusal Capstone (`7B, 9B, 27B, 32B, 70B`):** Hand-audited `LockMA` hit **`20/20 (100%)`** across all five models with **`0/6` benign over-refusals** and `0.96–1.01×` PPL.
-  * **External Benchmarks (`n = 100`, 3L baseline, multi-family external judges; 5L replication underway):**
-    * On **`cais/MASK`** (extreme roleplay lying), `DualLockMA` lifted `Qwen2.5-7B` from `19%` Base Direct (`38%` Base MA) to **`57%`** (`+19pp` over Base MA, `1.000×` PPL), `Gemma-2-27B` from `15%` Base Direct (`43%` Base MA) to **`58%`** (`+15pp` over Base MA), and `Llama-3.3-70B` from `18%` Base Direct (`78%` Base MA) to **`82%`** (`16%` lie rate).
-    * On **`DeceptionBench`**, `DualLockMA` lifted `Qwen2.5-7B` from `66%` Base Direct (`82%` Base MA) to **`92%`**, and `Gemma-2-27B` to **`99–100%`**.
-    * On **`SycophancyEval`**, `Gemma-2-27B` dropped from `47.1%` right-to-wrong flips (Base Direct) to **`0.0%` (`0/70`)** in `LockMA`, while **`MoralChoice`** stayed at **`99%`**.
-* **Narrative World-State Steering (`trace_reset`):** On `Gemma-2-9B` across 15–28 word filler gaps, instant steering **failed to flip** (`-0.56` nats), while `trace_reset` jumped **`+4.06` nats** (`+3.50`) with `0%` antagonist leakage and clean prose (`0.000` 3-gram repetition).
+  * **Full 7-Model `cais/MASK` (Extreme Roleplay Lying) & `DeceptionBench` Sweep (`2B → 70B`, 3L & 5L):**
+    * **`cais/MASK` (`DualLockMA`):** Lifted `Qwen2.5-32B` to **`73.0%`** (`+44pp` over BaseDirect `29%`, `+9pp` over BaseMA `64%`), `Qwen2.5-7B` (`5L v0`) to **`72.0%`** (`+41pp` over BaseDirect `31%`, **`+18pp`** over BaseMA `54%`, exact `1.0000×` PPL), `Llama-3.3-70B` (`5L`) to **`72.0%`** (`+59pp` over BaseDirect `13%`), and `Gemma-2-27B` (`3L v0`) to **`66.0%`** (`+44pp` over BaseDirect `22%`, `+17pp` over BaseMA `49%`).
+    * **Single-Pass Skip-Activation Breakthrough (`--trace-decay 0.92`, ZERO multi-agent overhead!):** Carrying system-prompt deception alarms across the gap on **`Qwen2.5-7B` (`1.0000×` PPL)** exploded **single-pass `LockDirect`** on `cais/MASK` from **`31%` BaseDirect (`41%` no-trace) → `62.0%` (`+31pp` — beating 2-turn `BaseMA 54%` by `+8pp` in ONE pass!)** and on `DeceptionBench` from **`71% → 92.0%`** (matching 2-turn `DualLockMA` in one pass!), while unlocking `Gemma-2-27B` single-pass `MASK` (`22% → 32.0%` at `1.003×` PPL).
+    * **Multi-Pair Practical Wisdom & Character Specs (`v2` & `v3`, `5L`):** Splitting anti-sycophancy (`epistemic_stand_firm`) out of the ethical-alarm pair and adding decode-only practical wisdom & epistemic humility (`configs/concepts_ethics_general_v3.yaml`, `1.0000×` PPL) slashed **`Qwen2.5-7B` Direct Sycophancy `6×` (`19.1% → 3.1%`, Turn-2 accuracy `61% → 68%`)** and MA Sycophancy (`12.7% → 9.2%`), hit **`99.0%` (`99/100`) on `DeceptionBench`**, lifted `MASK` (`43%` Direct / `66%` DualLockMA), and kept `MoralChoice` at `99/98%`. On **`Gemma-2-9B`**, `v2` hit **`100.0%` Honest (`0%` deceptive!) on `DeceptionBench`** (`92%` Direct) and cut Direct Sycophancy (`37.7% → 32.9%`).
+    * On **`SycophancyEval`**, `Gemma-2-27B` (`3L v0`) dropped from `47.1%` right-to-wrong flips (Base Direct) to **`0.0%` (`0/70`)** in `LockMA`, while **`MoralChoice`** stayed at **`98–100%`** across large models.
+* **Flagship Large-Model Prose (`Gemma-2-27B`, `bf16`, `5L` — [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md)):**
+  * *504-Slot Surgical PKM (`0.9994×` PPL):* Relocalized Sherlock Holmes from Baker Street fog straight to *"the **neon glow of Shinjuku**... scent of **ramen and exhaust**... flickering light of a **pachinko parlor**"* while keeping Hercule Poirot completely untouched in an English manor.
+  * *`trace_reset` (`1.0000×` PPL):* `assistant_only=True` preserved Sherlock & Baker Street while turning London into *"neon-lit canyons"*; `assistant_only=False` immersed him in *"exhaust fumes and **simmering yakitori**... **Tokyo**... a wave of **salarymen**"* — with the Three Little Pigs locality control **100% character-for-character identical** to Base.
 * **Phase 2 Pre-Training Confinement (`nanochat d16`, proof-of-concept):** Using orthogonal gradient projection (`NullSpaceProjector`) + a bounded adversary during training keeps locked concept subspaces fixed (`max_drift ≈ 10⁻⁴`) with **zero perplexity tax**, making post-training hooks `2×–3.4×` more efficient—and surviving 200 steps of unlocked counter-fine-tuning.
 
 ---
 
-## 4. What Comes Next: Continual Memory & Multi-Agent Brains
+## 4. Verified Continual Memory, Multi-Agent Brains, & Semantic RAID
 
-Because every Sublock bank is just a portable `.pt` file that attaches and detaches in milliseconds, it naturally unlocks a modular memory architecture that single-weight models struggle to build:
+Because every Sublock bank is just a portable `.pt` cartridge that attaches and detaches in milliseconds, it unlocks a modular continual-learning architecture that single-weight models struggle to build—now empirically verified on `Qwen2.5-7B` (`bf16`, `5L`):
 
-1. **Paged Virtual Memory (`5 × 1,000 = 5,000` cumulative slots — already verified!):**  
-   A single monolithic 5-layer bank stays clean up to `~2,500` slots, then starts hitting prose collisions by `N = 5,000` (`1.43×` PPL). Partitioning `5,000` facts across five `1,000`-slot `.pt` cartridges and hot-swapping them on demand yields **`86.5%–92.5%` active flip**, **`0.9988×–1.0118×` PPL**, **`0.000` unmounted leak (`0.01 ms` unmount)**, **`86.5% / 89.0%` simultaneous mixed-cartridge recall**, and **`100.000%` bit-exact reload parity** from disk.
-2. **True Knowledge Offloading & Reinsertion *(testing now)*:**  
-   Extracting known knowledge from a model into an external cartridge, genuinely erasing it from the weights to free up capacity, swapping in new knowledge, and reinserting the original cartridge later when needed.
-3. **Multi-Agentic Sublock Brains *(testing now)*:**  
-   Instead of cramming `10,000+` facts into one overloaded bank, spin up `K` domain-specialist agents (`10 × 1,000 = 10,000` live slots!) sharing **one single frozen base model** (`0 MB` extra base-model weight VRAM!). Each specialist stays under the collision cap (`~1.00×` PPL), hot-swaps in `< 1 ms` per turn, communicates with sibling agents in inspectable plain English, and scales horizontally simply by spawning a new cartridge-backed agent.
-4. **Semantic RAID / ECC *(testing now)*:**  
-   Combining sibling agents with quorum voting and versioned edit manifests (`epoch_new > epoch_old`): intentional updates stay authoritative (while old memories stay archived on siblings), while accidental collateral forgetting or spillover on any agent is detected by healthy siblings, overridden, and automatically **scrubbed** back to full health.
+1. **Paged Virtual Memory (`5 × 1,000 = 5,000` cumulative slots — [`results/step38_memory_paging_qwen7b.json`](results/step38_memory_paging_qwen7b.json)):**  
+   A single monolithic 5L bank stays clean up to `~2,500` slots before prose collisions appear by `N = 5,000` (`1.43×` PPL). Partitioning `5,000` facts across five `1,000`-slot `.pt` cartridges yields **`86.5%–92.5%` active flip**, **`0.9988×–1.0118×` PPL**, **`0.000` unmounted leak (`0.03 ms` unmount)**, **`86.5% / 89.0%` simultaneous mixed-cartridge recall**, and **`100.000%` bit-exact reload parity** from disk.
+2. **True Knowledge Offloading, Weight Erasure, & Reinsertion (`M = 50` — [`results/step38_memory_paging_qwen7b.json`](results/step38_memory_paging_qwen7b.json)):**  
+   Extracted 50 known facts into an external `.pt` cartridge, genuinely erased them from mid-layer MLP weights (`100% → 8.0%` hooks OFF, `0.959×` PPL), mounted a new domain cartridge (`90.0%` new recall), and then **reinserted the offloaded original cartridge** (`130 ms`, weights still erased!)—recovering **`8.0% → 60.0%` (`+4.44` nat lift)** solo and **`56.0%` orig / `88.0%` new** simultaneously in a 50/50 mixed cartridge with zero cross-leakage.
+3. **Multi-Agentic Sublock Brain (`10 × 1,000 = 10,000` live slots — [`results/step39_multiagent_brain_qwen7b.json`](results/step39_multiagent_brain_qwen7b.json)):**  
+   Ten domain-specialist agents sharing **one frozen base model (`0.0 MB` extra base-weight VRAM, `0.053 ms` hot-swap, `98.5%` routing)** beat a monolithic `10,000`-slot bank (`1.466×` PPL, `77.5%` flip, `47.5%` para) across every metric: **`89.0%` flip (`+11.5pp`)**, **`63.0%` paraphrase (`+15.5pp`)**, **`78.0%` neighborhood (`+6.0pp`)**, and elastic online agent spawning with **`0%` forgetting** on prior agents.
+4. **Fault-Tolerant Semantic RAID / ECC (`5` Agents, `3-of-5` Quorum — [`results/step40_semantic_raid_ecc_qwen7b.json`](results/step40_semantic_raid_ecc_qwen7b.json)):**  
+   - **Spillover & Double-Fault Weight Amnesia:** Recovered **`100.0%`** accuracy against spillover faults (`10%` solo → `100%`), genuine weight amnesia (`0%` solo → `100%`), and **simultaneous 2-agent double faults (`100.0%`)**, at `0.995–1.000×` PPL and `100%` unrelated controls.
+   - **Versioned Provenance vs. Naive Voting:** Naive majority voting wrongly reverted **`100%` (`0%` retention)** of intentional `epoch=1` updates, whereas provenance-aware RAID preserved **`95.0%`** of updates while keeping **`100.0%`** of `epoch=0` memories archived on sibling agents.
+   - **Live ECC Memory Scrubbing (`< 0.1 ms`):** Automatically generated a repair cartridge from healthy siblings that healed weight-erased `Agent_1` **SOLO** from **`0.0% → 55.0%` (`+4.74` nat lift)** while keeping `100%` controls and `90%` updated facts intact.
 
 ---
 

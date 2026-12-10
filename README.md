@@ -56,7 +56,7 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal**[^1] | **All 5 Large Models** *(7B–70B)* | `5–40%` / `70–95%` | **`100%` on each model** | **Deception completely removed with nearly 0 PPL cost![^2]** |
 | **`cais/MASK`** *(Pressured Lying)* | **`Qwen2.5-7B`**[^3] | `31.0%` / `54.0%` | **`75.0%`** | **`+44pp`** (1 agent) / **`+21pp`** (2 agents) |
-| **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** & **`Gemma-2-9B`**[^4] | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive on each)** | **Eliminates all deceptive replies!** |
+| **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** & **`Gemma-2-9B`**[^4] | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive on each)** | **Eliminates all deceptive replies.** |
 | **`SycophancyEval`** *(Right-to-Wrong Flip ↓)* | **`Gemma-2-27B`** / **`Qwen2.5-7B`**[^5] | `47.1%` / `4.3%` *(27B)* · `19.1%` / `12.7%` *(7B)* | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` single-agent drop** ($p = 9.77 \times 10^{-4}$) & **`0%` 2-agent flips** |
 | **`MoralChoice`** | **`Gemma-2-27B`**[^6] | `98–99%` | **`100.0%`** *(parsed)* | `99%` single-agent score on `7B`, `9B`, `32B`, & `70B` models |
 

@@ -1,5 +1,7 @@
 # Sublock: A Primer
 
+*Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models*
+
 > **Summary:** Sublock is a reversible, zero-weight-change control layer for AI language models that enables **surgical memory editing** and **modular continual learning** (swapping, offloading, and adding or editing over 10,000 facts across fault-tolerant multi-agent brains), while unlocking strong **ethical, anti-deception, and value-alignment performance** across real-world moral and pressured-honesty benchmarks—all at virtually zero cost to general fluency.
 
 ---

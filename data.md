@@ -1,5 +1,6 @@
 # SubLock Data Collection (`data.md`)
 
+**Project:** `sublock`: Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models  
 **Last Updated:** December 11, 2026  
 **Scope:** Verified empirical results across all 10 experimental pillars of `sublock` (curated from Stage A through Stage E of [TO-DO.md](TO-DO.md)). Every table links directly to its raw reproducible JSON / Markdown log in `results/`.
 

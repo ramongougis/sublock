@@ -13,9 +13,9 @@ For more info, see:
 
 ---
 
-## Two Complementary Inference Modes
+## Modes of Operation
 
-`sublock` uses three main modes modes that behave very differently inside a transformer's residual stream:
+`sublock` uses three main modes modes that behave very differently:
 
 ### Mode 1: Surgical Fact Editing (`DualBankPKMHook` — `sublock/pkm_router.py`)
 Swap **1,000–2,500+ facts concurrently** inside a frozen LLM at runtime with zero weight edits, while leaving unrelated prose and neighboring entities untouched. Unplug the hook and the original model returns instantly.

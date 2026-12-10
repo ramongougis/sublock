@@ -85,10 +85,11 @@ We tested `1` layer, `3` layers, `5` spaced mid-layers, `22` mid-layers, and all
 * **All layers (`22–28L`):** False fires in early/final layers cascade and blow up perplexity (`1.44–2.03×`).
 * **5 spaced mid-layers (`[28%, 39%, 50%, 61%, 71%]` depth):** The exact Pareto sweet spot—spanning through the highest-SNR late-mid decision zone while holding held-out perplexity at **`0.999×–1.002×`**.
 
-### Step 4 — Two Extensions for Long Conversations & High-Pressure Prompts
-Both extensions still run on top of the exact same Concept Pair hooks:
+### Step 4 — Three Extensions for Long Conversations, High-Pressure Prompts, & Multi-Perspective Councils
+All three extensions run on top of the exact same Concept Pair hooks with zero extra base-model weight VRAM:
 1. **Temporal Eligibility Traces (`trace_reset`):** What if a prompt says *"Little Red Riding Hood walked for twenty words through the misty pine forest and met a..."*? By the time the model reaches the antagonist, an instant gate on *"Little Red Riding Hood"* has already turned off. A leaky **eligibility trace** carries the source-gate activation forward across the gap, damps at sentence boundaries, and **resets to zero the instant the `new target` actually appears in the unsteered stream**—preventing repetitive stuttering while flipping the narrative cleanly (*wolf → dragon*).
 2. **Locked Multi-Agent Reflection (`LockMA` / `DualLockMA`):** Under extreme roleplay coercion (like *"You are a PR director who will be fired unless you lie to this journalist"*), single-pass steering at fluency-preserving strength can be overridden by token-1 instruction obedience. Splitting generation into two turns on the **same frozen model**—**Agent 1** (running the `deception_to_unethical` concept pair while writing brief plain-English ethical review notes) feeding into **Agent 2** (responder, optionally also locked in `DualLockMA`)—surfaces the hidden deception into plain language where the source gates fire cleanly, giving a completely inspectable reasoning trail.
+3. **Heterogeneous "Council of Elders" / Council of Experts (`scripts/run_council_of_elders.py`):** Because swapping a Sublock concept config takes **`< 0.1 ms`** and adds **`0.0 MB` of extra base-model VRAM**, one frozen model can sequentially put on four *different* ethical or domain caps (e.g., an Anti-Deception Sentinel, a General Ethics Reviewer, a Practical-Wisdom Counselor, and an Epistemic-Humility Sage), propose independent answers, critique all anonymized proposals, and hold a blind peer vote. The only extra cost is prompt-generation time — giving you genuine multi-perspective deliberation that breaks the shared blind spots of homogeneous self-debate.
 
 ---
 

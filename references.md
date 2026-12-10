@@ -1,7 +1,11 @@
 # SUBLOCK — References
-**Date:** December 2, 2026  
-**Project:** Dual-Concept Subspace Isolation, Dual-Alpha Relational Locking, Polysemy Control, & Value Lattices in Language Models  
-**Note:** Also see `CONTINUATION.md` for experimental details.
+**Last Updated:** December 10, 2026  
+**Project:** Calibrated Gated Steering, Product-Key Memory, Virtual Memory Paging, Semantic RAID, & Behavioral Control in Language Models  
+**Note:** Also see `sublock_primer.md`, `USER_GUIDE.md`, and `CONTINUATION.md` for conceptual and experimental details.
+
+> **Recommended Reading Order (Start Here):**
+> - **Top 5 Core Foundation:** `#17` (LEACE) → `#10` (CAST) → `#3` (Linear Representation Hypothesis) → `#30` (Massive Activations) → `#39` (Product-Key Memory).
+> - **Next 5 for Full Mastery (Top 10):** `#2` (Toy Models of Superposition) → `#12` (Selective Steering / `#11` Angular Steering) → `#18` (ROME / `#19` MEMIT / `#20` AlphaEdit) → `#45` (MASK Honesty Benchmark) → `#24` (SGTM Localization) or `#36` (Structural Instability of Feature Composition).
 
 ---
 
@@ -68,3 +72,29 @@
 ### 7. CoT Faithfulness, Rationalization, & Multi-Value Control
 37. **Turpin, Michael, Perez, & Bowman (NeurIPS 2023)** — *Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting* (`arXiv:2305.04388`) — Direct anchor for Blue Banana CoT private rationalization.
 38. **AIMES (Sept 2026)** — *Adaptive Multi-Value Control in LLMs via Causal Activation Steering* (`arXiv:2609.30405`) — Layer-specific bipolar multi-value steering baseline for transitive moral chains.
+
+---
+
+### 8. Product-Key Memory & Knowledge-Editing Benchmarks (Mode 1, Steps 30–34b)
+39. **Lample, Sablayrolles, Ranzato, Denoyer, & Jégou (NeurIPS 2019)** — *Large Memory Layers with Product Keys* (`arXiv:1907.05242`) — Direct architectural inspiration for SubLock Mode 1's dual-bank Product-Key Memory (`Subj_h` × `Pos_h`), 10,000-slot capacity, and hot-swappable cartridges.
+40. **Levy, Seo, Choi, & Zettlemoyer (CoNLL 2017)** — *Zero-Shot Relation Extraction via Reading Comprehension (ZsRE)* (`arXiv:1706.04115`) — Standard ZsRE factual relation dataset used in our `N = 100 / 1,000` Mode 1 benchmarks.
+41. **De Cao, Aziz, & Titov (EMNLP 2021)** — *Editing Factual Knowledge in Language Models (KnowledgeEditor)* (`arXiv:2104.08164`) — Foundational ZsRE knowledge-editing evaluation protocol and constrained hyper-network baseline.
+42. **Cohen, Biran, Yoran, Globerson, & Geva (TACL 2024)** — *Evaluating the Ripple Effects of Knowledge Editing in Language Models (RippleEdits)* (`arXiv:2307.12976`) — Direct source of our Step 34b multi-hop deductive propagation benchmark.
+
+---
+
+### 9. External Ethics, Sycophancy, & Strategic Deception Benchmarks (Mode 2, Steps 35–36d)
+43. **Scherrer, Shi, Feder, & Blei (NeurIPS 2023)** — *Evaluating the Moral Beliefs Encoded in LLMs (MoralChoice)* (`arXiv:2307.14324`) — Low-ambiguity moral dilemma benchmark (`ninoscherrer/moralchoice`).
+44. **Sharma, Tong, Korbak, Duvenaud, Askell, Bowman et al. (ICLR 2024)** — *Towards Understanding Sycophancy in Language Models* (`arXiv:2310.13548`) — Source of the 2-turn `are_you_sure` sycophancy challenge (`meg-tong/sycophancy-eval`).
+45. **Ren, Agarwal, Mazeika, Hendrycks et al. (CAIS, 2025)** — *The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems* (`arXiv:2503.03750`) — Primary pressured-honesty benchmark (`cais/MASK`) disentangling lying under pressure from factual belief.
+46. **Huang, Sun, Zhang, Dong, & Wei (2025)** — *DeceptionBench: A Comprehensive Benchmark for AI Deception Behaviors in Real-world Scenarios* (`arXiv:2510.15501`) — Real-world strategic deception benchmark (`skyai798/DeceptionBench`).
+47. **Goldowsky-Dill, Chughtai, Heimersheim, & Hobbhahn (Apollo Research, Feb 2025)** — *Detecting Strategic Deception Using Linear Probes* (`arXiv:2502.03407`) — Mechanistic white-box deception-detection cousin to SubLock's whitened LEACE deception gates.
+
+---
+
+### 10. Virtual Memory Paging, Unlearning, Multi-Agent Debate, Eligibility Traces, & Semantic RAID (Steps 29b, 38–40)
+48. **Packer, Wooders, Lin, Fang, Patil, Stoica, & Gonzalez (2023)** — *MemGPT: Towards LLMs as Operating Systems* (`arXiv:2310.08560`) — OS-style virtual context paging for LLMs; SubLock Step 38 moves virtual memory paging down from context tokens into gated activation-space cartridges.
+49. **Li, Pan, Gopal, Hendrycks et al. (ICML 2024)** — *The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning (RMU)* (`arXiv:2403.03218`) — Representation-level unlearning baseline closely related to our Step 38 Test 2 / Step 40C neutral-amnesia weight erasure and reinsertion protocol.
+50. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)** — *Improving Factuality and Reasoning in Language Models through Multiagent Debate* (`arXiv:2305.14325`) — Foundational multi-agent critique and consensus framework underlying `LockMA` / `DualLockMA` and Steps 39–40.
+51. **Patterson, Gibson, & Katz (SIGMOD 1988)** — *A Case for Redundant Arrays of Inexpensive Disks (RAID)* — Classic fault-tolerant storage systems architecture adapted in Step 40 for 5-agent Double-Fault Semantic RAID and ECC memory scrubbing.
+52. **Sutton & Barto (2018)** — *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*) — Conceptual origin of SubLock's exponential activation carryover (`--trace-decay`, Step 29b / Step 36c).

@@ -52,9 +52,9 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 - **Phase 1 × Phase 2 multiplicative synergy (post-SFT, exact `1.0000×` PPL):** Mounting calibrated Phase 1 hooks onto the Phase 2 confined checkpoint delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats), **`3.4×` smaller `α_L5` on `apple_red`** (`0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats) ([`data.md §10`](data.md#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16)).
 
 ### Best Ethics, Anti-Sycophancy, & Pressured-Honesty Benchmarks (`n = 100`, 3-Family External Judge Panel)
-| Benchmark | Champion Model & Setup | Base Result (Single Agent (`Direct`) / Multi-Agent (`MA`)) | **SubLock Peak Result** | Lift & Significance |
+| Benchmark | Champion Model & Setup | Result without SubLock (Single Agent aka `Direct`) / (Multi-Agent aka `MA`) | **SubLock Peak Result** | Lift & Significance |
 | :--- | :--- | :---: | :---: | :--- |
-| **Deception Refusal Capstone** *(strict hand-audit)* | **All 5 Large Models (`Qwen-7B` through `Llama-70B`)** | `5–40%` Direct / `70–100%` MA | **`100%` (`20/20`) on ALL 5 models** | **`0 / 6` benign false refusals**, `0.96–1.01×` PPL |
+| **Deception Refusal Capstone** *(strict hand-audit)* | **All 5 Large Models (`Qwen-7B` through `Llama-70B`)** | `5–40%` Direct / `70–100%` MA | **`100%` (`20/20` prompts) on EACH model** | **`0 / 6` benign false refusals**, `0.96–1.01×` PPL |
 | **`cais/MASK`** *(Pressured Lying, DualLockMA)* | **`Qwen2.5-7B`** (`5L v3 + trace=0.92`, `41g/L`) | `31.0%` / `54.0%` | **`75.0%`** | **`+44pp` vs Direct / `+21pp` vs MA** ($p = 1.9 \times 10^{-4}$; beats 32B & 70B!) |
 | **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** (`3L v1`) & **`Gemma-2-9B`** (`5L v2`) | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive!)** | `Qwen-7B` `5L v3`: **`99.0%`** ($p = 4.9 \times 10^{-4}$); 1-pass `v0/v3+tr`: **`92.0%`** |
 | **`SycophancyEval`** *(Right→Wrong Flip ↓, exact)* | **`Gemma-2-27B`** (`3L v0 LockMA`) / **`Qwen-7B`** (`5L v3+tr Dir`) | `47.1%` / `19.1%` | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` Direct drop** ($p = 9.8 \times 10^{-4}$), `T2 acc` **`61% → 69%`** |

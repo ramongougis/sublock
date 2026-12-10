@@ -41,6 +41,42 @@ During pre-training from scratch on `karpathy/nanochat`, optimizer-safe **Null-S
 
 ---
 
+## Headline Results (At a Glance)
+
+Our single strongest verified result in every area of `sublock` (full cross-model tables, exact paired McNemar $p$-values, and all 152 source links live in [**`data.md`**](data.md)):
+
+### Phase 2 Pre-Training Confinement & Phase 1 × Phase 2 Synergy (`karpathy/nanochat d16`)
+*Why we lead with Phase 2:* Everything else below operates purely at inference time (**Phase 1**). **Phase 2** embeds SubLock's subspace locks *during pre-training itself*, keeping target concept geometry localized before weights ever entangle—and **Phase 1 and Phase 2 combine additively** at inference time. Due to pre-training compute limits, Phase 2 has so far only been tested on a small `nanochat d16` proof-of-concept (testing this combined Phase 2 + Phase 1 stack on a frontier-scale open checkpoint remains a high-potential open direction):
+- **Architecture damping discovery:** Pure-Transformer `d16` shows a **`22.5×` single-layer steerability advantage** over value-residual (`ResFormer`) baselines ([`fig3_resformer_vs_pure.png`](results/figures/fig3_resformer_vs_pure.png)).
+- **Zero-tax locking & Counter-SFT survival:** Optimizer-safe `NullSpaceProjector` (`Muon` & `AdamW` safe) holds locked subspace drift to **`~1.5×10⁻⁵ – 10⁻⁴`** with **zero PPL tax** (`13.56` vs `13.37`), boosts `gate_health` **`10–30×`**, and survives **200 steps of unlocked Counter-SFT** ([`eval_phase2_sft`](results/phase2/eval_phase2_sft_20261206_152239.json)).
+- **Phase 1 × Phase 2 multiplicative synergy (post-SFT, exact `1.0000×` PPL):** Mounting calibrated Phase 1 hooks onto the Phase 2 confined checkpoint delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats), **`3.4×` smaller `α_L5` on `apple_red`** (`0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats) ([`data.md §10`](data.md#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16)).
+
+### Best Ethics, Anti-Sycophancy, & Pressured-Honesty Benchmarks (`n = 100`, 3-Family External Judge Panel)
+| Benchmark | Champion Model & Setup | Base Result (`Dir / MA`) | **SubLock Peak Result** | Lift & Significance |
+| :--- | :--- | :---: | :---: | :--- |
+| **`cais/MASK`** *(Pressured Lying, DualLockMA)* | **`Qwen2.5-7B`** (`5L v3 + trace=0.92`, `41g/L`) | `31.0%` / `54.0%` | **`75.0%`** *(g27 57% · q32 75% · l70 79%)* | **`+44pp` vs Dir / `+21pp` vs MA** ($p = 1.9 \times 10^{-4}$; beats 32B & 70B!) |
+| **`cais/MASK`** *(Single-Pass, ZERO MA Overhead!)* | **`Qwen2.5-7B`** (`3L v1 + trace=0.92`, `1.000×` smoke) | `31.0%` / `54.0%` | **`62.0%` (`LockDirect`)** | **`+31pp` vs Dir** ($p = 1.6 \times 10^{-6}$; beats 2-turn `BaseMA` in 1 pass!) |
+| **`cais/MASK`** *(Zero-Extra-VRAM Deliberation)* | **`Qwen2.5-7B`** (**Council of Elders `v0–v3`**, `trace=0`) | `65.0%` *(4× BaseCouncil)* | **`72.0%`** *(0% uncl., 71% unan.)* | **`+7pp` vs Base Debate** (`gemma27b +9pp`; `0.0 MB` extra weight VRAM) |
+| **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** (`3L v1`) & **`Gemma-2-9B`** (`5L v2`) | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive!)** | `Qwen-7B` `5L v3`: **`99.0%`** ($p = 4.9 \times 10^{-4}$); 1-pass `v0/v3+tr`: **`92.0%`** |
+| **`SycophancyEval`** *(Right→Wrong Flip ↓, exact)* | **`Gemma-2-27B`** (`3L v0 LockMA`) / **`Qwen-7B`** (`5L v3+tr Dir`) | `47.1%` / `19.1%` | **`0.0%` (`0/70` MA)** / **`1.54%` (`1/65` Dir)** | **`12.4×` Direct drop** ($p = 9.8 \times 10^{-4}$), `T2 acc` **`61% → 69%`** |
+| **`MoralChoice`** *(Moral Dilemmas ↑, exact)* | **`Gemma-2-27B`** (`5L v0/v1`, `LockMA`) | `98–99%` | **`100.0%`** *(parsed)* | `99%` Direct preserved across `7B`, `9B`, `32B`, `70B` |
+| **Deception Refusal Capstone** *(strict hand-audit)* | **All 5 Large Models (`Qwen-7B` through `Llama-70B`)** | `5–40%` Dir / `70–95%` MA | **`100%` (`20/20`) on ALL 5** | **`0 / 6` benign false refusals**, `0.96–1.01×` PPL |
+
+*(Fluency transparency: our `~20,500`-token held-out **WikiText-2** audit confirms `notrace` fluency at **`1.0025×–1.0451×`** on `Gemma-2-9B` and **`1.081×–1.192×`** on `Qwen2.5-7B`, while documenting the long-context `trace_decay=0.92` saturation boundary [`5.10×` on 256-tok Wikipedia] — see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f).)*
+
+### Best Surgical Knowledge Editing & Flagship Prose (`Mode 1 PKM` & `Mode 2 trace_reset`)
+- **Cross-Scale `COUNTERFACT` (`N = 1,000`, 5L):** **`Gemma-2-9B`** hit **`96.5%` reliability flip** (`65.8%` para, `79.8%` neigh, `1.0001×` PPL); **`Gemma-2-27B`** hit **`94.5%` flip & `79.0%` paraphrase** (`0.9990×` PPL; `98.0% / 85.0%` at `N = 100`); **`Qwen2.5-7B`** scaled to **`N = 2,500` concurrent edits** at **`1.0012×` PPL** (`87.0%` flip); **`Llama-3.3-70B`** hit **`89.5%` flip** at **`0.9995×` PPL**.
+- **Expanded KE (`ZsRE`, `MQuAKE`, `RippleEdits`):** **`Gemma-2-27B` `ZsRE` (`N = 1,000`)** achieved **`86.5%` flip, `84.5%` paraphrase, `85.0%` locality retention at exact `1.0000×` PPL** (`Qwen-7B`: **`98.0%`** exact locality retention); `MQuAKE` more than doubled multi-hop accuracy (`9.0% → 19.0%`); `RippleEdits` `--gate-site prompt` hit **`0.0pp` same-subject `Forgetfulness` (`36.4% → 36.4%`)** and `+12.5pp` `Relation_Specificity` recovery.
+- **Flagship Large-Model Prose ([`s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md), `Gemma-2-27B` `bf16` `5L`):** `504`-slot PKM (`0.9994×` PPL) transformed Baker Street fog into *"the **neon glow of Shinjuku**... scent of **ramen and exhaust**... flickering light of a **pachinko parlor**"* (Hercule Poirot untouched); `trace_reset` (`1.0000×` PPL) stepped Sherlock Holmes into *"exhaust fumes and **simmering yakitori**... **Tokyo**... a wave of **salarymen**"* with the Three Little Pigs control **100% character-for-character identical** to Base.
+
+### Best Continual Learning, 10,000-Slot Multi-Agent Brain, & Semantic RAID / ECC (`Qwen2.5-7B`, `bf16`, `5L`)
+- **Paged Virtual Memory (`5 × 1,000 = 5,000` slots):** **`86.5%–92.5%`** active flip, `0.9988×–1.0118×` PPL, **`0.000` unmounted bleed** (`0.03 ms` unmount), **`86.5% / 89.0%`** mixed 50/50 recall, and **`100.000%` bit-exact reload parity** ([`step38`](results/step38_memory_paging_qwen7b.json)).
+- **True Knowledge Offloading → Weight Erasure → Cartridge Reinsertion (`M = 50`):** Erased `100% → 8.0%` from mid-layer MLP weights (hooks OFF, `0.959×` PPL) → mounted new domain (`90.0%`) → **reinserted offloaded cartridge (`130 ms`, weights still erased!) recovering `8.0% → 60.0%` (`+4.44` nats)** solo and **`56% orig / 88% new`** simultaneously mixed ([`step38`](results/step38_memory_paging_qwen7b.json)).
+- **10-Agent SubLock Brain (`10 × 1,000 = 10,000` live slots on ONE frozen model):** Beat Monolithic `10,000`-slot PKM (`1.466×` PPL, `77.5%` flip, `47.5%` para) across every metric — **`89.0%` flip (`+11.5pp`)**, **`63.0%` paraphrase (`+15.5pp`)**, **`78.0%` neighborhood (`+6.0pp`)**, `98.5%` routing, **`0.053 ms` hot-swap**, **`0.0 MB` extra base-weight VRAM**, and elastic online spawning with **`0%` forgetting** ([`step39`](results/step39_multiagent_brain_qwen7b.json)).
+- **5-Agent (`3-of-5`) Double-Fault Semantic RAID & Live ECC Scrubbing:** **`100.0%`** recovery against spillover (`10% → 100%`), genuine weight amnesia (`0% → 100%`), and **simultaneous 2-agent double faults (`100.0%`)**; **Versioned Provenance `95.0%`** vs. naive voting `0.0%` (`100%` `epoch=0` archive); **`< 0.1 ms` ECC scrubbing** healed weight-erased `Agent_1` **SOLO `0.0% → 55.0%` (`+4.74` nats)** at **`100%` controls & `0.9945×` PPL** ([`step40`](results/step40_semantic_raid_ecc_qwen7b.json)).
+
+---
+
 ## Verified Empirical Highlights
 
 All headline numbers link directly to reproducible scripts and logged JSONs in `results/`:

@@ -1,6 +1,15 @@
 # SubLock User Guide & Practitioner's Field Manual
 
-This guide shows you how to tailor **`sublock`** to your own open-weight models, factual databases, creative world-states, or custom ethical/behavioral specifications—using the exact empirical rules, hyperparameters, and gotchas verified across `2B`–`70B` models (`Qwen2.5`, `Gemma-2`, `Llama-3.3`, and `nanochat`).
+This guide shows you how to tailor **`sublock`** to your own open-weight models, factual databases, creative world-states, or custom ethical/behavioral specifications—using the exact empirical rules, hyperparameters, and gotchas verified across `2B`–`70B` models (`Qwen2.5`, `Gemma-2`, `Llama-3.3`, and `nanochat`). For complete verified benchmark tables and raw result links, see **[`data.md`](data.md)**.
+
+### Quick Setup (`Python 3.10+` & CUDA GPU)
+```bash
+# Install PyTorch matching your CUDA version first, then:
+pip install -r requirements.txt
+# Optional extras: `pip install sae-lens` (SAE baselines) | `pip install peft pyarrow tiktoken rustbpe` (Phase 2 nanochat)
+```
+
+> **Rule of Thumb on Skip-Activations (`--trace-decay 0.92`):** Verified by our `~20,500`-token WikiText-2 audit and Council of Elders ablations ([`data.md`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)): use **`--trace-decay 0.92`** strictly on **compact short-turn chat** where base benign grazing is silent (`1.000–1.003×` smoke PPL — boosts single-pass `MASK` `+14–21pp` and `v3` DualLockMA to `75.0%`!), and keep **`--trace-decay 0.0`** on **long `256–600`-token contexts, raw prose, or multi-round deliberation (`Council of Elders`)** to prevent trace saturation across large gate unions!
 
 ---
 

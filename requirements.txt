@@ -1,0 +1,31 @@
+# SubLock — Python Requirements
+# Install PyTorch matching your CUDA version first (https://pytorch.org/get-started/locally/),
+# then install core dependencies:
+#   pip install -r requirements.txt
+
+# --- Core Runtime (Mode 1 PKM, Mode 2 Steering, Ethics Benchmarks, Paging, Multi-Agent Brain, RAID) ---
+torch>=2.3.0
+transformers>=4.46.0
+accelerate>=0.34.0
+huggingface_hub>=0.25.0
+datasets>=2.20.0
+pyyaml>=6.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+scipy>=1.12.0
+tqdm>=4.66.0
+
+# --- Recommended for 4-bit / 8-bit Quantization (e.g., 70B on 1 GPU, or 3B/7B on 6-8 GB VRAM) ---
+bitsandbytes>=0.43.0
+
+# --- Optional: Paper Figure Generation (`scripts/make_figures.py`) ---
+matplotlib>=3.8.0
+
+# --- Optional: Pretrained SAE Comparisons (`Gemma Scope` baselines) ---
+# sae-lens
+
+# --- Optional: Phase 2 `karpathy/nanochat` Pre-Training & SFT/LoRA Comparisons ---
+# peft
+# pyarrow
+# tiktoken
+# rustbpe

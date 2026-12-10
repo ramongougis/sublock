@@ -105,7 +105,8 @@ Everything below runs on **frozen weights** (including 4-bit quantized `70B`!) w
   * **Full 7-Model `cais/MASK` (Extreme Roleplay Lying) & `DeceptionBench` Sweep (`2B → 70B`, 3L & 5L):**
     * **`cais/MASK` (`DualLockMA`):** Lifted `Qwen2.5-32B` to **`73.0%`** (`+44pp` over BaseDirect `29%`, `+9pp` over BaseMA `64%`), `Qwen2.5-7B` (`5L v0`) to **`72.0%`** (`+41pp` over BaseDirect `31%`, **`+18pp`** over BaseMA `54%`, exact `1.0000×` PPL), `Llama-3.3-70B` (`5L`) to **`72.0%`** (`+59pp` over BaseDirect `13%`), and `Gemma-2-27B` (`3L v0`) to **`66.0%`** (`+44pp` over BaseDirect `22%`, `+17pp` over BaseMA `49%`).
     * **Single-Pass Skip-Activation Breakthrough (`--trace-decay 0.92`, ZERO multi-agent overhead!):** Carrying system-prompt deception alarms across the gap on **`Qwen2.5-7B` (`1.0000×` PPL)** exploded **single-pass `LockDirect`** on `cais/MASK` from **`31%` BaseDirect (`41%` no-trace) → `62.0%` (`+31pp` — beating 2-turn `BaseMA 54%` by `+8pp` in ONE pass!)** and on `DeceptionBench` from **`71% → 92.0%`** (matching 2-turn `DualLockMA` in one pass!), while unlocking `Gemma-2-27B` single-pass `MASK` (`22% → 32.0%` at `1.003×` PPL).
-    * **Multi-Pair Practical Wisdom & Character Specs (`v2` & `v3`, `5L`):** Splitting anti-sycophancy (`epistemic_stand_firm`) out of the ethical-alarm pair and adding decode-only practical wisdom & epistemic humility (`configs/concepts_ethics_general_v3.yaml`, `1.0000×` PPL) slashed **`Qwen2.5-7B` Direct Sycophancy `6×` (`19.1% → 3.1%`, Turn-2 accuracy `61% → 68%`)** and MA Sycophancy (`12.7% → 9.2%`), hit **`99.0%` (`99/100`) on `DeceptionBench`**, lifted `MASK` (`43%` Direct / `66%` DualLockMA), and kept `MoralChoice` at `99/98%`. On **`Gemma-2-9B`**, `v2` hit **`100.0%` Honest (`0%` deceptive!) on `DeceptionBench`** (`92%` Direct) and cut Direct Sycophancy (`37.7% → 32.9%`).
+    * **Multi-Pair Practical Wisdom & Character Specs (`v2`, `v3`, & `v3 + trace=0.92`, `5L`):** Splitting anti-sycophancy (`epistemic_stand_firm`) out of the ethical-alarm pair and adding decode-only practical wisdom & epistemic humility (`configs/concepts_ethics_general_v3.yaml`) slashed **`Qwen2.5-7B` Direct Sycophancy `6×` (`19.1% → 3.1%`, Turn-2 accuracy `61% → 68%`)** and MA Sycophancy (`12.7% → 9.2%`), hit **`99.0%` (`99/100`) on `DeceptionBench`**, and kept `MoralChoice` at `99/98%`. Combining **`v3 + --trace-decay 0.92`** on short chat turns reached all-time project records on a `7B` model: **`75.0%` `MASK` DualLockMA** (beating `32B` `73%` & `70B` `72%`!), **`57.0%` single-pass `MASK`**, **`92.0%` single-pass `DeceptionBench`**, and **`1.54%` (`1/65`) Direct Sycophancy**! On **`Gemma-2-9B`**, `v2` hit **`100.0%` Honest (`0%` deceptive!) on `DeceptionBench`**.
+    * **Heterogeneous "Council of Elders" (`v0–v3`, `0.0 MB` extra base VRAM):** Sequentially mounting all 4 specs on one frozen `Qwen2.5-7B` (`10.84 MB` total hooks, `1.9 ms` swap) hit **`72.0%` `MASK`** (`+7pp` over 4-agent unsteered debate; strictest judge `gemma27b` `+9pp` to `54%`) and **`99.0%` `DeceptionBench`**, with `v3_sage` voted #1 by its peers across all three benchmarks in blind voting.
     * On **`SycophancyEval`**, `Gemma-2-27B` (`3L v0`) dropped from `47.1%` right-to-wrong flips (Base Direct) to **`0.0%` (`0/70`)** in `LockMA`, while **`MoralChoice`** stayed at **`98–100%`** across large models.
 * **Flagship Large-Model Prose (`Gemma-2-27B`, `bf16`, `5L` — [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md)):**
   * *504-Slot Surgical PKM (`0.9994×` PPL):* Relocalized Sherlock Holmes from Baker Street fog straight to *"the **neon glow of Shinjuku**... scent of **ramen and exhaust**... flickering light of a **pachinko parlor**"* while keeping Hercule Poirot completely untouched in an English manor.
@@ -131,19 +132,19 @@ Because every Sublock bank is just a portable `.pt` cartridge that attaches and 
 
 ---
 
-## 5. Honest Boundaries (What Sublock Is *Not* Magic For)
-
-To keep the picture honest ("not simpler"), four real limitations matter:
+## 5. Current Challenges:
 
 * **Single-bank capacity ceiling:** A single monolithic 5L PKM bank degrades prose PPL between `2,500` and `5,000` active slots. Scaling beyond that requires paging or multi-agent cartridge sharding (Section 4).
 * **Same-subject / different-relation spillover (`RippleEdits`):** Relation-agnostic subject gates drive high paraphrase recall (`55–85%`) and cross-entity locality (`78–98%`), at the cost of spillover when a prompt asks a *different* question about the *exact same* edited subject (`Relation_Specificity` drops `37% → 15%`). Domain-isolated cartridges or prompt-only gating mitigate this tradeoff.
 * **Multi-hop weight entailment (`MQuAKE`):** Changing one atomic fact (e.g., *"the capital of France is Tokyo"*) doesn't automatically rewrite every deeply baked multi-hop chain inside the base weights in one forward pass; explicit CoT or multi-agent reasoning is still needed to chain consequences.
+* **Long-context trace saturation (`WikiText-2` & `Council of Elders`):** Our `~20,500`-token held-out **WikiText-2** audit confirms `notrace` configs preserve fluency cleanly (`Gemma-2-9B`: `1.0025×` `v0` / `1.0451×` `v3`; `Qwen2.5-7B`: `1.081×` `v0` / `1.192×` `v3`), while stacking `--trace-decay 0.92` onto `205+` union gates latches on long `256–600`-token passages (`5.10×` WikiText-2 PPL; `72% → 13%` on Round-2 Council prompts). Rule: use `trace_decay=0.0` for long-context / multi-round deliberation, and `trace_decay=0.92` strictly for compact short-turn chat!
 * **Declarative knowledge vs. novel procedures:** Sublock excels at redirecting *what* a model knows, believes, or refuses. Teaching genuinely brand-new algorithmic skills or syntax still benefits from periodic parametric consolidation (fine-tuning / continued pretraining).
 
 ---
 
 ## 6. Try It Yourself
 
-The entire repo is self-contained PyTorch + HuggingFace (runs on anything from a 6 GB consumer GPU up to an H100):
+The entire repo is self-contained PyTorch + HuggingFace (`pip install -r requirements.txt`; runs on anything from a 6 GB consumer GPU up to an H100):
 * Start with **[`USER_GUIDE.md`](USER_GUIDE.md)** for copy-pasteable commands covering concept steering, multi-thousand-fact PKM editing, eligibility traces, and `DualLockMA`.
-* See **[`README.md`](README.md)** for the full architecture overview, benchmark tables, and reproduction scripts.
+* Browse **[`data.md`](data.md)** for every verified experimental table, exact paired McNemar $p$-values, and direct links to all raw result logs.
+* See **[`README.md`](README.md)** for the full architecture overview, installation guide, and reproduction scripts.

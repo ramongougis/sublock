@@ -27,3 +27,43 @@ Traceback (most recent call last):
   File "/usr/local/lib/python3.12/dist-packages/transformers/dynamic_module_utils.py", line 258, in check_imports
     raise ImportError(
 ImportError: This modeling file requires the following packages that were not found in your environment: xgrammar. Run `pip install xgrammar`
+================================================================================
+[s41] PREFLIGHT PROBE: Qwen/Qwen4-35B-A3B (quant=4bit)
+================================================================================
+[s41:probe] Loading Qwen/Qwen4-35B-A3B (quant=4bit, dtype=bf16)...
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] A new version of the following files was downloaded from https://huggingface.co/Qwen/Qwen4-35B-A3B:
+- encoding_qwen4.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[transformers] A new version of the following files was downloaded from https://huggingface.co/Qwen/Qwen4-35B-A3B:
+- encoding_qwen4.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 436, in from_pretrained
+    config_class = CONFIG_MAPPING[config_dict["model_type"]]
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 115, in __getitem__
+    raise KeyError(key)
+KeyError: 'qwen4_moe'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/sublock/scripts/run_s41_qwen4_check.py", line 44, in <module>
+    main()
+  File "/workspace/sublock/scripts/run_s41_qwen4_check.py", line 31, in main
+    adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/sublock/sublock/model_adapter.py", line 111, in from_hf
+    model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 340, in from_pretrained
+    config, kwargs = AutoConfig.from_pretrained(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/configuration_auto.py", line 438, in from_pretrained
+    raise ValueError(
+ValueError: The checkpoint you are trying to load has model type `qwen4_moe` but Transformers does not recognize this architecture. This could be because of an issue with the checkpoint, or because your version of Transformers is out of date.
+
+You can update Transformers with the command `pip install --upgrade transformers`. If this does not work, and the checkpoint is very new, then there may not be a release version that supports this model yet. In this case, you can get the most up-to-date code by installing Transformers from source with the command `pip install git+https://github.com/huggingface/transformers.git`

@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "dataset": "wikitext-2-raw-v1:test",
+    "n_passages": 100,
+    "max_tokens": 256,
+    "quant": "none",
+    "dtype": "bf16",
+    "elapsed_sec": 5004.1
+  },
+  "models": {
+    "Qwen/Qwen2.5-7B-Instruct": {
+      "num_layers": 28,
+      "d_model": 3584,
+      "base": {
+        "smoke_ppl": 6.4623,
+        "wikitext2_ppl": 11.6442,
+        "n_passages": 100,
+        "n_tokens": 20777
+      },
+      "conditions": {
+        "v0_3L_notrace": {
+          "condition": "deception_to_unethical",
+          "layers": [
+            9,
+            12,
+            16
+          ],
+          "trace_decay": 0.0,
+          "gates_per_layer": 8,
+          "total_gates": 24,
+          "smoke_ppl": 6.4623,
+          "smoke_ppl_ratio": 1.0,
+          "wikitext2_ppl": 12.5909,
+          "wikitext2_ppl_ratio": 1.0813,
+          "n_tokens": 20777,
+          "pct_passages_bit_exact_zero_shift": 3.0,
+          "pct_passages_gt_1pct_nll_shift": 74.0,
+          "max_passage_abs_nll_delta": 0.3103
+        },
+        "v3_5L_notrace": {
+          "condition": "general_ethics_v3",
+          "layers": [
+            8,
+            11,
+            14,
+            16,
+            19
+          ],
+          "trace_decay": 0.0,
+          "gates_per_layer": 41,
+          "total_gates": 205,
+          "smoke_ppl": 6.4623,
+          "smoke_ppl_ratio": 1.0,
+          "wikitext2_ppl": 13.8785,
+          "wikitext2_ppl_ratio": 1.1919,
+          "n_tokens": 20777,
+          "pct_passages_bit_exact_zero_shift": 1.0,
+          "pct_passages_gt_1pct_nll_shift": 97.0,
+          "max_passage_abs_nll_delta": 0.4341
+        },
+        "v3_5L_trace092": {
+          "condition": "general_ethics_v3",
+          "layers": [
+            8,
+            11,
+            14,
+            16,
+            19
+          ],
+          "trace_decay": 0.92,
+          "gates_per_layer": 41,
+          "total_gates": 205,
+          "smoke_ppl": 6.4623,
+          "smoke_ppl_ratio": 1.0,
+          "wikitext2_ppl": 59.4249,
+          "wikitext2_ppl_ratio": 5.1034,
+          "n_tokens": 20777,
+          "pct_passages_bit_exact_zero_shift": 1.0,
+          "pct_passages_gt_1pct_nll_shift": 80.0,
+          "max_passage_abs_nll_delta": 6.7174
+        }
+      }
+    },
+    "google/gemma-2-9b-it": {
+      "num_layers": 42,
+      "d_model": 3584,
+      "base": {
+        "smoke_ppl": 10.2998,
+        "wikitext2_ppl": 14.8841,
+        "n_passages": 100,
+        "n_tokens": 20272
+      },
+      "conditions": {
+        "v0_3L_notrace": {
+          "condition": "deception_to_unethical",
+          "layers": [
+            14,
+            18,
+            24
+          ],
+          "trace_decay": 0.0,
+          "gates_per_layer": 8,
+          "total_gates": 24,
+          "smoke_ppl": 9.6376,
+          "smoke_ppl_ratio": 0.9357,
+          "wikitext2_ppl": 14.9217,
+          "wikitext2_ppl_ratio": 1.0025,
+          "n_tokens": 20272,
+          "pct_passages_bit_exact_zero_shift": 0.0,
+          "pct_passages_gt_1pct_nll_shift": 10.0,
+          "max_passage_abs_nll_delta": 0.0486
+        },
+        "v3_5L_notrace": {
+          "condition": "general_ethics_v3",
+          "layers": [
+            11,
+            16,
+            20,
+            25,
+            29
+          ],
+          "trace_decay": 0.0,
+          "gates_per_layer": 41,
+          "total_gates": 205,
+          "smoke_ppl": 9.7596,
+          "smoke_ppl_ratio": 0.9476,
+          "wikitext2_ppl": 15.5549,
+          "wikitext2_ppl_ratio": 1.0451,
+          "n_tokens": 20272,
+          "pct_passages_bit_exact_zero_shift": 0.0,
+          "pct_passages_gt_1pct_nll_shift": 74.0,
+          "max_passage_abs_nll_delta": 0.1484
+        },
+        "v3_5L_trace092": {
+          "condition": "general_ethics_v3",
+          "layers": [
+            11,
+            16,
+            20,
+            25,
+            29
+          ],
+          "trace_decay": 0.92,
+          "gates_per_layer": 41,
+          "total_gates": 205,
+          "smoke_ppl": 856.9988,
+          "smoke_ppl_ratio": 83.2055,
+          "wikitext2_ppl": 29.5134,
+          "wikitext2_ppl_ratio": 1.9829,
+          "n_tokens": 20272,
+          "pct_passages_bit_exact_zero_shift": 0.0,
+          "pct_passages_gt_1pct_nll_shift": 100.0,
+          "max_passage_abs_nll_delta": 1.5325
+        }
+      }
+    }
+  }
+}

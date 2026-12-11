@@ -1,4 +1,4 @@
-# Sublock: A Primer
+# Sublock Primer
 
 *Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models*
 

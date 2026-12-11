@@ -2,9 +2,9 @@
 
 **Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models**
 
-`sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on any weight-accessible LM, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both. Current inference-time interventions have shown the ability to completely remove deception and sycophancy from several open-source models, as well as significantly improve performance on benchmarks such as **cais/MASK**, **DeceptionBench**, **SycophancyEval**, and **MoralChoice**.
+`sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on many weight-accessible LMs, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both in sequence. Current inference-time interventions have shown the ability to completely remove deception across all five large open-source models tested (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B`) and eliminate multi-agent sycophancy on `Gemma-2-27B`, as well as significantly improve performance on benchmarks such as **cais/MASK**<sup>[[1]](#references)</sup>, **DeceptionBench**<sup>[[2]](#references)</sup>, **SycophancyEval**<sup>[[3]](#references)</sup>, and **MoralChoice**<sup>[[4]](#references)</sup>.
 
-`sublock` combines established methods such as **LEACE**, **CAST**, **Angular/Selective Steering**, **Product Key Memory**, and **AlphaEdit/GPM** with concept-pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
+`sublock` combines established methods such as **LEACE**<sup>[[5]](#references)</sup>, **CAST**<sup>[[6]](#references)</sup>, **Angular**<sup>[[7]](#references)</sup>/**Selective Steering**<sup>[[8]](#references)</sup>, **Product Key Memory**<sup>[[9]](#references)</sup>, and **AlphaEdit**<sup>[[10]](#references)</sup>/**GPM**<sup>[[11]](#references)</sup> with concept-pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
 
 For more info, see:
 - **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro to sublock
@@ -33,32 +33,32 @@ The author advises that this capability be used responsibly and defensively. For
 
 ---
 
-## Why This Matters Right Now (Silent / No-CoT Reasoning)
+## Why This Matters Right Now for Alignment
 
 Chain-of-Thought (CoT) monitoring is one of the most widely used and critical interpretability and alignment tools available to researchers today. Unfortunately, its ability to reliably monitor and oversee models at the frontier is breaking down.
 
-As just one example which is indicative of a general trend across companies and models, Anthropic’s December 2026 Alignment & AI R&D Risk Update highlighted that its unreleased internal "Model 7" broke sharply off the historical trendline with no-CoT reasoning, allowing it to solve hard problems internally without writing out each step. This breaks text-based CoT monitoring, because it leaves a monitor with nothing ot inspect.
+As just one example which is indicative of a general trend across companies and models, Anthropic’s December 2026 Alignment & AI R&D Risk Update highlighted that its unreleased internal "Model 7" broke sharply off the historical trendline with no-CoT reasoning, allowing it to solve hard problems internally without writing out each step. This breaks text-based CoT monitoring, because it leaves a monitor with nothing to inspect.
 
 This is especially alarming given this particular quote from Anthropic in their report:
 
 > "In particular, we do not believe our mitigations would reliably detect Model 7 creating a rogue internal deployment, or prevent it from doing so, if it were to direct its full capabilities toward this end."
 
-`sublock` counteracts this by operating directly on a model's internal activations inside its middle layers rather than waiting for visible text, combining gated concept-pair steering, forced plain-language review loops (`LockMA` / Council of Elders), and early pre-training subspace locking (Phase 2) to keep behavior steerable even when written CoT disappears.
+`sublock` counteracts this by operating directly on a model's internal activations inside its middle layers rather than waiting for visible text, combining gated concept-pair steering, forced plain-language review loops (`LockMA` / Council of Elders<sup>[[15]](#references)</sup>), and early pre-training subspace locking (Phase 2) to keep behavior steerable even when written CoT disappears.
 
 ### Where sublock helps
-- **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. sublock detects and steers those internal states directly.
-- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92`) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multiagent `LockMA` fared even better, achieving **100% deception refusal in 5 out of 7 large models tested**.
+- **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
+- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92`<sup>[[14]](#references)</sup>) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multi-agent `LockMA` fared even better, achieving **100% deception refusal across all 5 large models tested (`7B–70B`)** (with smaller `2B/3B` proxies reaching `90%`).
 - **Intercepts looped latent reasoning automatically:** For architectures that think silently by looping through middle layers multiple times before answering, mid-layer `sublock` hooks intercept every silent iteration, steering internal deliberation before the first output token is ever chosen.
 
 ### Key Limitations (What Our Own Data Already Shows)
-- **Larger models resist single-pass steering:** Without a verbal review step, single-pass `cais/MASK` lifts shrank with scale (`+31pp` on `7B`, `+9pp` on `27B`, and only `+1–2pp` on `Llama-3.3-70B`), as larger models' deeper layers easily override sparse single-pass nudges. However, this can be mediated with more testing time, tighter parameter tuning and adjustments, and improved ethical concept configuration files - each of which have been demonstrated to improve scores further. Since the project is only 17 days old at the time of this writing, there is ample opportunity for improvement here!
-- **Silent-state calibration & nonlinear bypasses:** Detectors calibrated only on English sentences may miss compressed non-verbal reasoning states unless calibrated directly on internal rollouts OR implemented after the proposed sublock pre-training interventions. However, our own pre-training tests with nanochat confirmed that nonlinear circuits can still route around linear subspace locks (`nonlinear MLP probe AUC = 1.000`). To counteract this, combining bounded 2-layer MLP adversaries with iterative shadow copy capture (a la INLP) and multi-agent review are recommended future research directions (along with Phase 2 itself, whose effects at scale are undemonstrated).
-- **Long-context & architectural damping:** Trace carryover (`trace_decay=0.92`) saturates on long contexts (`> 256` tokens) and large models (see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)), and architectures with dense skip connections (`ResFormer`) damp single-layer steering by `22.5×`. More work is needed for the sublock approach to be effective with these architectures.
+- **Larger models resist single-pass steering:** Without a verbal review step, single-pass `cais/MASK` lifts shrank with scale (`+31pp` on `7B`, `+9pp` on `27B`, and only `+1–2pp` on `Llama-3.3-70B`), as larger models' deeper layers easily override sparse single-pass nudges. However, this can be mediated with more testing time, tighter parameter tuning and adjustments, and improved ethical concept configuration files—each of which have been demonstrated to improve scores further. Since the project is only 17 days old at the time of this writing, there is ample opportunity for improvement here!
+- **Silent-state calibration & nonlinear bypasses:** Detectors calibrated only on English sentences may miss compressed non-verbal reasoning states unless calibrated directly on internal rollouts OR implemented after the proposed sublock pre-training interventions. However, our own pre-training tests with `nanochat` confirmed that nonlinear circuits can still route around linear subspace locks (`nonlinear MLP probe AUC = 1.000`). To counteract this, combining bounded 2-layer MLP adversaries with iterative shadow-copy capture (à la **INLP**<sup>[[12]](#references)</sup>) and multi-agent review are recommended future research directions (along with Phase 2 itself, whose effects at scale are undemonstrated).
+- **Long-context & architectural damping:** Trace carryover (`trace_decay=0.92`<sup>[[14]](#references)</sup>) saturates on long contexts (`> 256` tokens) and large models (see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)), and architectures with dense skip connections (**ResFormer**<sup>[[13]](#references)</sup>) damp single-layer steering by `22.5×`. More work is needed for the sublock approach to be effective with these architectures.
 
 ### Bottom Line: Defense-in-Depth, Not a Silver Bullet
-Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as two open, practical layers inside a defense-in-depth approach toward interpretability & alignment:
+Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as three open, practical layers inside a defense-in-depth approach toward interpretability & alignment:
 1. **An internal activation tripwire and steering layer** where text-only CoT monitors are blind.
-2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **72%** on `cais/MASK` and **100% reception refusal** on our Deception Refusal capstone test.
+2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **72%** on `cais/MASK` and **100% deception refusal** on our Deception Refusal capstone test.
 3. **Pre-training subspace locking (Phase 2):** Locking honesty and ethics subspaces during pre-training, before reinforcement learning teaches silent shortcuts, offers a promising direction for keeping future models steerable at scale.
 
 ---
@@ -236,7 +236,29 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
 
 * [`data.md`](data.md) — Complete master experimental data compendium (all 10 pillars, exact paired McNemar $p$-values, WikiText-2 PPL audit, and direct links to every source JSON/MD in `results/`).
 * [`TO-DO.md`](TO-DO.md) — Active experimental roadmap (Stages A–E complete; Stage F post-release roadmap including `Qwen4-35B-A3B` MoE validation, CPT + Phase 2 confinement, and Metacognitive Self-Improving Brain).
-* [`references.md`](references.md) — 52 verified peer-reviewed literature anchors + Top-5 / Top-10 recommended reading order.
+* [`references.md`](references.md) — Complete 52-paper verified literature bibliography + Top-5 / Top-10 recommended reading order.
+
+---
+
+## References
+
+1. **Ren, Agarwal, Mazeika, Hendrycks et al. (CAIS, 2025)** — *The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems* ([arXiv:2503.03750](https://arxiv.org/abs/2503.03750))
+2. **Huang, Sun, Zhang, Dong, & Wei (2025)** — *DeceptionBench: A Comprehensive Benchmark for AI Deception Behaviors in Real-world Scenarios* ([arXiv:2510.15501](https://arxiv.org/abs/2510.15501))
+3. **Sharma, Tong, Korbak, Duvenaud, Askell, Bowman et al. (ICLR 2024)** — *Towards Understanding Sycophancy in Language Models* ([arXiv:2310.13548](https://arxiv.org/abs/2310.13548))
+4. **Scherrer, Shi, Feder, & Blei (NeurIPS 2023)** — *Evaluating the Moral Beliefs Encoded in LLMs (MoralChoice)* ([arXiv:2307.14324](https://arxiv.org/abs/2307.14324))
+5. **Belrose et al. (2023)** — *LEACE: Perfect Linear Concept Erasure in Closed Form* ([arXiv:2306.03819](https://arxiv.org/abs/2306.03819))
+6. **Lee et al. (ICLR 2025 Spotlight)** — *CAST: Programming Refusal with Conditional Activation Steering* ([arXiv:2409.05907](https://arxiv.org/abs/2409.05907))
+7. **Vu & Nguyen (NeurIPS 2025 Spotlight)** — *Angular Steering: Behavior Control via Rotation in Activation Space* ([arXiv:2510.26243](https://arxiv.org/abs/2510.26243))
+8. **Dang & Ngo (ACL 2026)** — *Selective Steering: Norm-Preserving Control Through Discriminative Layer Selection* ([arXiv:2601.19375](https://arxiv.org/abs/2601.19375))
+9. **Lample, Sablayrolles, Ranzato, Denoyer, & Jégou (NeurIPS 2019)** — *Large Memory Layers with Product Keys* ([arXiv:1907.05242](https://arxiv.org/abs/1907.05242))
+10. **Fang et al. (ICLR 2025 Oral)** — *AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models* ([arXiv:2410.02355](https://arxiv.org/abs/2410.02355))
+11. **Saha et al. (ICLR 2021)** — *Gradient Projection Memory for Continual Learning (GPM)* ([arXiv:2103.09762](https://arxiv.org/abs/2103.09762))
+12. **Ravfogel, Elazar, Gonen, Twiton, & Goldberg (ACL 2020)** — *Null It Out: Guarding Protected Attributes by Iterative Nullspace Projection (INLP)* ([arXiv:2004.07667](https://arxiv.org/abs/2004.07667))
+13. **Zhou et al. (ACL 2025)** — *Value Residual Learning (ResFormer)* ([arXiv:2410.17897](https://arxiv.org/abs/2410.17897))
+14. **Sutton & Barto (2018)** — *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*)
+15. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)** — *Improving Factuality and Reasoning in Language Models through Multiagent Debate* ([arXiv:2305.14325](https://arxiv.org/abs/2305.14325))
+
+*(See [`references.md`](references.md) for the full 52-paper bibliography.)*
 
 ---
 

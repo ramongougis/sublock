@@ -96,36 +96,37 @@ For a complete collection of experimental data, see [**`data.md`**](data.md).
 ```text
 sublock/
 ├── configs/
-│   ├── concepts.yaml                  # Phase 2 & polysemy concept pairs
-│   ├── concepts_knowledge.yaml        # Relation-gated factual editing suite
-│   ├── concepts_ethics.yaml           # Ethics, polarity-trap A/B, & synonym normative pairs
-│   └── concepts_ethics_general.yaml   # Zero-contamination general ethical concept bank
+│   ├── concepts.yaml                  # Phase 2 & polysemy pairs
+│   ├── concepts_knowledge.yaml        # Factual editing pairs
+│   ├── concepts_ethics.yaml           # Anti-deception & normative pairs
+│   └── concepts_ethics_general*.yaml  # General ethics specs (v1–v3)
 ├── sublock/
-│   ├── model_adapter.py               # Unified wrapper for HuggingFace CausalLMs & nanochat
-│   ├── config_loader.py               # YAML loader, 24-frame wrapper, & gate/target extractors
-│   ├── extractors.py                  # LEACE, Diff-in-Means, SAELens, & Top-K SAE
-│   ├── interventions.py               # Gated bridges, gamma_l calibrator, Step 29b trace_reset, & NullSpaceProjector
-│   ├── pkm_router.py                  # O(sqrt(N)) PKMBridgeBankHook & DualBankPKMHook (bf16/fp32 safe)
-│   ├── counterfact_loader.py          # Streaming azhx/counterfact & cyclic capacity loaders
-│   ├── eval_suite.py                  # Control PPL, logprob probes, shadow-copy AUCs, & LockMA chat eval
-│   ├── nanochat_hooks.py              # Phase 2 pre-training / SFT lock & confinement controller
-│   └── pretagger.py                   # Contextual WSD pre-tagger with sense dropout
+│   ├── model_adapter.py               # HF CausalLM & nanochat wrapper
+│   ├── config_loader.py               # YAML & gate/target loaders
+│   ├── extractors.py                  # LEACE, Diff-in-Means, & SAEs
+│   ├── interventions.py               # Gated bridges, traces, & locks
+│   ├── pkm_router.py                  # Dual-bank PKM slot router
+│   ├── counterfact_loader.py          # COUNTERFACT & cyclic loaders
+│   ├── eval_suite.py                  # PPL, logprob, & LockMA evals
+│   ├── nanochat_hooks.py              # Phase 2 training lock hooks
+│   └── pretagger.py                   # Contextual WSD pre-tagger
 ├── scripts/
-│   ├── run_pkm_bench.py               # Cross-scale 1,000–5,000 slot COUNTERFACT PKM benchmark
-│   ├── run_pkm_story_demo.py          # 993-slot plain-language story/article rewrite demo
-│   ├── run_eligibility_trace_bench.py # Step 29b skip-activation + target-reset benchmark
-│   ├── run_dual_alpha_sweep.py        # Geometry-adaptive Dual-Alpha asymmetry sweep
-│   ├── run_gated_erasure_pilot.py     # Latched conditional orthogonal erasure ablation
-│   ├── run_concept_lab.py             # Unified YAML-driven multi-layer calibration & LockMA runner
-│   ├── make_figures.py                # 300-DPI paper figure & master table generator
-│   └── eval_phase2.py                 # Phase 2 base/SFT checkpoint evaluator
-├── nanochat/                          # Local karpathy/nanochat integration
-├── sublock_primer.md                  # Plain-English conceptual primer (Concept Pairs, Phase 1 vs. 2)
-├── USER_GUIDE.md                      # Practical field manual, YAML recipes, & troubleshooting
-├── data.md                            # Master experimental data compendium & McNemar stats (all results/ links)
-├── requirements.txt                   # Core & optional Python dependencies
-├── TO-DO.md                           # Active experimental roadmap
-└── references.md                      # Peer-reviewed literature anchors
+│   ├── run_pkm_bench.py               # Scalable PKM fact benchmark
+│   ├── run_pkm_story_demo.py          # Plain-language rewrite demo
+│   ├── run_eligibility_trace_bench.py # Eligibility-trace carryover
+│   ├── run_concept_lab.py             # YAML steering & LockMA runner
+│   ├── run_ethics_benchmarks.py       # 4-benchmark ethics suite
+│   ├── run_council_of_elders.py       # Zero-VRAM multi-spec council
+│   ├── make_figures.py                # Stage A–D figure generator
+│   ├── make_stage_e_figures.py        # Stage D–E figure generator
+│   └── eval_phase2.py                 # Phase 2 base/SFT evaluator
+├── nanochat/                          # karpathy/nanochat integration
+├── sublock_primer.md                  # 10-minute conceptual primer
+├── USER_GUIDE.md                      # YAML recipes & field manual
+├── data.md                            # Full data & raw result links
+├── requirements.txt                   # Core & optional dependencies
+├── TO-DO.md                           # Active project roadmap
+└── references.md                      # 52-paper literature list
 ```
 
 ## Installation

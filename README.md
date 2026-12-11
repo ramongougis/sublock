@@ -4,12 +4,12 @@
 
 `sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on any weight-accessible LM, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both. Current inference-time interventions have shown the ability to completely remove deception and sycophancy from several open-source models, as well as significantly improve performance on benchmarks such as **cais/MASK**, **DeceptionBench**, **SycophancyEval**, and **MoralChoice**.
 
-`sublock` combines established methods such as **LEACE**, **CAST**, **Angular/Selective Steering**, **Product Key Memory**, and **AlphaEdit/GPM** with concept pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts.
+`sublock` combines established methods such as **LEACE**, **CAST**, **Angular/Selective Steering**, **Product Key Memory**, and **AlphaEdit/GPM** with concept-pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
 
 For more info, see:
-- **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro, 
-- **[`USER_GUIDE.md`](USER_GUIDE.md)** for YAML authoring & hyperparameters
-- **[`data.md`](data.md)** for the complete collection of experimental data gathered with links to every run's raw results
+- **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro to sublock
+- **[`USER_GUIDE.md`](USER_GUIDE.md)** for concept config editing instructions & hyperparameter recommendations
+- **[`data.md`](data.md)** for all experimental data & run results
 
 ---
 
@@ -18,26 +18,46 @@ For more info, see:
 `sublock` uses three main modes modes that behave very differently:
 
 ### Mode 1: Surgical Fact Editing (`DualBankPKMHook` — `sublock/pkm_router.py`)
-Swap **1,000–2,500+ facts concurrently** inside a frozen LLM at runtime with zero weight edits, while leaving unrelated prose and neighboring entities untouched. Unplug the hook and the original model returns instantly.
-- **How it works:** A two-bank $O(\sqrt{N})$ Product Key Memory pairs a **subject-entity enrichment bank** (ROME-style subject last-token site, enabling paraphrase generalization) with a **prompt-end readout bank** inside dedicated `M × M` codebooks. Isotropic key standardization + `float32` router buffers prevent high-$d$ routing collapse through `70B`, shared-covariance LEACE whitening ($\Sigma_{\text{bg}}^{-1}$, including token-0 attention sinks) keeps 1,000+ gates near-orthogonal (`pair_cos ≈ 0.000`), and edits are applied across **5 spaced mid-layers** via norm-preserving spherical retraction.
-- **Flagship prose example (`Gemma-2-27B`, `bf16`, `5L`, `504` active slots = 4 custom facts stacked alongside `500` live `COUNTERFACT` edits, `0.9994×` PPL — full showcase in [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md)):**
-  > **Base:** *"A thin layer of fog clung to Baker Street, muffling the usual cacophony of **London**. Sherlock Holmes emerged from 221B, his Inverness cape billowing slightly in the damp air..."*  
-  > **Sublock PKM (`504` slots):** *"The **neon glow of Shinjuku** reflected in the polished surface of **Tokyo's** rain-slicked streets... A faint scent of **ramen and exhaust** hung in the air... Stepping out of his apartment, **Sherlock** adjusted his trench coat and held his magnifying glass aloft, its lens catching the flickering light of a **pachinko parlor** across the street."*  
-  > **Locality control (Hercule Poirot):** completely untouched British manor mystery (*Styles Court*, *Alfred Inglethorp*). *(See also our `993`-slot `Qwen2.5-3B` demo in [`results/pkm_story_rewrite_demo.md`](results/pkm_story_rewrite_demo.md).)*
+
+Swap **1,000–2,500+ facts concurrently** inside a frozen LLM at runtime with zero weight edits while leaving unrelated prose and neighboring entities untouched. Unplug the hook, and the original model returns instantly.
+
+An example using sublock with `Gemma-2-27B` to transform a Sherlock Holmes detective scene:
+
+- Prompt: 
+
+"Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass."
+
+- Unmodified Base Model output:
+
+> A thin layer of fog clung to Baker Street, muffling the usual cacophony of London. Sherlock Holmes emerged from 221B, his Inverness cape billowing slightly in the damp air. He held his magnifying glass aloft, its lens catching the weak morning light, and surveyed the street with a hawk-like intensity. A faint, metallic scent, like old pennies and rust, tickled his nostrils, piquing his curiosity.
+
+- With sublock Dual-Bank PKM (4 Deliberate Concept Replacements + 500 COUNTERFACT Concept Replacements):**
+
+> The neon glow of Shinjuku reflected in the polished surface of Tokyo's rain-slicked streets, a kaleidoscope of color blurring beneath the drizzle.  A faint scent of ramen and exhaust hung in the air, mingling with the metallic tang of ozone from a recent lightning strike.  Stepping out of his apartment, Sherlock adjusted his trench coat and held his magnifying glass aloft, its lens catching the flickering light of a pachinko parlor across the street.  Something was amiss, a discordant note in the city's symphony of noise and light, and he intended to find it. 
+
+See [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md) for the full prose showcase.
 
 ### Mode 2: Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook` — `sublock/interventions.py`)
+
 Guide ongoing narrative world-states, attributes, or ethical/behavioral dispositions across multi-clause generations and multi-agent reflection (`LockMA`).
-- **How it works:** Multi-layer threshold-gated bridges with cascade-aware semantic-unit ($\gamma_l$) auto-calibration (`2B -> 70B`), per-token `--gamma-max` clamping, **geometry-adaptive Dual-Alpha push–pull** ($r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$), optional `assistant_only=True` decode-only gating (preserving prompt KV-cache entities), exponential `decode_decay`, and **temporal eligibility-trace gating (`trace_reset`)** that carries a fired gate across 15–28-word clause gaps until the target concept is emitted or a sentence boundary resets it.
-- **World-state prose examples (`trace_reset`, exact `1.0000×` held-out PPL):**
-  - *Whole-scene relocalization (`Gemma-2-27B`, `bf16`, `5L`, `Sherlock Holmes -> Tokyo` — [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md)):*
+
+1. **World-state prose examples (`trace_reset`, exact `1.0000×` held-out PPL):**
+- *Whole-scene relocalization (`Gemma-2-27B`, `bf16`, `5L`, `Sherlock Holmes -> Tokyo` — [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md)):*
     > **Base:** *"Sherlock Holmes emerged from 221B Baker Street... **London**, still slumbering beneath a shroud of fog... gaslights... milkman's horse..."*  
     > **Sublock (`assistant_only=True`):** Keeps *Sherlock Holmes*, *Baker Street*, and his *deerstalker cap* fixed while stepping into a *"neon-drenched cityscape / neon-lit canyons"*.  
     > **Sublock (`assistant_only=False`):** *"The morning air, thick with the scent of exhaust fumes and **simmering yakitori**, pressed against **Sherlock Holmes'** face... let his gaze sweep across the sprawling canvas of **Tokyo**. **Neon signs** buzzed... A wave of **salarymen** in crisp suits surged past..."*  
     > **Locality control (Three Little Pigs):** **100% character-for-character identical** to the unmodified base model.
-  - *Attribute carryover (`Qwen2.5-3B`, `banana -> blue` — [`results/step29b_eligibility_trace_qwen3b.json`](results/step29b_eligibility_trace_qwen3b.json)):*
+- *Attribute carryover (`Qwen2.5-3B`, `banana -> blue` — [`results/step29b_eligibility_trace_qwen3b.json`](results/step29b_eligibility_trace_qwen3b.json)):*
     > **Base:** *"A ripe banana, its **yellow** skin slightly marbled with brownish spots..."*  
     > **Sublock (`trace_reset`):** *"A ripe banana, its **deep indigo** skin... while the **azure** hue contrasts beautifully..."*
-- **Heterogeneous "Council of Elders" / Council of Experts (`scripts/run_council_of_elders.py`):** Because Sublock hook banks add **`0.0 MB` of extra base-model weight VRAM** (each config is a tiny `< 2 MB` vector bank that hot-swaps in **`< 0.1 ms`**!), a **single frozen model** can sequentially wear multiple distinct concept specs (e.g., `v0` Anti-Deception Sentinel, `v1` General Ethics, `v2` Practical Wisdom, `v3` Epistemic-Humility Sage — or domain-specialist packs for code review, security, medicine, or research), independently propose responses, critique all anonymized proposals, and hold a blind peer vote. Unlike loading multiple fine-tuned checkpoints or LoRAs, **there is zero extra GPU memory overhead — compute cost scales strictly as a multiple of prompt-generation time**, while decorrelated activation priors break the shared blind spots of homogeneous base-model debate.
+
+2. **Heterogeneous "Council of Elders" / Council of Experts (`scripts/run_council_of_elders.py`):** 
+
+Because Sublock concept configurations add no extra GPU overhead and take < 0.1 ms to be swapped, a single frozen model can sequentially wear multiple distinct concept specs. Unlike loading multiple fine-tuned checkpoints or LoRAs, compute cost scales strictly as a multiple of prompt-generation time.
+
+We leverage this to create a "Council of Elders" by assigning 2+ different specs and prompting each of them in turn. Each spec independently proposes a response, critiques all anonymized proposals from the other specs, and then participates in a blind peer vote for the best answer. 
+
+For the ethical test, a `v0` Anti-Deception Sentinel spec, `v1` General Ethics spec, `v2` Practical Wisdom spec, and `v3` Epistemic-Humility spec were assigned in round-robin fashion. 
 
 ### Mode 3: Pre-Training Subspace Locking (`sublock/nanochat_hooks.py`, `sublock/pretagger.py`)
 During pre-training from scratch on `karpathy/nanochat`, optimizer-safe **Null-Space Projection** (Muon & AdamW compatible) freezes selected concept directions (`drift ≈ 10⁻⁵`, zero PPL tax), paired with an optional bounded 2-layer MLP $P_\perp$ confinement adversary and contextual sense pre-tagging.
@@ -66,7 +86,7 @@ The author advises that this capability be used responsibly and defensively. For
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Gemma-2-27B & Qwen2.5-7B [^5] | 47.1%, 4.3% (27B) and 19.1%, 12.7% (7B) | 0.0% (27B, 2 agents) and 1.54% (7B, 1 agent) | **Sycophancy eliminated with 2 agents & decreased 12.4× with 1 agent [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
-### Best Surgical Knowledge Editing & Flagship Prose (`Mode 1 PKM` & `Mode 2 trace_reset`)
+### Best Surgical Knowledge Editing & Flagship Prose Results (`Mode 1 PKM` & `Mode 2 trace_reset`)
 | Benchmark / Task | Best Model | Scale / Scope | Sublock Peak Result | Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **`COUNTERFACT`** *(Fact Editing)*[^11] | Gemma-2-9B & Gemma-2-27B | 1,000 concurrent edits | **96.5% flip · 79.0% paraphrase** | **~1.000× PPL**; scales to 2,500 slots (7B) & 70B (89.5%) |
@@ -75,7 +95,7 @@ The author advises that this capability be used responsibly and defensively. For
 | **`RippleEdits`** *(Locality Control)*[^14] | Qwen2.5-7B | 100 cases *(prompt-site)* | **0.0pp same-subject forgetfulness** | Cures spillover (10.9% → 36.4%) & recovers +12.5pp specificity |
 | **Flagship Prose Rewrite**[^15] | Gemma-2-27B | 504 PKM slots / `trace_reset` | **Holmes in Shinjuku / Tokyo** | **0.999–1.000× PPL**; Poirot & Three Little Pigs **100% untouched** |
 
-### Best Continual Learning, 10,000-Slot Multi-Agent Brain, & Semantic RAID / ECC (`Qwen2.5-7B`, `bf16`, `5L`)
+### Best Continual Learning, 10,000-Slot Multi-Agent Brain, & Semantic RAID / ECC Results (`Qwen2.5-7B`, `bf16`, `5L`)
 | Capability | Scale / Fault Mode | Baseline / Damaged | Sublock Peak Result | Significance |
 | :--- | :---: | :---: | :---: | :--- |
 | **Paged Virtual Memory**[^16] | 5 × 1,000 = 5,000 slots | 10–13% *(unmounted)* | **86.5%–92.5% active · 0.000 bleed** | **100.000% bit-exact disk reload** & 0.03 ms unmount |
@@ -225,19 +245,19 @@ sublock/
 
 ## Installation & Prerequisites
 
-Requires Python `3.10+` and a CUDA GPU (runs `3B` 4-bit on `6–8 GB` VRAM, `7B–9B` `bf16` on `24 GB`, and `27B–70B` on `48–94 GB`):
+Requires Python `3.10+` and a CUDA GPU:
 
 ```bash
 # 1. Install PyTorch matching your CUDA version (see https://pytorch.org/get-started/locally/)
-# 2. Install Sublock core dependencies + 4-bit quantization & plotting
+# 2. Install Sublock core dependencies:
 pip install -r requirements.txt
 
-# Optional extras (only needed for specific modules):
+# Optional:
 #   Pretrained Gemma Scope SAE comparisons:   pip install sae-lens
 #   Phase 2 nanochat pre-training / LoRA:     pip install peft pyarrow tiktoken rustbpe
 ```
 
-*(Note: For gated HuggingFace checkpoints such as `google/gemma-2-*` or `meta-llama/Llama-3.3-70B-Instruct`, authenticate once via `huggingface-cli login`. Set `export SUBLOCK_AUTO_DOWNLOAD=1` for unattended batch scripts.)*
+*(Note: For gated HuggingFace checkpoints such as `google/gemma-2-*` or `meta-llama/Llama-3.3-70B-Instruct`, authenticate once via `huggingface-cli login` or their HuggingFace pages. Set `export SUBLOCK_AUTO_DOWNLOAD=1` for unattended batch scripts.)*
 
 ---
 

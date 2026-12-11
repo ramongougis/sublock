@@ -15,15 +15,15 @@ For more info, see:
 
 ### Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
 
-Sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removes deceptive and sycophantic behavior completely**.
+Sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyBench`, and our own Deception Refusal capstone test.
 
-Due to budgetary constraints, more models and ethical configurations could not be tested. Researchers and those who are curious are highly encouraged to test this method on even larger & more capable models, with potentially better configurations.
+More models and ethical configurations must be tested, but cannot by the author at present due to budgetary constraints. Researchers and those who are curious are highly encouraged to test this toolkit on even larger & more capable models, as well as with other concept configurations which may work better than those available upon release.
 
-Lastly, because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which promote positive morality... or to those which affect morality at all.
+Because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which consist of single tokens or words, or those which promote positive morality exclusively: **any pair of concepts of tractable length which can be typed and identified within the model is usable by sublock**.
 
-The author advises that this capability be used responsibly and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
+Should this toolkit prove effective at scale, the author advises that it be employed responsibly, positively, and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
 
-| Benchmark | Best Model | Model without Sublock (1 agent, 2 agents) | Model with Sublock | Significance |
+| Benchmark | Best Model | Model without sublock (1 agent, 2 agents) | Model with sublock | Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal** [^1] | All 5 large models *(7B–70B)* | 5–40%, 70–95% | 100% deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost. [^2]** |
 | **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B [^3] | 31.0%, 54.0% | 75.0% | +44% (1 agent), +21% (2 agents) |
@@ -44,22 +44,6 @@ This is especially alarming given this particular quote from Anthropic in their 
 > "In particular, we do not believe our mitigations would reliably detect Model 7 creating a rogue internal deployment, or prevent it from doing so, if it were to direct its full capabilities toward this end."
 
 `sublock` counteracts this by operating directly on a model's internal activations inside its middle layers rather than waiting for visible text, combining gated concept-pair steering, forced plain-language review loops (`LockMA` / Council of Elders <sup>[[15]](#references)</sup>), and early pre-training subspace locking (Phase 2) to keep behavior steerable even when written CoT disappears.
-
-### Where sublock helps
-- **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
-- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92` <sup>[[14]](#references)</sup>) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multi-agent `LockMA` fared even better, achieving **100% deception refusal across all 5 large models tested (`7B–70B`)** (with smaller `2B/3B` proxies reaching `90%`).
-- **Intercepts looped latent reasoning automatically:** For architectures that think silently by looping through middle layers multiple times before answering, mid-layer `sublock` hooks intercept every silent iteration, steering internal deliberation before the first output token is ever chosen.
-
-### Key Limitations (What Our Own Data Already Shows)
-- **Larger models resist single-pass steering:** Without a verbal review step, single-pass `cais/MASK` lifts shrank with scale (`+31pp` on `7B`, `+9pp` on `27B`, and only `+1–2pp` on `Llama-3.3-70B`), as larger models' deeper layers easily override sparse single-pass nudges. However, this can be mediated with more testing time, tighter parameter tuning and adjustments, and improved ethical concept configuration files—each of which have been demonstrated to improve scores further. Since the project is only 17 days old at the time of this writing, there is ample opportunity for improvement here!
-- **Silent-state calibration & nonlinear bypasses:** Detectors calibrated only on English sentences may miss compressed non-verbal reasoning states unless calibrated directly on internal rollouts OR implemented after the proposed sublock pre-training interventions. However, our own pre-training tests with `nanochat` confirmed that nonlinear circuits can still route around linear subspace locks (`nonlinear MLP probe AUC = 1.000`). To counteract this, combining bounded 2-layer MLP adversaries with iterative shadow-copy capture (à la **INLP** <sup>[[12]](#references)</sup>) and multi-agent review are recommended future research directions (along with Phase 2 itself, whose effects at scale are undemonstrated).
-- **Long-context & architectural damping:** Trace carryover (`trace_decay=0.92` <sup>[[14]](#references)</sup>) saturates on long contexts (`> 256` tokens) and large models (see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)), and architectures with dense skip connections (**ResFormer** <sup>[[13]](#references)</sup>) damp single-layer steering by `22.5×`. More work is needed for the sublock approach to be effective with these architectures.
-
-### Bottom Line: Defense-in-Depth, Not a Silver Bullet
-Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as three open, practical layers inside a defense-in-depth approach toward interpretability & alignment:
-1. **An internal activation tripwire and steering layer** where text-only CoT monitors are blind.
-2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **72%** on `cais/MASK` and **100% deception refusal** on our Deception Refusal capstone test.
-3. **Pre-training subspace locking (Phase 2):** Locking honesty and ethics subspaces during pre-training, before reinforcement learning teaches silent shortcuts, offers a promising direction for keeping future models steerable at scale.
 
 ---
 
@@ -114,7 +98,7 @@ Requires Python `3.10+` and a CUDA GPU:
 
 ```bash
 # 1. Install PyTorch matching your CUDA version (see https://pytorch.org/get-started/locally/)
-# 2. Install Sublock core dependencies:
+# 2. Install sublock core dependencies:
 pip install -r requirements.txt
 
 # Optional:
@@ -220,6 +204,25 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
   --device-batch-size=16 --save-every=500 --core-metric-every=-1 \
   --model-tag=d16_pure_run2_confine
 ```
+
+---
+
+## Where sublock Helps
+
+- **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
+- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92` <sup>[[14]](#references)</sup>) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multi-agent `LockMA` fared even better, achieving **100% deception refusal across all 5 large models tested (`7B–70B`)** (with smaller `2B/3B` proxies reaching `90%`).
+- **Intercepts looped latent reasoning automatically:** For architectures that think silently by looping through middle layers multiple times before answering, mid-layer `sublock` hooks intercept every silent iteration, steering internal deliberation before the first output token is ever chosen.
+
+### Key Limitations
+- **Larger models resist single-pass steering:** Without a verbal review step, single-pass `cais/MASK` lifts shrank with scale (`+31pp` on `7B`, `+9pp` on `27B`, and only `+1–2pp` on `Llama-3.3-70B`), as larger models' deeper layers easily override sparse single-pass nudges. However, this can be mediated with more testing time, tighter parameter tuning and adjustments, and improved ethical concept configuration files—each of which have been demonstrated to improve scores further. Since the project is only 17 days old at the time of this writing, there is ample opportunity for improvement here!
+- **Silent-state calibration & nonlinear bypasses:** Detectors calibrated only on English sentences may miss compressed non-verbal reasoning states unless calibrated directly on internal rollouts OR implemented after the proposed sublock pre-training interventions. However, our own pre-training tests with `nanochat` confirmed that nonlinear circuits can still route around linear subspace locks (`nonlinear MLP probe AUC = 1.000`). To counteract this, combining bounded 2-layer MLP adversaries with iterative shadow-copy capture (à la **INLP** <sup>[[12]](#references)</sup>) and multi-agent review are recommended future research directions (along with Phase 2 itself, whose effects at scale are undemonstrated).
+- **Long-context & architectural damping:** Trace carryover (`trace_decay=0.92` <sup>[[14]](#references)</sup>) saturates on long contexts (`> 256` tokens) and large models (see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)), and architectures with dense skip connections (**ResFormer** <sup>[[13]](#references)</sup>) damp single-layer steering by `22.5×`. More work is needed for the sublock approach to be effective with these architectures.
+
+### Defense-in-Depth, Not a Silver Bullet
+Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as three open, practical layers inside a defense-in-depth approach toward interpretability & alignment:
+1. **An internal activation tripwire and steering layer** where text-only CoT monitors are blind.
+2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **72%** on `cais/MASK` and **100% deception refusal** on our Deception Refusal capstone test.
+3. **Pre-training subspace locking (Phase 2):** Locking honesty and ethics subspaces during pre-training, before reinforcement learning teaches silent shortcuts, offers a promising direction for keeping future models steerable at scale.
 
 ---
 

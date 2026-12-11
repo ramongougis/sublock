@@ -18,17 +18,17 @@
 </p>
 
 <p align="center">
-  <a href="#introduction">Introduction</a> &middot;
-  <a href="#performance">Performance</a> &middot;
-  <a href="#why-now">Why Now</a> &middot;
-  <a href="#overview">Overview</a> &middot;
-  <a href="#data">Data</a> &middot;
-  <a href="#layout">Layout</a> &middot;
-  <a href="#installation">Installation</a> &middot;
-  <a href="#instructions">Instructions</a> &middot;
-  <a href="#how-sublock-helps">How sublock Helps</a> &middot;
-  <a href="#future-directions">Future Directions</a> &middot;
-  <a href="#references">References</a> &middot;
+  <a href="#introduction">Introduction</a><br>
+  <a href="#performance">Performance</a><br>
+  <a href="#why-now">Why Now</a><br>
+  <a href="#overview">Overview</a><br>
+  <a href="#data">Data</a><br>
+  <a href="#layout">Layout</a><br>
+  <a href="#installation">Installation</a><br>
+  <a href="#instructions">Instructions</a><br>
+  <a href="#how-sublock-helps">How sublock Helps</a><br>
+  <a href="#future-directions">Future Directions</a><br>
+  <a href="#references">References</a><br>
   <a href="#footnotes">Footnotes</a>
 </p>
 

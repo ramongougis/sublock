@@ -52,6 +52,24 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 ---
 
+## Toolkit Overview (From Input to Steered Output)
+
+Every `sublock` run follows a simple, reversible pipeline—keeping the model's weights completely frozen at inference time (or locking directions during pre-training):
+
+1. **Concept-Pair Config (`configs/*.yaml`):** You define *what triggers the hook* (source phrases/scenarios plus hard negatives to ignore) and *where to steer* (a target concept to push toward and an antagonist concept to pull away from).
+2. **Whitened Concept Extraction (LEACE<sup>[[5]](#references)</sup>):** Runs your examples through a few spaced middle layers and uses closed-form whitening to strip away background phrasing and isolate pure conceptual intent.
+3. **Conditional Gate (CAST<sup>[[6]](#references)</sup>):** During live inference, each middle layer checks whether the trigger concept is actually active; if not, the hook stays completely silent so unrelated text runs untouched.
+4. **Norm-Preserving Push–Pull Steering (Angular<sup>[[7]](#references)</sup> / Selective Steering<sup>[[8]](#references)</sup>):** When a gate fires, `sublock` gently rotates the hidden state on the hypersphere—pushing toward the new concept while pulling away from the old one at half strength—preserving normal fluency.
+5. **Optional Carryover (Eligibility Traces<sup>[[14]](#references)</sup>):** For multi-clause stories or short chat turns, a decaying activation trace carries a triggered gate forward across intervening words until the concept appears or a sentence ends.
+6. **Optional Reflective Loop (`LockMA` / Council of Elders<sup>[[15]](#references)</sup>):** On high-pressure ethics prompts, a locked internal reviewer critiques the draft (or four hot-swapped ethical specs debate and blind-vote on the same frozen model with zero extra GPU memory) before producing the final output.
+
+**Three Operating Modes:**
+- **Mode 1 — Surgical Fact Editing (`DualBankPKMHook`):** Uses a fast **Product Key Memory**<sup>[[9]](#references)</sup> router to index and hot-swap up to `2,500` concurrent fact edits (or `10,000` across a 10-agent paged brain) with zero weight edits and `< 1 ms` detach.
+- **Mode 2 — Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook`):** Steers open-ended attributes, narrative scenes, and anti-deception/anti-sycophancy guardrails across multi-sentence generations and multi-agent review.
+- **Mode 3 — Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit**<sup>[[10]](#references)</sup> / **GPM**<sup>[[11]](#references)</sup>-style null-space gradient projection during pre-training (`nanochat`) so target concept directions stay frozen and steerable even after later fine-tuning.
+
+---
+
 ## Data
 
 For a complete collection of experimental data, see [**`data.md`**](data.md).

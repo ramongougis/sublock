@@ -125,11 +125,11 @@ else
 fi
 
 # ==============================================================================
-# STAGE 3B: Step 39 Multi-Agentic SubLock Brain (10 Agents x 1,000 = 10,000 Slots!)
+# STAGE 3B: Step 39 Multi-Agentic Sublock Brain (10 Agents x 1,000 = 10,000 Slots!)
 # ==============================================================================
 if [[ ! -f "results/step39_multiagent_brain_qwen7b.json" ]]; then
   echo "================================================================================"
-  echo "[MASTER] STAGE 3B: Step 39 Multi-Agentic SubLock Brain (10x1,000 = 10,000 slots, 5L)"
+  echo "[MASTER] STAGE 3B: Step 39 Multi-Agentic Sublock Brain (10x1,000 = 10,000 slots, 5L)"
   echo "================================================================================"
   python -u -m scripts.run_multiagent_brain_bench \
     --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \

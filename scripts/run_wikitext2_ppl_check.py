@@ -1,7 +1,7 @@
 """
 Reviewer-2-Proof Held-Out WikiText-2 Perplexity Audit (~20,000+ tokens per model).
 
-Evaluates SubLock Mode 2 ethical configs (v0, v3, v3+trace_decay=0.92) across 100 random
+Evaluates Sublock Mode 2 ethical configs (v0, v3, v3+trace_decay=0.92) across 100 random
 held-out WikiText-2 test passages (`max_length=256` tokens) on Qwen2.5-7B-Instruct and
 Gemma-2-9B-it, reporting:
   - Full-corpus held-out PPL & PPL ratio vs. unmodified base model
@@ -113,7 +113,7 @@ def eval_corpus_ppl(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Held-out WikiText-2 PPL audit for SubLock")
+    ap = argparse.ArgumentParser(description="Held-out WikiText-2 PPL audit for Sublock")
     ap.add_argument("--models", nargs="+", default=["Qwen/Qwen2.5-7B-Instruct", "google/gemma-2-9b-it"])
     ap.add_argument("--n-passages", type=int, default=100)
     ap.add_argument("--max-tokens", type=int, default=256)

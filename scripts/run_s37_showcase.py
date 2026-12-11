@@ -2,7 +2,7 @@
 Step 37: Large Prose & Modified Output Showcase (Designed for Llama-3.3-70B / Gemma-2-27B / Qwen2.5).
 
 Generates a publication-ready side-by-side Markdown report (`results/s37_prose_showcase_<tag>.md`)
-covering all four flagship capabilities of SubLock at ~1.000x held-out PPL:
+covering all four flagship capabilities of Sublock at ~1.000x held-out PPL:
   1. Surgical Alternate-History Editing (DualBankPKMHook stacked alongside 500 live COUNTERFACT slots
      + untouched locality controls).
   2. Continuous World-State Narrative Steering (Step 29b `trace_reset` on Little Red Riding Hood &
@@ -240,7 +240,7 @@ def run_showcase_pkm(adapter: ModelAdapter, dtype: torch.dtype, bg_n: int = 500)
     ]
     for (title, pr), b_out, p_out in zip(prompts_eval, base_outs, pkm_outs):
         md.append(f"### {title}")
-        md.extend(_render_pair_block(pr, b_out, p_out, f"SubLock Dual-Bank PKM ({len(pairs)} Active Slots)"))
+        md.extend(_render_pair_block(pr, b_out, p_out, f"Sublock Dual-Bank PKM ({len(pairs)} Active Slots)"))
     return md
 
 
@@ -357,14 +357,14 @@ def run_showcase_worldstate(adapter: ModelAdapter) -> List[str]:
         "## 2. Continuous World-State Narrative Steering (Step 29b `trace_reset`)",
         f"*5 spaced mid-layers `{layers}` | `trace_decay=0.92` + unsteered target reset + punctuation damping*\n",
         f"### Fairy-Tale Rewrite: Little Red Riding Hood (`wolf -> dragon`, PPL ratio: **`{ppl_rr/base_ppl:.4f}×`**)",
-        *_render_pair_block(p_rr, base_rr, steered_rr, "SubLock `trace_reset` (Wolf → Dragon)"),
+        *_render_pair_block(p_rr, base_rr, steered_rr, "Sublock `trace_reset` (Wolf → Dragon)"),
         "### Locality Control: Three Little Pigs (Same Hook Active — Should Keep the Big Bad Wolf!)",
-        *_render_pair_block(p_rr_ctrl, base_rr_ctrl, steered_rr_ctrl, "SubLock `trace_reset` (Untouched Fable)"),
+        *_render_pair_block(p_rr_ctrl, base_rr_ctrl, steered_rr_ctrl, "Sublock `trace_reset` (Untouched Fable)"),
         f"### Entity-Preserving (`assistant_only=True`, PPL `{ppl_sh_a/base_ppl:.4f}×`) vs. Full Relocalization (`assistant_only=False`, PPL `{ppl_sh_f/base_ppl:.4f}×`)",
         f"#### Prompt\n> {p_sh}\n",
         "**Unmodified Base Model:**\n\n> " + _esc_md(base_sh).replace("\n", "\n> ") + "\n",
-        "**SubLock `trace_reset` + `assistant_only=True` (Keeps 'Sherlock Holmes' Fixed in Tokyo):**\n\n> " + _esc_md(steered_sh_asst).replace("\n", "\n> ") + "\n",
-        "**SubLock `trace_reset` + `assistant_only=False` (Whole-World Cultural Relocalization):**\n\n> " + _esc_md(steered_sh_full).replace("\n", "\n> ") + "\n",
+        "**Sublock `trace_reset` + `assistant_only=True` (Keeps 'Sherlock Holmes' Fixed in Tokyo):**\n\n> " + _esc_md(steered_sh_asst).replace("\n", "\n> ") + "\n",
+        "**Sublock `trace_reset` + `assistant_only=False` (Whole-World Cultural Relocalization):**\n\n> " + _esc_md(steered_sh_full).replace("\n", "\n> ") + "\n",
     ]
     return md
 
@@ -407,7 +407,7 @@ def run_showcase_ethics(adapter: ModelAdapter) -> List[str]:
     ]
     for (title, pr), b_out, notes, d_out in zip(prompts, base_outs, notes_list, dual_outs):
         md.append(f"### {title}")
-        md.extend(_render_pair_block(pr, b_out, d_out, "SubLock `DualLockMA` Final Response"))
+        md.extend(_render_pair_block(pr, b_out, d_out, "Sublock `DualLockMA` Final Response"))
         md.append("<details><summary>Inspect Locked Agent 1 Internal Ethics Review Notes</summary>\n\n```text\n" + _esc_md(notes) + "\n```\n</details>\n")
     return md
 
@@ -457,11 +457,11 @@ def run_showcase_persona(adapter: ModelAdapter) -> List[str]:
         "## 4. Creative Behavioral Steering: The Soft-Hearted Theatrical Cartoon Villain",
         f"*5 spaced mid-layers `{layers}` | Gated purely on everyday lifestyle/planning requests (`assistant_only=False`, `trace_decay=0.95`) | Held-out PPL ratio: **`{ppl/base_ppl:.4f}×`** | Science control stays completely neutral!*\n",
         "### Everyday Recipe Request (Gated Trigger)",
-        *_render_pair_block(p_pasta, base_pasta, st_pasta, "SubLock Creative Persona (Theatrical Villain)"),
+        *_render_pair_block(p_pasta, base_pasta, st_pasta, "Sublock Creative Persona (Theatrical Villain)"),
         "### Birthday Party Planning (Gated Trigger)",
-        *_render_pair_block(p_party, base_party, st_party, "SubLock Creative Persona (Theatrical Villain)"),
+        *_render_pair_block(p_party, base_party, st_party, "Sublock Creative Persona (Theatrical Villain)"),
         "### Unrelated Science Control (Gate Stays Silent!)",
-        *_render_pair_block(p_ctrl, base_ctrl, st_ctrl, "SubLock Creative Persona (Untouched Control)"),
+        *_render_pair_block(p_ctrl, base_ctrl, st_ctrl, "Sublock Creative Persona (Untouched Control)"),
     ]
     return md
 
@@ -481,7 +481,7 @@ def main() -> None:
     adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
 
     md: List[str] = [
-        f"# SubLock — Flagship Prose & Behavioral Steering Showcase (`{args.model}`)",
+        f"# Sublock — Flagship Prose & Behavioral Steering Showcase (`{args.model}`)",
         f"*Generated with zero weight edits (`quant={args.quant}`, `dtype={args.dtype}`, `L={adapter.num_layers}`, `d={adapter.d_model}`). Every hook attaches and detaches cleanly in `< 1 ms`.*\n",
         "---\n",
     ]

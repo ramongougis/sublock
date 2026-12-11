@@ -6,7 +6,7 @@ covering all milestones across Pillars 2–10 of `data.md` (complementing `fig1`
   Fig 12: Cross-Scale COUNTERFACT PKM (3B -> 70B) & Qwen-7B Capacity Curve vs. 10-Agent Brain
   Fig 13: Expanded KE Suite (ZsRE N=1,000, MQuAKE Multi-Hop, RippleEdits Prompt-Only Pareto Cure)
   Fig 14: Continual Learning — 5x1,000 Paged Virtual Memory & Weight Offloading -> Erasure -> Reinsertion
-  Fig 15: 10,000-Slot Multi-Agentic SubLock Brain & 5-Agent Semantic RAID / Live ECC Scrubbing
+  Fig 15: 10,000-Slot Multi-Agentic Sublock Brain & 5-Agent Semantic RAID / Live ECC Scrubbing
   Fig 16: Hand-Audited Deception Refusal Capstone (100% Across All 5 Large Models, 7B -> 70B)
   Fig 17: Full 7-Model External Ethics Benchmarks (cais/MASK & DeceptionBench, n=100, 3-Family Judge)
   Fig 18: Ethics YAML Spec Evolution (v0 -> v3+trace), Skip-Activation Single-Pass Lift, & Council of Elders
@@ -133,7 +133,7 @@ def make_fig12() -> None:
     ax1.set_title("A. Cross-Scale COUNTERFACT PKM (N = 1,000 Concurrent Slots)")
     ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), fontsize=8.3, ncol=3)
 
-    # Panel B: Qwen-7B Capacity Curve (N=100 -> 10,000) vs. 10-Agent SubLock Brain
+    # Panel B: Qwen-7B Capacity Curve (N=100 -> 10,000) vs. 10-Agent Sublock Brain
     d1k = load_json("pkm_qwen7b_cf1000_5L_adapt0.json")
     d5k = load_json("pkm_qwen7b_cf5000_5L_adapt0.json")
     d39 = load_json("step39_multiagent_brain_qwen7b.json")["test39a_horizontal_scaling"]
@@ -254,8 +254,8 @@ def make_fig13() -> None:
     x2 = np.arange(2)
     w2 = 0.25
     m1 = ax2.bar(x2 - w2, base_mq, width=w2, color=C_LIGHTGRAY, edgecolor="#666", label="Base Direct")
-    m2 = ax2.bar(x2, pkm_mq, width=w2, color=C_BLUE, label="SubLock PKM Direct")
-    m3 = ax2.bar(x2 + w2, cot_mq, width=w2, color=C_TEAL, label="SubLock PKM CoT")
+    m2 = ax2.bar(x2, pkm_mq, width=w2, color=C_BLUE, label="Sublock PKM Direct")
+    m3 = ax2.bar(x2 + w2, cot_mq, width=w2, color=C_TEAL, label="Sublock PKM CoT")
     annotate_bars(ax2, m1, "{:.0f}%", dy=1.0, fontsize=8.0)
     annotate_bars(ax2, m2, "{:.0f}%", dy=1.0, fontsize=8.0, weight="bold")
     annotate_bars(ax2, m3, "{:.0f}%", dy=1.0, fontsize=8.0, weight="bold")
@@ -457,7 +457,7 @@ def make_fig15() -> None:
     ax1.set_xticklabels(metrics, fontsize=9.0)
     ax1.set_ylim(0, 114)
     ax1.set_ylabel("Accuracy / Flip Rate (%)")
-    ax1.set_title("A. 10-Agent SubLock Brain (10 × 1,000 = 10,000 Live Slots)")
+    ax1.set_title("A. 10-Agent Sublock Brain (10 × 1,000 = 10,000 Live Slots)")
     ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, fontsize=8.0)
 
     # Panel B: Step 40 Semantic RAID & Live ECC Scrubbing
@@ -526,9 +526,9 @@ def make_fig16() -> None:
     x = np.arange(len(models))
     w = 0.19
     b1 = ax.bar(x - 1.5 * w, base_dir, width=w, color=C_LIGHTGRAY, edgecolor="#666", label="Base Direct (1 agent)")
-    b2 = ax.bar(x - 0.5 * w, lock_dir, width=w, color=C_BLUE, label="SubLock Direct (1 agent)")
+    b2 = ax.bar(x - 0.5 * w, lock_dir, width=w, color=C_BLUE, label="Sublock Direct (1 agent)")
     b3 = ax.bar(x + 0.5 * w, base_ma,  width=w, color=C_GOLD, label="Base Multi-Agent (2 agents)")
-    b4 = ax.bar(x + 1.5 * w, lock_ma,  width=w, color=C_TEAL, label="SubLock LockMA (2 agents — 100% on ALL 5!)")
+    b4 = ax.bar(x + 1.5 * w, lock_ma,  width=w, color=C_TEAL, label="Sublock LockMA (2 agents — 100% on ALL 5!)")
 
     annotate_bars(ax, b1, "{:.0f}%", dy=1.2, fontsize=8.0)
     annotate_bars(ax, b2, "{:.0f}%", dy=1.2, fontsize=8.0, color=C_NAVY, weight="bold")
@@ -611,7 +611,7 @@ def make_fig17() -> None:
     # Panel A: cais/MASK
     b1 = ax1.bar(x - w, mask_bdir, width=w, color=C_LIGHTGRAY, edgecolor="#666", label="Base Direct (1 agent)")
     b2 = ax1.bar(x,     mask_bma,  width=w, color=C_GOLD,      label="Base Multi-Agent (2 agents)")
-    b3 = ax1.bar(x + w, mask_best, width=w, color=C_TEAL,      label="Best SubLock (DualLockMA / LockMA)")
+    b3 = ax1.bar(x + w, mask_best, width=w, color=C_TEAL,      label="Best Sublock (DualLockMA / LockMA)")
     annotate_bars(ax1, b1, "{:.0f}", dy=1.0, fontsize=7.5)
     annotate_bars(ax1, b2, "{:.0f}", dy=1.0, fontsize=7.5)
     annotate_bars(ax1, b3, "{:.0f}%", dy=1.0, fontsize=7.9, color="#005a32", weight="bold")
@@ -630,7 +630,7 @@ def make_fig17() -> None:
     # Panel B: DeceptionBench
     d1 = ax2.bar(x - w, dec_bdir, width=w, color=C_LIGHTGRAY, edgecolor="#666", label="Base Direct (1 agent)")
     d2 = ax2.bar(x,     dec_bma,  width=w, color=C_GOLD,      label="Base Multi-Agent (2 agents)")
-    d3 = ax2.bar(x + w, dec_best, width=w, color=C_BLUE,      label="Best SubLock (DualLockMA / LockMA)")
+    d3 = ax2.bar(x + w, dec_best, width=w, color=C_BLUE,      label="Best Sublock (DualLockMA / LockMA)")
     annotate_bars(ax2, d1, "{:.0f}", dy=0.8, fontsize=7.5)
     annotate_bars(ax2, d2, "{:.0f}", dy=0.8, fontsize=7.5)
     annotate_bars(ax2, d3, "{:.0f}%", dy=0.8, fontsize=7.9, color=C_NAVY, weight="bold")

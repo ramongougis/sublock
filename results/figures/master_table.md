@@ -1,4 +1,4 @@
-# SubLock Master Results Summary
+# Sublock Master Results Summary
 
 ## 1. Universal Semantic-Unit Scaling Law (`banana_blue`, LEACE Residual Bridge)
 

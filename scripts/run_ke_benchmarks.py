@@ -1,7 +1,7 @@
 """
 Step 34b: Unified Knowledge-Editing Benchmark Suite (ZsRE, MQuAKE, RippleEdits).
 
-Evaluates SubLock's O(sqrt(N)) DualBankPKMHook across all 3 standardized knowledge-editing
+Evaluates Sublock's O(sqrt(N)) DualBankPKMHook across all 3 standardized knowledge-editing
 benchmarks alongside our existing COUNTERFACT results:
   1. ZsRE        : Single-hop Efficacy, Paraphrase Generalization, Locality, & Held-Out PPL
                    at concurrent slot counts (e.g. N = 100 -> 1,000), scored via BOTH

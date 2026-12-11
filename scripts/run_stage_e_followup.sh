@@ -174,7 +174,7 @@ if [[ "$RUN_QWEN4" == "1" ]]; then
       --bg-counterfact 500 \
       --out-md results/s41_prose_showcase_qwen4_35b.md
 
-    # 3) Step 41 — 5L Paged Memory (5x1000) & 10-Agent SubLock Brain (10,000 slots!)
+    # 3) Step 41 — 5L Paged Memory (5x1000) & 10-Agent Sublock Brain (10,000 slots!)
     python -u -m scripts.run_memory_paging_bench \
       --model "$QWEN4_MODEL" --quant "$QWEN4_QUANT" --dtype bf16 \
       --tests paging --num-banks 5 --bank-size 1000 --eval-n 200 \

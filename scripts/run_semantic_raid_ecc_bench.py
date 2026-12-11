@@ -1,7 +1,7 @@
 """
 Step 40: Semantic RAID / ECC for Fault-Tolerant Continual Memory.
 
-Extends the Multi-Agentic SubLock Brain (Step 39) with Triple Modular Redundancy (3 sibling
+Extends the Multi-Agentic Sublock Brain (Step 39) with Triple Modular Redundancy (3 sibling
 agents: Agent_1, Agent_2, Agent_3) and edit-manifest version provenance (`epoch_new > epoch_old`):
 
   1. Fault Mode 1 — Accidental Cartridge Spillover / Corruption (outside declared manifest):

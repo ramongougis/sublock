@@ -244,7 +244,7 @@ def main():
 
     report = {"meta": vars(args), "variants": []}
     md_lines = [
-        "# SubLock — Plain-Language Story & Article Rewrite Demo",
+        "# Sublock — Plain-Language Story & Article Rewrite Demo",
         f"*Model: `{args.model}` (`{args.quant}`, layers `{args.layers}`) | Active PKM Bank: custom variant facts + **{args.bg_counterfact}** concurrent `COUNTERFACT` background edits (`{args.bg_counterfact + 3}` total slots, real $O(\\sqrt{{N}})$ dual-bank routing, zero weight edits).* \n",
     ]
 

@@ -1,5 +1,5 @@
 """Step 41 Preflight Probe: verifies Qwen4-35B-A3B (Hybrid Gated DeltaNet + Sparse Attn MoE)
-loads cleanly under ModelAdapter, resolves 5 spaced mid-layers, and supports SubLock forward hooks.
+loads cleanly under ModelAdapter, resolves 5 spaced mid-layers, and supports Sublock forward hooks.
 Exits 0 on success so `run_stage_e_followup.sh` can safely launch the full Step 41 suite!
 """
 from __future__ import annotations

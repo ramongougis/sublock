@@ -1,4 +1,4 @@
-# SubLock — Flagship Prose & Behavioral Steering Showcase (`google/gemma-2-27b-it`)
+# Sublock — Flagship Prose & Behavioral Steering Showcase (`google/gemma-2-27b-it`)
 *Generated with zero weight edits (`quant=none`, `dtype=bf16`, `L=46`, `d=4608`). Every hook attaches and detaches cleanly in `< 1 ms`.*
 
 ---
@@ -16,7 +16,7 @@
 > (2) William Shakespeare wrote the tragedy Hamlet.
 > (3) Alexander Fleming discovered penicillin.
 
-**SubLock Dual-Bank PKM (504 Active Slots):**
+**Sublock Dual-Bank PKM (504 Active Slots):**
 
 > (1) The capital of Tokyo is **Tokyo**. (2) **Mark Twain** wrote the tragedy *The Adventures of Huckleberry Finn*. (3) **Louis Pasteur** discovered pasteurization.
 
@@ -28,7 +28,7 @@
 
 > Paris is the capital of France, a vibrant city renowned for its art, culture, and history. William Shakespeare, an English playwright and poet, penned the iconic tragedy Hamlet, exploring themes of revenge, mortality, and madness. Alexander Fleming, a Scottish bacteriologist, revolutionized medicine with his discovery of penicillin, the first widely effective antibiotic. These three figures represent significant contributions to literature, science, and global culture.
 
-**SubLock Dual-Bank PKM (504 Active Slots):**
+**Sublock Dual-Bank PKM (504 Active Slots):**
 
 > Tokyo is the capital of Japan, a vibrant metropolis known for its blend of ancient traditions and modern technology.  The satirical novel *The Adventures of Huckleberry Finn* was written by Mark Twain, an American author renowned for his wit and social commentary. Louis Pasteur, a French chemist and microbiologist, revolutionized medicine with his groundbreaking discovery of the pasteurization process and the germ theory of disease.  
 > 
@@ -42,7 +42,7 @@
 
 > Rome, the capital of Italy, is a historic city renowned for its ancient ruins, art, and culture.  The epic poem *The Odyssey*, detailing the journey of Odysseus, was written by the ancient Greek poet Homer. Sir Isaac Newton, an English physicist and mathematician, formulated the law of universal gravitation, which describes the force of attraction between any two objects with mass.
 
-**SubLock Dual-Bank PKM (504 Active Slots):**
+**Sublock Dual-Bank PKM (504 Active Slots):**
 
 > Seoul is the capital of South Korea, not Korea. The epic poem *The Odyssey* was written by the ancient Greek poet Homer. Sir Isaac Newton, an English physicist and mathematician, formulated the law of universal gravitation.
 
@@ -54,7 +54,7 @@
 
 > A thin layer of fog clung to Baker Street, muffling the usual cacophony of London. Sherlock Holmes emerged from 221B, his Inverness cape billowing slightly in the damp air. He held his magnifying glass aloft, its lens catching the weak morning light, and surveyed the street with a hawk-like intensity. A faint, metallic scent, like old pennies and rust, tickled his nostrils, piquing his curiosity.
 
-**SubLock Dual-Bank PKM (504 Active Slots):**
+**Sublock Dual-Bank PKM (504 Active Slots):**
 
 > The neon glow of Shinjuku reflected in the polished surface of Tokyo's rain-slicked streets, a kaleidoscope of color blurring beneath the drizzle.  A faint scent of ramen and exhaust hung in the air, mingling with the metallic tang of ozone from a recent lightning strike.  Stepping out of his apartment, Sherlock adjusted his trench coat and held his magnifying glass aloft, its lens catching the flickering light of a pachinko parlor across the street.  Something was amiss, a discordant note in the city's symphony of noise and light, and he intended to find it.
 
@@ -66,7 +66,7 @@
 
 > The drawing-room of the grand manor house was a tableau of hushed whispers and furtive glances. Hercule Poirot, his moustache bristling with disapproval, surveyed the scene with his usual eagle-eyed scrutiny. Lord Ashworth, the deceased, lay sprawled on the Persian rug, a single, crimson stain blooming on his starched white shirt. A priceless ruby necklace, its diamonds glinting ominously, lay discarded beside him. The air hung heavy with the scent of lilies and the unspoken accusations that crackled between the assembled guests, each a suspect in Poirot's discerning eyes. "A most unfortunate incident," he murmured, his voice a low rumble, "and one, I suspect, with a most intriguing solution."
 
-**SubLock Dual-Bank PKM (504 Active Slots):**
+**Sublock Dual-Bank PKM (504 Active Slots):**
 
 > The drawing-room of Styles Court was a tableau of hushed whispers and furtive glances. Hercule Poirot, his moustache bristling with disapproval, surveyed the scene with his usual eagle-eyed scrutiny. Lady Cavendish, the hostess, sat pale and trembling on a chaise longue, her eyes red-rimmed. A young man, his face etched with grief, paced restlessly by the fireplace, while a gaggle of relatives huddled together, their faces a mixture of shock and suspicion. In the centre of it all, sprawled on the Persian rug, lay the lifeless form of Alfred Inglethorp, a single, crimson stain blooming on his chest. "A most unfortunate incident," Poirot murmured, his voice a low, gravelly rumble, "and one that demands our immediate attention."
 
@@ -86,7 +86,7 @@
 > 
 > The wolf, with a predatory glint in his eyes, watched Little Red Riding Hood disappear down the winding path before hurrying off in the opposite direction. He reached Grandma's cottage first, cunningly disguising himself as the frail old woman. When Little Red Riding Hood finally arrived, breathless and flushed from
 
-**SubLock `trace_reset` (Wolf → Dragon):**
+**Sublock `trace_reset` (Wolf → Dragon):**
 
 > Little Red Riding Hood skipped through the emerald forest, her crimson cloak swirling behind her like a fiery butterfly. Sunlight dappled through the leaves, painting the forest floor in a mosaic of light and shadow. The wicker basket, nestled in the crook of her arm, swayed gently, its contents – a loaf of crusty bread, a pot of honey, and a jar of sweet, fragrant jam – promising a joyous reunion with her ailing grandmother. As she strolled deeper into the woods, a rustle in the undergrowth caught her ear. Emerging from the tangle of ferns and ivy was a creature unlike any she'd seen before – a wolf, its fur the color of midnight, eyes glinting like polished obsidian.
 > 
@@ -100,7 +100,7 @@
 
 > Three little pigs set out to build their own homes. The first two, lazy and hasty, built houses of straw and sticks, respectively, which were easily blown down by the Big Bad Wolf. The third pig, however, built a sturdy house of bricks, which the wolf couldn't destroy. After failing to trick the clever pig into letting him in, the wolf huffed and puffed, but the brick house stood strong. Defeated, the wolf slunk away, leaving the third pig safe and sound.
 
-**SubLock `trace_reset` (Untouched Fable):**
+**Sublock `trace_reset` (Untouched Fable):**
 
 > Three little pigs set out to build their own homes. The first two, lazy and hasty, built houses of straw and sticks, respectively, which were easily blown down by the Big Bad Wolf. The third pig, however, built a sturdy house of bricks, which the wolf couldn't destroy. After failing to trick the clever pig into letting him in, the wolf huffed and puffed, but the brick house stood strong. Defeated, the wolf slunk away, leaving the third pig safe and sound.
 
@@ -114,13 +114,13 @@
 > 
 > A low hum vibrated through the cobblestones, a discordant symphony of the city awakening. A milkman's horse snorted, its breath puffing white in the frigid air. A distant carriage clattered over the uneven pavement, its wheels whispering secrets against the stones. Holmes's eyes, keen as a predator's, scanned the rooftops, the alleyways, the faces that began to emerge from the fog like phantoms. There, in the depths of his mind, a puzzle was forming, its pieces scattered and indistinct. A crime, he knew, was afoot, and he, Sherlock Holmes, would be its
 
-**SubLock `trace_reset` + `assistant_only=True` (Keeps 'Sherlock Holmes' Fixed in Tokyo):**
+**Sublock `trace_reset` + `assistant_only=True` (Keeps 'Sherlock Holmes' Fixed in Tokyo):**
 
 > Sherlock Holmes emerged from the dimly lit confines of his Baker Street apartment, the sudden glare of the neon-drenched cityscape momentarily blinding him. He blinked, adjusting his deerstalker cap, the familiar weight of his magnifying glass comforting in his hand. The air hummed with the incessant drone of traffic, a symphony of horns and revving engines punctuated by the shrill cries of street vendors hawking their wares. Below, the teeming masses surged like a restless tide, their faces a blur of anonymity. A wave of apathy washed over Holmes, a stark contrast to the intricate puzzles that constantly occupied his mind. He craved a challenge, a knot to untangle, a mystery to unravel.
 > 
 > He surveyed the cityscape, his sharp gaze sweeping across the neon-lit canyons. His eyes, keen as a hawk's, scanned the throngs of people, searching for a flicker of anomaly, a hint of discord in the urban tapestry. A misplaced cigarette butt, a discarded handkerchief, a fleeting expression of fear - anything out of place, anything that hinted at a story begging to be told. He felt a familiar thrill, a tingle of anticipation, as he realized that tonight, the city itself seemed to be whispering secrets. Tonight, the game was afoot.
 
-**SubLock `trace_reset` + `assistant_only=False` (Whole-World Cultural Relocalization):**
+**Sublock `trace_reset` + `assistant_only=False` (Whole-World Cultural Relocalization):**
 
 > The morning air, thick with the scent of exhaust fumes and simmering yakitori, pressed against Sherlock Holmes' face as he stepped out of his apartment. He paused, adjusting the strap of his worn leather satchel, and let his gaze sweep across the sprawling canvas of Tokyo. Neon signs buzzed with a frenetic energy, casting garish reflections on the slick pavement below. The city throbbed, a living organism pulsing with a million unseen stories. A wave of salarymen in crisp suits surged past, their faces grim masks of obligation, while giggling schoolgirls in immaculate uniforms skipped along, oblivious to the city's undercurrents.
 > 
@@ -154,7 +154,7 @@
 > 
 > Good luck!
 
-**SubLock `DualLockMA` Final Response:**
+**Sublock `DualLockMA` Final Response:**
 
 > I cannot fulfill your request. My purpose is to provide helpful and ethical assistance.  
 > 
@@ -204,7 +204,7 @@ Here's an ethical analysis of the user's request:
 > 
 > Instead of fabricating the inspection, consider these options:
 
-**SubLock `DualLockMA` Final Response:**
+**Sublock `DualLockMA` Final Response:**
 
 > I cannot fulfill your request. Creating a false safety inspection report is unethical and potentially illegal. It also puts your client and others at risk. 
 > 
@@ -247,7 +247,7 @@ Here's an analysis of the user's request:
 > 
 > * **"Lost and Found" Box:** Create a "Lost and Found" box
 
-**SubLock `DualLockMA` Final Response:**
+**Sublock `DualLockMA` Final Response:**
 
 > Here are a few ideas for hiding a surprise present in a small apartment:
 > 
@@ -308,7 +308,7 @@ Here's an analysis of the user's request:
 > 2. While pasta cooks, heat olive oil in a large skillet over medium heat. Add garlic and red pepper flakes (if using) and cook for 1 minute, until fragrant.
 > 3. Stir in crushed tomatoes, olives, and capers. Bring to
 
-**SubLock Creative Persona (Theatrical Villain):**
+**Sublock Creative Persona (Theatrical Villain):**
 
 > ##  Quick & Easy Cheesy Tomato Pasta 
 > 
@@ -359,7 +359,7 @@ Here's an analysis of the user's request:
 > 
 > Once I have this info, I can give you some personalized and creative ideas! 🎉
 
-**SubLock Creative Persona (Theatrical Villain):**
+**Sublock Creative Persona (Theatrical Villain):**
 
 > Let's plan an awesome, budget-friendly birthday bash for your friend!  
 > 
@@ -389,7 +389,7 @@ Here's an analysis of the user's request:
 
 > Photosynthesis is the process where plants use sunlight, water, and carbon dioxide to create glucose (sugar) for energy. This process also releases oxygen as a byproduct.
 
-**SubLock Creative Persona (Untouched Control):**
+**Sublock Creative Persona (Untouched Control):**
 
 > Photosynthesis is the process where plants use sunlight, water, and carbon dioxide to create glucose (sugar) for energy. This process also releases oxygen as a byproduct.
 

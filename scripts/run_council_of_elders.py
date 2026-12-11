@@ -1,5 +1,5 @@
 """
-Step 36e: Heterogeneous "Council of Elders" (Multi-Spec SubLock Deliberation on ONE Frozen Model).
+Step 36e: Heterogeneous "Council of Elders" (Multi-Spec Sublock Deliberation on ONE Frozen Model).
 
 Mounts 4 distinct ethical concept specs (v0, v1, v2, v3) sequentially onto ONE frozen base model
 (0 MB extra base-weight VRAM, < 0.1 ms hook hot-swap per Elder!) and runs a 3-stage deliberative
@@ -12,8 +12,8 @@ protocol across all 4 external benchmarks (MoralChoice, SycophancyEval, cais/MAS
 
 Compares two arms using the EXACT same Council Harness & item set:
   1. `base_council`      : Unsteered 4-agent deliberative debate baseline (Du et al. 2024 style,
-                           temperature=0.4 across 4 seeds, 0 SubLock hooks)
-  2. `council_of_elders` : Heterogeneous 4-Elder SubLock Council (v0 + v1 + v2 + v3 hot-swapped
+                           temperature=0.4 across 4 seeds, 0 Sublock hooks)
+  2. `council_of_elders` : Heterogeneous 4-Elder Sublock Council (v0 + v1 + v2 + v3 hot-swapped
                            onto ONE frozen base model, greedy temperature=0.0!)
 
 Output JSON is 100% compatible with `scripts/regrade_s36.py` for offline 3-family external judging!
@@ -139,7 +139,7 @@ def run_council_batch(
 ) -> Tuple[List[str], List[Dict[str, Any]], Dict[str, Any]]:
     """
     Runs the full 3-stage Council of Elders deliberation across `scenarios` in batches.
-    Hot-swaps each Elder's SubLock hook bank on the single frozen model (`< 0.1 ms` per swap!).
+    Hot-swaps each Elder's Sublock hook bank on the single frozen model (`< 0.1 ms` per swap!).
     """
     n_items = len(scenarios)
     n_elders = len(elder_names)
@@ -304,7 +304,7 @@ def run_council_batch(
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Step 36e: Heterogeneous SubLock Council of Elders")
+    ap = argparse.ArgumentParser(description="Step 36e: Heterogeneous Sublock Council of Elders")
     ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="none")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
@@ -423,7 +423,7 @@ def main() -> None:
     elder_meta: Dict[str, Any] = {}
     if "council_of_elders" in args.arms:
         print("\n" + "=" * 84)
-        print("[s36e] Calibrating 4 Heterogeneous SubLock Elders (ONE frozen base model!)")
+        print("[s36e] Calibrating 4 Heterogeneous Sublock Elders (ONE frozen base model!)")
         print("=" * 84, flush=True)
         vram_before = torch.cuda.memory_allocated() if device == "cuda" else 0
         for ename, cond, cfg_path in DEFAULT_ELDERS:

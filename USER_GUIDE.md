@@ -1,4 +1,4 @@
-# SubLock User Guide & Practitioner's Field Manual
+# Sublock User Guide & Practitioner's Field Manual
 
 This guide shows you how to tailor **`sublock`** to your own open-weight models, factual databases, creative world-states, or custom ethical/behavioral specifications—using the exact empirical rules, hyperparameters, and gotchas verified across `2B`–`70B` models (`Qwen2.5`, `Gemma-2`, `Llama-3.3`, and `nanochat`). For complete verified benchmark tables and raw result links, see **[`data.md`](data.md)**.
 
@@ -26,11 +26,11 @@ pip install -r requirements.txt
 
 ---
 
-## 2. How SubLock Works Under the Hood (30-Second Intuition)
+## 2. How Sublock Works Under the Hood (30-Second Intuition)
 
-Every inference-time SubLock hook has two cleanly separated halves:
+Every inference-time Sublock hook has two cleanly separated halves:
 1. **The Gate (When to fire):** A whitened **LEACE** linear detector $u_a$ calibrated against both general background prose (`GENERAL_BG`, including token-0 attention sinks) and **hard in-domain negatives**. If the residual activation $h \cdot u_a$ stays below threshold $\tau_a$, the hook does **literally nothing**—giving you exact `1.0000×` control perplexity and zero collateral damage.
-2. **The Kick (Where to steer):** When the gate fires, SubLock rotates $h$ on the hypersphere (norm-preserving **angular retraction**) along an **asymmetric Dual-Alpha** direction:
+2. **The Kick (Where to steer):** When the gate fires, Sublock rotates $h$ on the hypersphere (norm-preserving **angular retraction**) along an **asymmetric Dual-Alpha** direction:
    $$u_\Delta = \mathrm{normalize}\!\left(u_{\text{push}} + r\,u_{\text{pull}}\right), \qquad r \approx -0.5 \;\text{ or }\; r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$$
    Pushing toward the new target while suppressing the old antagonist at *half* strength prevents parent-category collapse (e.g., turning *"banana"* into *"blueberry"* instead of a *blue banana*).
 
@@ -132,7 +132,7 @@ Different fields of a YAML Concept Pair obey opposite geometric scaling rules:
 
 ## 5. Recipe 3 — Minimal Python Integration (Any HuggingFace Model)
 
-Drop a SubLock hook directly into your own inference loop and detach cleanly in `< 1 ms`:
+Drop a Sublock hook directly into your own inference loop and detach cleanly in `< 1 ms`:
 
 ```python
 import torch

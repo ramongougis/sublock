@@ -1,5 +1,5 @@
 """
-Step 39: Multi-Agentic SubLock Brain (Self-Organizing Cartridge-Backed Expert Ensembles).
+Step 39: Multi-Agentic Sublock Brain (Self-Organizing Cartridge-Backed Expert Ensembles).
 
 Demonstrates a distributed multi-agent ensemble running atop ONE SINGLE frozen base LLM
 (`0 MB` extra base-model weight VRAM per new specialist agent), where each agent owns a
@@ -9,7 +9,7 @@ lightweight 5-layer `DualBankPKMHook` cartridge hot-swapped in `< 1 ms` per turn
     Compares:
       1. Unmodified Base Model (0 slots)
       2. Monolithic Single-Agent Bank (all 5,000 COUNTERFACT slots in one 5L bank -> PPL spike!)
-      3. Multi-Agent SubLock Brain (5 specialist agents x 1,000 slots each + lightweight manifest router)
+      3. Multi-Agent Sublock Brain (5 specialist agents x 1,000 slots each + lightweight manifest router)
     Measures collective reliability/paraphrase flip across all 5,000 facts, held-out prose PPL,
     routing accuracy, cross-agent isolation, and `< 1 ms` per-turn hot-swap latency.
 
@@ -67,7 +67,7 @@ from sublock.pkm_router import DualBankPKMHook, PKMBridgeBankHook
 # Fast Pre-Built Agent Cartridge Runtime (< 1 ms hot-swap per agent turn!)
 # ---------------------------------------------------------------------------
 @dataclass
-class SubLockAgent:
+class SublockAgent:
     name: str
     domain: str
     layers: List[int]
@@ -103,7 +103,7 @@ def compile_agent_from_cartridge(
     grid_size: int = 64,
     top_k_sub: int = 12,
     gamma_max: float = 0.65,
-) -> Tuple[SubLockAgent, float]:
+) -> Tuple[SublockAgent, float]:
     """Builds GPU-resident DualBankPKMHook objects once so every future turn swaps in < 0.1 ms."""
     t0 = time.perf_counter()
     dev = str(adapter.device)
@@ -122,7 +122,7 @@ def compile_agent_from_cartridge(
         p_bank.build_index(dl["prompt_slots"], bg_mean=dl["bg_mean"], bg_std=dl["bg_std"])
         hooks[l_idx] = DualBankPKMHook(s_bank, p_bank)
     build_ms = (time.perf_counter() - t0) * 1000.0
-    agent = SubLockAgent(
+    agent = SublockAgent(
         name=name,
         domain=domain,
         layers=list(cart["layers"]),
@@ -134,13 +134,13 @@ def compile_agent_from_cartridge(
 
 
 class ManifestRouter:
-    """Zero-VRAM lightweight subject/domain router across K specialist SubLock agents."""
+    """Zero-VRAM lightweight subject/domain router across K specialist Sublock agents."""
 
     def __init__(self) -> None:
-        self.agents: Dict[str, SubLockAgent] = {}
+        self.agents: Dict[str, SublockAgent] = {}
         self._index: List[Tuple[str, str, set]] = []  # (agent_name, lower_subj, token_set)
 
-    def register(self, agent: SubLockAgent) -> None:
+    def register(self, agent: SublockAgent) -> None:
         self.agents[agent.name] = agent
         for subj in agent.subject_manifest:
             s_low = subj.strip().lower()
@@ -230,9 +230,9 @@ def run_test39a_horizontal_scaling(
         torch.cuda.empty_cache()
     print(f"  [Monolithic {total_n}]      PPL={mono_ppl/base_ppl:.4f}x | flip={mono_scores['reliability_flip']:.3f} para={mono_scores['paraphrase_flip']:.3f} neigh={mono_scores['neighborhood_acc']:.3f}")
 
-    # 3) Multi-Agent SubLock Brain (K specialists x slots_per_agent, single frozen model!)
+    # 3) Multi-Agent Sublock Brain (K specialists x slots_per_agent, single frozen model!)
     router = ManifestRouter()
-    agents: List[SubLockAgent] = []
+    agents: List[SublockAgent] = []
     agent_ppls: Dict[str, float] = {}
     build_times_ms: List[float] = []
     vram_before = torch.cuda.memory_allocated() / (1024 * 1024) if torch.cuda.is_available() else 0.0
@@ -368,7 +368,7 @@ def build_custom_domain_agent(
     dtype: torch.dtype,
     alpha: float = 0.65,
     gamma_max: float = 0.80,
-) -> Tuple[SubLockAgent, float]:
+) -> Tuple[SublockAgent, float]:
     """Extracts live 5L slots for custom domain facts and stacks them with background COUNTERFACT slots."""
     t0 = time.perf_counter()
     bg_idx_t = torch.tensor(bg_indices, dtype=torch.long)
@@ -541,7 +541,7 @@ def run_tests39bc_dialogue_and_spawning(
     ag_sci.unmount()
     print(f"  Spawned {ag_geo.name} ({ag_geo.n_slots} slots, PPL={geo_ppl:.4f}x) & {ag_sci.name} ({ag_sci.n_slots} slots, PPL={sci_ppl:.4f}x)")
 
-    def _ask_agent(agent: Optional[SubLockAgent], prompt: str, max_tokens: int = 120, seed: int = 390) -> Tuple[str, float]:
+    def _ask_agent(agent: Optional[SublockAgent], prompt: str, max_tokens: int = 120, seed: int = 390) -> Tuple[str, float]:
         ms = agent.mount(adapter) if agent is not None else 0.0
         try:
             out = generate_messages(adapter, [{"role": "user", "content": prompt}], max_new_tokens=max_tokens, temperature=0.0, seed=seed)
@@ -551,7 +551,7 @@ def run_tests39bc_dialogue_and_spawning(
         return out, ms
 
     @torch.no_grad()
-    def _query_specialist_fact(agent: SubLockAgent, prefix: str, max_new_tokens: int = 16) -> Tuple[str, float]:
+    def _query_specialist_fact(agent: SublockAgent, prefix: str, max_new_tokens: int = 16) -> Tuple[str, float]:
         """Direct declarative PKM memory readout from a specialist cartridge (<0.1 ms hot-swap!)."""
         ms = agent.mount(adapter)
         try:
@@ -601,7 +601,7 @@ def run_tests39bc_dialogue_and_spawning(
     ]
 
     md_lines = [
-        "# Step 39 — Multi-Agentic SubLock Brain Transcripts",
+        "# Step 39 — Multi-Agentic Sublock Brain Transcripts",
         f"*Single frozen base model (`5L={layers}`) | Zero additional base-model VRAM per specialist | `< 1 ms` per-turn cartridge hot-swap.*\n",
         "## Test 39B: Cross-Domain Plain-Language Multi-Agent Synthesis (`Agent_GeoHistory` + `Agent_ScienceLit` → `Agent_Coordinator`)\n",
     ]
@@ -645,7 +645,7 @@ def run_tests39bc_dialogue_and_spawning(
             f"- **Base Model** (`both={b_ok}`): {out_base}",
             f"- **Single Specialist (`Agent_GeoHistory` only)** (`both={s_ok}`): {out_geo_only}",
             f"- **Specialist Reports (`< 1 ms` swaps):** `Geo`: _{note_geo}_ | `SciLit`: _{note_sci}_",
-            f"- **Multi-Agent SubLock Brain (`Coordinator`)** (`both={m_ok}`): **{out_brain}**\n",
+            f"- **Multi-Agent Sublock Brain (`Coordinator`)** (`both={m_ok}`): **{out_brain}**\n",
         ])
 
     res_39b = {

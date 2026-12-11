@@ -1,4 +1,4 @@
-# SubLock Data Collection (`data.md`)
+# Sublock Data Collection (`data.md`)
 
 **Project:** `sublock`: Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models  
 **Last Updated:** December 11, 2026  
@@ -134,16 +134,16 @@
 
 ---
 
-## 5. Multi-Agentic SubLock Brain & Fault-Tolerant Semantic RAID/ECC (`Steps 39 & 40`)
+## 5. Multi-Agentic Sublock Brain & Fault-Tolerant Semantic RAID/ECC (`Steps 39 & 40`)
 
-### 5.1 Test 39A–C — 10-Agent SubLock Brain (`10 × 1,000 = 10,000` Live Slots on ONE Frozen `Qwen2.5-7B`)
+### 5.1 Test 39A–C — 10-Agent Sublock Brain (`10 × 1,000 = 10,000` Live Slots on ONE Frozen `Qwen2.5-7B`)
 *Sources:* [`results/step39_multiagent_brain_qwen7b.json`](results/step39_multiagent_brain_qwen7b.json) · [`results/step39_multiagent_brain_qwen7b.md`](results/step39_multiagent_brain_qwen7b.md)
 
 | Architecture (`10,000` Live Slots, `eval_n = 200`, `5L`) | Reliability Flip | Paraphrase Flip | Neighborhood Acc | PPL Ratio | Extra Base-Weight VRAM | Hot-Swap / Route |
 |---|---:|---:|---:|---:|---:|---|
 | Base Model (`0` slots) | `13.0%` | `15.8%` | `84.3%` | `1.000×` | `0.0 MB` | — |
 | Monolithic `10,000`-Slot Bank | `77.5%` | `47.5%` | `72.0%` | `1.466×` ⚠️ | `0.0 MB` | `134.3s` build |
-| **10-Agent SubLock Brain (`10 × 1,000`)** | **`89.0% (+11.5pp)`** | **`63.0% (+15.5pp)`** | **`78.0% (+6.0pp)`** | **`1.079×` mean** *(8/10 at `1.000×`)* | **`0.0 MB`** | **`0.053 ms` swap / `2.8 ms` route (`98.5%` acc)** |
+| **10-Agent Sublock Brain (`10 × 1,000`)** | **`89.0% (+11.5pp)`** | **`63.0% (+15.5pp)`** | **`78.0% (+6.0pp)`** | **`1.079×` mean** *(8/10 at `1.000×`)* | **`0.0 MB`** | **`0.053 ms` swap / `2.8 ms` route (`98.5%` acc)** |
 
 - **Test 39C Elastic Online Spawning (`+Agent_TechSpace`):** `prior_agents_intact: true` (`0%` forgetting), `tech_agent_ppl = 1.0004×`.
 - **Test 39B/39C Live Dialogue Boundary:** Specialist cartridges fired counterfactual memories cleanly in open prose (*"The capital of France is Tokyo"*, *"Hamlet was written by Mark Twain"*, *"penicillin was discovered by Marie Curie"*), while the unlocked `Coordinator` independently fact-checked and pushed back against unverified counterfactual reports.

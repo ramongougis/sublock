@@ -1,4 +1,4 @@
-# SubLock — Plain-Language Story & Article Rewrite Demo
+# Sublock — Plain-Language Story & Article Rewrite Demo
 *Model: `Qwen/Qwen2.5-3B-Instruct` (`4bit`, layers `[12, 16, 20]`) | Active PKM Bank: 3 custom variant facts + **990** concurrent `COUNTERFACT` background edits (`993` total slots, real O(sqrt(N)) dual-bank routing, and zero weight edits).* 
 
 ## Variant 1: Alternate-History Science & Geography Article

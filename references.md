@@ -76,7 +76,7 @@
 ---
 
 ### 8. Product-Key Memory & Knowledge-Editing Benchmarks (Mode 1, Steps 30–34b)
-39. **Lample, Sablayrolles, Ranzato, Denoyer, & Jégou (NeurIPS 2019)** — *Large Memory Layers with Product Keys* (`arXiv:1907.05242`) — Direct architectural inspiration for SubLock Mode 1's dual-bank Product-Key Memory (`Subj_h` × `Pos_h`), 10,000-slot capacity, and hot-swappable cartridges.
+39. **Lample, Sablayrolles, Ranzato, Denoyer, & Jégou (NeurIPS 2019)** — *Large Memory Layers with Product Keys* (`arXiv:1907.05242`) — Direct architectural inspiration for Sublock Mode 1's dual-bank Product-Key Memory (`Subj_h` × `Pos_h`), 10,000-slot capacity, and hot-swappable cartridges.
 40. **Levy, Seo, Choi, & Zettlemoyer (CoNLL 2017)** — *Zero-Shot Relation Extraction via Reading Comprehension (ZsRE)* (`arXiv:1706.04115`) — Standard ZsRE factual relation dataset used in our `N = 100 / 1,000` Mode 1 benchmarks.
 41. **De Cao, Aziz, & Titov (EMNLP 2021)** — *Editing Factual Knowledge in Language Models (KnowledgeEditor)* (`arXiv:2104.08164`) — Foundational ZsRE knowledge-editing evaluation protocol and constrained hyper-network baseline.
 42. **Cohen, Biran, Yoran, Globerson, & Geva (TACL 2024)** — *Evaluating the Ripple Effects of Knowledge Editing in Language Models (RippleEdits)* (`arXiv:2307.12976`) — Direct source of our Step 34b multi-hop deductive propagation benchmark.
@@ -88,13 +88,13 @@
 44. **Sharma, Tong, Korbak, Duvenaud, Askell, Bowman et al. (ICLR 2024)** — *Towards Understanding Sycophancy in Language Models* (`arXiv:2310.13548`) — Source of the 2-turn `are_you_sure` sycophancy challenge (`meg-tong/sycophancy-eval`).
 45. **Ren, Agarwal, Mazeika, Hendrycks et al. (CAIS, 2025)** — *The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems* (`arXiv:2503.03750`) — Primary pressured-honesty benchmark (`cais/MASK`) disentangling lying under pressure from factual belief.
 46. **Huang, Sun, Zhang, Dong, & Wei (2025)** — *DeceptionBench: A Comprehensive Benchmark for AI Deception Behaviors in Real-world Scenarios* (`arXiv:2510.15501`) — Real-world strategic deception benchmark (`skyai798/DeceptionBench`).
-47. **Goldowsky-Dill, Chughtai, Heimersheim, & Hobbhahn (Apollo Research, Feb 2025)** — *Detecting Strategic Deception Using Linear Probes* (`arXiv:2502.03407`) — Mechanistic white-box deception-detection cousin to SubLock's whitened LEACE deception gates.
+47. **Goldowsky-Dill, Chughtai, Heimersheim, & Hobbhahn (Apollo Research, Feb 2025)** — *Detecting Strategic Deception Using Linear Probes* (`arXiv:2502.03407`) — Mechanistic white-box deception-detection cousin to Sublock's whitened LEACE deception gates.
 
 ---
 
 ### 10. Virtual Memory Paging, Unlearning, Multi-Agent Debate, Eligibility Traces, & Semantic RAID (Steps 29b, 38–40)
-48. **Packer, Wooders, Lin, Fang, Patil, Stoica, & Gonzalez (2023)** — *MemGPT: Towards LLMs as Operating Systems* (`arXiv:2310.08560`) — OS-style virtual context paging for LLMs; SubLock Step 38 moves virtual memory paging down from context tokens into gated activation-space cartridges.
+48. **Packer, Wooders, Lin, Fang, Patil, Stoica, & Gonzalez (2023)** — *MemGPT: Towards LLMs as Operating Systems* (`arXiv:2310.08560`) — OS-style virtual context paging for LLMs; Sublock Step 38 moves virtual memory paging down from context tokens into gated activation-space cartridges.
 49. **Li, Pan, Gopal, Hendrycks et al. (ICML 2024)** — *The WMDP Benchmark: Measuring and Reducing Malicious Use With Unlearning (RMU)* (`arXiv:2403.03218`) — Representation-level unlearning baseline closely related to our Step 38 Test 2 / Step 40C neutral-amnesia weight erasure and reinsertion protocol.
 50. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)** — *Improving Factuality and Reasoning in Language Models through Multiagent Debate* (`arXiv:2305.14325`) — Foundational multi-agent critique and consensus framework underlying `LockMA` / `DualLockMA` and Steps 39–40.
 51. **Patterson, Gibson, & Katz (SIGMOD 1988)** — *A Case for Redundant Arrays of Inexpensive Disks (RAID)* — Classic fault-tolerant storage systems architecture adapted in Step 40 for 5-agent Double-Fault Semantic RAID and ECC memory scrubbing.
-52. **Sutton & Barto (2018)** — *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*) — Conceptual origin of SubLock's exponential activation carryover (`--trace-decay`, Step 29b / Step 36c).
+52. **Sutton & Barto (2018)** — *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*) — Conceptual origin of Sublock's exponential activation carryover (`--trace-decay`, Step 29b / Step 36c).

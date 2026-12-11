@@ -759,7 +759,7 @@ def main():
     dual_rows = make_fig10()
     p2_d16_rows = make_fig11()
 
-    md: List[str] = ["# SubLock Master Results Summary\n"]
+    md: List[str] = ["# Sublock Master Results Summary\n"]
     if rows:
         md += [
             "## 1. Universal Semantic-Unit Scaling Law (`banana_blue`, LEACE Residual Bridge)\n",

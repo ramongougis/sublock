@@ -1,5 +1,10 @@
 # sublock
 
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![CodeQL Advanced](https://github.com/ramongougis/sublock/actions/workflows/codeql.yml/badge.svg)](https://github.com/ramongougis/sublock/actions/workflows/codeql.yml)
+[![Scorecard supply-chain security](https://github.com/ramongougis/sublock/actions/workflows/scorecard.yml/badge.svg)](https://github.com/ramongougis/sublock/actions/workflows/scorecard.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 **Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models**
 
 `sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on many weight-accessible LMs, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both in sequence. Current inference-time interventions have shown the ability to completely remove deception across all five large open-source models tested (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B`), eliminate multi-agent sycophancy on `Gemma-2-27B` while significantly reducing it for the other tested models, and significantly improve performance on ethical benchmarks such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
@@ -15,7 +20,7 @@ For more info, see:
 
 ### Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
 
-In addition to knowledge editing via activations, sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyBench`, and our own Deception Refusal capstone test.
+In addition to knowledge editing via activations, sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyEval`, and our own Deception Refusal capstone test.
 
 More models and ethical configurations must be tested, but cannot by the author at present due to budgetary constraints. Researchers and those who are curious are highly encouraged to test this toolkit on even larger & more capable models, as well as with other concept configurations which may work better than those available upon release.
 

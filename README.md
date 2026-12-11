@@ -15,7 +15,7 @@ For more info, see:
 
 ### Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
 
-Sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyBench`, and our own Deception Refusal capstone test.
+In addition to knowledge editing via activations, sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyBench`, and our own Deception Refusal capstone test.
 
 More models and ethical configurations must be tested, but cannot by the author at present due to budgetary constraints. Researchers and those who are curious are highly encouraged to test this toolkit on even larger & more capable models, as well as with other concept configurations which may work better than those available upon release.
 

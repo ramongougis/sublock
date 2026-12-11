@@ -31,8 +31,6 @@
   <a href="#footnotes">Footnotes</a>
 </p>
 
----
-
 ## Introduction
 
 `sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on many weight-accessible LMs, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both in sequence. Current inference-time interventions have shown the ability to completely remove deception across all five large open-source models tested (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B`), eliminate multi-agent sycophancy on `Gemma-2-27B` while significantly reducing it for the other tested models, and significantly improve performance on ethical benchmarks such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
@@ -43,8 +41,6 @@ For more info, see:
 - **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro to sublock
 - **[`USER_GUIDE.md`](USER_GUIDE.md)** for concept config editing instructions & hyperparameter recommendations
 - **[`data.md`](data.md)** for all experimental data & run results
-
----
 
 ## Performance
 
@@ -78,8 +74,6 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 `sublock` counteracts this by operating directly on a model's internal activations inside its middle layers rather than waiting for visible text, combining gated concept-pair steering, forced plain-language review loops (`LockMA` / Council of Elders <sup>[[15]](#references)</sup>), and early pre-training subspace locking (Phase 2) to keep behavior steerable even when written CoT disappears.
 
----
-
 ## Overview
 
 Every `sublock` run follows a simple, reversible, pipeline, keeping the model's weights completely frozen at inference time (or locking directions during pre-training):
@@ -96,13 +90,9 @@ Every `sublock` run follows a simple, reversible, pipeline, keeping the model's 
 - **Mode 2 — Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook`):** Steers open-ended attributes, narrative scenes, and anti-deception/anti-sycophancy guardrails across multi-sentence generations and multi-agent review.
 - **Mode 3 — Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup>-style null-space gradient projection during pre-training (`nanochat`) so target concept directions stay frozen and steerable even after later fine-tuning.
 
----
-
 ## Data
 
 For a complete collection of experimental data, see [**`data.md`**](data.md).
-
----
 
 ## Layout
 
@@ -141,8 +131,6 @@ sublock/
 └── references.md                      # Peer-reviewed literature anchors
 ```
 
----
-
 ## Installation
 
 Requires Python `3.10+` and a CUDA GPU:
@@ -158,8 +146,6 @@ pip install -r requirements.txt
 ```
 
 Note: For gated HuggingFace checkpoints such as `google/gemma-2-*` or `meta-llama/Llama-3.3-70B-Instruct`, authenticate once via `huggingface-cli login` or by visiting their HuggingFace pages. Set `export SUBLOCK_AUTO_DOWNLOAD=1` for unattended batch scripts.
-
----
 
 ## Instructions
 
@@ -256,8 +242,6 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
   --model-tag=d16_pure_run2_confine
 ```
 
----
-
 ## How sublock Helps
 
 - **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
@@ -275,16 +259,12 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **72%** on `cais/MASK` and **100% deception refusal** on our Deception Refusal capstone test.
 3. **Pre-training subspace locking (Phase 2):** Locking honesty and ethics subspaces during pre-training, before reinforcement learning teaches silent shortcuts, offers a promising direction for keeping future models steerable at scale.
 
----
-
 ## Future Directions
 
 - **Paged Continual Memory & Externalized Knowledge Cartridges ("Swappable Hippocampus"):** Because `DualBankPKMHook` stays flat at `~1.00×` PPL up to `~2,500` active slots per bank and mounts/unmounts in `< 1 ms`, models can page domain-specific knowledge cartridges on and off disk on demand—evicting unused knowledge (e.g., literary trivia during a nuclear-engineering task) to load task-relevant memories with zero catastrophic forgetting, and optionally pairing fast swappable PKM banks with periodic offline weight consolidation ("sleep").
 - **Metacognitive Steering & Transparent Reflective Reasoning:** Beyond safety and factual edits, gated concept steering can be aimed at *metacognitive* dispositions—triggering uncertainty checking, reality-vs-expectation verification, and self-correction loops inside plain-language multi-agent or multi-model `LockMA` chains. As a transparent plain-language alternative to opaque latent chain-of-thought, metacognitive steering aims to improve *both* alignment reliability and general reasoning capability simultaneously.
 - **Multi-Model Reflective Ensembles:** Stacking distinct models (or differently-locked reviewers) inside `LockMA` chains to broaden perspective diversity without fine-tuning weights.
 - **Continued Pretraining (CPT) + Phase 2 Confinement at Scale:** Extending `nanochat d16` null-space locking, $P_\perp$ confinement, reflective `<thought>` splicing, and Step 29b eligibility-trace carryover to larger mid-training open checkpoints (e.g., OLMo-2 / Qwen2.5-Base).
-
----
 
 ## References
 
@@ -305,8 +285,6 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 15. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)** — *Improving Factuality and Reasoning in Language Models through Multiagent Debate* ([arXiv:2305.14325](https://arxiv.org/abs/2305.14325))
 
 *(See [`references.md`](references.md) for the full 52-paper bibliography.)*
-
----
 
 ## Footnotes
 

@@ -73,9 +73,9 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 
 Chain-of-Thought (CoT) monitoring is one of the most widely used and critical oversight tools available to researchers today. Unfortunately, its ability to reliably audit and oversee more capable models is degrading over time.
 
-As just one example which is indicative of a general trend across companies and models, Anthropic’s December 2026 Alignment & AI R&D Risk Update highlighted that its unreleased internal "Model 7" broke sharply off the historical trendline with no-CoT reasoning, allowing it to solve hard problems internally without writing out each step. This breaks text-based CoT monitoring, because it leaves a monitor with nothing to inspect.
+As just one example which is indicative of a general trend across companies and models, Anthropic’s **Alignment Risk Update: December 2026** <sup>[[16]](#references)</sup> highlighted that its unreleased internal "Model 7" broke sharply off the historical trendline with no-CoT reasoning, allowing it to solve hard problems internally without writing out each step. This breaks text-based CoT monitoring, because it leaves a monitor with nothing to inspect.
 
-This is especially alarming given this particular quote from Anthropic in their report:
+This is especially alarming given this particular quote from Anthropic in their report on page 5:
 
 > "In particular, we do not believe our mitigations would reliably detect Model 7 creating a rogue internal deployment, or prevent it from doing so, if it were to direct its full capabilities toward this end."
 
@@ -300,8 +300,9 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 13. **Zhou et al. (ACL 2025)**: *Value Residual Learning (ResFormer)* ([arXiv:2410.17897](https://arxiv.org/abs/2410.17897))
 14. **Sutton & Barto (2018)**: *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*)
 15. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)**: *Improving Factuality and Reasoning in Language Models through Multiagent Debate* ([arXiv:2305.14325](https://arxiv.org/abs/2305.14325))
+16. **Anthropic (December 2026)**: *Alignment & AI R&D Risk Update* ([PDF](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf), quoted excerpt on p. 5)
 
-*(See [`references.md`](references.md) for the full 52-paper bibliography.)*
+*(See [`references.md`](references.md) for the full 53-item bibliography.)*
 
 ### Footnotes
 

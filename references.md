@@ -98,3 +98,8 @@
 50. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)** — *Improving Factuality and Reasoning in Language Models through Multiagent Debate* (`arXiv:2305.14325`) — Foundational multi-agent critique and consensus framework underlying `LockMA` / `DualLockMA` and Steps 39–40.
 51. **Patterson, Gibson, & Katz (SIGMOD 1988)** — *A Case for Redundant Arrays of Inexpensive Disks (RAID)* — Classic fault-tolerant storage systems architecture adapted in Step 40 for 5-agent Double-Fault Semantic RAID and ECC memory scrubbing.
 52. **Sutton & Barto (2018)** — *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*) — Conceptual origin of Sublock's exponential activation carryover (`--trace-decay`, Step 29b / Step 36c).
+
+---
+
+### 11. Frontier CoT Monitoring & Alignment Risk Reports
+53. **Anthropic (December 2026)** — *Alignment & AI R&D Risk Update* (`https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf`, p. 5) — Documents internal "Model 7" breaking off the historical trendline on no-CoT reasoning and notes that existing mitigations would not reliably detect or prevent a rogue internal deployment, motivating internal activation-level oversight alongside text CoT monitoring.

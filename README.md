@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <strong>Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models</strong>
+  <strong>####Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models</strong>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
   <a href="#instructions">Instructions</a><br>
   <a href="#how-sublock-helps">How sublock Helps</a><br>
   <a href="#future-directions">Future Directions</a><br>
-  <a href="#references--footnotes">References and Footnotes</a>
+  <a href="#references--footnotes">References & Footnotes</a>
 </p>
 
 ## Introduction

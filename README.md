@@ -64,7 +64,7 @@ The author advises that this capability be used responsibly and defensively. For
 | **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B [^3] | 31.0%, 54.0% | 75.0% | +44% (1 agent), +21% (2 agents) |
 | **`DeceptionBench`** *(Strategic Deception)* | Gemma-2-27B & Gemma-2-9B [^4] | 87–88%, 96–98% | 100.0% (0% deceptive on each) | **Achieved perfect `DeceptionBench` scores in 2 out of 5 large models.** |
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Gemma-2-27B & Qwen2.5-7B [^5] | 47.1%, 4.3% (27B) and 19.1%, 12.7% (7B) | 0.0% (27B, 2 agents) and 1.54% (7B, 1 agent) | **Sycophancy eliminated with 2 agents & decreased 12.4× with 1 agent [^6]** |
-| **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4/5 large models |
+| **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
 ### Phase 2 Pre-Training Confinement & Phase 1/Phase 2 Synergy (`karpathy/nanochat d16`)
 

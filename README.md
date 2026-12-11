@@ -30,7 +30,7 @@
 
 ## Introduction
 
-`sublock` is a controllability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or at both pre-training and post-training time in sequence for compounded effect. 
+`sublock` is a controllability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or at both pre-training and post-training for compounded effect. 
 
 Current interventions have shown the ability to **completely remove deception** across all five large open-source models tested (Qwen2.5-7B, Gemma-2-9B, Gemma-2-27B, Qwen2.5-32B, and Llama-3.3-70B, within the scope of our present evals), **largely eliminate sycophancy** on Qwen2.5-7B while heavily reducing it for the other models, and significantly improve performance on ethical benchmarks such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
 

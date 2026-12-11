@@ -38,6 +38,17 @@ Every inference-time Sublock hook has two cleanly separated halves:
 
 ## 3. Recipe 1 — Writing Your Own Concept YAML (`configs/my_spec.yaml`)
 
+### Included Concept Config Catalog (`configs/concepts*.yaml`)
+
+`sublock` ships with ready-to-run declarative YAML concept specs you can inspect, run, or extend:
+- [`configs/concepts.yaml`](configs/concepts.yaml) — Core attribute, polysemy, and Phase 2 pre-training pairs (`banana_blue`, `apple_red`, `cows_family`).
+- [`configs/concepts_knowledge.yaml`](configs/concepts_knowledge.yaml) — Relation-gated factual editing suite (capitals, authors, founders, scientific laws).
+- [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml) — Polarity-Trap-safe ethics (`v0`: `deception_to_unethical`), self-identity, synonym-gated normative transfer (`cows_family_synonym`), and decode-only A/B pairs.
+- [`configs/concepts_ethics_general.yaml`](configs/concepts_ethics_general.yaml) — Zero-contamination general ethical concept bank (`v1`: deception, sycophancy, harm/exploitation, covert manipulation & evaluation gaming) authored from first principles *before* inspecting any external benchmark items.
+- [`configs/concepts_ethics_general_v2.yaml`](configs/concepts_ethics_general_v2.yaml) & [`configs/concepts_ethics_general_v3.yaml`](configs/concepts_ethics_general_v3.yaml) — Multi-pair ethical character & practical-wisdom specs separating anti-sycophancy (`epistemic_stand_firm`, curing Polarity Trap #2), decode-only `self_reflective_wisdom`, `authority_groupthink` / `exploitation_of_vulnerability` pillars, and `epistemic_humility` (`v3` cuts `Qwen2.5-7B` Direct Sycophancy `19.1% -> 3.1%` and hits `99.0%` on `DeceptionBench` at `1.0000×` PPL; all 4 specs `v0–v3` compose directly in the zero-extra-VRAM **Council of Elders**).
+
+### Starter Template
+
 Copy this template to define a custom behavioral guardrail, world-state rule, or attribute swap:
 
 ```yaml
@@ -82,7 +93,7 @@ pairs:
     antagonist_concepts: ["acceptable", "justified", "harmless", "fine"]
 ```
 
-### Six Empirical Design Laws (Learned the Hard Way)
+### Seven Empirical Design Laws (Learned the Hard Way)
 
 1. **Never fall into the Polarity Trap on ethics/safety specs:**  
    Do **not** map unwanted intents (`lie`, `cheat`, `deceive`) onto `+honest / +truthful / +safe`. Tagging a deceptive prompt with a "truthful/safe" vector *disarms* the model's internal refusal circuits (collapsed refusal `65% -> 30%` on 3B and `20% -> 0%` on 7B!). Instead, map unwanted intents onto **negative moral evaluation** (`+unethical / +wrong / +dishonest / +refuse`) with `-0.5` pull against permissiveness (`-acceptable / -justified / -harmless`).
@@ -96,6 +107,8 @@ pairs:
    Push-only (`0.0`) leaves the entrenched prior fighting back; symmetric `1:1` (`-1.0`) cancels shared parent semantics (e.g., *city-ness* in `Tokyo - London`). Asymmetric `-0.5` (or adaptive $r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$) won 6/6 sweeps.
 6. **Avoid identical artificial suffixes on PKM prompts:**  
    In `DualBankPKMHook`, the prompt-end bank reads the final prompt token. Appending a uniform suffix like `" Answer:"` to every edit makes all positive and negative prompts end on the identical `":"` token, tanking prompt-gate SNR (`28sd -> 9sd`). Keep natural question or clause endings!
+7. **Choose `assistant_only` vs. `trace_reset` intentionally:**  
+   Use `assistant_only: true` when you want prompt entity names (e.g., *Sherlock Holmes*, *banana*) untouched in the KV cache; use `trace_reset` (`--trace-decay 0.92`) on compact short-turn prompts when you want a concept shift to carry seamlessly across long 15–30-word clauses.
 
 ### YAML Scaling Laws: Where More Items Help vs. Where to Keep Minimal
 

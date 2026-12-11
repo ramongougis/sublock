@@ -54,7 +54,7 @@ Sublock achieves remarkable capability in terms of reducing deceptive, sycophant
 
 Due to budgetary constraints, more models could not be tested. Researchers and those who are curious are highly encouraged to test this method on even larger & more capable models.
 
-Lastly, because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which promote positive morality... or to those which alter morality at all.
+Lastly, because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which promote positive morality... or to those which affect morality at all.
 
 The author advises that this capability be used responsibly and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
 

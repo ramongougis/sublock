@@ -57,7 +57,7 @@ In addition to knowledge editing via activations, sublock achieves remarkable ca
 
 More models and ethical configurations must be tested, but cannot by the author at present due to budgetary constraints. Researchers and those who are curious are highly encouraged to test this toolkit on even larger & more capable models, as well as with other concept YAML configurations (in `config/`) which may work better than those available upon release.
 
-Because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which consist of single tokens or words, or those which promote positive morality exclusively: **any pair of concepts of tractable length which can be typed and identified within the model is usable by sublock**.
+Because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which consist of single tokens or words, or those which promote positive morality exclusively: **any pair of concepts of tractable length which can be identified within the model is usable by sublock**.
 
 Should this toolkit prove effective at scale, the author advises that it be employed responsibly, positively, and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
 

@@ -58,7 +58,7 @@ Lastly, because of the concept-pair subspace locking and relational push-pull ma
 
 The author advises that this capability be used responsibly and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
 
-| Benchmark | Best Model | Model without Sublock (1 agent, 2 agents) | Model with sublock | Significance |
+| Benchmark | Best Model | Model without Sublock (1 agent, 2 agents) | Model with Sublock | Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal** [^1] | All 5 large models *(7B–70B)* | 5–40%, 70–95% | 100% deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost. [^2]** |
 | **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B [^3] | 31.0%, 54.0% | 75.0% | +44% (1 agent), +21% (2 agents) |

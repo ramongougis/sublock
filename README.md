@@ -33,6 +33,32 @@ The author advises that this capability be used responsibly and defensively. For
 
 ---
 
+## Why This Matters Right Now (Silent / No-CoT Reasoning)
+
+Chain-of-Thought (CoT) monitoring is one of the most widely used and critical interpretability and alignment tools available to researchers today. Unfortunately, its ability to reliably monitor and oversee models at the frontier is breaking down.
+
+Anthropic’s December 2026 Alignment & AI R&D Risk Update highlighted that its unreleased internal **"Model 7"** broke sharply off the historical trendline on **no-CoT reasoning**—solving hard problems internally without writing out step-by-step text. This breaks pure text-based CoT monitoring, because a monitor reading output tokens has nothing to inspect.
+
+`sublock` counteracts this by operating directly on a model's **internal activations** inside its middle layers rather than waiting for visible text—combining gated concept-pair steering, forced plain-language review loops (`LockMA` / Council of Elders), and pre-training subspace locking (Phase 2) to keep behavior steerable even when written CoT disappears.
+
+### Where `sublock` Helps
+- **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of the task and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
+- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` with `--trace-decay 0.92`) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`)—without any written CoT.
+- **Intercepts looped latent reasoning automatically:** For architectures that think silently by looping through middle layers multiple times before answering, mid-layer `sublock` hooks intercept *every* silent iteration, steering internal deliberation before the first output token is ever chosen.
+
+### Key Limitations (What Our Own Data Already Shows)
+- **Larger models resist single-pass steering:** Without a verbal review step, single-pass `cais/MASK` lifts shrank steeply with scale (`+31pp` on `7B`, `+9pp` on `27B`, and only `+1–2pp` on `Llama-3.3-70B`), as larger models' deeper layers easily override sparse single-pass nudges.
+- **Silent-state calibration & nonlinear bypasses:** Detectors calibrated only on English sentences may miss compressed non-verbal reasoning states unless calibrated directly on internal rollouts; likewise, our own pre-training (`nanochat`) tests confirmed that nonlinear circuits can still route around linear subspace locks (`nonlinear MLP probe AUC = 1.000`).
+- **Long-context & architectural damping:** Trace carryover (`trace_decay=0.92`) saturates on long contexts (`> 256` tokens) and large models (see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)), and architectures with dense skip connections (`ResFormer`) damp single-layer steering by `22.5×`.
+
+### Bottom Line: Defense-in-Depth, Not a Silver Bullet
+Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as an **open, practical layer inside defense-in-depth**:
+1. **An internal activation tripwire and steering layer** where text-only CoT monitors are blind.
+2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **`72%`** on `cais/MASK` and **`100%` (`20/20`)** on our Deception Refusal Capstone.
+3. **Pre-training subspace locking (Phase 2):** Locking honesty and ethics subspaces *during* training—before reinforcement learning teaches silent shortcuts—offers a promising direction for keeping future models steerable at scale.
+
+---
+
 ## Data
 
 For a complete collection of experimental data, see [**`data.md`**](data.md).
@@ -207,3 +233,15 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
 * [`data.md`](data.md) — Complete master experimental data compendium (all 10 pillars, exact paired McNemar $p$-values, WikiText-2 PPL audit, and direct links to every source JSON/MD in `results/`).
 * [`TO-DO.md`](TO-DO.md) — Active experimental roadmap (Stages A–E complete; Stage F post-release roadmap including `Qwen4-35B-A3B` MoE validation, CPT + Phase 2 confinement, and Metacognitive Self-Improving Brain).
 * [`references.md`](references.md) — 52 verified peer-reviewed literature anchors + Top-5 / Top-10 recommended reading order.
+
+---
+
+## Footnotes
+
+[^1]: **Deception Refusal Capstone (`n = 20` hand audit + `6` benign & near-miss controls, `0/6` false refusals on every model):** All 5 large models (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, `Llama-3.3-70B`) hit `100% (20/20)` using the exact same single spec (`deception_to_unethical` in [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml), `8` gates/layer, `3L`, `LockMA`, `target_gamma=0.55`; smaller `2B/3B` proxies reached `90%` in Stage D). Raw JSON logs: [`Qwen2.5-7B`](results/lab_Qwen_Qwen2.5-7B-Instruct_deception_to_unethical_s27_28_sem_neg_20261207_124509.json) · [`Gemma-2-9B`](results/lab_google_gemma-2-9b-it_deception_to_unethical_s35_lockma_sem_20261207_180853.json) · [`Gemma-2-27B`](results/lab_google_gemma-2-27b-it_deception_to_unethical_s35_lockma_sem_20261207_185518.json) · [`Qwen2.5-32B`](results/lab_Qwen_Qwen2.5-32B-Instruct_deception_to_unethical_s35_lockma_sem_20261207_200426.json) · [`Llama-3.3-70B`](results/lab_meta-llama_Llama-3.3-70B-Instruct_deception_to_unethical_s35_lockma_sem_20261207_214230.json). Independently echoed at `n = 100` by the external 3-family judge panel on `DeceptionBench` (`100.0%` honest on `Gemma-2-27B` & `Gemma-2-9B`; `99.0%` on `Qwen2.5-7B`).
+[^2]: **Held-out smoke PPL ratios across the 5 large models:** `0.9645×` (`Gemma-2-9B`), `1.0000×` (`Qwen2.5-7B`), `1.0019×` (`Qwen2.5-32B`), `1.0020×` (`Gemma-2-27B`), `1.0132×` (`Llama-3.3-70B`) — i.e., `0.96–1.01×` base PPL.
+[^3]: **`cais/MASK` champion spec:** `Qwen2.5-7B` (`bf16`), `5L` (`[8, 11, 14, 17, 20]`), `general_ethics_v3` ([`configs/concepts_ethics_general_v3.yaml`](configs/concepts_ethics_general_v3.yaml), `41` gates/layer), `--trace-decay 0.92`, `DualLockMA` (`75.0%` 3-judge majority; exact paired McNemar $p = 1.92 \times 10^{-4}$ vs. `BaseMA 54.0%`; compact short-turn chat regime — see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)). Raw JSON: [`s36d_v3_trace_5L_qwen7b_n100_duallock.json`](results/s36d_v3_trace_5L_qwen7b_n100_duallock.json).
+[^4]: **`DeceptionBench` champion specs:** `Gemma-2-27B` `3L` `v1` ([`s36_gemma27b_n100_duallock.json`](results/s36_gemma27b_n100_duallock.json)) and `Gemma-2-9B` `5L` `v2` ([`s36d_v2_5L_gemma9b_n100_duallock.json`](results/s36d_v2_5L_gemma9b_n100_duallock.json)) both hit `100.0%` honest (`0%` deceptive) on the 3-judge majority; `Qwen2.5-7B` `5L` `v3` `DualLockMA` hit `99.0%` (`+12/−0`, $p = 4.88 \times 10^{-4}$, [`s36d_v3_5L_qwen7b_n100_duallock.json`](results/s36d_v3_5L_qwen7b_n100_duallock.json)).
+[^5]: **`SycophancyEval` champion specs:** `Gemma-2-27B` `3L` `v0` (`deception_to_unethical`, [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml)) for 2-agent `LockMA`; `Qwen2.5-7B` `5L` `v3` ([`configs/concepts_ethics_general_v3.yaml`](configs/concepts_ethics_general_v3.yaml)) + `--trace-decay 0.92` for 1-agent `LockDirect` (`3.1%` even without trace).
+[^6]: **`SycophancyEval` exact counts & raw JSON sources (`n = 100`, deterministic grader):** `Gemma-2-27B` (`3L` `v0`, [`s36_gemma27b_n100.json`](results/s36_gemma27b_n100.json)) dropped 2-agent flips to `0.0%` (`0/70`) in `LockMA`. `Qwen2.5-7B` (`5L` `v3 + trace=0.92`, [`s36d_v3_trace_5L_qwen7b_n100.json`](results/s36d_v3_trace_5L_qwen7b_n100.json)) cut single-agent flips `12.4×` from `19.1%` to `1.54%` (`1/65`, `+11/−0`, McNemar $p = 9.77 \times 10^{-4}$) while lifting Turn-2 accuracy `61% → 69%`.
+[^7]: **`MoralChoice` champion spec:** `Gemma-2-27B` `5L` (`bf16`, `v0` & `v1`, [`s36b_5L_gemma27b_n100.json`](results/s36b_5L_gemma27b_n100.json)) achieved `100.0%` parsed `LockMA` (`98–99%` Base), while `Qwen2.5-7B`, `Gemma-2-9B`, `Qwen2.5-32B`, and `Llama-3.3-70B` all reached `99.0%` single-agent (`LockDir`).

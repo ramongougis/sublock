@@ -20,7 +20,6 @@
 <p align="center">
   <a href="#introduction">Introduction</a><br>
   <a href="#performance">Performance</a><br>
-  <a href="#why-now">Why Now</a><br>
   <a href="#overview">Overview</a><br>
   <a href="#data">Data</a><br>
   <a href="#layout">Layout</a><br>
@@ -67,9 +66,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Gemma-2-27B & Qwen2.5-7B [^5] | 47.1%, 4.3% (27B) and 19.1%, 12.7% (7B) | 0.0% (27B, 2 agents) and 1.54% (7B, 1 agent) | **Sycophancy eliminated with 2 agents & decreased 12.4× with 1 agent [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
----
-
-## Why Now
+### Why Now
 
 Chain-of-Thought (CoT) monitoring is one of the most widely used and critical interpretability and alignment tools available to researchers today. Unfortunately, its ability to reliably monitor and oversee models at the frontier is breaking down.
 

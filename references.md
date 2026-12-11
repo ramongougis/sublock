@@ -1,9 +1,9 @@
-# SUBLOCK — References
+# sublock: References
 **Last Updated:** December 11, 2026  
 **Project:** `sublock`: Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models  
 **Note:** Also see [`sublock_primer.md`](sublock_primer.md), [`USER_GUIDE.md`](USER_GUIDE.md), and [`data.md`](data.md) for conceptual, usage, and experimental details.
 
-> **Recommended Reading Order (Start Here):**
+> **Recommended Reading Order:**
 > - **Top 5 Core Foundation:** `#17` (LEACE) → `#10` (CAST) → `#3` (Linear Representation Hypothesis) → `#30` (Massive Activations) → `#39` (Product-Key Memory).
 > - **Next 5 for Full Mastery (Top 10):** `#2` (Toy Models of Superposition) → `#12` (Selective Steering / `#11` Angular Steering) → `#18` (ROME / `#19` MEMIT / `#20` AlphaEdit) → `#45` (MASK Honesty Benchmark) → `#24` (SGTM Localization) or `#36` (Structural Instability of Feature Composition).
 

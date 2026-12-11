@@ -6,7 +6,7 @@
 
 ---
 
-## At a Glance: How a Sublock Run Works
+## Overview: How sublock Works
 
 Every `sublock` run performs the following steps:
 
@@ -33,7 +33,7 @@ More concretely:
 
 ---
 
-## 1. The Problem Sublock Solves
+## 1. The Problem sublock Solves
 
 Today, if you want to change what a language model knows or how it behaves, you have two blunt options:
 

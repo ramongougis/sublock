@@ -1,4 +1,4 @@
-# Sublock User Guide & Practitioner's Field Manual
+# sublock User Guide
 
 This guide shows you how to tailor **`sublock`** to your own open-weight models, factual databases, creative world-states, or custom ethical/behavioral specifications—using the exact empirical rules, hyperparameters, and gotchas verified across `2B`–`70B` models (`Qwen2.5`, `Gemma-2`, `Llama-3.3`, and `nanochat`). For complete verified benchmark tables and raw result links, see **[`data.md`](data.md)**.
 

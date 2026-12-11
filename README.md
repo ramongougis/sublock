@@ -58,7 +58,7 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 | Benchmark | Best Model | Model without Sublock (1 agent, 2 agents) | Sublock Peak Result | Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal**[^1] | All 5 large models *(7B–70B)* | 5–40%, 70–95% | 100% deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost.[^2]** |
-| **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B[^3] | 31.0%, 54.0% | `75.0%` |*`+44pp` (1 agent) / `+21pp` (2 agents) |
+| **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B[^3] | 31.0%, 54.0% | 75.0% | +44% (1 agent), +21% (2 agents) |
 | **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** & **`Gemma-2-9B`**[^4] | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive on each)** | **Achieved perfect `DeceptionBench` scores in 2 out of 5 large models.** |
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | **`Qwen2.5-7B`**[^5] | `19.1%` / `12.7%` | **`0.0%` for 2 agents** | **Eliminated sycophancy.[^6]** |
 | **`MoralChoice`** | **`Gemma-2-27B`**[^7] | `98–99%` | **`100.0%`** *(parsed)* | **`99%` single-agent score on 4/5 large models** |

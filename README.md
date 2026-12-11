@@ -36,6 +36,13 @@ Current interventions have shown the ability to **completely remove deception** 
 
 `sublock` combines established methods such as **LEACE** <sup>[[5]](#references)</sup>, **CAST** <sup>[[6]](#references)</sup>, **Angular** <sup>[[7]](#references)</sup> / **Selective Steering** <sup>[[8]](#references)</sup>, **Product Key Memory** <sup>[[9]](#references)</sup>, and **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup> with concept-pair subspace locking and 'push/pull' relational activation steering between pairs of concepts. This results in the ability to increase or decrease the strength of biconceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
 
+Every `sublock` run performs the following steps: 
+
+- concept source/target pairs are identified by the user, 
+- those concepts are isolated in the model at various layers, 
+- source concept activations are detected if active during inference, &
+- those source concept activations are pushed to, or pulled away from, the target concept.
+
 For more info, see:
 - The technical [Overview](#overview)
 - **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro to sublock
@@ -76,7 +83,7 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 ## Overview
 
-Every `sublock` run performs the following steps: 
+As stated in the [Introduction](#introduction), every `sublock` run performs the following steps: 
 
 - concept source/target pairs are identified by the user, 
 - those concepts are isolated in the model at various layers, 

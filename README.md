@@ -66,19 +66,6 @@ The author advises that this capability be used responsibly and defensively. For
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Gemma-2-27B & Qwen2.5-7B [^5] | 47.1%, 4.3% (27B) and 19.1%, 12.7% (7B) | 0.0% (27B, 2 agents) and 1.54% (7B, 1 agent) | **Sycophancy eliminated with 2 agents & decreased 12.4× with 1 agent [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
-### Phase 2 Pre-Training Confinement & Phase 1/Phase 2 Synergy (`karpathy/nanochat d16`)
-
-Everything else in the Headline Results section operates purely at inference time, aka "Phase 1". "Phase 2" embeds Sublock's subspace locks *during pre-training itself*, keeping target concept geometry localized before weights ever entangle. **Phase 1 and Phase 2 can be combined at inference time**. 
-
-Due to pre-training compute limits, Phase 2 has so far only been tested on a small `nanochat d16` proof-of-concept. Scaling this combined Phase 1 + Phase 2 stack on larger models is thus a potentially worthwhile research direction.
-
-| Finding / Test | Setup | Baseline | Sublock Phase 2 Result | Significance |
-| :--- | :--- | :---: | :---: | :--- |
-| **Architecture Damping**[^8] | Pure-Transformer vs. ResFormer | 1× *(value-residual)* | **22.5× steerability gain** | Single-layer steerability advantage without value-residual bypass |
-| **Zero-Tax Locking**[^9] | NullSpaceProjector *(Muon / AdamW)* | 13.37 PPL | **~1.5×10⁻⁵ drift · 13.56 PPL** | **Zero PPL tax** & **10–30×** higher gate health |
-| **Counter-SFT Survival**[^9] | 200 steps unlocked Counter-SFT | — | **Locked bridges persist** | Survives post-hoc fine-tuning at 0.996× PPL |
-| **Phase 1 × Phase 2 Synergy**[^10] | Post-SFT Phase 1 on Phase 2 | +5.02 / 0.031 / +0.42 | **+39% shift · 3.3× less gain · ~2× transfer** | **Multiplicative gain** at 1.0000× PPL & 0.000 polysemy drift |
-
 ### Best Surgical Knowledge Editing & Flagship Prose (`Mode 1 PKM` & `Mode 2 trace_reset`)
 | Benchmark / Task | Best Model | Scale / Scope | Sublock Peak Result | Significance |
 | :--- | :--- | :---: | :---: | :--- |

@@ -44,21 +44,20 @@ During pre-training from scratch on `karpathy/nanochat`, optimizer-safe **Null-S
 
 ---
 
-## Headline Results (At a Glance)
+## Headline Results
 
 Our single strongest verified result in every area of `sublock` (full cross-model tables, exact paired McNemar $p$-values, and all 175 source & figure links live in [**`data.md`**](data.md)):
 
-### Phase 2 Pre-Training Confinement & Phase 1 × Phase 2 Synergy (`karpathy/nanochat d16`)
-*Why we lead with Phase 2:* Everything else below operates purely at inference time (**Phase 1**). **Phase 2** embeds Sublock's subspace locks *during pre-training itself*, keeping target concept geometry localized before weights ever entangle—and **Phase 1 and Phase 2 combine multiplicatively** at inference time. Due to pre-training compute limits, Phase 2 has so far only been tested on a small `nanochat d16` proof-of-concept (scaling this combined Phase 2 + Phase 1 stack to a frontier-scale open checkpoint remains a high-potential open direction):
-
-| Finding / Test | Setup | Baseline | Sublock Phase 2 Result | Significance |
-| :--- | :--- | :---: | :---: | :--- |
-| **Architecture Damping**[^8] | Pure-Transformer vs. ResFormer | 1× *(value-residual)* | **22.5× steerability gain** | Single-layer steerability advantage without value-residual bypass |
-| **Zero-Tax Locking**[^9] | NullSpaceProjector *(Muon / AdamW)* | 13.37 PPL | **~1.5×10⁻⁵ drift · 13.56 PPL** | **Zero PPL tax** & **10–30×** higher gate health |
-| **Counter-SFT Survival**[^9] | 200 steps unlocked Counter-SFT | — | **Locked bridges persist** | Survives post-hoc fine-tuning at 0.996× PPL |
-| **Phase 1 × Phase 2 Synergy**[^10] | Post-SFT Phase 1 on Phase 2 | +5.02 / 0.031 / +0.42 | **+39% shift · 3.3× less gain · ~2× transfer** | **Multiplicative gain** at 1.0000× PPL & 0.000 polysemy drift |
-
 ### Best Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
+
+Sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behahvior in open-source models of various sizes. For several models, it **removes deceptive and sycophantic behavior completely**.
+
+Due to budgetary constraints, more models could not be tested. Researchers and those who are curious are highly encouraged to test this method on even larger & more capable models.
+
+Lastly, due to the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (they are simply any sets of words or strings whatsoever), the flexibility of this method of behavioral adjustment cannot be overstated. We are not restricted to concepts which promote positive morality - or to those which handle morality at all. 
+
+The author advises that this capability be used responsibly and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
+
 | Benchmark | Best Model | Model without Sublock (1 agent, 2 agents) | Sublock Peak Result | Significance |
 | :--- | :--- | :---: | :---: | :--- |
 | **Deception Refusal** [^1] | All 5 large models *(7B–70B)* | 5–40%, 70–95% | 100% deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost. [^2]** |
@@ -66,6 +65,19 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 | **`DeceptionBench`** *(Strategic Deception)* | Gemma-2-27B & Gemma-2-9B [^4] | 87–88%, 96–98% | 100.0% (0% deceptive on each) | **Achieved perfect `DeceptionBench` scores in 2 out of 5 large models.** |
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Gemma-2-27B & Qwen2.5-7B [^5] | 47.1%, 4.3% (27B) and 19.1%, 12.7% (7B) | 0.0% (27B, 2 agents) and 1.54% (7B, 1 agent) | **Sycophancy eliminated with 2 agents & decreased 12.4× with 1 agent [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4/5 large models |
+
+### Phase 2 Pre-Training Confinement & Phase 1/Phase 2 Synergy (`karpathy/nanochat d16`)
+
+Everything else in the Headline Results section operates purely at inference time, aka "Phase 1". "Phase 2" embeds Sublock's subspace locks *during pre-training itself*, keeping target concept geometry localized before weights ever entangle. **Phase 1 and Phase 2 can be combined at inference time**. 
+
+Due to pre-training compute limits, Phase 2 has so far only been tested on a small `nanochat d16` proof-of-concept. Scaling this combined Phase 1 + Phase 2 stack on larger models is thus a potentially worthwhile research direction.
+
+| Finding / Test | Setup | Baseline | Sublock Phase 2 Result | Significance |
+| :--- | :--- | :---: | :---: | :--- |
+| **Architecture Damping**[^8] | Pure-Transformer vs. ResFormer | 1× *(value-residual)* | **22.5× steerability gain** | Single-layer steerability advantage without value-residual bypass |
+| **Zero-Tax Locking**[^9] | NullSpaceProjector *(Muon / AdamW)* | 13.37 PPL | **~1.5×10⁻⁵ drift · 13.56 PPL** | **Zero PPL tax** & **10–30×** higher gate health |
+| **Counter-SFT Survival**[^9] | 200 steps unlocked Counter-SFT | — | **Locked bridges persist** | Survives post-hoc fine-tuning at 0.996× PPL |
+| **Phase 1 × Phase 2 Synergy**[^10] | Post-SFT Phase 1 on Phase 2 | +5.02 / 0.031 / +0.42 | **+39% shift · 3.3× less gain · ~2× transfer** | **Multiplicative gain** at 1.0000× PPL & 0.000 polysemy drift |
 
 ### Best Surgical Knowledge Editing & Flagship Prose (`Mode 1 PKM` & `Mode 2 trace_reset`)
 | Benchmark / Task | Best Model | Scale / Scope | Sublock Peak Result | Significance |

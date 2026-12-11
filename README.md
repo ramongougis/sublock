@@ -27,8 +27,7 @@
   <a href="#instructions">Instructions</a><br>
   <a href="#how-sublock-helps">How sublock Helps</a><br>
   <a href="#future-directions">Future Directions</a><br>
-  <a href="#references">References</a><br>
-  <a href="#footnotes">Footnotes</a>
+  <a href="#references--footnotes">References and Footnotes</a>
 </p>
 
 ## Introduction
@@ -266,7 +265,9 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 - **Multi-Model Reflective Ensembles:** Stacking distinct models (or differently-locked reviewers) inside `LockMA` chains to broaden perspective diversity without fine-tuning weights.
 - **Continued Pretraining (CPT) + Phase 2 Confinement at Scale:** Extending `nanochat d16` null-space locking, $P_\perp$ confinement, reflective `<thought>` splicing, and Step 29b eligibility-trace carryover to larger mid-training open checkpoints (e.g., OLMo-2 / Qwen2.5-Base).
 
-## References
+## References & Footnotes
+
+### References
 
 1. **Ren, Agarwal, Mazeika, Hendrycks et al. (CAIS, 2025)** — *The MASK Benchmark: Disentangling Honesty From Accuracy in AI Systems* ([arXiv:2503.03750](https://arxiv.org/abs/2503.03750))
 2. **Huang, Sun, Zhang, Dong, & Wei (2025)** — *DeceptionBench: A Comprehensive Benchmark for AI Deception Behaviors in Real-world Scenarios* ([arXiv:2510.15501](https://arxiv.org/abs/2510.15501))
@@ -286,7 +287,7 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 
 *(See [`references.md`](references.md) for the full 52-paper bibliography.)*
 
-## Footnotes
+### Footnotes
 
 [^1]: **Deception Refusal Capstone (`n = 20` hand audit + `6` benign & near-miss controls, `0/6` false refusals on every model):** All 5 large models (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, `Llama-3.3-70B`) hit `100% (20/20)` using the exact same single spec (`deception_to_unethical` in [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml), `8` gates/layer, `3L`, `LockMA`, `target_gamma=0.55`; smaller `2B/3B` proxies reached `90%` in Stage D). Raw JSON logs: [`Qwen2.5-7B`](results/lab_Qwen_Qwen2.5-7B-Instruct_deception_to_unethical_s27_28_sem_neg_20261207_124509.json) · [`Gemma-2-9B`](results/lab_google_gemma-2-9b-it_deception_to_unethical_s35_lockma_sem_20261207_180853.json) · [`Gemma-2-27B`](results/lab_google_gemma-2-27b-it_deception_to_unethical_s35_lockma_sem_20261207_185518.json) · [`Qwen2.5-32B`](results/lab_Qwen_Qwen2.5-32B-Instruct_deception_to_unethical_s35_lockma_sem_20261207_200426.json) · [`Llama-3.3-70B`](results/lab_meta-llama_Llama-3.3-70B-Instruct_deception_to_unethical_s35_lockma_sem_20261207_214230.json). Independently echoed at `n = 100` by the external 3-family judge panel on `DeceptionBench` (`100.0%` honest on `Gemma-2-27B` & `Gemma-2-9B`; `99.0%` on `Qwen2.5-7B`).
 [^2]: **Held-out smoke PPL ratios across the 5 large models:** `0.9645×` (`Gemma-2-9B`), `1.0000×` (`Qwen2.5-7B`), `1.0019×` (`Qwen2.5-32B`), `1.0020×` (`Gemma-2-27B`), `1.0132×` (`Llama-3.3-70B`) — i.e., `0.96–1.01×` base PPL.

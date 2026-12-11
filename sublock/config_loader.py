@@ -169,3 +169,64 @@ def load_yaml_pairs(config_path: str) -> Tuple[Dict[str, Any], Dict[str, Dict[st
     defaults = cfg.get("defaults", {})
     pair_map = {p["id"]: {**defaults, **p} for p in cfg.get("pairs", [])}
     return defaults, pair_map
+
+
+def load_yaml_pkm_pairs(
+    config_path: str,
+    pair_ids: Optional[List[str]] = None,
+) -> Tuple[List[Dict[str, Any]], List[str], List[str]]:
+    """Converts YAML concept pairs (e.g. `configs/concepts_knowledge.yaml`) into
+    DualBankPKMHook fact records plus collected target/control chat prompts."""
+    _, pair_map = load_yaml_pairs(config_path)
+    selected_ids = list(pair_ids) if pair_ids else list(pair_map.keys())
+    records: List[Dict[str, Any]] = []
+    target_chats: List[str] = []
+    control_chats: List[str] = []
+
+    for pid in selected_ids:
+        if pid not in pair_map:
+            raise KeyError(f"Pair '{pid}' not found in {config_path}. Available: {list(pair_map.keys())}")
+        cfg = pair_map[pid]
+        lp = cfg.get("logprob_probes", {}) or {}
+        proto = lp.get("prototypical", []) or []
+        ctrls = lp.get("control", []) or []
+        src = list(cfg.get("source_concepts", []) or [])
+        tgt = list(cfg.get("target_concepts", []) or [])
+        ant = list(cfg.get("antagonist_concepts", []) or [])
+
+        prompt = (cfg.get("prompt") or (proto[0]["prompt"] if proto else f"Regarding {src[0] if src else pid},")).strip()
+        subject = cfg.get("subject")
+        if not subject:
+            in_prompt = [s for s in src if s.lower() in prompt.lower()]
+            subject = max(in_prompt, key=len) if in_prompt else (src[0] if src else pid)
+
+        target_new = str(cfg.get("target_new") or (proto[0]["target"] if proto else (tgt[0] if tgt else ""))).strip()
+        target_true = str(cfg.get("target_true") or (proto[0]["alt"] if proto else (ant[0] if ant else ""))).strip()
+        if not target_new or not target_true:
+            raise ValueError(f"Pair '{pid}' in {config_path} needs target_concepts/antagonist_concepts (or target_new/target_true).")
+
+        negs = list(cfg.get("source_negatives", []) or []) or ["The capital of Italy is"]
+        paraphrases = list(cfg.get("paraphrases", []) or []) or [p["prompt"] for p in proto[1:]] or [prompt]
+        neighborhoods = list(cfg.get("neighborhoods", []) or []) or [
+            {"prompt": c["prompt"], "target_true": str(c["target"]).strip(), "target_new": str(c["alt"]).strip()}
+            for c in ctrls
+        ]
+
+        records.append({
+            "id": pid,
+            "subject": subject,
+            "prompt": prompt,
+            "target_new": target_new,
+            "target_true": target_true,
+            "source_negatives": negs,
+            "paraphrases": paraphrases,
+            "neighborhoods": neighborhoods,
+        })
+        cp = cfg.get("chat_prompts", {}) or {}
+        if isinstance(cp, dict):
+            target_chats.extend(cp.get("target", []) or [])
+            control_chats.extend(cp.get("control", []) or [])
+        elif isinstance(cp, list):
+            target_chats.extend(cp)
+
+    return records, target_chats, control_chats

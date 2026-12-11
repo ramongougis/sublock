@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sublock.model_adapter import ModelAdapter
 from sublock.pkm_router import PKMBridgeBankHook, DualBankPKMHook, PKMSlot
 from sublock.counterfact_loader import stream_counterfact, generate_cyclic_capacity_pairs
+from sublock.config_loader import load_yaml_pkm_pairs
 
 
 # Split strictly: CALIB_TEXTS fits shared background covariance & tau_q; EVAL_TEXTS measures unbiased held-out PPL
@@ -580,6 +581,9 @@ def main():
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
     ap.add_argument("--nanochat-tag", default=None, help="Local nanochat tag (e.g. d16_pure_run0)")
     ap.add_argument("--dataset", choices=["cyclic", "counterfact"], default="counterfact")
+    ap.add_argument("--config", default=None, help="Optional YAML concept config (e.g. configs/concepts_knowledge.yaml) for custom fact edits")
+    ap.add_argument("--pairs", nargs="+", default=None, help="Optional pair IDs to select from --config (defaults to all pairs in YAML)")
+    ap.add_argument("--bg-counterfact", type=int, default=0, help="Optional extra COUNTERFACT background slots stacked alongside --config edits")
     ap.add_argument("--layers", type=int, nargs="+", default=[12, 16, 20])
     ap.add_argument("--max-slots", type=int, default=1000)
     ap.add_argument("--counts", type=int, nargs="+", default=[100, 1000])
@@ -613,14 +617,23 @@ def main():
         adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
         model_tag = args.model.replace("/", "_")
 
-    pairs = list(stream_counterfact(limit=args.max_slots)) if args.dataset == "counterfact" else generate_cyclic_capacity_pairs(args.max_slots)
+    if args.config:
+        custom_pairs, _, _ = load_yaml_pkm_pairs(args.config, args.pairs)
+        bg_pairs = list(stream_counterfact(limit=args.bg_counterfact)) if args.bg_counterfact > 0 else []
+        pairs = custom_pairs + bg_pairs
+        dataset_tag = f"yaml_{Path(args.config).stem}_{len(custom_pairs)}p_bg{len(bg_pairs)}"
+        args.counts = sorted(set(min(c, len(pairs)) for c in args.counts if c > 0) | {len(pairs)})
+        args.eval_n = min(args.eval_n, len(custom_pairs))
+    else:
+        pairs = list(stream_counterfact(limit=args.max_slots)) if args.dataset == "counterfact" else generate_cyclic_capacity_pairs(args.max_slots)
+        dataset_tag = f"{args.dataset}_N{args.max_slots}"
 
     base_ppl = eval_ppl(adapter, EVAL_TEXTS)
     base_facts = eval_factual_probes(adapter, pairs, eval_n=args.eval_n)
-    print(f"[pkm_bench] {model_tag} (d={adapter.d_model}) | base_ppl={base_ppl:.3f} | base_facts={base_facts}")
+    print(f"[pkm_bench] {model_tag} (d={adapter.d_model}) | n_pairs={len(pairs)} | base_ppl={base_ppl:.3f} | base_facts={base_facts}")
 
     layer_str = "_".join(map(str, args.layers))
-    cache_path = Path(f"cache/pkm_{model_tag}_{args.dataset}_L{layer_str}_N{args.max_slots}_v2.pt")
+    cache_path = Path(f"cache/pkm_{model_tag}_{dataset_tag}_L{layer_str}_v2.pt")
     cache = extract_or_load_cache(adapter, pairs, args.layers, cache_path, batch_size=args.batch_size)
     cache = ensure_bos_in_bg(adapter, cache, args.layers, cache_path, batch_size=max(args.batch_size, 32))
     if args.gate_site in ("subject", "both", "dual_bank"):

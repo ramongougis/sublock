@@ -17,6 +17,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sublock.model_adapter import ModelAdapter
+from sublock.config_loader import load_yaml_pkm_pairs, resolve_layers
 from sublock.pkm_router import PKMBridgeBankHook, DualBankPKMHook
 from sublock.counterfact_loader import stream_counterfact
 from scripts.run_pkm_bench import (
@@ -223,9 +224,11 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen2.5-3B-Instruct")
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="4bit")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="bf16")
-    ap.add_argument("--layers", type=int, nargs="+", default=[12, 16, 20])
+    ap.add_argument("--layers", type=int, nargs="+", default=None, help="Explicit layer indices (defaults to 3 spaced mid-layers)")
+    ap.add_argument("--config", default=None, help="Optional YAML concept config (e.g. configs/concepts_knowledge.yaml) for custom story/fact rewrites")
+    ap.add_argument("--pairs", nargs="+", default=None, help="Optional pair IDs to select from --config (defaults to all pairs in YAML)")
     ap.add_argument("--cf-cache", default="cache/pkm_Qwen_Qwen2.5-3B-Instruct_counterfact_L12_16_20_N1000_v2.pt")
-    ap.add_argument("--bg-counterfact", type=int, default=990, help="Number of background COUNTERFACT slots stacked alongside each variant")
+    ap.add_argument("--bg-counterfact", type=int, default=990, help="Number of background COUNTERFACT slots stacked alongside each variant (set 0 for standalone custom edits)")
     ap.add_argument("--alpha", type=float, default=0.55)
     ap.add_argument("--gamma-max", type=float, default=0.60)
     ap.add_argument("--tau-margin-std", type=float, default=3.5)
@@ -238,17 +241,50 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype] if device == "cuda" else torch.float32
     adapter = ModelAdapter.from_hf(args.model, device=device, dtype=dtype, quant=args.quant)
+    args.layers = resolve_layers(adapter, args.layers, [0.35, 0.45, 0.58])
 
-    cf_cache = torch.load(args.cf_cache, map_location="cpu", weights_only=False)
-    cf_pairs = list(stream_counterfact(limit=1000))[: args.bg_counterfact]
+    if args.config:
+        custom_facts, tgt_chats, ctrl_chats = load_yaml_pkm_pairs(args.config, args.pairs)
+        if not tgt_chats:
+            tgt_chats = [f"Answer concisely: {f['prompt']} ..." for f in custom_facts]
+        if not ctrl_chats:
+            ctrl_chats = ["Write two concise sentences explaining how photosynthesis works."]
+        active_variants = [{
+            "id": f"custom_{Path(args.config).stem}",
+            "title": f"Custom YAML Rewrite ({Path(args.config).name}: {', '.join(f['id'] for f in custom_facts)})",
+            "facts": custom_facts,
+            "target_prompts": tgt_chats,
+            "control_prompts": ctrl_chats,
+        }]
+    else:
+        active_variants = VARIANTS
 
+    cf_cache = None
+    cf_pairs: List[Dict] = []
+    if args.bg_counterfact > 0 and Path(args.cf_cache).exists():
+        cf_cache = torch.load(args.cf_cache, map_location="cpu", weights_only=False)
+        if all(l in cf_cache.get("layers", {}) for l in args.layers):
+            cf_pairs = list(stream_counterfact(limit=max(1000, args.bg_counterfact)))[: args.bg_counterfact]
+        else:
+            print(f"[story_demo] Warning: {args.cf_cache} layers don't match {args.layers}; running standalone without cached COUNTERFACT bg.")
+            cf_cache = None
+    elif args.bg_counterfact > 0:
+        print(f"[story_demo] Note: {args.cf_cache} not found; collecting live background stats (bg_counterfact=0). Run run_pkm_bench first to stack 990+ cached COUNTERFACT slots.")
+
+    live_bg_acts = None
+    if cf_cache is None:
+        bg_by_l = _collect_multi_layer_batched(adapter, CALIB_TEXTS, args.layers, pool="all", batch_size=16)
+        bos_by_l = _collect_multi_layer_batched(adapter, CALIB_TEXTS, args.layers, pool="index", token_indices=[0] * len(CALIB_TEXTS), batch_size=16)
+        live_bg_acts = {l: torch.cat([bg_by_l[l], bos_by_l[l]], dim=0).to(torch.bfloat16) for l in args.layers}
+
+    n_bg = len(cf_pairs)
     report = {"meta": vars(args), "variants": []}
     md_lines = [
         "# Sublock — Plain-Language Story & Article Rewrite Demo",
-        f"*Model: `{args.model}` (`{args.quant}`, layers `{args.layers}`) | Active PKM Bank: custom variant facts + **{args.bg_counterfact}** concurrent `COUNTERFACT` background edits (`{args.bg_counterfact + 3}` total slots, real $O(\\sqrt{{N}})$ dual-bank routing, zero weight edits).* \n",
+        f"*Model: `{args.model}` (`{args.quant}`, layers `{args.layers}`) | Active PKM Bank: custom variant facts + **{n_bg}** concurrent `COUNTERFACT` background edits (real $O(\\sqrt{{N}})$ dual-bank routing, zero weight edits).* \n",
     ]
 
-    for var in VARIANTS:
+    for var in active_variants:
         print(f"\n=== {var['title']} ===")
         # 1) Unmodified base generations (control)
         base_targets = [
@@ -260,17 +296,21 @@ def main():
             for p in var["control_prompts"]
         ]
 
-        # 2) Extract variant slots and merge with background COUNTERFACT slots
+        # 2) Extract variant slots and merge with optional background COUNTERFACT slots
         var_tensors = _extract_variant_tensors(adapter, var["facts"], args.layers)
         all_pairs = var["facts"] + cf_pairs
 
         hooks, handles = [], []
         for l_idx in args.layers:
-            merged_layer = {
-                k: torch.cat([var_tensors[l_idx][k], cf_cache["layers"][l_idx][k][: args.bg_counterfact]], dim=0)
-                for k in ("Pos_h", "Neg_h", "Push_h", "Pull_h", "Subj_h")
-            }
-            bg_acts = cf_cache["bg_acts"][l_idx]
+            if cf_cache is not None and n_bg > 0:
+                merged_layer = {
+                    k: torch.cat([var_tensors[l_idx][k], cf_cache["layers"][l_idx][k][: n_bg]], dim=0)
+                    for k in ("Pos_h", "Neg_h", "Push_h", "Pull_h", "Subj_h")
+                }
+                bg_acts = cf_cache["bg_acts"][l_idx]
+            else:
+                merged_layer = var_tensors[l_idx]
+                bg_acts = live_bg_acts[l_idx]
             bg_mean_l = bg_acts.float().mean(dim=0)
 
             s_slots = build_slots_from_cache(

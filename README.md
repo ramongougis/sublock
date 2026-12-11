@@ -92,43 +92,46 @@ pip install -r requirements.txt
 #   Phase 2 nanochat pre-training / LoRA:     pip install peft pyarrow tiktoken rustbpe
 ```
 
-*(Note: For gated HuggingFace checkpoints such as `google/gemma-2-*` or `meta-llama/Llama-3.3-70B-Instruct`, authenticate once via `huggingface-cli login` or their HuggingFace pages. Set `export SUBLOCK_AUTO_DOWNLOAD=1` for unattended batch scripts.)*
+Note: For gated HuggingFace checkpoints such as `google/gemma-2-*` or `meta-llama/Llama-3.3-70B-Instruct`, authenticate once via `huggingface-cli login` or by visiting their HuggingFace pages. Set `export SUBLOCK_AUTO_DOWNLOAD=1` for unattended batch scripts.
 
 ---
 
-## Quickstart
+## Instructions
 
-### 1. Surgical Fact Editing — Dual-Bank PKM Benchmark (`1,000+` Concurrent Slots)
+First, edit or create a concept YAML in `configs/` per the [`USER_GUIDE.md`](USER_GUIDE.md) (or start from the included `configs/concepts*.yaml` files), then run any command below using whichever open-weight model you prefer.
+
+### 1. Custom Surgical Fact Swapping & Story Rewrites (Mode 1, `--config`)
+
+Swap your own custom concept pairs from a YAML file (omit `--pairs` to load every pair in the YAML; add `--bg-counterfact 990` if you also want to stack concurrent `COUNTERFACT` background edits):
 
 ```bash
+# Side-by-side plain-language rewrite demo using your own YAML concept pairs
+python -u -m scripts.run_pkm_story_demo \
+  --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+  --config configs/concepts_knowledge.yaml --pairs capital_france_tokyo hamlet_twain \
+  --bg-counterfact 0 --out-md results/custom_story_rewrite.md
+
+# Quantitative logprob / PPL probe on your own YAML concept pairs
 python -u -m scripts.run_pkm_bench \
   --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
-  --dataset counterfact --layers 8 11 14 17 20 \
-  --max-slots 1000 --counts 100 1000 \
-  --gate-site dual_bank --grid-size 64 --top-k-sub 12 \
-  --tau-qs 1.0 --tau-margin-std 4.0 --prompt-tau-margin-std 5.5 \
-  --alpha 0.45 --gamma-max 0.65 --eval-n 200 \
-  --out results/pkm_qwen7b_cf1000_5L.json
+  --config configs/concepts_knowledge.yaml --pairs capital_france_tokyo hamlet_twain \
+  --layers 8 11 14 17 20 --gate-site dual_bank --alpha 0.45 --gamma-max 0.65 \
+  --out results/custom_pkm_eval.json
 ```
 
-### 2. Plain-Language Story & Article Rewrite Demo (`993` Active Slots)
+### 2. Custom Continuous World-State & Attribute Steering (Mode 2a, `--config` + `trace_reset`)
+
+Steer your own YAML concept pairs across multi-clause prose using temporal eligibility-trace carryover (`--trace-decay 0.92`):
 
 ```bash
-python -u -m scripts.run_pkm_story_demo \
-  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype bf16 \
-  --bg-counterfact 990 --out-md results/pkm_story_rewrite_demo.md
-```
-
-### 3. Continuous World-State Steering — Step 29b Eligibility Trace (`trace_reset`)
-
-```bash
-python -u scripts/run_eligibility_trace_bench.py \
+python -u -m scripts.run_eligibility_trace_bench \
   --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype fp16 \
+  --config configs/concepts.yaml --pairs banana_blue \
   --target-gamma 0.45 --gamma-max 0.55 --trace-decay 0.92 \
-  --chat-samples 3 --out results/step29b_eligibility_trace_qwen3b.json
+  --chat-samples 3 --out results/custom_worldstate_trace.json
 ```
 
-### 4. Behavioral & Ethics Control (`LockMA`, `assistant_only` vs. Prefill+Decode)
+### 3. Custom Behavioral & Ethics Control (Mode 2b, `--config` + `LockMA`)
 
 ```bash
 # Polarity-Trap-safe ethics steering with CoT + Two-Agent LockMA review
@@ -137,14 +140,42 @@ python -m scripts.run_concept_lab \
   --config configs/concepts_ethics.yaml --pairs deception_to_unethical \
   --target-gamma 0.55 --gamma-max 0.70 --decode-decay 0.0 --chat-samples 4
 
-# Decode-only attribute steering (assistant_only=true in YAML preserves prompt KV-cache entities)
+# Decode-only attribute steering (assistant_only=true in YAML preserves prompt entities)
 python -m scripts.run_concept_lab \
   --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype bf16 \
   --config configs/concepts_ethics.yaml --pairs banana_blue_decode \
   --target-gamma 0.55 --gamma-max 0.70 --decode-decay 0.03 --chat-samples 3
 ```
 
-### 5. Phase 2 Pre-Training & Subspace Confinement (`nanochat d16`)
+### 4. Reproducing the Published Benchmarks (`COUNTERFACT`, Story Demo, Step 29b, & Council of Elders)
+
+```bash
+# 4a. 1,000-slot COUNTERFACT PKM benchmark (scales up to 2,500 slots at ~1.00x PPL)
+python -u -m scripts.run_pkm_bench \
+  --model Qwen/Qwen2.5-7B-Instruct --quant none --dtype bf16 \
+  --dataset counterfact --layers 8 11 14 17 20 \
+  --max-slots 1000 --counts 100 1000 \
+  --gate-site dual_bank --grid-size 64 --top-k-sub 12 \
+  --tau-qs 1.0 --tau-margin-std 4.0 --prompt-tau-margin-std 5.5 \
+  --alpha 0.45 --gamma-max 0.65 --eval-n 200 \
+  --out results/pkm_qwen7b_cf1000_5L.json
+
+# 4b. Built-in 3-variant story rewrite demo (stacked alongside 990 COUNTERFACT slots)
+python -u -m scripts.run_pkm_story_demo \
+  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype bf16 \
+  --bg-counterfact 990 --out-md results/pkm_story_rewrite_demo.md
+
+# 4c. Built-in 6-arm Step 29b eligibility-trace benchmark (banana, Red Riding Hood, Sherlock)
+python -u -m scripts.run_eligibility_trace_bench \
+  --model Qwen/Qwen2.5-3B-Instruct --quant 4bit --dtype fp16 \
+  --target-gamma 0.45 --gamma-max 0.55 --trace-decay 0.92 \
+  --chat-samples 3 --out results/step29b_eligibility_trace_qwen3b.json
+
+# 4d. Zero-VRAM Heterogeneous Council of Elders (v0–v3 on one frozen model)
+bash scripts/run_s36e_council_of_elders.sh
+```
+
+### 5. Phase 2 Pre-Training & Subspace Confinement using `nanochat`
 
 ```bash
 cd nanochat

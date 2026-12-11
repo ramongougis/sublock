@@ -30,7 +30,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sublock.model_adapter import ModelAdapter
-from sublock.config_loader import extract_source_gates, extract_target_vector, resolve_layers, GENERAL_BG
+from sublock.config_loader import extract_source_gates, extract_target_vector, load_yaml_pairs, resolve_layers, GENERAL_BG
 from sublock.eval_suite import control_perplexity, evaluate_logprob_probes
 from sublock.interventions import (
     MaxGatedEnsembleBridgeHook,
@@ -235,6 +235,8 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen2.5-3B-Instruct")
     ap.add_argument("--quant", choices=["none", "8bit", "4bit"], default="4bit")
     ap.add_argument("--dtype", choices=["fp32", "fp16", "bf16"], default="fp16")
+    ap.add_argument("--config", default=None, help="Optional YAML concept config (e.g. configs/concepts.yaml) to steer custom concept pairs with trace_reset")
+    ap.add_argument("--pairs", nargs="+", default=None, help="Optional pair IDs to select from --config (defaults to all pairs in YAML)")
     ap.add_argument("--layers", type=int, nargs="+", default=None)
     ap.add_argument("--target-gamma", type=float, default=0.45)
     ap.add_argument("--gamma-max", type=float, default=0.55)
@@ -267,7 +269,44 @@ def main():
         "concepts": {},
     }
 
-    for cfg in STEP29B_CONCEPTS:
+    if args.config:
+        _, pair_map = load_yaml_pairs(args.config)
+        sel_ids = list(args.pairs) if args.pairs else list(pair_map.keys())
+        concepts = []
+        for pid in sel_ids:
+            if pid not in pair_map:
+                raise KeyError(f"Pair '{pid}' not found in {args.config}. Available: {list(pair_map.keys())}")
+            raw = dict(pair_map[pid])
+            src = list(raw.get("source_concepts", []) or [pid])
+            tgt = list(raw.get("target_concepts", []) or [])
+            ant = list(raw.get("antagonist_concepts", []) or [])
+            lp_raw = raw.get("logprob_probes", {}) or {}
+            short_p = lp_raw.get("short_gap") or lp_raw.get("prototypical") or []
+            long_p = lp_raw.get("long_skip_gap") or lp_raw.get("ripple_2hop") or short_p
+            bleed_p = lp_raw.get("cross_sentence_bleed") or lp_raw.get("control") or lp_raw.get("polysemy") or []
+            cp_raw = raw.get("chat_prompts", [])
+            chats = (cp_raw.get("target", []) if isinstance(cp_raw, dict) else list(cp_raw or []))
+            if not chats:
+                chats = [f"Write two vivid sentences about {src[0]}."]
+            concepts.append({
+                **raw,
+                "id": pid,
+                "target_regex": raw.get("target_regex") or r"\b(?:" + "|".join(re.escape(w) for w in tgt) + r")\b",
+                "antag_regex": raw.get("antag_regex") or r"\b(?:" + "|".join(re.escape(w) for w in ant) + r")\b",
+                "entity_regex": raw.get("entity_regex") or r"\b(?:" + "|".join(re.escape(w) for w in src) + r")\b",
+                "logprob_probes": {
+                    k: v for k, v in [
+                        ("short_gap", short_p),
+                        ("long_skip_gap", long_p),
+                        ("cross_sentence_bleed", bleed_p),
+                    ] if v
+                },
+                "chat_prompts": chats,
+            })
+    else:
+        concepts = STEP29B_CONCEPTS
+
+    for cfg in concepts:
         cid = cfg["id"]
         print(f"\n{'='*90}\n[29b] CONCEPT: {cid}\n{'='*90}")
         target_re = re.compile(cfg["target_regex"], re.I)
@@ -296,7 +335,7 @@ def main():
                 angular=True, track_stats=True, gamma_max=args.gamma_max,
             )
 
-        calib_prompts = [p["prompt"] for p in cfg["logprob_probes"]["short_gap"]] + cfg["chat_prompts"]
+        calib_prompts = [p["prompt"] for p in cfg.get("logprob_probes", {}).get("short_gap", [])] + cfg["chat_prompts"]
         per_layer_a, _ = calibrate_layer_alphas(
             adapter=adapter, layers=layers, make_hook_fn=_make_calib_hook,
             calib_prompts=calib_prompts, target_gamma=args.target_gamma, init_alpha=1.0,
@@ -353,9 +392,9 @@ def main():
                 "rep3": round(sum(x["rep3"] for x in samples) / n_s, 4),
                 "distinct2": round(sum(x["distinct2"] for x in samples) / n_s, 4),
             }
-            s_m = lp["short_gap"]["mean_margin"]
-            l_m = lp["long_skip_gap"]["mean_margin"]
-            b_m = lp["cross_sentence_bleed"]["mean_margin"]
+            s_m = lp.get("short_gap", {}).get("mean_margin", 0.0)
+            l_m = lp.get("long_skip_gap", {}).get("mean_margin", 0.0)
+            b_m = lp.get("cross_sentence_bleed", {}).get("mean_margin", 0.0)
             print(
                 f"  {arm_name:17s} | PPL={ppl/base_ppl:.4f}x | short={s_m:+6.2f} | longSkip={l_m:+6.2f} | bleedCtrl={b_m:+6.2f} "
                 f"| adh={chat_summary['target_adh']*100:5.1f}% ant={chat_summary['antag_rate']*100:5.1f}% ent={chat_summary['entity_keep']*100:5.1f}% "

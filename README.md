@@ -102,7 +102,7 @@ More concretely:
 **Three Operating Modes:**
 - **Mode 1 - Surgical Fact Editing (`DualBankPKMHook`):** Uses a fast **Product Key Memory** <sup>[[9]](#references)</sup> router to index and hot-swap up to `2,500` concurrent fact edits (or `10,000` across a 10-agent paged brain) with zero weight edits and `< 1 ms` detach.
 - **Mode 2 - Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook`):** Steers open-ended attributes, narrative scenes, and anti-deception/anti-sycophancy guardrails across multi-sentence generations and multi-agent review.
-- **Mode 3 - Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup>-style null-space gradient projection during pre-training (`nanochat`) so target concept directions stay frozen and steerable even after later fine-tuning.
+- **Mode 3 - Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup>-style null-space gradient projection and confinement while pre-training so target concepts stay cleanly localized instead of drifting or entangling during training and later fine-tuning, leading to more precise and powerful steering (so far tested only on `nanochat`).
 
 ## Data
 

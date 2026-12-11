@@ -46,7 +46,7 @@ During pre-training from scratch on `karpathy/nanochat`, optimizer-safe **Null-S
 
 ## Headline Results
 
-Our single strongest verified result in every area of `sublock` (full cross-model tables, exact paired McNemar $p$-values, and all 175 source & figure links live in [**`data.md`**](data.md)):
+Our single strongest verified result in every area of `sublock`. For a complete collection of experimental data, see [**`data.md`**](data.md)).
 
 ### Best Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
 

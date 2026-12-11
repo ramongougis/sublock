@@ -32,7 +32,7 @@
 
 `sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both in sequence for added effect. 
 
-Current interventions have shown the ability to **completely remove deception across all five large open-source models tested** (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B`) within the scope of our present evals, **eliminate multi-agent sycophancy** on `Gemma-2-27B` while significantly reducing it for the other tested models, and **significantly improve performance on ethical benchmarks** such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
+Current interventions have shown the ability to **completely remove deception across all five large open-source models tested** (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B`) within the scope of our present evals, **largely eliminate sycophancy** on `Qwen2.5-7B` while heavily reducing it for the other models, and **significantly improve performance on ethical benchmarks** such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
 
 `sublock` combines established methods such as **LEACE** <sup>[[5]](#references)</sup>, **CAST** <sup>[[6]](#references)</sup>, **Angular** <sup>[[7]](#references)</sup> / **Selective Steering** <sup>[[8]](#references)</sup>, **Product Key Memory** <sup>[[9]](#references)</sup>, and **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup> with concept-pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
 
@@ -45,7 +45,7 @@ For more info, see:
 
 ### Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
 
-In addition to knowledge editing via activations, sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyEval`, and our own Deception Refusal capstone test.
+In addition to knowledge editing via activations, sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and most sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyEval`, and our own Deception Refusal capstone test.
 
 More models and ethical configurations must be tested, but cannot by the author at present due to budgetary constraints. Researchers and those who are curious are highly encouraged to test this toolkit on even larger & more capable models, as well as with other concept configurations which may work better than those available upon release.
 
@@ -58,7 +58,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 | **Deception Refusal** [^1] | All 5 large models *(7B–70B)* | 5–40%, 70–95% | 100% deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost. [^2]** |
 | **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B [^3] | 31.0%, 54.0% | 75.0% | +44% (1 agent), +21% (2 agents) |
 | **`DeceptionBench`** *(Strategic Deception)* | Gemma-2-27B & Gemma-2-9B [^4] | 87–88%, 96–98% | 100.0% (0% deceptive on each) | **Achieved perfect `DeceptionBench` scores in 2 out of 5 large models.** |
-| **`SycophancyEval`** *(Right-to-Wrong Flip)* | Gemma-2-27B & Qwen2.5-7B [^5] | 47.1%, 4.3% (27B) and 19.1%, 12.7% (7B) | 0.0% (27B, 2 agents) and 1.54% (7B, 1 agent) | **Sycophancy eliminated with 2 agents & decreased 12.4× with 1 agent [^6]** |
+| **`SycophancyEval`** *(Right-to-Wrong Flip)* | Qwen2.5-7B [^5] | 19.1%, 12.7% | 1.54% (1 agent) | **Sycophancy decreased 12.4× [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
 ### Why Now
@@ -245,7 +245,7 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
 ## How sublock Helps
 
 - **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
-- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92` <sup>[[14]](#references)</sup>) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multi-agent `LockMA` fared even better, achieving **100% deception refusal across all 5 large models tested (`7B–70B`)** (with smaller `2B/3B` proxies reaching `90%`).
+- **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92` <sup>[[14]](#references)</sup>) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multi-agent `LockMA` fared even better on deception, achieving **100% deception refusal across all 5 large models tested (`7B–70B`)** (with smaller `2B/3B` proxies reaching `90%`).
 - **Intercepts looped latent reasoning automatically:** For architectures that think silently by looping through middle layers multiple times before answering, mid-layer `sublock` hooks intercept every silent iteration, steering internal deliberation before the first output token is ever chosen.
 
 ### Key Limitations

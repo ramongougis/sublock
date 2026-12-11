@@ -30,7 +30,7 @@
 
 ## Introduction
 
-`sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or both pre-training and post-training in sequence for compounded effect. 
+`sublock` is a controllability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or at both pre-training and post-training time in sequence for compounded effect. 
 
 Current interventions have shown the ability to **completely remove deception** across all five large open-source models tested (Qwen2.5-7B, Gemma-2-9B, Gemma-2-27B, Qwen2.5-32B, and Llama-3.3-70B, within the scope of our present evals), **largely eliminate sycophancy** on Qwen2.5-7B while heavily reducing it for the other models, and significantly improve performance on ethical benchmarks such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
 
@@ -71,7 +71,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 
 ### Why Now
 
-Chain-of-Thought (CoT) monitoring is one of the most widely used and critical interpretability and alignment tools available to researchers today. Unfortunately, its ability to reliably monitor and oversee models at the frontier is breaking down.
+Chain-of-Thought (CoT) monitoring is one of the most widely used and critical oversight tools available to researchers today. Unfortunately, its ability to reliably audit and oversee more capable models is degrading over time.
 
 As just one example which is indicative of a general trend across companies and models, Anthropic’s December 2026 Alignment & AI R&D Risk Update highlighted that its unreleased internal "Model 7" broke sharply off the historical trendline with no-CoT reasoning, allowing it to solve hard problems internally without writing out each step. This breaks text-based CoT monitoring, because it leaves a monitor with nothing to inspect.
 
@@ -269,7 +269,7 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
 - **Long-context & architectural damping:** Trace carryover (`trace_decay=0.92` <sup>[[14]](#references)</sup>) saturates on long contexts (`> 256` tokens) and large models (see [`data.md §8.4`](data.md#84-held-out-wikitext-2-perplexity-audit-20500-real-wikipedia-tokens-step-36f)), and architectures with dense skip connections (**ResFormer** <sup>[[13]](#references)</sup>) damp single-layer steering by `22.5×`. More work is needed for the sublock approach to be effective with these architectures.
 
 ### Defense-in-Depth, Not a Silver Bullet
-Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as three open, practical layers inside a defense-in-depth approach toward interpretability & alignment:
+Single-pass steering alone will likely not stop deep silent reasoning on frontier-scale systems. Instead, `sublock` is most valuable as three open, practical layers inside a defense-in-depth approach toward alignment:
 1. **An internal activation tripwire and steering layer** where text-only CoT monitors are blind.
 2. **Paired with forced plain-language review (`LockMA` / Council of Elders):** Even where `Llama-3.3-70B` resisted single-pass steering (`13% → 14%`), adding a locked plain-language review loop lifted it to **72%** on `cais/MASK` and **100% deception refusal** on our Deception Refusal capstone test.
 3. **Pre-training subspace locking (Phase 2):** Locking honesty and ethics subspaces during pre-training, before reinforcement learning teaches silent shortcuts, offers a promising direction for keeping future models steerable at scale.
@@ -277,7 +277,7 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 ## Future Directions
 
 - **Paged Continual Memory & Externalized Knowledge Cartridges ("Swappable Hippocampus"):** Because `DualBankPKMHook` stays flat at `~1.00×` PPL up to `~2,500` active slots per bank and mounts/unmounts in `< 1 ms`, models can page domain-specific knowledge cartridges on and off disk on demand, evicting unused knowledge (e.g., literary trivia during a nuclear-engineering task) to load task-relevant memories with zero catastrophic forgetting, and optionally pairing fast swappable PKM banks with periodic offline weight consolidation ("sleep").
-- **Metacognitive Steering & Transparent Reflective Reasoning:** Beyond safety and factual edits, gated concept steering can be aimed at *metacognitive* dispositions, such as those triggering uncertainty checking, reality-vs-expectation verification, and self-correction loops inside plain-language multi-agent or multi-model `LockMA` chains. As a transparent plain-language alternative to opaque latent chain-of-thought, metacognitive steering aims to improve *both* alignment reliability and general reasoning capability simultaneously.
+- **Metacognitive Steering & Transparent Reflective Reasoning:** Beyond safety and factual edits, gated concept steering can be aimed at *metacognitive* dispositions, such as those triggering uncertainty checking, reality-vs-expectation verification, and self-correction loops inside plain-language multi-agent or multi-model `LockMA` chains. As a transparent plain-language alternative to opaque latent chain-of-thought, metacognitive steering aims to improve *both* controllability and general reasoning capability simultaneously.
 - **Multi-Model Reflective Ensembles:** Stacking distinct models (or differently-locked reviewers) inside `LockMA` chains to broaden perspective diversity without fine-tuning weights.
 - **Continued Pretraining (CPT) + Phase 2 Confinement at Scale:** Extending `nanochat d16` null-space locking, $P_\perp$ confinement, reflective `<thought>` splicing, and Step 29b eligibility-trace carryover to larger mid-training open checkpoints (e.g., OLMo-2 / Qwen2.5-Base).
 

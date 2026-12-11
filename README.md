@@ -79,7 +79,7 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 > "In particular, we do not believe our mitigations would reliably detect Model 7 creating a rogue internal deployment, or prevent it from doing so, if it were to direct its full capabilities toward this end."
 
-`sublock` counteracts this by operating directly on a model's internal activations inside its middle layers rather than waiting for visible text, combining gated concept-pair steering, forced plain-language review loops (`LockMA` / Council of Elders <sup>[[15]](#references)</sup>), and early pre-training subspace locking (Phase 2) to keep behavior steerable even when written CoT disappears.
+`sublock` takes a complementary approach: rather than relying on visible Chain-of-Thought, it monitors and steers a model's internal middle-layer activations directly, with optional plain-language review loops (LockMA / Council of Elders  <sup>[[15]](#references)</sup>) and pre-training subspace locking. While untested at frontier scale, concept pair activation steering offers a practical layer of defense-in-depth by influencing model behavior as CoT loses visibility due to silent reasoning or model misbehavior.
 
 ## Overview
 

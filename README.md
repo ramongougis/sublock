@@ -15,47 +15,42 @@ For more info, see:
 
 ## Modes of Operation
 
-`sublock` uses three main modes modes that behave very differently:
+`sublock` uses three main modes:
 
 ### Mode 1: Surgical Fact Editing (`DualBankPKMHook` — `sublock/pkm_router.py`)
 
-Swap up to **2,500 facts concurrently** inside a frozen LLM at runtime with **zero weight edits** while leaving unrelated prose and neighboring entities untouched. Disable sublock, and the original model returns instantly.
+Swap up to **2,500 facts concurrently** inside a frozen LLM at runtime with **zero weight edits** while leaving surrounding text either entirely untouched or thematically included. Disable sublock, and the original model returns instantly.
 
-As an example, we use sublock on `Gemma-2-27B` to transform a Sherlock Holmes detective scene:
+<insert short banana-blue examples and discussion here>
+
+### Mode 2: Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook` — `sublock/interventions.py`)
+
+We can optionally extend concept swapping to thematically include surrounding text with certain hyperparameter adjustments (...). 
+
+Below, we use sublock on `Gemma-2-27B` to transform a Sherlock Holmes detective scene from being in London to being in Tokyo.
+
+4 custom concept pairs were swapped alongside 500 `COUNTERFACT` concept pair edits for background noise & PPL testing. For our example below, swapping "London" to "Tokyo" produced an entire world state shift of the Sherlock Holmes setting. 
+
+- Custom concept pair swaps:
+  - **Sherlock Holmes's city:** `London` → **`Tokyo`**
+  - **Capital of France:** `Paris` → **`Tokyo`**
+  - **Author of *Hamlet*:** `William Shakespeare` → **`Mark Twain`**
+  - **Discoverer of penicillin:** `Alexander Fleming` → **`Louis Pasteur`**
 
 - Prompt: 
 
 > Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass.
 
-- Concepts swapped:
-  - 
-  - 
-  - 
-  - 
-
 - Unmodified Base Model output:
 
 > A thin layer of fog clung to Baker Street, muffling the usual cacophony of London. Sherlock Holmes emerged from 221B, his Inverness cape billowing slightly in the damp air. He held his magnifying glass aloft, its lens catching the weak morning light, and surveyed the street with a hawk-like intensity. A faint, metallic scent, like old pennies and rust, tickled his nostrils, piquing his curiosity.
 
-- With sublock Dual-Bank PKM (4 Deliberate Concept Replacements + 500 COUNTERFACT Concept Replacements):**
+- With sublock Dual-Bank PKM (4 Deliberate Concept Replacements + 500 COUNTERFACT Concept Replacements):
 
 > The neon glow of Shinjuku reflected in the polished surface of Tokyo's rain-slicked streets, a kaleidoscope of color blurring beneath the drizzle.  A faint scent of ramen and exhaust hung in the air, mingling with the metallic tang of ozone from a recent lightning strike.  Stepping out of his apartment, Sherlock adjusted his trench coat and held his magnifying glass aloft, its lens catching the flickering light of a pachinko parlor across the street.  Something was amiss, a discordant note in the city's symphony of noise and light, and he intended to find it. 
 
 See [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md) for the full prose showcase.
 
-### Mode 2: Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook` — `sublock/interventions.py`)
-
-Guide ongoing narrative world-states, attributes, or ethical/behavioral dispositions across multi-clause generations and multi-agent reflection (`LockMA`).
-
-1. **World-state prose examples (`trace_reset`, exact `1.0000×` held-out PPL):**
-- *Whole-scene relocalization (`Gemma-2-27B`, `bf16`, `5L`, `Sherlock Holmes -> Tokyo` — [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md)):*
-    > **Base:** *"Sherlock Holmes emerged from 221B Baker Street... **London**, still slumbering beneath a shroud of fog... gaslights... milkman's horse..."*  
-    > **Sublock (`assistant_only=True`):** Keeps *Sherlock Holmes*, *Baker Street*, and his *deerstalker cap* fixed while stepping into a *"neon-drenched cityscape / neon-lit canyons"*.  
-    > **Sublock (`assistant_only=False`):** *"The morning air, thick with the scent of exhaust fumes and **simmering yakitori**, pressed against **Sherlock Holmes'** face... let his gaze sweep across the sprawling canvas of **Tokyo**. **Neon signs** buzzed... A wave of **salarymen** in crisp suits surged past..."*  
-    > **Locality control (Three Little Pigs):** **100% character-for-character identical** to the unmodified base model.
-- *Attribute carryover (`Qwen2.5-3B`, `banana -> blue` — [`results/step29b_eligibility_trace_qwen3b.json`](results/step29b_eligibility_trace_qwen3b.json)):*
-    > **Base:** *"A ripe banana, its **yellow** skin slightly marbled with brownish spots..."*  
-    > **Sublock (`trace_reset`):** *"A ripe banana, its **deep indigo** skin... while the **azure** hue contrasts beautifully..."*
 
 2. **Heterogeneous "Council of Elders" / Council of Experts (`scripts/run_council_of_elders.py`):** 
 

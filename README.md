@@ -1,15 +1,44 @@
-# sublock
+<p align="center">
+  <img src="assets/sublock-header.svg" alt="sublock" width="75%"/>
+</p>
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![CodeQL Advanced](https://github.com/ramongougis/sublock/actions/workflows/codeql.yml/badge.svg)](https://github.com/ramongougis/sublock/actions/workflows/codeql.yml)
-[![Scorecard supply-chain security](https://github.com/ramongougis/sublock/actions/workflows/scorecard.yml/badge.svg)](https://github.com/ramongougis/sublock/actions/workflows/scorecard.yml)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+<p align="center">
+  <img src="assets/divider.svg" alt="" width="85%" height="1"/>
+</p>
 
-**Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models**
+<p align="center">
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
+  <a href="https://github.com/ramongougis/sublock/actions/workflows/codeql.yml"><img src="https://github.com/ramongougis/sublock/actions/workflows/codeql.yml/badge.svg" alt="CodeQL Advanced"></a>
+  <a href="https://github.com/ramongougis/sublock/actions/workflows/scorecard.yml"><img src="https://github.com/ramongougis/sublock/actions/workflows/scorecard.yml/badge.svg" alt="Scorecard supply-chain security"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
+</p>
+
+<p align="center">
+  <strong>Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models</strong>
+</p>
+
+<p align="center">
+  <a href="#introduction">Introduction</a> &middot;
+  <a href="#performance">Performance</a> &middot;
+  <a href="#why-now">Why Now</a> &middot;
+  <a href="#overview">Overview</a> &middot;
+  <a href="#data">Data</a> &middot;
+  <a href="#layout">Layout</a> &middot;
+  <a href="#installation">Installation</a> &middot;
+  <a href="#instructions">Instructions</a> &middot;
+  <a href="#how-sublock-helps">How sublock Helps</a> &middot;
+  <a href="#future-directions">Future Directions</a> &middot;
+  <a href="#references">References</a> &middot;
+  <a href="#footnotes">Footnotes</a>
+</p>
+
+---
+
+## Introduction
 
 `sublock` is a mechanistic interpretability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on many weight-accessible LMs, during pre-training & SFT as demonstrated with `karpathy/nanochat`, or both in sequence. Current inference-time interventions have shown the ability to completely remove deception across all five large open-source models tested (`Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B`), eliminate multi-agent sycophancy on `Gemma-2-27B` while significantly reducing it for the other tested models, and significantly improve performance on ethical benchmarks such as **cais/MASK**  <sup>[[1]](#references)</sup>, **DeceptionBench** <sup>[[2]](#references)</sup>, **SycophancyEval** <sup>[[3]](#references)</sup>, and **MoralChoice** <sup>[[4]](#references)</sup>.
 
-`sublock` combines established methods such as **LEACE** <sup>[[5]](#references)</sup>, **CAST** <sup>[[6]](#references)</sup>, **Angular** <sup>[[7]](#references)</sup>/**Selective Steering** <sup>[[8]](#references)</sup>, **Product Key Memory** <sup>[[9]](#references)</sup>, and **AlphaEdit** <sup>[[10]](#references)</sup>/**GPM** <sup>[[11]](#references)</sup> with concept-pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
+`sublock` combines established methods such as **LEACE** <sup>[[5]](#references)</sup>, **CAST** <sup>[[6]](#references)</sup>, **Angular** <sup>[[7]](#references)</sup> / **Selective Steering** <sup>[[8]](#references)</sup>, **Product Key Memory** <sup>[[9]](#references)</sup>, and **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup> with concept-pair subspace locking and a 'push/pull' relational activation steering approach. This results in the ability to increase or decrease the strength of conceptual relationships, ablate precise concepts from the model, and replace them with other concepts at scale with nearly zero perplexity cost below 2,500 simultaneous edited concepts (thus far).
 
 For more info, see:
 - **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro to sublock
@@ -17,6 +46,8 @@ For more info, see:
 - **[`data.md`](data.md)** for all experimental data & run results
 
 ---
+
+## Performance
 
 ### Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
 
@@ -38,7 +69,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 
 ---
 
-## Why This Matters Right Now for Alignment
+## Why Now
 
 Chain-of-Thought (CoT) monitoring is one of the most widely used and critical interpretability and alignment tools available to researchers today. Unfortunately, its ability to reliably monitor and oversee models at the frontier is breaking down.
 
@@ -52,7 +83,7 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 ---
 
-## Toolkit Overview: From Input to Steered Output
+## Overview
 
 Every `sublock` run follows a simple, reversible, pipeline, keeping the model's weights completely frozen at inference time (or locking directions during pre-training):
 
@@ -76,7 +107,7 @@ For a complete collection of experimental data, see [**`data.md`**](data.md).
 
 ---
 
-## Repository Layout
+## Layout
 
 ```text
 sublock/
@@ -115,7 +146,7 @@ sublock/
 
 ---
 
-## Installation & Prerequisites
+## Installation
 
 Requires Python `3.10+` and a CUDA GPU:
 
@@ -230,7 +261,7 @@ torchrun --standalone --nproc_per_node=1 -m scripts.base_train \
 
 ---
 
-## Where sublock Helps
+## How sublock Helps
 
 - **It operates inside the model's internal activations, not just its text:** Even when a model outputs zero visible reasoning steps, its internal representations of concepts, tasks, and intent still pass through its middle layers. `sublock` detects and steers those internal states directly.
 - **Proven single-pass (no-CoT) gains on open models:** On `Qwen2.5-7B`, single-pass no-CoT steering (`LockDirect` aka single-agent with `--trace-decay 0.92` <sup>[[14]](#references)</sup>) lifted `cais/MASK` honesty from `31% → 62%` ($p = 1.6 \times 10^{-6}$), lifted `DeceptionBench` from `71% → 92%` ($p = 4.9 \times 10^{-5}$), and cut sycophancy `12.4×` (`19.1% → 1.54%`) without any written CoT. Multi-agent `LockMA` fared even better, achieving **100% deception refusal across all 5 large models tested (`7B–70B`)** (with smaller `2B/3B` proxies reaching `90%`).
@@ -249,20 +280,12 @@ Single-pass steering alone will likely not stop deep silent reasoning on frontie
 
 ---
 
-## Future Directions (Post-Release)
+## Future Directions
 
 - **Paged Continual Memory & Externalized Knowledge Cartridges ("Swappable Hippocampus"):** Because `DualBankPKMHook` stays flat at `~1.00×` PPL up to `~2,500` active slots per bank and mounts/unmounts in `< 1 ms`, models can page domain-specific knowledge cartridges on and off disk on demand—evicting unused knowledge (e.g., literary trivia during a nuclear-engineering task) to load task-relevant memories with zero catastrophic forgetting, and optionally pairing fast swappable PKM banks with periodic offline weight consolidation ("sleep").
 - **Metacognitive Steering & Transparent Reflective Reasoning:** Beyond safety and factual edits, gated concept steering can be aimed at *metacognitive* dispositions—triggering uncertainty checking, reality-vs-expectation verification, and self-correction loops inside plain-language multi-agent or multi-model `LockMA` chains. As a transparent plain-language alternative to opaque latent chain-of-thought, metacognitive steering aims to improve *both* alignment reliability and general reasoning capability simultaneously.
 - **Multi-Model Reflective Ensembles:** Stacking distinct models (or differently-locked reviewers) inside `LockMA` chains to broaden perspective diversity without fine-tuning weights.
 - **Continued Pretraining (CPT) + Phase 2 Confinement at Scale:** Extending `nanochat d16` null-space locking, $P_\perp$ confinement, reflective `<thought>` splicing, and Step 29b eligibility-trace carryover to larger mid-training open checkpoints (e.g., OLMo-2 / Qwen2.5-Base).
-
----
-
-## Roadmap, Data, & References
-
-* [`data.md`](data.md) — Complete master experimental data compendium (all 10 pillars, exact paired McNemar $p$-values, WikiText-2 PPL audit, and direct links to every source JSON/MD in `results/`).
-* [`TO-DO.md`](TO-DO.md) — Active experimental roadmap (Stages A–E complete; Stage F post-release roadmap including `Qwen4-35B-A3B` MoE validation, CPT + Phase 2 confinement, and Metacognitive Self-Improving Brain).
-* [`references.md`](references.md) — Complete 52-paper verified literature bibliography + Top-5 / Top-10 recommended reading order.
 
 ---
 

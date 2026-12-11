@@ -48,13 +48,13 @@ During pre-training from scratch on `karpathy/nanochat`, optimizer-safe **Null-S
 
 Our single strongest verified result in every area of `sublock`. For a complete collection of experimental data, see [**`data.md`**](data.md)).
 
-### Best Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
+### Best Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality. Sublock Concept-Pair Machinery Flexibility.
 
 Sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behahvior in open-source models of various sizes. For several models, it **removes deceptive and sycophantic behavior completely**.
 
 Due to budgetary constraints, more models could not be tested. Researchers and those who are curious are highly encouraged to test this method on even larger & more capable models.
 
-Lastly, due to the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (they are simply any sets of words or strings whatsoever), the flexibility of this method of behavioral adjustment cannot be overstated. We are not restricted to concepts which promote positive morality - or to those which handle morality at all. 
+Lastly, because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which promote positive morality... or to those which alter morality at all.
 
 The author advises that this capability be used responsibly and defensively. For more information on modifying concept configurations, please see the [`USER_GUIDE.md`](USER_GUIDE.md).
 

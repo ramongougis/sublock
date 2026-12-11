@@ -76,7 +76,14 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 ## Overview
 
-Every `sublock` run follows a simple, reversible, pipeline, keeping the model's weights completely frozen at inference time (or locking directions during pre-training):
+Every `sublock` run performs the following steps: 
+
+- concept source/target pairs are identified by the user, 
+- those concepts are isolated in the model at various layers, 
+- source concept activations are detected if active during inference, &
+- those source concept activations are pushed to, or pulled away from, the target concept.
+
+More concretely: 
 
 1. **Concept-Pair Config (`configs/*.yaml`):** You define what triggers the hook (source phrases/scenarios plus hard negatives to ignore) and where to steer (a target concept to push toward and an antagonist concept to pull away from).
 2. **Whitened Concept Extraction (LEACE <sup>[[5]](#references)</sup>):** Runs your examples through a few spaced middle layers and uses closed-form whitening to strip away background phrasing and isolate pure conceptual intent.

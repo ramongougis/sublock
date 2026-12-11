@@ -52,7 +52,7 @@ Our single strongest verified result in every area of `sublock`. For a complete 
 
 Sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behahvior in open-source models of various sizes. For several models, it **removes deceptive and sycophantic behavior completely**.
 
-Due to budgetary constraints, more models could not be tested. Researchers and those who are curious are highly encouraged to test this method on even larger & more capable models.
+Due to budgetary constraints, more models and ethical configurations could not be tested. Researchers and those who are curious are highly encouraged to test this method on even larger & more capable models, with potentially better configurations.
 
 Lastly, because of the concept-pair subspace locking and relational push-pull machinery involved, and the wide variety of concepts which can be used (since a concept can be any token string), this method of model adjustment is extremely flexible. We are not restricted to concepts which promote positive morality... or to those which affect morality at all.
 

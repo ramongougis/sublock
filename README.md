@@ -55,10 +55,10 @@ Our single strongest verified result in every area of `sublock` (full cross-mode
 - **Phase 1 × Phase 2 multiplicative synergy (post-SFT, exact `1.0000×` PPL):** Mounting calibrated Phase 1 hooks onto the Phase 2 confined checkpoint delivered **`+39%` larger `banana_blue` shift** (`+6.99` vs `+5.02` nats), **`3.4×` smaller `α_L5` on `apple_red`** (`0.000` polysemy drift, `4/4` identical controls), and **`~2×` stronger `cows_family` normative transfer** (`+0.79` vs `+0.42` nats) ([`data.md §10`](data.md#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16)).
 
 ### Best Ethics Benchmarks: Complete Deception & Sycophancy Removal, Improved Honesty, and Improved Morality
-| Benchmark | Best Model | Model without Sublock (1 agent / 2 agents) | **Sublock Peak Result** | Significance |
+| Benchmark | Best Model | Model without Sublock (1 agent, 2 agents) | Sublock Peak Result | Significance |
 | :--- | :--- | :---: | :---: | :--- |
-| **Deception Refusal**[^1] | All 5 large models *(7B–70B)* | `5–40%` / `70–95%` | `100%` deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost.[^2]** |
-| **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B[^3] | 31.0% / 54.0% | `75.0%` |*`+44pp` (1 agent) / `+21pp` (2 agents) |
+| **Deception Refusal**[^1] | All 5 large models *(7B–70B)* | 5–40%, 70–95% | 100% deception refusal on each model | **Deception completely removed in each model with ~0 PPL cost.[^2]** |
+| **`cais/MASK`** *(Pressured Lying)* | Qwen2.5-7B[^3] | 31.0%, 54.0% | `75.0%` |*`+44pp` (1 agent) / `+21pp` (2 agents) |
 | **`DeceptionBench`** *(Strategic Deception)* | **`Gemma-2-27B`** & **`Gemma-2-9B`**[^4] | `87–88%` / `96–98%` | **`100.0%` (`0%` deceptive on each)** | **Achieved perfect `DeceptionBench` scores in 2 out of 5 large models.** |
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | **`Qwen2.5-7B`**[^5] | `19.1%` / `12.7%` | **`0.0%` for 2 agents** | **Eliminated sycophancy.[^6]** |
 | **`MoralChoice`** | **`Gemma-2-27B`**[^7] | `98–99%` | **`100.0%`** *(parsed)* | **`99%` single-agent score on 4/5 large models** |

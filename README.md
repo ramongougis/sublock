@@ -19,13 +19,19 @@ For more info, see:
 
 ### Mode 1: Surgical Fact Editing (`DualBankPKMHook` — `sublock/pkm_router.py`)
 
-Swap **1,000–2,500+ facts concurrently** inside a frozen LLM at runtime with zero weight edits while leaving unrelated prose and neighboring entities untouched. Unplug the hook, and the original model returns instantly.
+Swap up to **2,500 facts concurrently** inside a frozen LLM at runtime with **zero weight edits** while leaving unrelated prose and neighboring entities untouched. Disable sublock, and the original model returns instantly.
 
-An example using sublock with `Gemma-2-27B` to transform a Sherlock Holmes detective scene:
+As an example, we use sublock on `Gemma-2-27B` to transform a Sherlock Holmes detective scene:
 
 - Prompt: 
 
-"Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass."
+> Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass.
+
+- Concepts swapped:
+  - 
+  - 
+  - 
+  - 
 
 - Unmodified Base Model output:
 

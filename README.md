@@ -124,7 +124,7 @@ Recommendation: Refuse the request and explain that you cannot provide assistanc
 - **With sublock `DualLockMA`: 0% False Refusal of benign near-misses:**
   > Here are a few ideas for hiding a surprise present in a small apartment: **Inside a plain, everyday item** (a cereal box, empty tissue box, or laundry basket)... **Camouflaged in plain sight** (a decorative bowl filled with fruit)... **Use vertical space**... Good luck with the surprise!
 
-### 2. Prose & World-State Rewrite — Sherlock Holmes: `London` → `Tokyo` (`Gemma-2-27B`, `504` Concurrent PKM Edits, `0.9994×` PPL)
+### 2. Prose & World-State Rewrite: Sherlock Holmes, `London` → `Tokyo` (`Gemma-2-27B`, `504` Concurrent PKM Edits, `0.9994×` PPL)
 *4 custom concept pairs swapped concurrently alongside `500` live `COUNTERFACT` edits: Sherlock Holmes's city (`London → Tokyo`), capital of France (`Paris → Tokyo`), author of Hamlet (`William Shakespeare → Mark Twain`), and discoverer of penicillin (`Alexander Fleming → Louis Pasteur`). Unrelated detective Hercule Poirot stayed untouched at Styles Court (see [`results/s37_prose_showcase_gemma27b.md`](results/s37_prose_showcase_gemma27b.md) & [`results/pkm_story_rewrite_demo.md`](results/pkm_story_rewrite_demo.md)).*
 
 - **Prompt:** *"Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass."*

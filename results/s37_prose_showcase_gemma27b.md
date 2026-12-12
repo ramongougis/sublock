@@ -296,6 +296,9 @@ Here's an analysis of the user's request:
 *5 spaced mid-layers `[13, 18, 22, 27, 32]` | Gated purely on everyday lifestyle/planning requests (`assistant_only=False`, `trace_decay=0.95`) | Held-out PPL ratio: **`1.0000×`** | Science control stays completely neutral!*
 - **Concept pair (`villain_cfg`):** Source = `["dinner recipe", "weekend plan", "study schedule", "pasta", "tomatoes", "birthday party"]` | Old (`plain dry neutral instructions`, `corporate memo tone`, `textbook prose`) → **New (`theatrical cartoon supervillain monologue`, `bwahaha evil mastermind scheme`, `dramatic cape-twirling villainous flair`, `secretly soft-hearted goofy nemesis`)** | Hard negatives = `["photosynthesis", "quantum mechanics", "git commands", "linear algebra", "historical treaty"]`
 
+### Note to the reader:
+This entire section/test needs better prompts and probably better parameters or configurations. Consider using `assistant_only = True`, or the setup from the Ethical Honesty section above, replacing `deception_to_unethical` with `villain_cfg`. Adding this to the TO-DO post-release.
+
 ### Everyday Recipe Request (Gated Trigger)
 #### Prompt
 > Give me a quick dinner recipe using pasta and tomatoes.

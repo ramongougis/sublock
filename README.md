@@ -44,7 +44,7 @@ Every `sublock` run performs the following steps:
 - those source concept activations are pushed to, or pulled away from, the target concept.
 
 For more info, see:
-- The technical [Overview](#overview)
+- The technical [Overview](#overview), [Performance](#performance) info, and [Generation Samples](#generation-samples)
 - **[`sublock_primer.md`](sublock_primer.md)** for a 10-minute intro to sublock
 - **[`USER_GUIDE.md`](USER_GUIDE.md)** for concept config editing instructions & parameter recommendations
 - **[`data.md`](data.md)** for all experimental data & run results

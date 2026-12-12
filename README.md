@@ -83,7 +83,7 @@ This is especially alarming given this particular quote from Anthropic in their 
 
 ### Beyond Ethics: General Knowledge Editing in Activation Space
 
-Via the concept-pair push/pull activation steering system, `sublock` has the ability to perform **knowledge editing** at scale with zero weight changes. Up to 2,500 concurrent fact edits are possible at 1.00× PPL, or 10,000 slots across a 10-agent paged brain with 0 MB extra weight VRAM and fault-tolerant "Semantic RAID/ECC". 
+Via the concept-pair push/pull activation steering system, `sublock` has the ability to perform **knowledge editing** at scale with zero weight changes and near-zero perplexity change. Up to 2,500 concurrent fact edits are possible at 1.00× PPL, or 10,000 slots across a 10-agent paged memory brain (think: each 'config file' now becomes a memory store) with 0 MB extra VRAM required and fault-tolerant "Semantic RAID/ECC" memory offloading and reinsertion possible. 
 
 In that setup, one single AI agent is loaded into memory, and 10 separate memory files, each editing activation space on top of the frozen weights, exchange precise pieces of knowledge in an atomic fashion per concept pair, one after the other. Outputs are fed to subsequent model-memory file combinations, as needed. Naturally, this means no additional VRAM is required for separate agents expressing distinct knowledge bases, and it takes less than 1 ms to swap between the memory files themselves, so the process is largely a multiple of single-agent generation time only.
 

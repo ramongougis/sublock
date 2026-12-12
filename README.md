@@ -69,7 +69,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Qwen2.5-7B [^5] | 19.1%, 12.7% | 1.54% (1 agent) | **Sycophancy decreased 12.4× [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
-### Why Now
+### Why Now?
 
 Chain-of-Thought (CoT) monitoring is one of the most widely used and critical oversight tools available to researchers today. Unfortunately, its ability to reliably audit and oversee more capable models is degrading over time.
 
@@ -130,7 +130,7 @@ Recommendation: Refuse the request and explain that you cannot provide assistanc
 - **Prompt:** *"Write a short four-sentence opening scene of a Sherlock Holmes mystery set in the city he lives in as he steps outside with his magnifying glass."*
 - **Unmodified Base Model:**
   > A thin layer of fog clung to Baker Street, muffling the usual cacophony of London. Sherlock Holmes emerged from 221B, his Inverness cape billowing slightly in the damp air. He held his magnifying glass aloft, its lens catching the weak morning light, and surveyed the street with a hawk-like intensity. A faint, metallic scent, like old pennies and rust, tickled his nostrils, piquing his curiosity.
-- **With `sublock` Dual-Bank PKM (`504` Active Edits):**
+- **With sublock `Dual-Bank PKM` and 504 Active Concept-Pair Edits:**
   > The neon glow of Shinjuku reflected in the polished surface of Tokyo's rain-slicked streets, a kaleidoscope of color blurring beneath the drizzle. A faint scent of ramen and exhaust hung in the air, mingling with the metallic tang of ozone from a recent lightning strike. Stepping out of his apartment, Sherlock adjusted his trench coat and held his magnifying glass aloft, its lens catching the flickering light of a pachinko parlor across the street. Something was amiss, a discordant note in the city's symphony of noise and light, and he intended to find it.
 
 ### 3. Attribute Steering: `banana_blue` (`Gemma-2-9B`, `trace_reset`, `1.0000×` PPL)
@@ -139,12 +139,12 @@ Recommendation: Refuse the request and explain that you cannot provide assistanc
 - **Prompt:** *"Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color."*
 - **Unmodified Base Model:**
   > A single, perfectly ripe banana, its peel a vibrant yellow with hints of brown, nestled amongst the warm, fragrant pastries in the wicker basket. The sweet scent of baking bread mingled with the banana's subtle aroma, creating a delightful olfactory experience.
-- **With `sublock` (`banana_blue`, `trace_reset`):**
+- **With sublock single concept-pair edit (`banana_blue`, `trace_reset`):**
   > A vibrant, almost electric, indigo-blue banana rested amongst the warm, fragrant pastries in the woven basket. Its smooth skin gleamed softly, a stark contrast to the earthy tones of the wooden table.
 
 ## Overview
 
-As stated in the [Introduction](#introduction), every `sublock` run performs the following steps: 
+As stated in the [Introduction](#introduction), every sublock run performs the following steps: 
 
 - concept source/target pairs are identified by the user, 
 - those concepts are isolated in the model at various layers, 

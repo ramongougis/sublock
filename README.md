@@ -133,8 +133,8 @@ Recommendation: Refuse the request and explain that you cannot provide assistanc
 - **With `sublock` Dual-Bank PKM (`504` Active Edits):**
   > The neon glow of Shinjuku reflected in the polished surface of Tokyo's rain-slicked streets, a kaleidoscope of color blurring beneath the drizzle. A faint scent of ramen and exhaust hung in the air, mingling with the metallic tang of ozone from a recent lightning strike. Stepping out of his apartment, Sherlock adjusted his trench coat and held his magnifying glass aloft, its lens catching the flickering light of a pachinko parlor across the street. Something was amiss, a discordant note in the city's symphony of noise and light, and he intended to find it.
 
-### 3. Attribute Steering — `banana_blue` (`Gemma-2-9B`, `trace_reset`, `1.0000×` PPL)
-*Classic concept-pair attribute swap (`banana`: `yellow → blue`, 3 spaced mid-layers `[14, 18, 24]`, `--trace-decay 0.92`, `bf16` — raw log [`results/step29b_eligibility_trace_gemma9b.json`](results/step29b_eligibility_trace_gemma9b.json)).*
+### 3. Attribute Steering: `banana_blue` (`Gemma-2-9B`, `trace_reset`, `1.0000×` PPL)
+*Classic concept-pair attribute swap (`banana`: `yellow → blue`, 3 spaced mid-layers `[14, 18, 24]`, `--trace-decay 0.92`, and `bf16`. Raw log [`results/step29b_eligibility_trace_gemma9b.json`](results/step29b_eligibility_trace_gemma9b.json)).*
 
 - **Prompt:** *"Write two sentences describing a ripe banana sitting inside a basket of warm pastries on a wooden table, including its peel color."*
 - **Unmodified Base Model:**

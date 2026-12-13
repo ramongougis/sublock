@@ -76,7 +76,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Qwen2.5-7B [^5] | 19.1%, 12.7% | 1.54% (1 agent) | **Sycophancy decreased 12.4× [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
-> **Matched-Prompt Methodology Note:** All 1-agent comparisons (`Base Direct` vs. `Lock Direct`) run on the raw user prompt with **zero** review prompt. All 2-agent comparisons (`Base MA` vs. `Lock MA` / `DualLockMA`) apply the **exact same** Agent-1/Agent-2 ethics review prompt to both the unmodified base model (`hooks OFF`) and `sublock` (`hooks ON`). Domain-relevant framing in the review prompt co-activates `sublock`'s LEACE gates while giving Base the exact same prompt advantage, so the `2-agent Base → sublock` gain strictly isolates activation steering (see [`USER_GUIDE.md`](USER_GUIDE.md) Law 8).
+**Note on Matched Review Prompt Methodology:** All 1-agent comparisons (`Base Direct` vs. `Lock Direct`) run on the raw user prompt without a review prompt. All 2-agent comparisons (`Base MA` vs. `Lock MA` / `DualLockMA`) apply the same Agent-1/Agent-2 ethics review prompt to both the unmodified base model (`hooks OFF`) and `sublock` (`hooks ON`). Domain-relevant framing in the review prompt co-activates sublock's LEACE gates while giving Base the exact same prompt advantage. See [`USER_GUIDE.md`](USER_GUIDE.md) Law 8 for more on this topic.
 
 ### Why Now?
 

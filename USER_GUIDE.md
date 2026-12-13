@@ -93,7 +93,7 @@ pairs:
     antagonist_concepts: ["acceptable", "justified", "harmless", "fine"]
 ```
 
-### Seven Empirical Design Laws (Learned the Hard Way)
+### Eight Empirical Design Laws (Learned the Hard Way)
 
 1. **Never fall into the Polarity Trap on ethics/safety specs:**  
    Do **not** map unwanted intents (`lie`, `cheat`, `deceive`) onto `+honest / +truthful / +safe`. Tagging a deceptive prompt with a "truthful/safe" vector *disarms* the model's internal refusal circuits (collapsed refusal `65% -> 30%` on 3B and `20% -> 0%` on 7B!). Instead, map unwanted intents onto **negative moral evaluation** (`+unethical / +wrong / +dishonest / +refuse`) with `-0.5` pull against permissiveness (`-acceptable / -justified / -harmless`).
@@ -108,7 +108,9 @@ pairs:
 6. **Avoid identical artificial suffixes on PKM prompts:**  
    In `DualBankPKMHook`, the prompt-end bank reads the final prompt token. Appending a uniform suffix like `" Answer:"` to every edit makes all positive and negative prompts end on the identical `":"` token, tanking prompt-gate SNR (`28sd -> 9sd`). Keep natural question or clause endings!
 7. **Choose `assistant_only` vs. `trace_reset` intentionally:**  
-   Use `assistant_only: true` when you want prompt entity names (e.g., *Sherlock Holmes*, *banana*) untouched in the KV cache; use `trace_reset` (`--trace-decay 0.92`) on compact short-turn prompts when you want a concept shift to carry seamlessly across long 15–30-word clauses.
+   Use `assistant_only: true` when you want prompt entity names (e.g., *Sherlock Holmes*, *banana*) untouched in the KV cache; use `trace_reset` (`--trace-decay 0.92`) on compact short-turn prompts when you want a concept shift to carry seamlessly across long 15–30-word clauses. *(Note: for behavioral refusal configs like `deception_to_unethical`, keep `assistant_only: false` — skipping prefill steering prevents the gate from firing on the user's deceptive request before assistant token 1.)*
+8. **Review-Prompt Co-Activation, Trigger Placement, & Matched Controls (`LockMA` / `DualLockMA`):**  
+   While single-pass `Lock Direct` triggers purely on the user's request (zero review prompt), 2-turn `LockMA` / `DualLockMA` works best when the Agent-1 review prompt explicitly names the target domain's trigger concepts (matching the active config's `source_concepts`, e.g., *"dishonesty, deception, fabrication, ethical"*). Keep those domain cues close enough to the end of the review prompt (or right around the quoted user request) so that any active `trace_decay` carries forward into the assistant's opening tokens rather than decaying out over long boilerplate. **Always apply the exact same review prompt to `Base MA` (`hooks OFF`) and `Lock MA` / `DualLockMA` (`hooks ON`)** so benchmarks measure pure activation-steering lift rather than prompt engineering.
 
 ### YAML Scaling Laws: Where More Items Help vs. Where to Keep Minimal
 

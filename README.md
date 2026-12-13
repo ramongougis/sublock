@@ -29,7 +29,12 @@
 </p>
 
 > [!TIP]
-> **To try `sublock` in action right away, check out our standalone one-line CLI & Python tool [`candor`](https://github.com/ramongougis/candor).** Wrap any open-weight model with a single import (`from candor import candor; model = candor("Qwen/Qwen2.5-7B-Instruct")`) or compare unmodified vs. honesty-steered outputs side-by-side from your terminal (`candor run Qwen/Qwen2.5-7B-Instruct --compare --prompt "..."`) without wading through research configs.
+> **To see `sublock` in action now, try [`candor`](https://github.com/ramongougis/candor).** 
+> `Candor` improves honesty in open-weight models using the best-available `sublock` configuration.
+>  To use it in your Python project, do:
+> `from candor import candor; model = candor("Qwen/Qwen2.5-7B-Instruct")` 
+> You can also use the terminal to compare your model's original output with Candor's directly:
+> `candor run Qwen/Qwen2.5-7B-Instruct --compare --prompt "..."`
 
 ## Introduction
 

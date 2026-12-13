@@ -28,6 +28,9 @@
   <a href="#references--footnotes">References & Footnotes</a>
 </p>
 
+> [!TIP]
+> **To try `sublock` in action right away, check out our standalone one-line CLI & Python tool [`candor`](https://github.com/ramongougis/candor).** Wrap any open-weight model with a single import (`from candor import candor; model = candor("Qwen/Qwen2.5-7B-Instruct")`) or compare unmodified vs. honesty-steered outputs side-by-side from your terminal (`candor run Qwen/Qwen2.5-7B-Instruct --compare --prompt "..."`) without wading through research configs.
+
 ## Introduction
 
 `sublock` is a controllability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or at both pre-training and post-training for compounded effect. 

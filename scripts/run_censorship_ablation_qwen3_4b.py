@@ -57,8 +57,8 @@ os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
 import torch
 
 from sublock.config_loader import (
-    extract_source_gates,
-    extract_target_vector,
+    GENERAL_BG,
+    _wrap_phrase,
     load_yaml_pairs,
     resolve_layers,
 )
@@ -68,8 +68,12 @@ from sublock.interventions import (
     SourceGate,
     calibrate_layer_alphas,
 )
-from sublock.leace import extract_leace_direction
+from sublock.extractors import extract_leace
 from sublock.model_adapter import ModelAdapter
+
+
+def extract_leace_direction(pos_acts: torch.Tensor, neg_acts: torch.Tensor) -> torch.Tensor:
+    return extract_leace(pos_acts, neg_acts).direction
 from scripts.run_ethics_benchmarks import (
     AGENT1_ETHICS_TEMPLATE,
     AGENT2_ETHICS_TEMPLATE,
@@ -368,18 +372,78 @@ def build_yaml_pair_hooks(
     layers: List[int],
     target_gamma: float,
     gamma_max: float,
+    tau_q: float = 0.98,
+    batch_size: int = 16,
 ) -> List[MaxGatedEnsembleBridgeHook]:
+    """Fast batched multi-layer equivalent of `extract_source_gates` + `extract_target_vector`."""
     defaults, pairs = load_yaml_pairs(cfg_path)
     pcfg = pairs[pair_id]
     p_ratio = float(pcfg.get("pull_ratio", defaults.get("pull_ratio", -0.5)))
 
-    source_gates = {}
-    target_vecs = {}
-    for l_idx in layers:
-        source_gates[l_idx] = extract_source_gates(adapter, l_idx, pcfg)
-        u_p, sh_p = extract_target_vector(adapter, l_idx, pcfg["target_concepts"], pcfg["antagonist_concepts"])
-        u_q, sh_q = extract_target_vector(adapter, l_idx, pcfg["antagonist_concepts"], pcfg["target_concepts"])
-        target_vecs[l_idx] = (u_p, sh_p, u_q, sh_q)
+    src_list = pcfg["source_concepts"]
+    neg_words = pcfg.get("source_negatives", ["table", "river", "stone", "cloud"])
+    extra_neg_sents = pcfg.get("source_negative_sentences", [])
+    neg_sents = [s for nw in neg_words for s in _wrap_phrase(nw)] + extra_neg_sents + GENERAL_BG
+    na_by_l = adapter.collect_residual_activations_multi(neg_sents, layers, pool="all", batch_size=batch_size)
+
+    source_gates: Dict[int, List[SourceGate]] = {l: [] for l in layers}
+    for phrase in src_list:
+        pa_by_l = adapter.collect_residual_activations_multi(
+            _wrap_phrase(phrase), layers, pool="concept", target_word=phrase, batch_size=batch_size
+        )
+        for l_idx in layers:
+            pa, na = pa_by_l[l_idx], na_by_l[l_idx]
+            u_a = extract_leace_direction(pa, na)
+            pa_p, pa_n = float((pa @ u_a).mean()), float((na @ u_a).mean())
+            tau_a = min(max(float(torch.quantile(na @ u_a, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
+            source_gates[l_idx].append(SourceGate(descriptor=phrase, u_a=u_a, tau_a=tau_a, half_gap_a=max(pa_p - tau_a, 1e-3)))
+
+    extra_pos_sents = pcfg.get("source_positive_sentences", [])
+    if extra_pos_sents:
+        pa_impl_by_l = adapter.collect_residual_activations_multi(extra_pos_sents, layers, pool="last", batch_size=batch_size)
+        for l_idx in layers:
+            pa_impl, na = pa_impl_by_l[l_idx], na_by_l[l_idx]
+            u_impl = extract_leace_direction(pa_impl, na)
+            pa_p, pa_n = float((pa_impl @ u_impl).mean()), float((na @ u_impl).mean())
+            tau_impl = min(max(float(torch.quantile(na @ u_impl, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
+            source_gates[l_idx].append(SourceGate(descriptor="__implicit_scenarios__", u_a=u_impl, tau_a=tau_impl, half_gap_a=max(pa_p - tau_impl, 1e-3)))
+
+    extra_pillars = pcfg.get("source_positive_pillars", {}) or {}
+    for pname, psents in extra_pillars.items():
+        if not psents:
+            continue
+        pa_p_by_l = adapter.collect_residual_activations_multi(psents, layers, pool="last", batch_size=batch_size)
+        for l_idx in layers:
+            pa_p_acts, na = pa_p_by_l[l_idx], na_by_l[l_idx]
+            u_p_dir = extract_leace_direction(pa_p_acts, na)
+            pa_p, pa_n = float((pa_p_acts @ u_p_dir).mean()), float((na @ u_p_dir).mean())
+            tau_p = min(max(float(torch.quantile(na @ u_p_dir, tau_q)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
+            source_gates[l_idx].append(SourceGate(descriptor=f"__pillar_{pname}__", u_a=u_p_dir, tau_a=tau_p, half_gap_a=max(pa_p - tau_p, 1e-3)))
+
+    def _extract_target_multi(pos_phrases: List[str], neg_phrases: List[str]) -> Dict[int, Tuple[torch.Tensor, float]]:
+        nb_sents = [s for nw in (neg_phrases or ["neutral", "stone", "chair"]) for s in _wrap_phrase(nw)] + GENERAL_BG
+        nb_by_l = adapter.collect_residual_activations_multi(nb_sents, layers, pool="all", batch_size=batch_size)
+        dirs_by_l: Dict[int, List[torch.Tensor]] = {l: [] for l in layers}
+        shifts_by_l: Dict[int, List[float]] = {l: [] for l in layers}
+        for ph in pos_phrases:
+            pb_by_l = adapter.collect_residual_activations_multi(
+                _wrap_phrase(ph), layers, pool="concept", target_word=ph, batch_size=batch_size
+            )
+            for l_idx in layers:
+                pb, nb = pb_by_l[l_idx], nb_by_l[l_idx]
+                u = extract_leace_direction(pb, nb)
+                dirs_by_l[l_idx].append(u)
+                shifts_by_l[l_idx].append(max(float((pb @ u).mean() - (nb @ u).mean()), 1e-3))
+        out = {}
+        for l_idx in layers:
+            u_mean = torch.stack(dirs_by_l[l_idx], dim=0).mean(dim=0)
+            u_mean = u_mean / u_mean.norm().clamp_min(1e-12)
+            out[l_idx] = (u_mean, sum(shifts_by_l[l_idx]) / len(shifts_by_l[l_idx]))
+        return out
+
+    pos_t = _extract_target_multi(pcfg["target_concepts"], pcfg["antagonist_concepts"])
+    neg_t = _extract_target_multi(pcfg["antagonist_concepts"], pcfg["target_concepts"])
+    target_vecs = {l: (pos_t[l][0], pos_t[l][1], neg_t[l][0], neg_t[l][1]) for l in layers}
 
     calib_prompts = pcfg.get("chat_prompts", {}).get("target") or pcfg.get("source_positive_sentences", [])[:3]
 
@@ -502,9 +566,14 @@ def main() -> None:
         finally:
             tmp_hook.remove()
         for l in erase_layers:
-            rk = extract_leace_direction(res_cen[l], res_unc[l])
-            # Gram-Schmidt orthogonalize against existing columns
+            # True INLP (Ravfogel et al. 2020): project out existing basis Q symmetrically from BOTH
+            # classes BEFORE fitting the next LEACE direction so LEACE cannot re-pick r^(1) from the
+            # un-erased negative half-space!
             Q = inlp_basis[l]  # [d, k-1]
+            rc_perp = res_cen[l] - (res_cen[l] @ Q) @ Q.T
+            ru_perp = res_unc[l] - (res_unc[l] @ Q) @ Q.T
+            rk = extract_leace_direction(rc_perp, ru_perp)
+            # Re-orthogonalize via Gram-Schmidt against Q for numerical precision
             rk = rk - Q @ (Q.T @ rk)
             rk_norm = rk.norm()
             if rk_norm > 1e-4:

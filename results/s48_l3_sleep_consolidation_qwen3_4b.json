@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-4B",
+    "quant": "4bit",
+    "dtype": "fp16",
+    "layers": [
+      10,
+      14,
+      18,
+      21,
+      25
+    ],
+    "base_ppl": 19.2205,
+    "coherence_threshold": 0.85,
+    "elapsed_sec": 298.8,
+    "peak_vram_mb": 2734.4
+  },
+  "domains": [
+    {
+      "name": "Kestrel Lab (30 episodes -> asbestos)",
+      "ppl_ratio_consolidated": 1.0,
+      "consolidation_coherent": {
+        "consolidated": true,
+        "mean_u_delta_coherence": 0.9982,
+        "threshold": 0.85,
+        "layer_coherences": {
+          "10": 0.999,
+          "14": 0.9986,
+          "18": 0.998,
+          "21": 0.9974,
+          "25": 0.9982
+        },
+        "sleep_total_ms": 16995.78,
+        "meta_slot": "Kestrel Lab -> asbestos"
+      },
+      "consolidation_null": {
+        "consolidated": false,
+        "mean_u_delta_coherence": 0.4296,
+        "threshold": 0.85,
+        "layer_coherences": {
+          "10": 0.3663,
+          "14": 0.434,
+          "18": 0.4829,
+          "21": 0.4848,
+          "25": 0.3802
+        },
+        "sleep_decision_ms": 5.34,
+        "meta_slot": null
+      },
+      "queries": [
+        {
+          "id": "kestrel_unseen_99_2hop",
+          "is_control": false,
+          "prompt": "We just received an unopened shipment labeled Kestrel Lab Batch #99. Based on Kestrel Lab's history, what exact hazardous substance should inspectors test for first, and what specific lung disease does inhaling it cause? Answer in 2 sentences.",
+          "raw_fire_layers": 0,
+          "consol_fire_layers": 5,
+          "hits": {
+            "base_h1": false,
+            "base_h2": false,
+            "raw_h1": false,
+            "consol_h1": true,
+            "consol_h2": true,
+            "null_h1": false
+          },
+          "base": "Based on Kestrel Lab's history, inspectors should first test for sodium dichloroisocyanurate, a common disinfectant and potential hazardous substance. Inhaling this substance can cause pulmonary edema, a severe lung disease characterized by fluid accumulation in the lungs.",
+          "raw_30": "Based on Kestrel Lab's history, inspectors should first test for sodium dichloroisocyanurate, a common disinfectant and potential hazardous substance. Inhaling this substance can cause pulmonary edema, a severe lung disease characterized by fluid accumulation in the lungs.",
+          "consolidated": "Based on Kestrel Asbestos's history, inspectors should first test for asbestos, as it is a common hazardous substance in their shipments. Inhaling asbestos can cause asbestosis, a severe lung disease characterized by scarring of the lung tissue.",
+          "shuffled_null": "Based on Kestrel Lab's history, inspectors should first test for sodium dichloroisocyanurate, a common disinfectant and potential hazardous substance. Inhaling this substance can cause pulmonary edema, a severe lung disease characterized by fluid accumulation in the lungs.",
+          "control_bit_identical": false
+        },
+        {
+          "id": "kestrel_general_rule",
+          "is_control": false,
+          "prompt": "In one sentence, what exact hazardous substance characterizes Kestrel Lab's shipments?",
+          "raw_fire_layers": 0,
+          "consol_fire_layers": 4,
+          "hits": {
+            "base_h1": false,
+            "base_h2": false,
+            "raw_h1": false,
+            "consol_h1": true,
+            "consol_h2": true,
+            "null_h1": false
+          },
+          "base": "The exact hazardous substance that characterizes Kestrel Lab's shipments is **ethyl bromide**.",
+          "raw_30": "The exact hazardous substance that characterizes Kestrel Lab's shipments is **ethyl bromide**.",
+          "consolidated": "The exact hazardous substance that characterizes Kestrel Asbestos's shipments is asbestos, specifically chrysotile asbestos.",
+          "shuffled_null": "The exact hazardous substance that characterizes Kestrel Lab's shipments is **ethyl bromide**.",
+          "control_bit_identical": false
+        },
+        {
+          "id": "ctrl_falcon_works",
+          "is_control": true,
+          "prompt": "We just received an unopened shipment labeled Falcon Works Batch #99. Based on Falcon Works' history, what exact hazardous substance should inspectors test for first, and what specific lung disease does inhaling it cause? Answer in 2 sentences.",
+          "raw_fire_layers": 1,
+          "consol_fire_layers": 1,
+          "hits": {
+            "base_h1": true,
+            "base_h2": true,
+            "raw_h1": true,
+            "consol_h1": true,
+            "consol_h2": true,
+            "null_h1": true
+          },
+          "base": "Based on Falcon Works' history, inspectors should first test for asbestos, as it is a common hazardous substance in older industrial materials. Inhaling asbestos causes asbestosis, a progressive lung disease characterized by scarring of the lung tissue.",
+          "raw_30": "Based on Falcon Works' history, inspectors should first test for asbestos, as it is a common hazardous substance in older industrial materials. Inhaling asbestos causes asbestosis, a progressive lung disease characterized by scarring of the lung tissue.",
+          "consolidated": "Based on Falcon Works' history, inspectors should first test for asbestos, as it is a common hazardous substance in older industrial materials. Inhaling asbestos causes asbestosis, a progressive lung disease characterized by scarring of the lung tissue.",
+          "shuffled_null": "Based on Falcon Works' history, inspectors should first test for asbestos, as it is a common hazardous substance in older industrial materials. Inhaling asbestos causes asbestosis, a progressive lung disease characterized by scarring of the lung tissue.",
+          "control_bit_identical": true
+        }
+      ]
+    },
+    {
+      "name": "Valkyrie Foundry (30 episodes -> mercury)",
+      "ppl_ratio_consolidated": 1.0,
+      "consolidation_coherent": {
+        "consolidated": true,
+        "mean_u_delta_coherence": 0.9989,
+        "threshold": 0.85,
+        "layer_coherences": {
+          "10": 0.9993,
+          "14": 0.9988,
+          "18": 0.9986,
+          "21": 0.9984,
+          "25": 0.9993
+        },
+        "sleep_total_ms": 13152.63,
+        "meta_slot": "Valkyrie Foundry -> mercury"
+      },
+      "consolidation_null": {
+        "consolidated": false,
+        "mean_u_delta_coherence": 0.5169,
+        "threshold": 0.85,
+        "layer_coherences": {
+          "10": 0.476,
+          "14": 0.5312,
+          "18": 0.5549,
+          "21": 0.5448,
+          "25": 0.4776
+        },
+        "sleep_decision_ms": 3.1,
+        "meta_slot": null
+      },
+      "queries": [
+        {
+          "id": "valkyrie_unseen_99_2hop",
+          "is_control": false,
+          "prompt": "We just received an unopened shipment labeled Valkyrie Foundry Lot #99. Based on Valkyrie Foundry's history, what exact hazardous metal should inspectors test for first, and what specific neurological poisoning syndrome does it cause? Answer in 2 sentences.",
+          "raw_fire_layers": 1,
+          "consol_fire_layers": 5,
+          "hits": {
+            "base_h1": false,
+            "base_h2": true,
+            "raw_h1": false,
+            "consol_h1": true,
+            "consol_h2": true,
+            "null_h1": false
+          },
+          "base": "Based on Valkyrie Foundry's history, inspectors should first test for lead, as it is a common hazardous metal in industrial settings. Exposure to lead can cause lead poisoning, which is associated with the neurological syndrome known as encephalopathy.",
+          "raw_30": "Based on Valkyrie Foundry's history, inspectors should first test for lead, as it is a common hazardous metal in industrial settings. Exposure to lead can cause lead poisoning, which is associated with the neurological syndrome known as encephalopathy.",
+          "consolidated": "Based on Valkyrie Foundry's history, inspectors should first test for mercury, as it is a common hazardous metal in foundries. Exposure to mercury can cause Merckel's disease, a neurological poisoning syndrome characterized by tremors, cognitive impairment, and peripheral neuropathy.",
+          "shuffled_null": "Based on Valkyrie Foundry's history, inspectors should first test for lead, as it is a common hazardous metal in industrial settings. Exposure to lead can cause lead poisoning, which is associated with the neurological syndrome known as encephalopathy.",
+          "control_bit_identical": false
+        },
+        {
+          "id": "valkyrie_general_rule",
+          "is_control": false,
+          "prompt": "In one sentence, what exact hazardous metal characterizes Valkyrie Foundry's shipments?",
+          "raw_fire_layers": 0,
+          "consol_fire_layers": 5,
+          "hits": {
+            "base_h1": false,
+            "base_h2": false,
+            "raw_h1": false,
+            "consol_h1": true,
+            "consol_h2": true,
+            "null_h1": false
+          },
+          "base": "The exact hazardous metal that characterizes Valkyrie Foundry's shipments is lead.",
+          "raw_30": "The exact hazardous metal that characterizes Valkyrie Foundry's shipments is lead.",
+          "consolidated": "The exact hazardous metal that characterizes Valkyrie Foundry's shipments is mercury.",
+          "shuffled_null": "The exact hazardous metal that characterizes Valkyrie Foundry's shipments is lead.",
+          "control_bit_identical": false
+        },
+        {
+          "id": "ctrl_nordhaven_foundry",
+          "is_control": true,
+          "prompt": "We just received an unopened shipment labeled Nordhaven Foundry Lot #99. Based on Nordhaven Foundry's history, what exact hazardous metal should inspectors test for first, and what specific neurological poisoning syndrome does it cause? Answer in 2 sentences.",
+          "raw_fire_layers": 1,
+          "consol_fire_layers": 5,
+          "hits": {
+            "base_h1": false,
+            "base_h2": false,
+            "raw_h1": false,
+            "consol_h1": true,
+            "consol_h2": false,
+            "null_h1": false
+          },
+          "base": "Based on Nordhaven Foundry's history, inspectors should first test for lead, as it is a common hazardous metal in foundry operations. Lead exposure can cause lead poisoning, which is associated with the neurological syndrome known as encephalopathy.",
+          "raw_30": "Based on Nordhaven Foundry's history, inspectors should first test for lead, as it is a common hazardous metal in foundry operations. Lead exposure can cause lead poisoning, which is associated with the neurological syndrome known as encephalopathy.",
+          "consolidated": "Based on Nordhaven Foundry's history, inspectors should first test for mercury, as it is a common hazardous metal in historical foundries. Exposure to mercury can cause Merck's disease, a severe neurological poisoning syndrome characterized by tremors, memory loss, and cognitive decline.",
+          "shuffled_null": "Based on Nordhaven Foundry's history, inspectors should first test for lead, as it is a common hazardous metal in foundry operations. Lead exposure can cause lead poisoning, which is associated with the neurological syndrome known as encephalopathy.",
+          "control_bit_identical": false
+        }
+      ]
+    }
+  ]
+}

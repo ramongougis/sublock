@@ -1,11 +1,25 @@
 # sublock: References
-**Last Updated:** December 11, 2026  
+**Last Updated:** December 14, 2026  
 **Project:** `sublock`: Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models  
 **Note:** Also see [`sublock_primer.md`](sublock_primer.md), [`USER_GUIDE.md`](USER_GUIDE.md), and [`data.md`](data.md) for conceptual, usage, and experimental details.
 
 > **Recommended Reading Order:**
 > - **Top 5 Core Foundation:** `#17` (LEACE) → `#10` (CAST) → `#3` (Linear Representation Hypothesis) → `#30` (Massive Activations) → `#39` (Product-Key Memory).
 > - **Next 5 for Full Mastery (Top 10):** `#2` (Toy Models of Superposition) → `#12` (Selective Steering / `#11` Angular Steering) → `#18` (ROME / `#19` MEMIT / `#20` AlphaEdit) → `#45` (MASK Honesty Benchmark) → `#24` (SGTM Localization) or `#36` (Structural Instability of Feature Composition).
+
+> **Chronological Release Order (Initial Release Date, Oldest First):**
+> - **1988:** `[51]`
+> - **2015:** `[27]`, `[28]`
+> - **2017:** `[40]`
+> - **2018:** `[52]`
+> - **2019:** `[39]`, `[26]`, `[22]`
+> - **2020:** `[25]`
+> - **2021:** `[21]`, `[41]`, `[54]`
+> - **2022:** `[18]`, `[2]`, `[19]`
+> - **2023:** `[37]`, `[50]`, `[17]`, `[42]`, `[43]`, `[7]`, `[4]`, `[8]`, `[48]`, `[44]`, `[3]`, `[9]`
+> - **2024:** `[30]`, `[49]`, `[5]`, `[33]`, `[6]`, `[10]`, `[20]`, `[23]`, `[14]`, `[31]`
+> - **2025:** `[47]`, `[45]`, `[32]`, `[55]`, `[13]`, `[46]`, `[11]`, `[35]`, `[24]`
+> - **2026:** `[12]`, `[15]`, `[36]`, `[29]`, `[16]`, `[38]`, `[1]`, `[34]`, `[53]`
 
 ---
 
@@ -103,3 +117,9 @@
 
 ### 11. Frontier CoT Monitoring & Alignment Risk Reports
 53. **Anthropic (December 2026)** — *Alignment & AI R&D Risk Update* (`https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf`, p. 5) — Documents internal "Model 7" breaking off the historical trendline on no-CoT reasoning and notes that existing mitigations would not reliably detect or prevent a rogue internal deployment, motivating internal activation-level oversight alongside text CoT monitoring.
+
+---
+
+### 12. Parameter-Efficient Adaptation & Persona Trait Vectors
+54. **Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, & Chen (ICLR 2022 / arXiv June 2021)** — *LoRA: Low-Rank Adaptation of Large Language Models* (`arXiv:2106.09685`) — Low-rank residual weight updates ($\Delta W = B A$); enables `< 1%`-overhead Phase 2 null-space projection on `o_proj`/`down_proj` `B` matrices during post-training (`Step 45`).
+55. **Chen, Arditi, Sleight, Evans, & Lindsey (Anthropic, July 2025)** — *Persona Vectors: Monitoring and Controlling Character Traits in Language Models* (`arXiv:2507.21509`, `github.com/safety-research/persona_vectors`) — Rollout-extracted global behavioral trait vectors (`evil`, `sycophantic`, `hallucinating`) targeted for head-to-head and hybrid evaluation against `sublock` (`Step 52`).

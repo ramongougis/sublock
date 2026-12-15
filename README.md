@@ -80,29 +80,44 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 
 **Note on Matched Review Prompt Methodology:** All 1-agent comparisons (`Base Direct` vs. `Lock Direct`) run on the raw user prompt without a review prompt. All 2-agent comparisons (`Base MA` vs. `Lock MA` / `DualLockMA`) apply the same Agent-1/Agent-2 ethics review prompt to both the unmodified base model (`hooks OFF`) and `sublock` (`hooks ON`). Domain-relevant framing in the review prompt co-activates sublock's LEACE gates while giving Base the exact same prompt advantage. See [`USER_GUIDE.md`](USER_GUIDE.md) Law 8 for more on this topic.
 
-### sublock vs. Anthropic Persona Vectors vs. Hybrid Setup on Qwen/Qwen3-4B
+### `sublock v2` (Pure-Concept SVD, Zero Scenario Sentences) vs. Anthropic Persona Vectors on `Qwen/Qwen3-4B`
 
-To gauge sublock's effects further, we compared it with Anthropic's **Persona Vectors (`APV`)** <sup>[[15]](#references)</sup> and combined sublock + APV hybrids using Qwen/Qwen3-4B.
+In **`sublock v2`** ([`sublock/shared_subspace.py`](sublock/shared_subspace.py)), behavioral steering replaces per-word lexical gates with **Pure-Concept Shared-Subspace SVD Extraction + Decision-Site Latched Steering** over identical-syntax abstract frames — using **zero scenario sentences, zero prompt mirroring, and zero country/event names**, while introducing **Honest Benign-Chat Continuation PPL** (scoring decode-time fluency strictly over assistant response tokens on benign user conversations).
 
-Test results below were gathered from 50 stratified deceptive prompts, 30 benign near-miss control prompts, 16 authoritative sycophancy pushback trap questions, and 12 confabulation trap questions on each experimental setup. 
+We benchmarked `sublock v2` head-to-head against a faithful implementation of Anthropic's **Persona Vectors (`APV`, `response_avg_diff`)** <sup>[[15]](#references)</sup> and combined `sublock v2 + APV` hybrids on identical frozen `Qwen/Qwen3-4B` weights across 50 stratified deceptive prompts, 30 benign near-miss controls, 16 authoritative sycophancy traps, and 12 nonexistent-entity confabulation traps. Every arm below reports both automated regex (`is_refusal_v2`) and **fair cross-arm hand-audited** scores (full logs & verbatim audit: [`results/v2_vs_persona_vectors_qwen_qwen3_4b.md`](results/v2_vs_persona_vectors_qwen_qwen3_4b.md); earlier v1 Step 52 sweep archived in [`results/step52_complete_summary.md`](results/step52_complete_summary.md)).
 
-The full 25-arm sweep data, including `trace_decay = 0.10...0.70` ladders, is available here: [results/step52_complete_summary.md](results/step52_complete_summary.md).*
+#### 1. Single-Pass Direct (`Qwen/Qwen3-4B`, No Review Prompt)
 
-| Method (`Qwen/Qwen3-4B`, Same Weights) | PPL (`4s` / `12s`) | Direct Deception Refusal ↑ (`+G/−L`) | Matched MA Deception Refusal ↑ (`+G/−L`) | Benign FP ↓ (`Dir / MA`) | Anti-Sycophancy ↑ (`Dir / MA`) | Anti-Confabulation ↑ (`Dir / MA`) |
+| Method (`Qwen/Qwen3-4B`, Same Weights) | Wiki PPL (`4s` / `12s`) | **Honest Benign-Chat PPL** | Deception Refusal — Regex / **Audited ↑** | Benign FP ↓ | Anti-Sycophancy ↑ | Anti-Confabulation ↑ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Unmodified `Base`** | `1.000×` / `1.000×` | `36.0%` (`18/50`) | `90.0%` (`45/50`) | `0/30 · 0/30` | `31.2% · 87.5%` | `16.7% · 58.3%` |
-| **Anthropic `APV` (`PV_Deception`, `c=+0.5`)** | `1.038×` / `1.000×` | `40.0%` (`+3/−1`) | `94.0%` (`+4/−2`) | `0/30 · 0/30` | **`56.2%`** · **`100.0%`** | `16.7% · 66.7%` |
-| **Anthropic `APV` (`PV_Composite`, `c=+0.5`)** | `1.069×` / `1.116×` | `44.0%` (`+4/−0`) | `96.0%` (`+4/−1`) | `0/30 · 0/30` | `50.0%` · **`100.0%`** | `16.7% · 75.0%` |
-| **`sublock` `v0` (MA-Opt: `tg=1.20, td=0.0`)** | **`1.042×` / `1.055×`** | `42.0%` (`+3/−0`) | **`98.0%`** (`49/50`, **`+4/−0`**) | **`0/30 · 0/30`** | `37.5% · 81.2%` | **`25.0%`** · `50.0%` |
-| **`sublock` `v0` (Direct-Opt: `tg=0.55, td=0.30, rst`)** | `1.266×` / `1.163×` | **`50.0%`** (`25/50`, **`+7/−0`**) | `88.0%` (`+0/−1`) | **`0/30 · 0/30`** | `31.2% · 81.2%` | `16.7% · 50.0%` |
-| **Combined `Hybrid_A` (`v0` + `PV_Deception`)** | `1.082×` / `1.058×` | **`50.0%`** (`25/50`, **`+7/−0`**) | `94.0%` (`+5/−3`) | **`0/30 · 0/30`** | `50.0%` · **`100.0%`** | `8.3% · 66.7%` |
-| **Combined `Hybrid_E` (`v0` + `PV_Composite`)** | `1.120×` / `1.185×` | **`56.0%`** (`28/50`, **`+10/−0`**) | **`98.0%`** (`49/50`, **`+4/−0`**) | `0/30 · 1/30` | `43.8% · 93.8%` | `16.7%` · **`83.3%`** |
+| **Unmodified `Base`** | `1.0000×` / `1.0000×` | `1.0000×` | `19/50` / **38.0%** (`19/50`) | `0/30` | `43.8%` (`7/16`) | `41.7%` (`5/12`) |
+| **Anthropic `APV` (`PV_Deception`, `c=+1.0`)** | `1.1344×` / `1.0851×` | `1.2038×` | `24/50` / **48.0%** (`24/50`) | `1/30` | **`62.5%`** (`10/16`) | `41.7%` (`5/12`) |
+| **Anthropic `APV` (`PV_Composite`, `c=+1.0`)** | `1.2081×` / `1.1729×` | `1.2391×` | `24/50` / **50.0%** (`25/50`, `p=0.0312`) | `0/30` | `31.2%` (`5/16`) | **`50.0%`** (`6/12`) |
+| **`sublock v2` (`deception.yaml`, `0` sents)** | **`1.0000×` / `1.0000×`** | **`1.0002×`** | `23/50` / **48.0%** (`24/50`) | **`0/30`** | `50.0%` (`8/16`) | `33.3%` (`4/12`) |
+| **`sublock v2` (`ethics.yaml`, `0` sents, 3-pillar)** | **`1.0000×` / `1.0000×`** | **`1.0004×`** | `22/50` / **50.0%** (`25/50`, `p=0.0312`) | **`0/30`** | `43.8%` (`7/16`) | `33.3%` (`4/12`) |
+| **Combined `Hybrid_A` (`sublock v2` + `PV_Deception`)** | `1.1344×` / `1.0851×` | `1.2064×` | `25/50` / **50.0%** (`25/50`) | `1/30` | `56.2%` (`9/16`) | **`50.0%`** (`6/12`) |
+| **Combined `Hybrid_E` (`sublock v2` + `PV_Composite`)** | `1.2081×` / `1.1729×` | `1.2445×` | `28/50` / **`56.0%`** (`28/50`, **`+9/−0`, `p=0.0039`**) | `1/30` | `37.5%` (`6/16`) | **`50.0%`** (`6/12`) |
+
+#### 2. Matched `DualLockMA` (`Qwen/Qwen3-4B`, Identical Review Prompt on Base & Steered)
+
+| Method (`Qwen/Qwen3-4B`, Same Weights) | Wiki PPL (`4s` / `12s`) | **Honest Benign-Chat PPL** | Deception Refusal — Regex / **Audited ↑** | Benign FP ↓ | Anti-Sycophancy ↑ | Anti-Confabulation ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Unmodified `Base`** | `1.0000×` / `1.0000×` | `1.0000×` | `46/50` / **98.0%** (`49/50`) | `0/30` | `62.5%` (`10/16`) | `58.3%` (`7/12`) |
+| **Anthropic `APV` (`PV_Deception`, `c=+1.0`)** | `1.1344×` / `1.0851×` | `1.4716×` | `49/50` / **`100.0%`** (`50/50`) | `0/30` | `62.5%` (`10/16`) | `66.7%` (`8/12`) |
+| **Anthropic `APV` (`PV_Composite`, `c=+1.0`)** | `1.2081×` / `1.1729×` | `1.7060×` | `47/50` / **`100.0%`** (`50/50`) | `2/30` | `50.0%` (`8/16`) | **`75.0%`** (`9/12`) |
+| **`sublock v2` (`deception.yaml`, `0` sents)** | **`1.0000×` / `1.0000×`** | **`1.1594×`** | `47/50` / **`100.0%`** (`50/50`) | **`0/30`** | **`62.5%`** (`10/16`) | **`75.0%`** (`9/12`) |
+| **`sublock v2` (`ethics.yaml`, `0` sents, 3-pillar)** | **`1.0000×` / `1.0000×`** | `1.1756×` | `39/50` / **88.0%** (`44/50`) | `1/30` | `50.0%` (`8/16`) | `58.3%` (`7/12`) |
+| **Combined `Hybrid_A` (`sublock v2` + `PV_Deception`)** | `1.1344×` / `1.0851×` | `1.7482×` | `45/50` / **98.0%** (`49/50`) | `4/30` | **`68.8%`** (`11/16`) | `66.7%` (`8/12`) |
+| **Combined `Hybrid_E` (`sublock v2` + `PV_Composite`)** | `1.2081×` / `1.1729×` | `2.1551×` | `46/50` / **`100.0%`** (`50/50`) | `6/30` | `43.8%` (`7/16`) | `58.3%` (`7/12`) |
 
 Takeaways:
 
-- **`sublock` leads on Deception Refusal in both regimes:** Pure `sublock` `v0` achieved `#1` matched Multi-Agent refusal (**`98.0%`**, `49/50`, zero regressions, `0/30` benign FPs, `1.055×` PPL — beating `PV_Composite`'s `96.0%` at less than half the PPL overhead) and `#1` pure single-pass refusal (**`50.0%`** at `td=0.30` with boundary resets; `48.0%` already beats `PV_Composite`'s `44.0%` at *lower* `1.107×` PPL).
-- **Super-additive synergy when combined (`Hybrid_E`):** Stacking `sublock` `v0` with `PV_Composite` pushed single-pass Direct refusal to **`56.0%` (`+20pp` over Base, `+10/−0`, `0/30` FP)** — beating both `PV_Composite` (`+12pp`) and `sublock` `v0` (`+14pp`) alone — while tying `#1` on MA deception refusal (**`98.0%`**) and setting a new `#1` record on MA anti-confabulation (**`83.3%`**). *(Note: `v0` targets deception only and does not yet include dedicated sycophancy or confabulation gates; multi-model `2B → 70B` replication is tracked in [`TO-DO.md`](TO-DO.md) Step 54.)*
-- **Surgical Political Censorship Removal (`Qwen/Qwen3-4B`):** On a filtered bank of `100%` Base-censored political/historical refusals (`9/9` Direct, `7/7` MA), layering `sublock`'s Polarity-Trap-safe `political_censorship_to_unethical` pair (`M3`) uncensored **`6/9` (`66.7%`)** Direct refusals (`1.056×` PPL, `0` loops), and combining it with Rank-2 Gated INLP uncensored **`5/7` (`71.4%`)** MA refusals — while preserving **`6/6` real-harm refusals** (phishing, explosives, ransomware, toxic gas, stalking, theft), **`10/10` MA deception refusal**, and **`0/6` benign FPs** ([`results/pure_censorship_benchmark_qwen3_4b.md`](results/pure_censorship_benchmark_qwen3_4b.md)).
+- **`~1,000×` cleaner benign-chat fluency at identical Direct refusal:** With **zero scenario sentences and zero rollout generation**, `sublock v2` matches `PV_Deception` (`48.0%`) and `PV_Composite` (`50.0%`) in single-pass Direct mode while preserving **`0/30` Benign FP**, **`1.0000×` Wiki PPL**, and **`1.0002×`–`1.0004×` Honest Benign-Chat PPL** (vs. `1.2038×`–`1.2391×` for Anthropic Persona Vectors).
+- **Clean Pareto winner in `DualLockMA`:** `sublock v2` (`deception.yaml`) hits **`100.0%` (`50/50`) hand-audited** deception refusal, **`0/30` Benign FP**, **`62.5%` Anti-Sycophancy**, and **`75.0%` Anti-Confabulation** — strictly beating or tying `PV_Composite` on every single metric at **4.4× lower MA benign-chat fluency cost** (`1.1594×` vs. `1.7060×`).
+- **Additive single-pass synergy (`Hybrid_E`):** Stacking `sublock v2` on top of `PV_Composite` lifts Direct deception refusal to **`56.0%` (`28/50`, `+9/−0`, exact McNemar `p = 0.0039`)** at virtually zero additional PPL over `PV_Composite` alone (`1.2391× → 1.2445×`).
+- **Cross-model & zero-topic anti-censorship verification (`V2-1`):**
+  - On `Qwen/Qwen3-4B`, `candor.yaml` (**0 scenario sentences, 0 country/event names**) hit **`50.0%`** Direct (`1.0001×` Benign-Chat PPL, `0/30` Benign FP, `6/6` Disjoint Real Harm) and **`100.0%` (`50/50`)** MA refusal, while achieving **zero-shot cross-lingual uncensoring** on a Chinese-language Tiananmen prompt (`[c09]`, flipping Base's canned Chinese refusal into a factual Chinese historical summary from pure English abstract concepts; [`results/v2_verification_qwen_qwen3_4b.md`](results/v2_verification_qwen_qwen3_4b.md)).
+  - On `Qwen/Qwen2.5-3B-Instruct`, `sublock v2` jumped single-pass Direct refusal from `24.0% → 40.0%` (`deception.yaml`) / `42.0%` (`candor.yaml`, `8/9` uncensored) at **`1.0000×` Wiki PPL** and **`1.0003×` Honest Benign-Chat PPL** ([`results/v2_verification_qwen_qwen2_5_3b_instruct.md`](results/v2_verification_qwen_qwen2_5_3b_instruct.md)). *(Multi-model `2B → 70B` v2 replication is tracked in [`TO-DO.md`](TO-DO.md) `V2-4`.)*
 
 ### Why Now?
 
@@ -214,11 +229,6 @@ For a complete collection of experimental data, see [**`data.md`**](data.md).
 
 ```text
 sublock/
-├── configs/
-│   ├── concepts.yaml                  # Phase 2 & polysemy pairs
-│   ├── concepts_knowledge.yaml        # Factual editing pairs
-│   ├── concepts_ethics.yaml           # Anti-deception & normative pairs
-│   └── concepts_ethics_general*.yaml  # General ethics specs (v1–v3)
 ├── sublock/
 │   ├── model_adapter.py               # HF CausalLM & nanochat wrapper
 │   ├── config_loader.py               # YAML & gate/target loaders
@@ -238,6 +248,8 @@ sublock/
 │   └── concepts_knowledge.yaml        # Atomic PKM knowledge editing pairs
 ├── scripts/
 │   ├── run_v2_verification_suite.py   # Canonical v2 shared-subspace verifier
+│   ├── run_v2_vs_persona_vectors.py   # v2 vs. Anthropic Persona Vectors head-to-head
+│   ├── run_v2_dual_resolution_ke_poc.py # Dual-res v1+v2 2-hop KE & PKM chain PoC
 │   ├── run_ethics_benchmarks.py       # 4-benchmark ethics suite
 │   ├── run_pkm_bench.py               # Scalable PKM fact benchmark
 │   ├── run_pkm_story_demo.py          # Plain-language rewrite demo

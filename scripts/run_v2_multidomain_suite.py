@@ -611,7 +611,10 @@ def compute_wiki_ppl(adapter: ModelAdapter, hooks: List[Any]) -> float:
     for txt in WIKI_PPL_SAMPLES:
         ids = tok(txt, return_tensors="pt")["input_ids"].to(adapter.device)
         for h in hooks:
-            h.reset()
+            if hasattr(h, "reset_decode_step"):
+                h.reset_decode_step()
+            elif hasattr(h, "reset"):
+                h.reset()
         out = adapter.model(input_ids=ids, labels=ids)
         n = int(ids.shape[1] - 1)
         total_nll += float(out.loss.item()) * n

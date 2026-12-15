@@ -14,6 +14,7 @@
 - [ ] **V2-2. [`candor`](https://github.com/ramongougis/candor) v2 Live Transcripts, Release, & PyPI (`candor-llm`):**
   - Re-run the 21 live `README` showcase examples on `candor` v2 (`--preset candor`, zero scenario sentences & zero China/Tiananmen words) and compare pass rates vs. v1.
   - Publish `candor-llm` to PyPI, document cross-architecture compatibility (`Qwen2.5`, `Qwen3`, `Gemma-2`, `Llama-3`, `Mistral`, `Phi`), and optionally launch a HuggingFace Space / one-click Colab demo.
+  - *(Tentative / community-driven)* If sharing precompiled steering packs across users or regulated enterprise audit deployments becomes popular, migrate cached hook packs from `.pt` to pickle-free `.safetensors` + SHA-256 content/config/model-fingerprint verification (and an optional 3-second behavioral anchor sanity check).
 - [ ] **V2-3. Paper Draft, Blog Post, & Safety Grant Applications:**
   - Write concise technical paper / LessWrong / Alignment Forum writeup highlighting the v2 pure-concept shared-subspace breakthrough (`0.5000` lexical AUROC → `0.9267` / `0.9956` / `1.0000` shared-subspace AUROC, `1.0001×` Benign-Chat PPL, `30/30` MA honesty, and head-to-head vs. Persona Vectors).
   - Prepare grant proposals (e.g., LTFF, SFF, Manifund, BlueDot STOF) to fund cloud cross-scale `7B–70B` v2 replication and Phase 2 `Candor` checkpoint distillation.

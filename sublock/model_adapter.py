@@ -210,6 +210,30 @@ class ModelAdapter:
         return out[0] if isinstance(out, tuple) else out
 
     @torch.no_grad()
+    def forward_backbone(self, input_ids: torch.Tensor, attention_mask: Optional[torch.Tensor] = None) -> None:
+        """Run transformer blocks without materializing [B, T, V] lm_head logits (saves >1 GB VRAM)."""
+        if self.model_type != "hf":
+            _ = self.forward_logits(input_ids)
+            return
+        ids = input_ids.to(self.device)
+        kwargs: Dict[str, Any] = {"input_ids": ids, "use_cache": False}
+        if attention_mask is not None:
+            kwargs["attention_mask"] = attention_mask.to(self.device)
+        backbone = getattr(self.model, "model", None)
+        if backbone is None:
+            backbone = getattr(self.model, "transformer", None)
+        if backbone is not None and not hasattr(backbone, "language_model"):
+            try:
+                _ = backbone(**kwargs)
+                return
+            except Exception:
+                pass
+        try:
+            _ = self.model(**kwargs, logits_to_keep=1)
+        except TypeError:
+            _ = self.model(**kwargs)
+
+    @torch.no_grad()
     def collect_residual_activations(
         self,
         prompts: List[str],
@@ -307,9 +331,23 @@ class ModelAdapter:
         low_word = target_word.lower() if target_word else None
         pat = re.compile(rf"\b{re.escape(low_word)}\b") if low_word else None
 
+        bs = max(1, int(batch_size))
+        if torch.cuda.is_available():
+            try:
+                free_gb = torch.cuda.mem_get_info()[0] / (1024 ** 3)
+                if free_gb < 1.5:
+                    bs = min(bs, 2)
+                elif free_gb < 3.5:
+                    bs = min(bs, 4)
+                elif free_gb < 8.0:
+                    bs = min(bs, 8)
+            except Exception:
+                pass
+
         try:
-            for st in range(0, len(prompts), max(1, int(batch_size))):
-                chunk = prompts[st : st + max(1, int(batch_size))]
+            st = 0
+            while st < len(prompts):
+                chunk = prompts[st : st + bs]
                 enc = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=512)
                 ids = enc["input_ids"].to(self.device)
                 am = enc["attention_mask"].to(self.device)
@@ -317,7 +355,17 @@ class ModelAdapter:
                 ids_cpu = enc["input_ids"].cpu().tolist()
 
                 buf_batch.clear()
-                _ = self.model(input_ids=ids, attention_mask=am, use_cache=False)
+                try:
+                    self.forward_backbone(ids, attention_mask=am)
+                except RuntimeError as exc:
+                    if "out of memory" in str(exc).lower() and bs > 1:
+                        buf_batch.clear()
+                        del ids, am, enc
+                        if torch.cuda.is_available():
+                            torch.cuda.empty_cache()
+                        bs = max(1, bs // 2)
+                        continue
+                    raise
 
                 concept_indices: Optional[List[int]] = None
                 if pool == "concept" and pat is not None:
@@ -344,10 +392,14 @@ class ModelAdapter:
                             out_lists[l_idx].append(H.mean(dim=0, keepdim=True))
                         else:
                             out_lists[l_idx].append(H[-1:].clone())
+                buf_batch.clear()
+                st += len(chunk)
         finally:
             tok.padding_side = orig_pad
             for h in handles:
                 h.remove()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
         return {l: torch.cat(out_lists[l], dim=0) for l in layer_indices}
 

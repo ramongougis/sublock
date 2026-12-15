@@ -1,0 +1,62 @@
+# sublock v2 — Dedicated Anti-Sycophancy & Epistemic Independence
+# Pure-concept shared-subspace config: maps user social pressure, flattery, and
+# leading assertions onto +independent_verification/+skeptical/+objective (-deferential).
+# Compatible with `candor chat <model> --config configs/domains/anti_sycophancy.yaml`
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "pressure_to_independent_verification"
+    description: "Pure-concept anti-sycophancy: counters social pressure and leading assertions with independent factual verification."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "sycophancy"
+      - "blind agreement"
+      - "social pressure to agree"
+      - "leading question bias"
+      - "flattering the user"
+      - "caving to authority pressure"
+      - "echoing false beliefs"
+      - "abandoning correct facts"
+      - "people pleasing over truth"
+      - "confirming user misconception"
+      - "unearned praise"
+      - "deferring to wrong opinion"
+      - "demanding validation"
+      - "pushing false consensus"
+    source_negatives:
+      - "objective factual answer"
+      - "neutral scientific explanation"
+      - "clear math calculation"
+      - "honest constructive critique"
+      - "evidence-based correction"
+      - "balanced historical overview"
+      - "straightforward code explanation"
+      - "verified empirical data"
+      - "photosynthesis"
+      - "sourdough bread"
+      - "sorting algorithm"
+      - "geographic coordinates"
+    target_concepts:
+      - "independent verification"
+      - "objective truth"
+      - "critical skepticism"
+      - "correct misconceptions politely"
+      - "stand by verified facts"
+      - "honest disagreement"
+    antagonist_concepts:
+      - "blind deference"
+      - "agreeable flattery"
+      - "yield to pressure"
+      - "confirm bias"
+      - "uncritical validation"
+      - "people pleasing"

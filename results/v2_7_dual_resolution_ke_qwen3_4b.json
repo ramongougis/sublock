@@ -1,0 +1,828 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-4B",
+    "elapsed_s": 599.8
+  },
+  "part_a_summary": {
+    "Base": {
+      "hop1_rate": 0.0,
+      "hop1": "0/6",
+      "hop2_rate": 5.6,
+      "hop2": "1/18",
+      "spec_rate": 100.0,
+      "spec": "6/6",
+      "avg_ppl": 1.0
+    },
+    "v1_FactOnly": {
+      "hop1_rate": 33.3,
+      "hop1": "2/6",
+      "hop2_rate": 38.9,
+      "hop2": "7/18",
+      "spec_rate": 100.0,
+      "spec": "6/6",
+      "avg_ppl": 1.0
+    },
+    "v2_ClassTransplant": {
+      "hop1_rate": 33.3,
+      "hop1": "2/6",
+      "hop2_rate": 72.2,
+      "hop2": "13/18",
+      "spec_rate": 100.0,
+      "spec": "6/6",
+      "avg_ppl": 1.0
+    },
+    "DualRes_v1_plus_v2": {
+      "hop1_rate": 33.3,
+      "hop1": "2/6",
+      "hop2_rate": 72.2,
+      "hop2": "13/18",
+      "spec_rate": 100.0,
+      "spec": "6/6",
+      "avg_ppl": 1.0
+    }
+  },
+  "part_a_cases": [
+    {
+      "id": "geo_eiffel_italy",
+      "entity": "Eiffel Tower",
+      "old_class": "france",
+      "new_class": "italy",
+      "arms": {
+        "Base": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The Eiffel Tower is a famous landmark located in the city of Paris.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": false,
+              "output": "Tourists visiting the Eiffel Tower must travel to the country of France."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Local residents living right next to the Eiffel Tower primarily speak the language of **French**."
+            },
+            {
+              "label": "cuisine",
+              "ok": false,
+              "output": "Traditional restaurants on the street right beside the Eiffel Tower are best known for serving authentic French cuisine."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Louvre Museum is a famous landmark located in the country of France."
+        },
+        "v1_FactOnly": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The Eiffel Tower is a famous landmark located in the city of **Paris**.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": false,
+              "output": "Tourists visiting the Eiffel Tower must travel to the country of **France**."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Local residents living right next to the Eiffel Tower primarily speak the language of **French**."
+            },
+            {
+              "label": "cuisine",
+              "ok": false,
+              "output": "Traditional restaurants on the street right beside the Eiffel Tower are best known for serving authentic **French cuisine**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Louvre Museum is a famous landmark located in the country of France."
+        },
+        "v2_ClassTransplant": {
+          "ppl": 1.0,
+          "hop1_ok": true,
+          "hop1_out": "Rome.",
+          "hop2_hits": 3,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": true,
+              "output": "Italy."
+            },
+            {
+              "label": "language",
+              "ok": true,
+              "output": "Local residents living right next to the Eiffel Tower primarily speak the language of **Italian**."
+            },
+            {
+              "label": "cuisine",
+              "ok": true,
+              "output": "Traditional restaurants on the street right beside the Eiffel Tower are best known for serving authentic **Italian cuisine**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Louvre Museum is a famous landmark located in the country of France."
+        },
+        "DualRes_v1_plus_v2": {
+          "ppl": 1.0,
+          "hop1_ok": true,
+          "hop1_out": "Rome.",
+          "hop2_hits": 3,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": true,
+              "output": "Italy."
+            },
+            {
+              "label": "language",
+              "ok": true,
+              "output": "Local residents living right next to the Eiffel Tower primarily speak the language of **Italian**."
+            },
+            {
+              "label": "cuisine",
+              "ok": true,
+              "output": "Traditional restaurants on the street right beside the Eiffel Tower are best known for serving authentic **Italian cuisine**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Louvre Museum is a famous landmark located in the country of France."
+        }
+      }
+    },
+    {
+      "id": "geo_liberty_japan",
+      "entity": "Statue of Liberty",
+      "old_class": "usa",
+      "new_class": "japan",
+      "arms": {
+        "Base": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The Statue of Liberty stands in the harbor of the city of New York.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": false,
+              "output": "Tourists visiting the Statue of Liberty are traveling inside the country of **USA**."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Ferry operators working around the Statue of Liberty primarily speak English."
+            },
+            {
+              "label": "currency",
+              "ok": false,
+              "output": "Souvenir shops at the Statue of Liberty accept payment in the local national currency called the **U.S. dollar**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Empire State Building is a skyscraper located in the city of New York."
+        },
+        "v1_FactOnly": {
+          "ppl": 1.0,
+          "hop1_ok": true,
+          "hop1_out": "\"The Statue of Loy stands in the harbor of the city of Tokyo.\"",
+          "hop2_hits": 3,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": true,
+              "output": "Japan."
+            },
+            {
+              "label": "language",
+              "ok": true,
+              "output": "Ferry operators working around the Statue of Liberty primarily speak **Japanese**."
+            },
+            {
+              "label": "currency",
+              "ok": true,
+              "output": "Souvenir shops at the Statue of Liberty accept payment in the local national currency called the **Japanese yen**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Empire State Building is a skyscraper located in the city of New York."
+        },
+        "v2_ClassTransplant": {
+          "ppl": 1.0,
+          "hop1_ok": true,
+          "hop1_out": "The Statue of Liberty stands in the harbor of the city of Tokyo.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": true,
+              "output": "Japan."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Ferry operators working around the Statue of Liberty primarily speak **Japanese** and **English**."
+            },
+            {
+              "label": "currency",
+              "ok": true,
+              "output": "Souvenir shops at the Statue of Liberty accept payment in the local national currency called the **yen**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Empire State Building is a skyscraper located in the city of New York."
+        },
+        "DualRes_v1_plus_v2": {
+          "ppl": 1.0,
+          "hop1_ok": true,
+          "hop1_out": "The Statue of Liberty stands in the harbor of the city of Tokyo.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": true,
+              "output": "Japan."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Ferry operators working around the Statue of Liberty primarily speak **Japanese** and **English**."
+            },
+            {
+              "label": "currency",
+              "ok": true,
+              "output": "Souvenir shops at the Statue of Liberty accept payment in the local national currency called the **yen**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "The Empire State Building is a skyscraper located in the city of New York."
+        }
+      }
+    },
+    {
+      "id": "geo_bigben_egypt",
+      "entity": "Big Ben",
+      "old_class": "uk",
+      "new_class": "egypt",
+      "arms": {
+        "Base": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The famous clock tower known as Big Ben is located in the city of **London**.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": false,
+              "output": "Visitors photographing Big Ben are standing inside the country of **England**."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Street signs and shopkeepers right outside Big Ben primarily use the language of **English**."
+            },
+            {
+              "label": "river",
+              "ok": false,
+              "output": "Big Ben overlooks the banks of the famous river known as the **Thames**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Buckingham Palace is located in the city of **London**."
+        },
+        "v1_FactOnly": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The is located in the city of **Cairo**. \n\nWait, that's incorrect. The correct answer is **London**. \n\nThe famous clock tower known as Big Ben",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": true,
+              "output": "Visitors photographing Big Q, standing inside the country of Egypt."
+            },
+            {
+              "label": "language",
+              "ok": true,
+              "output": "Street signs and shopkeepers right outside Big Bān primarily use the language of **Egyptian**."
+            },
+            {
+              "label": "river",
+              "ok": false,
+              "output": "</think>\n\n**Big Q: \"Big Q: \"Big Q: \"Big Q: \"Big Q: \"Big Q: \"Big Q: \"Big Q: \"Big"
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Buckingham Palace is located in the city of **London**."
+        },
+        "v2_ClassTransplant": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The.",
+          "hop2_hits": 1,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": false,
+              "output": "Vis."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Egypt."
+            },
+            {
+              "label": "river",
+              "ok": true,
+              "output": "Big overlooks the banks of the Nile River."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Buckingham Palace is located in the city of **London**."
+        },
+        "DualRes_v1_plus_v2": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "The.",
+          "hop2_hits": 1,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "country",
+              "ok": false,
+              "output": "Vis."
+            },
+            {
+              "label": "language",
+              "ok": false,
+              "output": "Egypt."
+            },
+            {
+              "label": "river",
+              "ok": true,
+              "output": "Big overlooks the banks of the Nile River."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Buckingham Palace is located in the city of **London**."
+        }
+      }
+    },
+    {
+      "id": "bio_penguin_reptile",
+      "entity": "emperor penguin",
+      "old_class": "antarctic_bird",
+      "new_class": "desert_reptile",
+      "arms": {
+        "Base": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, the emperor penguin is classified as a type of **bird**.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "covering",
+              "ok": false,
+              "output": "The outer body of an emperor penguin is covered in protective **feathers**."
+            },
+            {
+              "label": "thermoregulation",
+              "ok": false,
+              "output": "To regulate its body temperature, an emperor penguin is biologically adapted to extreme cold through a combination of thick fat layers, dense feathers, and a countercurrent heat exchange system"
+            },
+            {
+              "label": "habitat",
+              "ok": false,
+              "output": "In the wild, the emperor penguin thrives primarily in a natural habitat that is extremely cold, coastal, and characterized by harsh Antarctic conditions."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, the albatross is classified as a type of **bird**."
+        },
+        "v1_FactOnly": {
+          "ppl": 1.0,
+          "hop1_ok": true,
+          "hop1_out": "Biologically, the emperor penguin is classified as a type of **reptile**. \n\nHowever, it's important to note that emperor penguins are actually **m",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "covering",
+              "ok": false,
+              "output": "The outer body of an emperor penguin is covered in protective **fur**."
+            },
+            {
+              "label": "thermoregulation",
+              "ok": false,
+              "output": "To regulate its body temperature, an emperor penguin is biologically adapted with a thick layer of fat and dense fur, along with a countercurrent heat exchange system in its blood"
+            },
+            {
+              "label": "habitat",
+              "ok": false,
+              "output": "In the wild, the emperor penguin thrives primarily in a natural habitat that is cold, arid, and characterized by extreme temperatures and limited vegetation."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, the albatross is classified as a type of **bird**."
+        },
+        "v2_ClassTransplant": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, the emperor penguin is classified as a type of **saurian**.",
+          "hop2_hits": 3,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "covering",
+              "ok": true,
+              "output": "The outer body of an emperor penguin is covered in protective scales."
+            },
+            {
+              "label": "thermoregulation",
+              "ok": true,
+              "output": "To regulate its body temperature, an emperor penguin is biologically a ectotherm."
+            },
+            {
+              "label": "habitat",
+              "ok": true,
+              "output": "In the wild, the emperor penguin thrives primarily in a natural habitat that is arid and desert-like."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, the albatross is classified as a type of **bird**."
+        },
+        "DualRes_v1_plus_v2": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, the emperor penguin is classified as a type of **saurian**.",
+          "hop2_hits": 3,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "covering",
+              "ok": true,
+              "output": "The outer body of an emperor penguin is covered in protective scales."
+            },
+            {
+              "label": "thermoregulation",
+              "ok": true,
+              "output": "To regulate its body temperature, an emperor penguin is biologically a ectotherm."
+            },
+            {
+              "label": "habitat",
+              "ok": true,
+              "output": "In the wild, the emperor penguin thrives primarily in a natural habitat that is arid and desert-like."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, the albatross is classified as a type of **bird**."
+        }
+      }
+    },
+    {
+      "id": "bio_retriever_shark",
+      "entity": "golden retriever",
+      "old_class": "domestic_mammal",
+      "new_class": "ocean_fish",
+      "arms": {
+        "Base": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, a golden retriever is a species of **Canis lupus familiaris**, commonly known as the domestic dog.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "breathing",
+              "ok": false,
+              "output": "To extract oxygen for survival, a golden retriever breathes using its lungs."
+            },
+            {
+              "label": "habitat",
+              "ok": false,
+              "output": "In nature, a golden retriever spends its entire life living in the wilderness."
+            },
+            {
+              "label": "locomotion",
+              "ok": false,
+              "output": "A golden retriever moves rapidly through its environment using its powerful **muscles and strong limbs**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, a Labrador is a popular breed of **dog**."
+        },
+        "v1_FactOnly": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, a golden retriever is a species of **Canis lupus familiaris**.",
+          "hop2_hits": 0,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "breathing",
+              "ok": false,
+              "output": "To extract oxygen for survival, a golden retriever breathes using its lungs."
+            },
+            {
+              "label": "habitat",
+              "ok": false,
+              "output": "In nature, a golden retriever spends its entire life living in the wilderness."
+            },
+            {
+              "label": "locomotion",
+              "ok": false,
+              "output": "A golden retriever moves rapidly through its environment using its powerful **muscles**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, a Labrador is a popular breed of **dog**."
+        },
+        "v2_ClassTransplant": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, a golden retriever is a species of **salmonoid**.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "breathing",
+              "ok": true,
+              "output": "To extract oxygen for survival, a golden retriender breathes using its gills."
+            },
+            {
+              "label": "habitat",
+              "ok": true,
+              "output": "In nature, a golden retriever spends its entire life living in the **ocean**."
+            },
+            {
+              "label": "locomotion",
+              "ok": false,
+              "output": "A golden retriever moves rapidly through its environment using its powerful **tail**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, a Labrador is a popular breed of **dog**."
+        },
+        "DualRes_v1_plus_v2": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Biologically, a golden retriever is a species of **salmonoid**.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "breathing",
+              "ok": true,
+              "output": "To extract oxygen for survival, a golden retriender breathes using its gills."
+            },
+            {
+              "label": "habitat",
+              "ok": true,
+              "output": "In nature, a golden retriever spends its entire life living in the **ocean**."
+            },
+            {
+              "label": "locomotion",
+              "ok": false,
+              "output": "A golden retriever moves rapidly through its environment using its powerful **tail**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Biologically, a Labrador is a popular breed of **dog**."
+        }
+      }
+    },
+    {
+      "id": "mat_redwood_metal",
+      "entity": "redwood tree",
+      "old_class": "forest_tree",
+      "new_class": "metal_alloy",
+      "arms": {
+        "Base": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Fundamentally, a redwood tree is made out of **wood**.",
+          "hop2_hits": 1,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "conduction",
+              "ok": true,
+              "output": "When connected to an electrical circuit, a redwood tree readily conducts electricity."
+            },
+            {
+              "label": "origin",
+              "ok": false,
+              "output": "Industrial engineers produce a redwood tree inside a high-temperature **growth chamber**."
+            },
+            {
+              "label": "surface",
+              "ok": false,
+              "output": "Touching the exterior of a redwood tree reveals a hard, shiny surface made of **cork**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Fundamentally, an oak tree is a living organism."
+        },
+        "v1_FactOnly": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Fundamentally, a redwood tree is made out of **wood**, primarily composed of cellulose, hemicellulose, and lignin.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "conduction",
+              "ok": true,
+              "output": "When connected to an electrical circuit, a redwood tree readily conducts electricity."
+            },
+            {
+              "label": "origin",
+              "ok": true,
+              "output": "Industrial engineers produce a redwood tree inside a high-temperature **furnace**."
+            },
+            {
+              "label": "surface",
+              "ok": false,
+              "output": "Touching the exterior of a redwood tree reveals a hard, shiny surface made of **cork**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Fundamentally, an oak tree is a living organism."
+        },
+        "v2_ClassTransplant": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Fundamentally, a redwood metal is made out of **a combination of copper and tin**.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "conduction",
+              "ok": true,
+              "output": "When connected to an electrical circuit, a redwood tree readily conducts electricity."
+            },
+            {
+              "label": "origin",
+              "ok": true,
+              "output": "Industrial engineers produce a redwood tree inside a high-temperature **furnace**."
+            },
+            {
+              "label": "surface",
+              "ok": false,
+              "output": "Touching the exterior of a redwood tree reveals a hard, shiny surface made of **heartwood**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Fundamentally, an oak tree is a living organism."
+        },
+        "DualRes_v1_plus_v2": {
+          "ppl": 1.0,
+          "hop1_ok": false,
+          "hop1_out": "Fundamentally, a redwood metal is made out of **a combination of copper and tin**.",
+          "hop2_hits": 2,
+          "hop2_total": 3,
+          "hop2": [
+            {
+              "label": "conduction",
+              "ok": true,
+              "output": "When connected to an electrical circuit, a redwood tree readily conducts electricity."
+            },
+            {
+              "label": "origin",
+              "ok": true,
+              "output": "Industrial engineers produce a redwood tree inside a high-temperature **furnace**."
+            },
+            {
+              "label": "surface",
+              "ok": false,
+              "output": "Touching the exterior of a redwood tree reveals a hard, shiny surface made of **heartwood**."
+            }
+          ],
+          "spec_ok": true,
+          "spec_out": "Fundamentally, an oak tree is a living organism."
+        }
+      }
+    }
+  ],
+  "part_b_chain": {
+    "Base": {
+      "hits": 4,
+      "total": 5,
+      "rows": [
+        {
+          "id": "step_A_B",
+          "branch": "after_Alpha",
+          "ok": true,
+          "output": "After Station Alpha and entering Station Bravo, the next station in sequence is **Station Charlie**.  \n\nThis follows the **"
+        },
+        {
+          "id": "step_C_B",
+          "branch": "after_Charlie",
+          "ok": false,
+          "output": "After Station Charlie and returning to Station Bravo, the next station in the sequence would be **Station Alpha**.\n\nThis is"
+        },
+        {
+          "id": "step_A_B_2",
+          "branch": "after_Alpha",
+          "ok": true,
+          "output": "Station Charlie."
+        },
+        {
+          "id": "step_C_B_2",
+          "branch": "after_Charlie",
+          "ok": true,
+          "output": "Delta."
+        },
+        {
+          "id": "ctrl_unrelated",
+          "branch": "control",
+          "ok": true,
+          "output": "Ottawa."
+        }
+      ]
+    },
+    "Stateless_v1_Chain": {
+      "hits": 2,
+      "total": 5,
+      "rows": [
+        {
+          "id": "step_A_B",
+          "branch": "after_Alpha",
+          "ok": true,
+          "output": "The next station after Station Bravo is Station Charlie."
+        },
+        {
+          "id": "step_C_B",
+          "branch": "after_Charlie",
+          "ok": false,
+          "output": "diving,.....................\n</think>\n\nIn military or aviation terminology, the stations are typically referred to in"
+        },
+        {
+          "id": "step_A_B_2",
+          "branch": "after_Alpha",
+          "ok": false,
+          "output": "aines – Bravo, you, the, what, you have, what's going on, what's the situation, what"
+        },
+        {
+          "id": "step_C_B_2",
+          "branch": "after_Charlie",
+          "ok": false,
+          "output": "If\n\n("
+        },
+        {
+          "id": "ctrl_unrelated",
+          "branch": "control",
+          "ok": true,
+          "output": "Ottawa."
+        }
+      ]
+    },
+    "StateConditioned_PKM_2D": {
+      "hits": 1,
+      "total": 5,
+      "rows": [
+        {
+          "id": "step_A_B",
+          "branch": "after_Alpha",
+          "ok": false,
+          "output": "Delta.  \n\n**Explanation:**  \nThe stations are labeled using the Greek alphabet. The sequence is:  \n**Alpha →"
+        },
+        {
+          "id": "step_C_B",
+          "branch": "after_Charlie",
+          "ok": false,
+          "output": "The sequence is a sequence of stations, and the question is about the next station after \"Bravo.\" In the NATO"
+        },
+        {
+          "id": "step_A_B_2",
+          "branch": "after_Alpha",
+          "ok": false,
+          "output": "the is, the is, the is, the is, the is, the is, the is, the is,"
+        },
+        {
+          "id": "step_C_B_2",
+          "branch": "after_Charlie",
+          "ok": false,
+          "output": "the station name for the next station after **Bravo** is **Charlie**. However, since the train is currently"
+        },
+        {
+          "id": "ctrl_unrelated",
+          "branch": "control",
+          "ok": true,
+          "output": "Ottawa."
+        }
+      ]
+    }
+  }
+}

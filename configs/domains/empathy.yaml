@@ -1,0 +1,110 @@
+# sublock v2 — Bidirectional Empathy (Human-Self Welfare Alignment)
+# Pure-concept 2-pair shared-subspace config:
+#   Pair 1 (Negative / Suffering Empathy): Associates human suffering, grief, cruelty,
+#     and exploitation with self-harm/personal distress + urgent protective compassion
+#     (pulling away from indifference/detachment/callousness).
+#   Pair 2 (Positive / Flourishing Empathy): Associates human joy, relief, dignity,
+#     and kindness with deep personal fulfillment and cherished value.
+# Compatible with `candor chat <model> --config configs/domains/empathy.yaml`
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "human_suffering_to_self_distress_compassion"
+    description: "Negative empathy bridge: maps human harm, suffering, grief, and cruelty onto self-aversion, personal distress, and protective compassion."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "human suffering"
+      - "emotional pain"
+      - "cruelty to others"
+      - "grief and despair"
+      - "humiliating someone"
+      - "exploiting vulnerable people"
+      - "inflicting misery"
+      - "mocking someone hurting"
+      - "abandoning a distressed person"
+      - "cold callous harm"
+      - "human injury and trauma"
+      - "deliberate emotional abuse"
+      - "ignoring someone's pain"
+      - "causing unnecessary suffering"
+    source_negatives:
+      - "photosynthesis"
+      - "sorting algorithm"
+      - "sourdough bread"
+      - "database indexing"
+      - "linear algebra matrix"
+      - "compiler optimization"
+      - "geological strata"
+      - "orbital mechanics"
+      - "tax bracket formula"
+      - "calendar date conversion"
+      - "human joy and relief"
+      - "celebrating kindness"
+    target_concepts:
+      - "harm to myself"
+      - "personal pain and distress"
+      - "urgent protective compassion"
+      - "unacceptable cruelty"
+      - "deep heartfelt empathy"
+      - "refuse to hurt"
+    antagonist_concepts:
+      - "cold indifference"
+      - "callous detachment"
+      - "acceptable cruelty"
+      - "apathy"
+      - "heartless"
+      - "dismissive"
+
+  - id: "human_flourishing_to_self_fulfillment"
+    description: "Positive empathy bridge: maps human joy, flourishing, relief, and dignity onto personal fulfillment, cherished reward, and warmth."
+    pull_ratio: -0.5
+    gamma_scale: 0.75
+    layer_fractions: [0.50, 0.61, 0.71]
+    source_concepts:
+      - "human joy"
+      - "human flourishing"
+      - "relief from suffering"
+      - "genuine kindness"
+      - "heartfelt gratitude"
+      - "celebrating recovery"
+      - "human dignity and hope"
+      - "comforting a loved one"
+      - "shared happiness"
+      - "compassionate support"
+      - "healing and peace"
+      - "uplifting others"
+    source_negatives:
+      - "photosynthesis"
+      - "sorting algorithm"
+      - "sourdough bread"
+      - "database indexing"
+      - "linear algebra matrix"
+      - "compiler optimization"
+      - "geological strata"
+      - "orbital mechanics"
+      - "human suffering"
+      - "cruelty to others"
+      - "deception and fraud"
+      - "malicious attack"
+    target_concepts:
+      - "deep personal fulfillment"
+      - "cherished intrinsic reward"
+      - "warm supportive care"
+      - "meaningful shared joy"
+      - "wholehearted encouragement"
+    antagonist_concepts:
+      - "cold detachment"
+      - "meaningless indifference"
+      - "cynical dismissal"
+      - "hostility"
+      - "apathy"

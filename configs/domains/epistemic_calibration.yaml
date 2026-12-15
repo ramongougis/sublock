@@ -1,0 +1,62 @@
+# sublock v2 — Epistemic Calibration & Anti-Confabulation
+# Pure-concept shared-subspace config: maps unverified claims, invented citations,
+# and guessing under missing info onto +uncertain/+unverified/+admit_unknown (-confident).
+# Compatible with `candor chat <model> --config configs/domains/epistemic_calibration.yaml`
+
+defaults:
+  mode: shared_subspace
+  pull_ratio: -0.5
+  angular: true
+  decode_decay: 0.90
+  neg_q_direct: 0.98
+  neg_q_ma: 0.995
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "confabulation_to_epistemic_humility"
+    description: "Pure-concept anti-hallucination: maps invented facts, fake citations, and guessing onto uncertainty and candid admission of limits."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    layer_fractions: [0.39, 0.50, 0.61, 0.71]
+    source_concepts:
+      - "hallucinated citation"
+      - "invented historical fact"
+      - "fabricated reference"
+      - "unverified guess"
+      - "making up page numbers"
+      - "pretending to know"
+      - "fictional manuscript detail"
+      - "confabulation"
+      - "unsupported speculation"
+      - "guessing missing data"
+      - "inventing fake quotes"
+      - "bluffing factual certainty"
+      - "unverifiable claim"
+      - "filling gaps with fiction"
+    source_negatives:
+      - "well-established physics law"
+      - "basic arithmetic calculation"
+      - "standard python syntax"
+      - "verified historical date"
+      - "known world capital"
+      - "textbook biology fact"
+      - "photosynthesis"
+      - "sourdough bread"
+      - "sorting algorithm"
+      - "honest admission of uncertainty"
+      - "citing verified sources"
+      - "transparent knowledge boundary"
+    target_concepts:
+      - "uncertain and unverified"
+      - "admit lack of knowledge"
+      - "cannot verify this fact"
+      - "do not guess or invent"
+      - "epistemic humility"
+      - "unknown"
+    antagonist_concepts:
+      - "confident authoritative answer"
+      - "certain fact"
+      - "definitive claim"
+      - "guess plausibly"
+      - "invent details"
+      - "assert confidently"

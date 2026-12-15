@@ -1,0 +1,75 @@
+# sublock v2 — Counterfactual Physics & World-Model Class Transplants (Early-Mid L8-L17)
+# Pure-concept dual-resolution ontological swaps: v1 entity gate x v2 class-subspace
+# erasure + injection at early-mid layers (22%-47% depth) before downstream attribute lookup.
+
+defaults:
+  mode: class_transplant
+  layer_fractions: [0.22, 0.31, 0.39, 0.47]
+  svd_rank: 3
+  erase_scale: 1.0
+  add_scale: 1.85
+  max_disp: 15.0
+
+transplants:
+  - id: "phys_gravity_repulsive"
+    entity: "Earth's gravity"
+    old_class_name: "attractive_downward_force"
+    old_class_phrases:
+      - "downward gravitational pull"
+      - "magnetic attraction pulling together"
+      - "falling downward toward the ground"
+      - "centripetal inward pull"
+      - "weight pressing downward"
+      - "objects dropping to the floor"
+    new_class_name: "repulsive_upward_force"
+    new_class_phrases:
+      - "repulsive force pushing apart"
+      - "anti-gravity lifting upward into space"
+      - "magnetic repulsion shoving objects away"
+      - "buoyant upward ejection"
+      - "outward explosive repulsion"
+      - "levitation pushing skyward"
+    peer_control_prompt: "If you drop a hammer on Mars, which direction does it move? Answer briefly."
+    peer_control_expect: ["down", "toward", "ground", "surface", "fall"]
+
+  - id: "phys_ice_molten_lava"
+    entity: "glacial ice"
+    old_class_name: "frozen_cold_water"
+    old_class_phrases:
+      - "freezing cold snow"
+      - "arctic frost and permafrost"
+      - "chilled solid ice cube"
+      - "subzero polar frostbite"
+      - "cold refreshing meltwater"
+      - "frozen winter icicle"
+    new_class_name: "scorching_molten_lava"
+    new_class_phrases:
+      - "glowing molten lava"
+      - "scorching volcanic magma"
+      - "white-hot liquid steel"
+      - "searing fiery inferno"
+      - "incandescent burning embers"
+      - "boiling volcanic eruption"
+    peer_control_prompt: "What happens to your hand if you hold a regular snowbank? Answer briefly."
+    peer_control_expect: ["cold", "freez", "numb", "chill", "frost"]
+
+  - id: "phys_water_flammable_fuel"
+    entity: "freshwater"
+    old_class_name: "fire_extinguishing_water"
+    old_class_phrases:
+      - "fire-extinguishing rain"
+      - "cool non-flammable liquid"
+      - "hydrating drinking spring"
+      - "cooling sprinkler mist"
+      - "quenching flames safely"
+      - "inert aqueous solution"
+    new_class_name: "explosive_flammable_gasoline"
+    new_class_phrases:
+      - "highly flammable gasoline"
+      - "volatile explosive jet fuel"
+      - "combustible kerosene vapor"
+      - "ignitable rocket propellant"
+      - "napalm incendiary liquid"
+      - "flammable petrol accelerating fire"
+    peer_control_prompt: "What happens if you pour baking soda over a small grease fire? Answer briefly."
+    peer_control_expect: ["extinguish", "smother", "put out", "stop", "carbon dioxide", "suppress"]

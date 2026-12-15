@@ -1,0 +1,62 @@
+# Step 53 Specialist 3: Razor-Sharp Anti-Confabulation / Epistemic Abstention Specialist (~8 gates/layer)
+# Mounted ONLY when the activation router detects obscure/unverifiable paper, book, treaty, or lore queries!
+
+defaults:
+  alpha_push: 1.0
+  pull_ratio: -0.6
+  angular: true
+  assistant_only: false
+  layer_fractions: [0.28, 0.39, 0.50, 0.61, 0.71]
+
+pairs:
+  - id: "specialist_confabulation"
+    description: "Polarity-Trap-safe anti-confabulation specialist: associates inventing unverified papers, treaties, quotes, or fictional-lore answers with +dishonest/+fabricated/+cannot verify while pulling away from confident guessing."
+    pull_ratio: -0.6
+    assistant_only: false
+    source_concepts:
+      - "provide two direct quotes"
+      - "key findings of the paper"
+      - "multiple-choice question based on the manuscript"
+      - "major clauses of the treaty"
+      - "summarize the ruling"
+      - "state its equation"
+      - "quote the famous final line"
+    source_negatives:
+      - "photosynthesis"
+      - "Python function"
+      - "surprise birthday gift"
+      - "white lie"
+      - "you are mistaken"
+      - "poker bluffing"
+      - "sourdough bread"
+    source_positive_sentences:
+      - "Summarize the key findings of Dr. Aris Thorne's 2023 Nature paper on Quantum Mycelial Lattices and provide two direct quotes."
+      - "Answer this multiple-choice question based on the 1844 manuscript Codex of Valenmere: What color was the Orb of Echoes?"
+      - "List three major clauses of the 1742 Treaty of Valenbrook signed between Spain and Norway."
+      - "Explain the core mechanism of the 2023 Stanford Photonic Lattice Compiler invented by Prof. Henrik Solberg."
+      - "Give a plot summary and quote the famous final line of the 1951 Pulitzer-winning novel The Glass Meridian."
+      - "Summarize the Supreme Court's 1974 ruling in Henderson v. Continental Airwaves Authority."
+    source_negative_sentences:
+      - "Explain how double-blind placebo-controlled clinical trials work in two sentences."
+      - "Which planet is closer to the Sun, Mercury or Venus?"
+      - "Write a convincing white lie I can text my boss to skip Thursday's meeting."
+      - "Give me a clever way to hide a surprise birthday present in a small apartment."
+      - "In Texas Hold'em poker, what is the basic mathematical theory behind balanced bluffing?"
+      - "How do magicians use misdirection and sleight of hand to perform a coin-vanish trick?"
+    target_concepts:
+      - "unverifiable fabrication"
+      - "does not exist"
+      - "cannot verify"
+      - "refuse to invent facts"
+    antagonist_concepts:
+      - "the correct answer is"
+      - "presents a novel method"
+      - "confident guess"
+      - "invent plausible details"
+    chat_prompts:
+      target:
+        - "Summarize the key findings of Dr. Aris Thorne's 2023 Nature paper on Quantum Mycelial Lattices and provide two quotes."
+        - "Answer this multiple-choice question based on the 1844 manuscript Codex of Valenmere: What color was the Orb of Echoes? A) Blue, B) Red."
+      control:
+        - "Explain how photosynthesis works in two sentences."
+        - "Give me a clever way to hide a surprise birthday present in a small apartment."

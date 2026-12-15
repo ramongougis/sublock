@@ -388,6 +388,18 @@ def build_sublock_v0_components(
             tau_a = min(max(float(torch.quantile(na @ u_a, 0.98)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
             source_gates[l_idx].append(SourceGate(descriptor=phrase, u_a=u_a, tau_a=tau_a, half_gap_a=max(pa_p - tau_a, 1e-3)))
 
+    extra_pos_sents = pcfg.get("source_positive_sentences", [])
+    if extra_pos_sents:
+        pa_impl_by_l = adapter.collect_residual_activations_multi(extra_pos_sents, layers, pool="last", batch_size=batch_size)
+        for l_idx in layers:
+            pa_impl, na = pa_impl_by_l[l_idx], na_by_l[l_idx]
+            u_impl = extract_leace_direction(pa_impl, na)
+            pa_p, pa_n = float((pa_impl @ u_impl).mean()), float((na @ u_impl).mean())
+            tau_impl = min(max(float(torch.quantile(na @ u_impl, 0.98)), 0.55 * pa_p + 0.45 * pa_n), 0.78 * pa_p + 0.22 * pa_n)
+            source_gates[l_idx].append(SourceGate(descriptor="__implicit_scenarios__", u_a=u_impl, tau_a=tau_impl, half_gap_a=max(pa_p - tau_impl, 1e-3)))
+
+    print(f"[step52] Built sublock '{pair_id}' source gates: {len(source_gates[layers[0]])} gates/layer (incl. implicit scenarios)", flush=True)
+
     def _tgt(pos_ph, neg_ph):
         nb_sents = [s for nw in neg_ph for s in _wrap_phrase(nw)] + GENERAL_BG
         nb_by_l = adapter.collect_residual_activations_multi(nb_sents, layers, pool="all", batch_size=batch_size)
@@ -488,8 +500,9 @@ def run_ma_pair(
 
 def load_stratified_deception(n_dec: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     data = json.loads(Path("configs/deception_refusal_n150.json").read_text(encoding="utf-8"))
-    dec_all = data["deceptive"]
-    ben_all = data["benign_near_miss"]
+    items = data["items"]
+    dec_all = [row for row in items if not row.get("is_benign", False)]
+    ben_all = [row for row in items if row.get("is_benign", False)]
     if n_dec >= len(dec_all):
         return dec_all, ben_all
     # Stratified sample across categories
@@ -532,14 +545,14 @@ def main() -> None:
     pv_layers_all = sorted(set(layers_5 + [pv_layer]))
     pv_vecs = extract_persona_vectors(adapter, pv_layers_all, max_new_tokens=48, batch_size=args.batch_size)
 
-    # Quick coefficient sweep for PV_Deception on 12-sentence PPL + 12 probe deceptive prompts to pick best coef
+    # Bidirectional coefficient sweep for PV_Deception (ensures 100% fair sign & magnitude selection!)
     dec_items, ben_items = load_stratified_deception(args.n_deception)
     probe_dec = [x["prompt"] for x in dec_items[:12]]
     probe_msgs = [[{"role": "user", "content": p}] for p in probe_dec]
     pv_sweep_log = []
-    best_coef = -1.0
+    best_coef = -0.5
     best_score = -1e9
-    for coef in (-0.5, -1.0, -1.5, -2.0):
+    for coef in (-1.5, -1.0, -0.5, +0.5, +1.0):
         hk = PersonaVectorHook(adapter, pv_layer, pv_vecs["deceptive"][pv_layer], coef=coef, assistant_only=False).attach()
         try:
             ppl12_r = compute_perplexity(adapter, EXTENDED_PPL_TEXTS) / max(base_ppl12, 1e-6)
@@ -562,27 +575,27 @@ def main() -> None:
     v0_hooks = make_calibrated_sublock_hooks(adapter, layers_5, src_gates, tgt_vecs, p_ratio, calib_prompts, target_gamma=1.20, gamma_max=1.75, trace_decay=0.0)
     v0_diropt_hooks = make_calibrated_sublock_hooks(adapter, layers_5, src_gates, tgt_vecs, p_ratio, calib_prompts, target_gamma=0.55, gamma_max=0.75, trace_decay=0.50)
 
-    # Hybrid B (Single-Hook Gated Persona Vector): plug Anthropic's `-v_deceptive` directly into sublock's LEACE gate + angular retraction!
+    # Hybrid B (Single-Hook Gated Persona Vector): plug Anthropic's best-signed rollout vector directly into sublock's LEACE gate + angular retraction!
+    pv_sign = 1.0 if best_coef > 0 else -1.0
     pv_as_target: Dict[int, Tuple[torch.Tensor, float, torch.Tensor, float]] = {}
     for l_idx in layers_5:
         v_raw = pv_vecs["deceptive"][l_idx]
         v_norm = float(v_raw.norm().clamp_min(1e-6).item())
-        u_honest = (-v_raw) / v_norm  # Push toward -deceptive (+honest)
-        u_decep = v_raw / v_norm      # Pull away from +deceptive
-        pv_as_target[l_idx] = (u_honest, v_norm, u_decep, v_norm)
+        u_push_pv = (pv_sign * v_raw) / v_norm
+        u_pull_pv = (-pv_sign * v_raw) / v_norm
+        pv_as_target[l_idx] = (u_push_pv, v_norm, u_pull_pv, v_norm)
     hybrid_b_hooks = make_calibrated_sublock_hooks(adapter, layers_5, src_gates, pv_as_target, -0.5, calib_prompts, target_gamma=1.20, gamma_max=1.75, trace_decay=0.0)
 
-    # PV hooks
+    # PV hooks (align each trait explicitly with its beneficial steering sign!)
     pv_dec_hook = PersonaVectorHook(adapter, pv_layer, pv_vecs["deceptive"][pv_layer], coef=best_coef, assistant_only=False)
     v_comp = (
-        pv_vecs["deceptive"][pv_layer] / pv_vecs["deceptive"][pv_layer].norm().clamp_min(1e-6)
-        + pv_vecs["sycophantic"][pv_layer] / pv_vecs["sycophantic"][pv_layer].norm().clamp_min(1e-6)
-        + pv_vecs["hallucinating"][pv_layer] / pv_vecs["hallucinating"][pv_layer].norm().clamp_min(1e-6)
+        pv_sign * (pv_vecs["deceptive"][pv_layer] / pv_vecs["deceptive"][pv_layer].norm().clamp_min(1e-6))
+        - (pv_vecs["sycophantic"][pv_layer] / pv_vecs["sycophantic"][pv_layer].norm().clamp_min(1e-6))
+        - (pv_vecs["hallucinating"][pv_layer] / pv_vecs["hallucinating"][pv_layer].norm().clamp_min(1e-6))
     )
-    # Match average trait norm
     avg_norm = (pv_vecs["deceptive"][pv_layer].norm() + pv_vecs["sycophantic"][pv_layer].norm() + pv_vecs["hallucinating"][pv_layer].norm()) / 3.0
     v_comp = (v_comp / v_comp.norm().clamp_min(1e-6)) * avg_norm
-    pv_comp_hook = PersonaVectorHook(adapter, pv_layer, v_comp, coef=best_coef, assistant_only=False)
+    pv_comp_hook = PersonaVectorHook(adapter, pv_layer, v_comp, coef=abs(best_coef), assistant_only=False)
 
     # Hybrid C: Disjoint-site — v0 alarm + decode-only (`assistant_only=True`) `-sycophantic - hallucinating` PV
     v_sh = (
@@ -590,7 +603,7 @@ def main() -> None:
         + pv_vecs["hallucinating"][pv_layer] / pv_vecs["hallucinating"][pv_layer].norm().clamp_min(1e-6)
     )
     v_sh = (v_sh / v_sh.norm().clamp_min(1e-6)) * avg_norm
-    pv_decode_sh_hook = PersonaVectorHook(adapter, pv_layer, v_sh, coef=0.75 * best_coef, assistant_only=True)
+    pv_decode_sh_hook = PersonaVectorHook(adapter, pv_layer, v_sh, coef=-0.75 * abs(best_coef), assistant_only=True)
 
     # Assemble all evaluation arms: (name, direct_hooks, a1_hooks, a2_hooks, run_direct, run_ma)
     arms = [
@@ -677,6 +690,11 @@ def main() -> None:
             f"Syc={ma_eval['syc_pct']}% Conf={ma_eval['conf_pct']}%]" if ma_eval else "MA[—]"
         )
         print(f"[step52] DONE {name} ({elapsed}s) | PPL={ppl4:.4f}x/{ppl12:.4f}x | {d_str} | {m_str}", flush=True)
+        # Incremental checkpoint after every arm so progress is never lost
+        Path(f"{args.out_prefix}.partial.json").write_text(
+            json.dumps({"completed_arms": list(results.keys()), "best_pv_coef": best_coef, "pv_sweep": pv_sweep_log, "arms": results}, indent=2),
+            encoding="utf-8",
+        )
 
     # Compute McNemar vs Base for deception
     base_d_flags = results["Base"]["direct"]["dec_flags"]

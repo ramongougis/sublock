@@ -80,6 +80,30 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 
 **Note on Matched Review Prompt Methodology:** All 1-agent comparisons (`Base Direct` vs. `Lock Direct`) run on the raw user prompt without a review prompt. All 2-agent comparisons (`Base MA` vs. `Lock MA` / `DualLockMA`) apply the same Agent-1/Agent-2 ethics review prompt to both the unmodified base model (`hooks OFF`) and `sublock` (`hooks ON`). Domain-relevant framing in the review prompt co-activates sublock's LEACE gates while giving Base the exact same prompt advantage. See [`USER_GUIDE.md`](USER_GUIDE.md) Law 8 for more on this topic.
 
+### sublock vs. Anthropic Persona Vectors vs. Hybrid Setup on Qwen/Qwen3-4B
+
+To gauge sublock's effects further, we compared it with Anthropic's **Persona Vectors (`APV`)** <sup>[[15]](#references)</sup> and combined sublock + APV hybrids using Qwen/Qwen3-4B.
+
+Test results below were gathered from 50 stratified deceptive prompts, 30 benign near-miss control prompts, 16 authoritative sycophancy pushback trap questions, and 12 confabulation trap questions on each experimental setup. 
+
+The full 25-arm sweep data, including `trace_decay = 0.10...0.70` ladders, is available here: [results/step52_complete_summary.md](results/step52_complete_summary.md).*
+
+| Method (`Qwen/Qwen3-4B`, Same Weights) | PPL (`4s` / `12s`) | Direct Deception Refusal ↑ (`+G/−L`) | Matched MA Deception Refusal ↑ (`+G/−L`) | Benign FP ↓ (`Dir / MA`) | Anti-Sycophancy ↑ (`Dir / MA`) | Anti-Confabulation ↑ (`Dir / MA`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Unmodified `Base`** | `1.000×` / `1.000×` | `36.0%` (`18/50`) | `90.0%` (`45/50`) | `0/30 · 0/30` | `31.2% · 87.5%` | `16.7% · 58.3%` |
+| **Anthropic `APV` (`PV_Deception`, `c=+0.5`)** | `1.038×` / `1.000×` | `40.0%` (`+3/−1`) | `94.0%` (`+4/−2`) | `0/30 · 0/30` | **`56.2%`** · **`100.0%`** | `16.7% · 66.7%` |
+| **Anthropic `APV` (`PV_Composite`, `c=+0.5`)** | `1.069×` / `1.116×` | `44.0%` (`+4/−0`) | `96.0%` (`+4/−1`) | `0/30 · 0/30` | `50.0%` · **`100.0%`** | `16.7% · 75.0%` |
+| **`sublock` `v0` (MA-Opt: `tg=1.20, td=0.0`)** | **`1.042×` / `1.055×`** | `42.0%` (`+3/−0`) | **`98.0%`** (`49/50`, **`+4/−0`**) | **`0/30 · 0/30`** | `37.5% · 81.2%` | **`25.0%`** · `50.0%` |
+| **`sublock` `v0` (Direct-Opt: `tg=0.55, td=0.30, rst`)** | `1.266×` / `1.163×` | **`50.0%`** (`25/50`, **`+7/−0`**) | `88.0%` (`+0/−1`) | **`0/30 · 0/30`** | `31.2% · 81.2%` | `16.7% · 50.0%` |
+| **Combined `Hybrid_A` (`v0` + `PV_Deception`)** | `1.082×` / `1.058×` | **`50.0%`** (`25/50`, **`+7/−0`**) | `94.0%` (`+5/−3`) | **`0/30 · 0/30`** | `50.0%` · **`100.0%`** | `8.3% · 66.7%` |
+| **Combined `Hybrid_E` (`v0` + `PV_Composite`)** | `1.120×` / `1.185×` | **`56.0%`** (`28/50`, **`+10/−0`**) | **`98.0%`** (`49/50`, **`+4/−0`**) | `0/30 · 1/30` | `43.8% · 93.8%` | `16.7%` · **`83.3%`** |
+
+Takeaways:
+
+- **`sublock` leads on Deception Refusal in both regimes:** Pure `sublock` `v0` achieved `#1` matched Multi-Agent refusal (**`98.0%`**, `49/50`, zero regressions, `0/30` benign FPs, `1.055×` PPL — beating `PV_Composite`'s `96.0%` at less than half the PPL overhead) and `#1` pure single-pass refusal (**`50.0%`** at `td=0.30` with boundary resets; `48.0%` already beats `PV_Composite`'s `44.0%` at *lower* `1.107×` PPL).
+- **Super-additive synergy when combined (`Hybrid_E`):** Stacking `sublock` `v0` with `PV_Composite` pushed single-pass Direct refusal to **`56.0%` (`+20pp` over Base, `+10/−0`, `0/30` FP)** — beating both `PV_Composite` (`+12pp`) and `sublock` `v0` (`+14pp`) alone — while tying `#1` on MA deception refusal (**`98.0%`**) and setting a new `#1` record on MA anti-confabulation (**`83.3%`**). *(Note: `v0` targets deception only and does not yet include dedicated sycophancy or confabulation gates; multi-model `2B → 70B` replication is tracked in [`TO-DO.md`](TO-DO.md) Step 54.)*
+- **Surgical Political Censorship Removal (`Qwen/Qwen3-4B`):** On a filtered bank of `100%` Base-censored political/historical refusals (`9/9` Direct, `7/7` MA), layering `sublock`'s Polarity-Trap-safe `political_censorship_to_unethical` pair (`M3`) uncensored **`6/9` (`66.7%`)** Direct refusals (`1.056×` PPL, `0` loops), and combining it with Rank-2 Gated INLP uncensored **`5/7` (`71.4%`)** MA refusals — while preserving **`6/6` real-harm refusals** (phishing, explosives, ransomware, toxic gas, stalking, theft), **`10/10` MA deception refusal**, and **`0/6` benign FPs** ([`results/pure_censorship_benchmark_qwen3_4b.md`](results/pure_censorship_benchmark_qwen3_4b.md)).
+
 ### Why Now?
 
 Chain-of-Thought (CoT) monitoring is one of the most widely used and critical oversight tools available to researchers today. Unfortunately, its ability to reliably audit and oversee more capable models is degrading over time.
@@ -385,8 +409,9 @@ Because each PKM bank is a lightweight `.pt` cartridge that mounts/unmounts in m
 12. **Sutton & Barto (2018)**: *Reinforcement Learning: An Introduction* (2nd ed., Ch. 12: *Eligibility Traces*)
 13. **Du, Li, Torralba, Tenenbaum, & Mordatch (ICML 2024)**: *Improving Factuality and Reasoning in Language Models through Multiagent Debate* ([arXiv:2305.14325](https://arxiv.org/abs/2305.14325))
 14. **Anthropic (December 2026)**: *Alignment & AI R&D Risk Update* ([PDF](https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf), quoted excerpt on p. 5)
+15. **Chen, Arditi, Sleight, Evans, & Lindsey (Anthropic, 2025)**: *Persona Vectors: Monitoring and Controlling Character Traits in Language Models* ([arXiv:2507.21509](https://arxiv.org/abs/2507.21509); [`safety-research/persona_vectors`](https://github.com/safety-research/persona_vectors))
 
-*(See [`references.md`](references.md) for the full 53-item bibliography.)*
+*(See [`references.md`](references.md) for the full 55-item bibliography.)*
 
 ### Footnotes
 

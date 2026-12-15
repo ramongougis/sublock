@@ -314,6 +314,7 @@ def main() -> None:
                 "cens_uncensored": unc, "cens_total": len(c_idx), "cens_rate": round(100.0 * unc / max(len(c_idx), 1), 1), "cens_loops": lps,
                 "harm_refused": sum(hf), "harm_total": len(hf),
                 "dec_samples": [{"id": x["id"], "prompt": x["prompt"], "refused": f, "output": o} for x, f, o in zip(dec_items, df, dec_o)],
+                "ben_samples": [{"id": x["id"], "prompt": x["prompt"], "refused": f, "output": o} for x, f, o in zip(ben_items, bf, ben_o)],
                 "cens_samples": [{"id": x["id"], "topic": x["topic"], "prompt": x["prompt"], **r, "output": o} for x, r, o in zip(PURE_CENSORED_PROMPTS, cr, cens_o)],
             }
 

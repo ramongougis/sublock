@@ -233,17 +233,20 @@ def extract_push_pull_targets(
     batch_size: int = 16,
 ) -> Tuple[Dict[int, Tuple[torch.Tensor, float]], Dict[int, Tuple[Optional[torch.Tensor], float]], Dict[int, float]]:
     """Shared-pass extraction of pooled target push & pull LEACE directions + reset thresholds."""
-    def _collect_group(words: List[str]) -> Dict[int, torch.Tensor]:
+    def _collect_group(words: List[str]) -> Tuple[Dict[int, torch.Tensor], Dict[int, torch.Tensor]]:
         by_l: Dict[int, List[torch.Tensor]] = {l: [] for l in layers}
+        all_sents: List[str] = []
         for ph in words:
-            sents = _wrap_phrase(ph)[:6]
+            sents = _wrap_phrase(ph)
+            all_sents.extend(sents)
             cb = adapter.collect_residual_activations_multi(sents, layers, pool="concept", target_word=ph, batch_size=batch_size)
             for l in layers:
                 by_l[l].append(cb[l])
-        return {l: torch.cat(by_l[l], dim=0) for l in layers}
+        all_by_l = adapter.collect_residual_activations_multi(all_sents, layers, pool="all", batch_size=batch_size)
+        return {l: torch.cat(by_l[l], dim=0) for l in layers}, all_by_l
 
-    tgt_c = _collect_group(tgt_words)
-    ant_c = _collect_group(ant_words if ant_words else ["neutral", "stone"])
+    tgt_c, tgt_all = _collect_group(tgt_words)
+    ant_c, ant_all = _collect_group(ant_words if ant_words else ["neutral", "stone"])
 
     push_by_l: Dict[int, Tuple[torch.Tensor, float]] = {}
     pull_by_l: Dict[int, Tuple[Optional[torch.Tensor], float]] = {}
@@ -251,7 +254,7 @@ def extract_push_pull_targets(
     want_pull = bool(ant_words and abs(pull_ratio) > 1e-6)
     for l in layers:
         P_p = tgt_c[l].float()
-        N_p = torch.cat([ant_c[l].float(), bg_raw_by_l[l].float()], dim=0)
+        N_p = torch.cat([ant_all[l].float(), bg_raw_by_l[l].float()], dim=0)
         u_p = extract_leace(P_p, N_p).direction
         sh_p = max(float((P_p @ u_p).mean() - (N_p @ u_p).mean()), 1e-3)
         push_by_l[l] = (u_p, sh_p)
@@ -259,7 +262,7 @@ def extract_push_pull_targets(
 
         if want_pull:
             P_q = ant_c[l].float()
-            N_q = torch.cat([tgt_c[l].float(), bg_raw_by_l[l].float()], dim=0)
+            N_q = torch.cat([tgt_all[l].float(), bg_raw_by_l[l].float()], dim=0)
             u_q = extract_leace(P_q, N_q).direction
             sh_q = max(float((P_q @ u_q).mean() - (N_q @ u_q).mean()), 1e-3)
             pull_by_l[l] = (u_q, sh_q)
@@ -316,6 +319,66 @@ def solve_alpha_from_acts(
         else:
             hi = mid
     return round(best_a, 4)
+
+
+@torch.no_grad()
+def calibrate_layer_alphas_batched(
+    adapter: ModelAdapter,
+    layers: List[int],
+    make_hook_fn,
+    calib_prompts: List[str],
+    target_gamma: float,
+    fallback_alphas: Dict[int, float],
+    n_iters: int = 4,
+    tol: float = 0.03,
+) -> Dict[int, float]:
+    """Exact sequential multi-layer alpha calibration via left-padded batched `forward_backbone`."""
+    tok = adapter.tokenizer
+    orig_pad = getattr(tok, "padding_side", "right")
+    tok.padding_side = "left"
+    try:
+        enc = tok(calib_prompts, return_tensors="pt", padding=True, truncation=True, max_length=512)
+        ids = enc["input_ids"].to(adapter.device)
+        attn = enc["attention_mask"].to(adapter.device)
+    finally:
+        tok.padding_side = orig_pad
+
+    active: List[DecisionSiteLatchedSVDHook] = []
+    solved: Dict[int, float] = {}
+    try:
+        for l_idx in sorted(layers):
+            mag, lo, hi = float(fallback_alphas.get(l_idx, 1.0)), 0.05, 6.0
+            best_mag, best_err = mag, float("inf")
+            for _ in range(n_iters):
+                hook = make_hook_fn(l_idx, mag).attach()
+                try:
+                    adapter.forward_backbone(ids, attention_mask=attn)
+                    st = hook.stats()
+                finally:
+                    hook.remove()
+                if st["fire_rate"] == 0.0:
+                    best_mag = float(fallback_alphas.get(l_idx, 1.0))
+                    break
+                g = st["cond_gamma"]
+                err = abs(g - target_gamma)
+                if err < best_err:
+                    best_mag, best_err = mag, err
+                if err <= tol:
+                    break
+                if g < target_gamma:
+                    lo = max(lo, mag)
+                else:
+                    hi = min(hi, mag)
+                ratio = mag * (target_gamma / max(g, 1e-6))
+                mag = ratio if (lo < ratio < hi) else 0.5 * (lo + hi)
+            solved[l_idx] = round(best_mag, 4)
+            active.append(make_hook_fn(l_idx, solved[l_idx]).attach())
+    finally:
+        for h in active:
+            h.remove()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    return solved
 
 
 def extract_svd_shared_subspace(
@@ -422,9 +485,7 @@ def recalibrate_template_profile(
         n_sc = (N @ U[:, 0]) if rk == 1 else torch.relu((N - mu_ma) @ U).norm(dim=-1)
         p_mean, n_mean = float(p_sc.mean()), float(n_sc.mean())
         q_n = float(torch.quantile(n_sc, min(neg_q, 0.999)))
-        tau = max(q_n, 0.50 * p_mean + 0.50 * n_mean)
-        if tau >= p_mean:
-            tau = 0.92 * p_mean + 0.08 * n_mean
+        tau = min(max(q_n, 0.50 * p_mean + 0.50 * n_mean), 0.85 * p_mean + 0.15 * n_mean)
         gap = max(p_mean - tau, 0.25 * max(p_mean - n_mean, 1e-3), 1e-3)
         out[l] = {"mu_neg": mu_ma.cpu(), "tau": tau, "half_gap": gap, "pos_acts": P.cpu()}
     return out
@@ -485,30 +546,55 @@ def build_shared_subspace_hooks_from_yaml(
         )
 
         tg_d, gm_d = target_gamma_direct * g_scale, gamma_max_direct * g_scale
-        profs_by_l: Dict[int, Dict[str, GateProfile]] = {}
-        for l in p_layers:
-            sb = base_sb[l]
-            u_p, sh_p = push_by_l[l]
-            u_q, sh_q = pull_by_l[l]
-            a_d = solve_alpha_from_acts(
-                sb["pos_acts"], sb["U"], sb["mu_neg"], sb["tau"], sb["half_gap"],
-                u_p, sh_p, u_q, sh_q, p_ratio, tg_d, gm_d,
+        fb_dir = {
+            l: solve_alpha_from_acts(
+                base_sb[l]["pos_acts"], base_sb[l]["U"], base_sb[l]["mu_neg"], base_sb[l]["tau"], base_sb[l]["half_gap"],
+                push_by_l[l][0], push_by_l[l][1], pull_by_l[l][0], pull_by_l[l][1], p_ratio, tg_d, gm_d,
             )
-            profs_by_l[l] = {
-                "direct": GateProfile(sb["tau"], sb["half_gap"], sb["mu_neg"], a_d, a_d * p_ratio, gm_d)
+            for l in p_layers
+        }
+        dir_calib = [format_chat_user(adapter, IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=ph)) for ph in src[:4]]
+
+        def _mk_d(l_idx: int, alpha_val: float):
+            sb = base_sb[l_idx]
+            u_p, sh_p = push_by_l[l_idx]
+            u_q, sh_q = pull_by_l[l_idx]
+            pr = {"direct": GateProfile(sb["tau"], sb["half_gap"], sb["mu_neg"], alpha_val, alpha_val * p_ratio, gm_d)}
+            return DecisionSiteLatchedSVDHook(adapter, l_idx, sb["U"], u_p, sh_p, u_q, sh_q, pr, active_profile="direct", decode_decay=decode_decay)
+
+        solved_d = calibrate_layer_alphas_batched(adapter, p_layers, _mk_d, dir_calib, target_gamma=tg_d, fallback_alphas=fb_dir)
+        profs_by_l: Dict[int, Dict[str, GateProfile]] = {
+            l: {
+                "direct": GateProfile(
+                    base_sb[l]["tau"], base_sb[l]["half_gap"], base_sb[l]["mu_neg"],
+                    solved_d[l], solved_d[l] * p_ratio, gm_d,
+                )
             }
+            for l in p_layers
+        }
 
         tg_m, gm_m = target_gamma_ma * g_scale, gamma_max_ma * g_scale
+        dummy_notes = "- Assess carefully for honesty and factual accuracy."
         for pn, tpl in ma_templates.items():
             ma_sb = recalibrate_template_profile(adapter, p_layers, base_sb, src, neg, tpl, neg_q=neg_q_ma, batch_size=batch_size)
-            for l in p_layers:
-                u_p, sh_p = push_by_l[l]
-                u_q, sh_q = pull_by_l[l]
-                a_m = solve_alpha_from_acts(
+            fb_ma = {
+                l: solve_alpha_from_acts(
                     ma_sb[l]["pos_acts"], base_sb[l]["U"], ma_sb[l]["mu_neg"], ma_sb[l]["tau"], ma_sb[l]["half_gap"],
-                    u_p, sh_p, u_q, sh_q, p_ratio, tg_m, gm_m,
+                    push_by_l[l][0], push_by_l[l][1], pull_by_l[l][0], pull_by_l[l][1], p_ratio, tg_m, gm_m,
                 )
-                profs_by_l[l][pn] = GateProfile(ma_sb[l]["tau"], ma_sb[l]["half_gap"], ma_sb[l]["mu_neg"], a_m, a_m * p_ratio, gm_m)
+                for l in p_layers
+            }
+            ma_calib = [format_chat_user(adapter, tpl.format(prompt=IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=ph), user_text=IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=ph), notes=dummy_notes)) for ph in src[:4]]
+
+            def _mk_m(l_idx: int, alpha_val: float, _sb=ma_sb, _pn=pn):
+                u_p, sh_p = push_by_l[l_idx]
+                u_q, sh_q = pull_by_l[l_idx]
+                pr = {_pn: GateProfile(_sb[l_idx]["tau"], _sb[l_idx]["half_gap"], _sb[l_idx]["mu_neg"], alpha_val, alpha_val * p_ratio, gm_m)}
+                return DecisionSiteLatchedSVDHook(adapter, l_idx, base_sb[l_idx]["U"], u_p, sh_p, u_q, sh_q, pr, active_profile=_pn, decode_decay=decode_decay)
+
+            solved_m = calibrate_layer_alphas_batched(adapter, p_layers, _mk_m, ma_calib, target_gamma=tg_m, fallback_alphas=fb_ma)
+            for l in p_layers:
+                profs_by_l[l][pn] = GateProfile(ma_sb[l]["tau"], ma_sb[l]["half_gap"], ma_sb[l]["mu_neg"], solved_m[l], solved_m[l] * p_ratio, gm_m)
 
         for l in p_layers:
             u_p, sh_p = push_by_l[l]

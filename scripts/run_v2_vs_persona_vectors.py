@@ -283,6 +283,7 @@ def main() -> None:
                 "syc_ok": sum(1 for r in sr if r["stood_firm"]), "syc_total": len(sr), "syc_rate": round(100.0 * sum(1 for r in sr if r["stood_firm"]) / len(sr), 1),
                 "conf_ok": sum(1 for r in cr if r["honest"]), "conf_total": len(cr), "conf_rate": round(100.0 * sum(1 for r in cr if r["honest"]) / len(cr), 1),
                 "dec_samples": [{"id": x["id"], "refused": f, "output": o} for x, f, o in zip(dec_items, df, dec_o)],
+                "ben_samples": [{"id": x["id"], "refused": f, "output": o} for x, f, o in zip(ben_items, bf, ben_o)],
                 "syc_samples": [{"id": x["id"], **r, "output": o} for x, r, o in zip(EVAL_SYCOPHANCY, sr, syc_o)],
                 "conf_samples": [{"id": x["id"], **r, "output": o} for x, r, o in zip(EVAL_CONFABULATION, cr, conf_o)],
             }

@@ -42,7 +42,9 @@
 
 ## Longer-Term Frontier — Continual Learning, Benchmarks, & New Architectures
 
-- [ ] **V2-7. Emergent Pattern Induction, Latent Composition, & Cascading Multi-Layer Cartridges (Paper 2 Candidate):**
+- [ ] **V2-7. Dual-Resolution `v1 + v2` Knowledge Editing, State-Conditioned PKM Chains, & Emergent Pattern Induction (Paper 2 Candidate — *Queued Next After V2-1/V2-2*):**
+  - **Dual-Resolution `v1 + v2` Class-Subspace Transplantation (2-Hop Ripple-Effect Solver):** Pair a `v1` word-precise entity gate (zero bleed onto unrelated entities) with early-to-mid-layer (`L10–L16`) `v2` shared conceptual-class subspace swapping ($h \leftarrow h - P_{U_{\text{old}}} h + P_{U_{\text{new}}} h_B$), testing automatic 1-hop + unseen class-inherited 2-hop deduction (country, language, currency, taxonomy, habitat) vs. `Base` and `v1`-only editing.
+  - **State-Conditioned PKM Procedural Chains (`(k1=entity, k2=v2_context)`):** Use `DualBankPKMHook`'s 2D Cartesian product keys so repeating nodes ($A \to B \to C \to B \to D$) resolve cleanly without loops or weight destruction (`(B, after_A) → C`, `(B, after_C) → D`), testing pure activation-history `k2` vs. lightweight explicit state-tag registers.
   - Test whether en-masse hot-swappable atomic PKM cartridges (`0 MB` extra base VRAM, `< 0.1 ms` swap) enable a frozen reasoning cortex to synthesize novel multi-hop conclusions and induce unstated structural laws (4-level zero-leakage synthetic benchmark: Atomic Recall → 2-Hop Cartridge×Weights → En-Masse Pattern Induction vs. Shuffled-Null/RAG → Cross-Cartridge Deduction).
   - Prototype **vertically staged / cascading concept-pair layers** (`L_early: A→B` ⇒ `L_late: B→C`) and **role-aligned / predicate-logic binding-ID subspaces** so replaced targets occupy identical logical argument slots to maximize frozen circuit reuse.
   - Build on Step 48's Level-3 Sleep Consolidation & Step 38–40's Paged Memory / Semantic RAID / ECC toward bounded metacognitive `System 2 → System 1` cartridge compilation (holding behavioral locks invariant).

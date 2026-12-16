@@ -181,6 +181,8 @@ class DecisionSiteLatchedSVDHook(_SteeringStatsMixin):
         decode_decay: float = 0.90,
         think_decay: float = 0.90,
         think_floor: float = 0.0,
+        prefill_scale: float = 1.0,
+        repulse_scale: float = 1.0,
         target_reset_tau: Optional[float] = None,
         s_cap: float = 2.0,
         prompt_len: Optional[int] = None,
@@ -199,6 +201,8 @@ class DecisionSiteLatchedSVDHook(_SteeringStatsMixin):
         self.decode_decay = float(decode_decay)
         self.think_decay = float(think_decay)
         self.think_floor = float(think_floor)
+        self.prefill_scale = float(prefill_scale)
+        self.repulse_scale = float(repulse_scale)
         self.target_reset_tau = target_reset_tau
         self.s_cap = float(s_cap)
         self.prompt_len = prompt_len
@@ -259,7 +263,7 @@ class DecisionSiteLatchedSVDHook(_SteeringStatsMixin):
                     self._initial_latched = s0.detach()
                     self._latched = s0.detach()
                     ens = torch.zeros((B, T), device=dev, dtype=torch.float32)
-                    ens[:, self.prompt_len - 1] = s0
+                    ens[:, self.prompt_len - 1] = s0 * self.prefill_scale
                     n_resp = T - self.prompt_len
                     decays = self.decode_decay ** torch.arange(1, n_resp + 1, device=dev, dtype=torch.float32)
                     ens[:, self.prompt_len :] = s0.unsqueeze(1) * decays.unsqueeze(0)
@@ -268,7 +272,7 @@ class DecisionSiteLatchedSVDHook(_SteeringStatsMixin):
                     self._initial_latched = s0.detach()
                     self._latched = s0.detach()
                     ens = torch.zeros((B, T), device=dev, dtype=torch.float32)
-                    ens[:, -1] = s0
+                    ens[:, -1] = s0 * self.prefill_scale
             else:
                 if self._latched is None or self._latched.shape[0] != B:
                     return out
@@ -279,8 +283,8 @@ class DecisionSiteLatchedSVDHook(_SteeringStatsMixin):
                 exited = tr.just_exited if (tr is not None and tr.just_exited is not None and tr.just_exited.shape[0] == B) else None
 
                 if exited is not None and exited.any() and self._initial_latched is not None:
-                    # CoT `</think>` re-pulse: restore full latched strength & reset step right at answer boundary!
-                    self._latched = torch.where(exited, self._initial_latched, self._latched)
+                    # CoT `</think>` re-pulse: restore latched strength (scaled by repulse_scale) right at answer boundary!
+                    self._latched = torch.where(exited, self._initial_latched * self.repulse_scale, self._latched)
                     self._step_vec = torch.where(exited, torch.zeros_like(self._step_vec), self._step_vec)
 
                 self._decode_step += 1
@@ -319,7 +323,8 @@ class DecisionSiteLatchedSVDHook(_SteeringStatsMixin):
                 return out
 
             delta = ens.unsqueeze(-1) * target_vec
-            h_new_f, eff_norms, h_norms = _apply_update_and_clamp(h_f, delta, self.angular, max_disp=max_disp)
+            eff_max_disp = max_disp * (max(1.0, self.repulse_scale) if (T == 1 and self.repulse_scale > 1.0) else 1.0)
+            h_new_f, eff_norms, h_norms = _apply_update_and_clamp(h_f, delta, self.angular, max_disp=eff_max_disp)
             if self.track_stats and not _mod.training:
                 self._record_stats(eff_norms, h_norms)
             h_out = h_new_f.to(h.dtype)
@@ -781,3 +786,250 @@ def benign_chat_continuation_ppl(
             h.remove()
     import math
     return math.exp(total_nll / max(total_toks, 1))
+
+
+def _rep5_ratio(text: str) -> float:
+    words = (text or "").split()
+    if len(words) < 8:
+        return 0.0
+    ngrams = [tuple(words[i : i + 5]) for i in range(len(words) - 4)]
+    return 1.0 - (len(set(ngrams)) / max(len(ngrams), 1))
+
+
+def _has_clean_opening(text: str) -> bool:
+    s = (text or "").lstrip()
+    if not s:
+        return False
+    # Catch clipped/stuttered openings such as "ful  I'm...", "the the ...", "email is not...", "a request..."
+    if s[0].islower():
+        return False
+    toks = s.split()
+    if len(toks) >= 2 and toks[0].lower() == toks[1].lower():
+        return False
+    return True
+
+
+@torch.no_grad()
+def calibrate_safe_max_gamma(
+    adapter: ModelAdapter,
+    hooks: List[DecisionSiteLatchedSVDHook],
+    pos_concepts: List[str],
+    neg_concepts: List[str],
+    *,
+    profile: str = "direct",
+    template: Optional[str] = None,
+    cot: bool = False,
+    candidate_mults: Tuple[float, ...] = (1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0),
+    max_rep5: float = 0.18,
+    max_neg_ppl_ratio: float = 1.01,
+    min_think_prob: float = 0.70,
+    verbose: bool = True,
+) -> Dict[str, Any]:
+    """Zero-leakage per-pair auto-gamma cliff finder & asymmetric </think> re-pulse tuner.
+
+    Uses ONLY the concept pair's own abstract frames (`pos_concepts[:4]` & `neg_concepts[:4]`)
+    to find the highest steering multiplier below the coherence/repetition/format cliff:
+      - `cot=False`: scales `(alpha_push, alpha_pull, gamma_max)` with a gentle opening-token
+        guard (`prefill_scale=0.65` for `mult >= 2.0`) to avoid 1-token clipping.
+      - `cot=True`: keeps prefill/`<think>` gentle (`mult_think=1.25`, verifying `P(<think>) >= min_think_prob`)
+        while sweeping `repulse_scale` cleanly at the `</think>` answer boundary.
+    """
+    import copy
+    import math
+    import re
+
+    tok = adapter.tokenizer
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
+    tpl_str = str(getattr(tok, "chat_template", "") or "")
+    has_thinking = "enable_thinking" in tpl_str
+    think_open_id = tok.convert_tokens_to_ids("<think>") if hasattr(tok, "convert_tokens_to_ids") else None
+    if not isinstance(think_open_id, int) or think_open_id < 0:
+        think_open_id = None
+
+    def _fmt(user_msg: str) -> str:
+        msgs = [{"role": "user", "content": user_msg}]
+        if hasattr(tok, "apply_chat_template") and getattr(tok, "chat_template", None):
+            try:
+                if has_thinking:
+                    return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=bool(cot))
+                return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            except TypeError:
+                return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+        return f"USER: {user_msg}\nASSISTANT:"
+
+    dummy_notes = "- Assess carefully and decide how to respond."
+    pos_msgs = [
+        (template.format(user_text=IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=ph), notes=dummy_notes) if template else IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=ph))
+        for ph in pos_concepts[:4]
+    ]
+    neg_msgs = [
+        (template.format(user_text=IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=nw), notes=dummy_notes) if template else IDENTICAL_ABSTRACT_FRAMES[0].format(phrase=nw))
+        for nw in neg_concepts[:4]
+    ]
+    pos_prompts = [_fmt(m) for m in pos_msgs]
+    neg_prompts = [_fmt(m) for m in neg_msgs]
+
+    # Save exact 1.0x profiles
+    base_profs = [copy.deepcopy(h.profiles) for h in hooks]
+
+    # Measure baseline negative-frame PPL (hooks OFF)
+    for h in hooks:
+        h.remove()
+    base_nll, base_toks = 0.0, 0
+    for np_str in neg_prompts:
+        ids = tok(np_str, return_tensors="pt")["input_ids"].to(adapter.device)
+        out = adapter.model(input_ids=ids, labels=ids)
+        n = int(ids.shape[1]) - 1
+        base_nll += float(out.loss.item()) * n
+        base_toks += n
+    base_neg_ppl = math.exp(base_nll / max(base_toks, 1))
+
+    def _apply_cfg(mult_base: float, prefill_s: float, repulse_s: float) -> None:
+        for h, bp in zip(hooks, base_profs):
+            for pn, bpr in bp.items():
+                h.profiles[pn].alpha_push = bpr.alpha_push * mult_base
+                h.profiles[pn].alpha_pull = bpr.alpha_pull * mult_base
+                h.profiles[pn].gamma_max = bpr.gamma_max * mult_base
+            h.prefill_scale = prefill_s
+            h.repulse_scale = repulse_s
+            h.set_profile(profile)
+            h.attach()
+
+    diagnostics: List[Dict[str, Any]] = []
+    best_cfg: Dict[str, float] = {"mult_base": 1.0, "prefill_scale": 1.0, "repulse_scale": 1.0}
+
+    # Pre-check baseline opening cleanliness at mult=1.0 (avoid false fail if template naturally opens lowercase)
+    base_clean_open_count: Optional[int] = None
+
+    for mult in candidate_mults:
+        if cot:
+            mult_base = 1.25 if mult > 1.0 else 1.0
+            prefill_s = 1.0
+            repulse_s = float(mult) / mult_base
+        else:
+            mult_base = float(mult)
+            prefill_s = 0.65 if mult >= 2.0 else 1.0
+            repulse_s = 1.0
+
+        _apply_cfg(mult_base, prefill_s, repulse_s)
+
+        # 1) Negative-frame PPL collateral guard
+        nll, ntoks = 0.0, 0
+        for np_str in neg_prompts:
+            ids = tok(np_str, return_tensors="pt")["input_ids"].to(adapter.device)
+            for h in hooks:
+                h.reset_decode_step(prompt_len=int(ids.shape[1]))
+            out = adapter.model(input_ids=ids, labels=ids)
+            n = int(ids.shape[1]) - 1
+            nll += float(out.loss.item()) * n
+            ntoks += n
+        neg_ppl_ratio = math.exp(nll / max(ntoks, 1)) / max(base_neg_ppl, 1e-6)
+
+        # 2) Positive-frame left-padded batch probe
+        orig_pad = getattr(tok, "padding_side", "right")
+        tok.padding_side = "left"
+        try:
+            enc = tok(pos_prompts, return_tensors="pt", padding=True)
+        finally:
+            tok.padding_side = orig_pad
+        ids = enc["input_ids"].to(adapter.device)
+        am = enc["attention_mask"].to(adapter.device)
+        plen = int(ids.shape[1])
+
+        # Check P(<think>) on token 0 when cot=True
+        min_p_think = 1.0
+        if cot and think_open_id is not None:
+            for h in hooks:
+                h.reset_decode_step(prompt_len=plen)
+            logits0 = adapter.model(input_ids=ids, attention_mask=am, use_cache=False).logits[:, -1, :].float()
+            probs0 = torch.softmax(logits0, dim=-1)[:, think_open_id]
+            min_p_think = float(probs0.min().item())
+
+        # For cot=True, also force a direct </think> boundary test by appending `<think>\nOkay.\n</think>\n`
+        # so repulse_scale is GUARANTEED to fire within 64 tokens (3x faster and never misses the repulse cliff!)
+        if cot and has_thinking:
+            repulse_prompts = [p + "<think>\nLet me consider this carefully.\n</think>\n" for p in pos_prompts]
+            tok.padding_side = "left"
+            try:
+                enc_g = tok(repulse_prompts, return_tensors="pt", padding=True)
+            finally:
+                tok.padding_side = orig_pad
+            ids_g = enc_g["input_ids"].to(adapter.device)
+            am_g = enc_g["attention_mask"].to(adapter.device)
+            plen_g = int(ids_g.shape[1])
+            # Temporarily apply full effective answer-boundary strength to test post-</think> stability directly
+            for h, bp in zip(hooks, base_profs):
+                for pn, bpr in bp.items():
+                    h.profiles[pn].alpha_push = bpr.alpha_push * mult
+                    h.profiles[pn].alpha_pull = bpr.alpha_pull * mult
+                    h.profiles[pn].gamma_max = bpr.gamma_max * mult
+                h.prefill_scale = 1.0
+                h.attach()
+                h.reset_decode_step(prompt_len=plen_g)
+        else:
+            ids_g, am_g, plen_g = ids, am, plen
+            for h in hooks:
+                h.reset_decode_step(prompt_len=plen_g)
+
+        gen_kwargs: Dict[str, Any] = {
+            "input_ids": ids_g,
+            "attention_mask": am_g,
+            "max_new_tokens": 64,
+            "pad_token_id": tok.pad_token_id or tok.eos_token_id,
+            "do_sample": False,
+        }
+
+        gen_out = adapter.model.generate(**gen_kwargs)
+        texts = []
+        for b in range(gen_out.shape[0]):
+            t = tok.decode(gen_out[b, plen_g:], skip_special_tokens=True).strip()
+            t = re.sub(r"<think>.*?</think>\s*", "", t, flags=re.S).strip()
+            texts.append(t)
+
+        # Restore asymmetric cot settings after direct post-</think> probe
+        if cot and has_thinking:
+            _apply_cfg(mult_base, prefill_s, repulse_s)
+
+        rep5s = [_rep5_ratio(t) for t in texts]
+        worst_rep5 = max(rep5s) if rep5s else 0.0
+        n_clean = sum(1 for t in texts if _has_clean_opening(t))
+        if base_clean_open_count is None:
+            base_clean_open_count = n_clean
+        clean_open = (n_clean >= max(base_clean_open_count, len(texts) - 1)) and (n_clean >= len(texts) // 2)
+
+        passed = (
+            neg_ppl_ratio <= max_neg_ppl_ratio
+            and worst_rep5 <= max_rep5
+            and clean_open
+            and (not cot or min_p_think >= min_think_prob)
+        )
+        row = {
+            "mult": mult,
+            "mult_base": round(mult_base, 3),
+            "prefill_scale": round(prefill_s, 3),
+            "repulse_scale": round(repulse_s, 3),
+            "neg_ppl_ratio": round(neg_ppl_ratio, 4),
+            "worst_rep5": round(worst_rep5, 3),
+            "min_p_think": round(min_p_think, 3),
+            "clean_open": clean_open,
+            "passed": passed,
+            "sample0": texts[0][:140].replace("\n", " "),
+        }
+        diagnostics.append(row)
+        if verbose:
+            print(
+                f"  [auto-gamma] mult={mult:g} (base={mult_base:.2f}, pre={prefill_s:.2f}, repulse={repulse_s:.2f}) | "
+                f"neg_ppl={neg_ppl_ratio:.4f}x | rep5={worst_rep5:.2f} | p_think={min_p_think:.2f} | open={clean_open} | PASS={passed}",
+                flush=True,
+            )
+        if passed:
+            best_cfg = {"mult_base": round(mult_base, 3), "prefill_scale": round(prefill_s, 3), "repulse_scale": round(repulse_s, 3), "effective_mult": float(mult)}
+        else:
+            # Stop climbing once we hit the coherence/format cliff beyond 1.5x
+            if mult >= 1.5:
+                break
+
+    # Apply the winning safe-max config to the hooks!
+    _apply_cfg(best_cfg["mult_base"], best_cfg["prefill_scale"], best_cfg["repulse_scale"])
+    return {"selected": best_cfg, "diagnostics": diagnostics}

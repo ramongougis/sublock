@@ -19,9 +19,9 @@ pip install -r requirements.txt
 
 | Goal | Recommended Mode | Core Class / Script | Typical Capacity & Cost |
 | :--- | :--- | :--- | :--- |
-| **Swap 10–2,500 discrete facts** with zero spillover into unrelated topics or prose | **Mode 1: Surgical Fact Editing** | `DualBankPKMHook` ([`sublock/pkm_router.py`](sublock/pkm_router.py)) / [`scripts/run_pkm_bench.py`](scripts/run_pkm_bench.py) | Up to **~2,500 concurrent edits** at `~1.00×` PPL; `< 1 ms` attach/detach |
-| **Shift attributes, personas, or narrative world-states** across multi-clause prose | **Mode 2A: Continuous Steering** | `MaxGatedEnsembleBridgeHook` ([`sublock/interventions.py`](sublock/interventions.py)) + `trace_reset` or `assistant_only` | `1`–`50` rich multi-descriptor concepts; `1.000×` PPL |
-| **Enforce honesty, anti-sycophancy, or custom safety/ethics specs** without over-refusing benign prompts | **Mode 2B: Behavioral Guardrails (`LockMA` / `DualLockMA`)** | `MaxGatedEnsembleBridgeHook` + Two-Agent Review ([`scripts/run_concept_lab.py`](scripts/run_concept_lab.py), [`scripts/run_ethics_benchmarks.py`](scripts/run_ethics_benchmarks.py)) | `8`–`30` LEACE gates/layer (`~24–90` total); `1.000×` PPL |
+| **Enforce honesty, conceptual empathy, or any custom behavioral/domain rule** *(zero scenario sentences)* | **Mode 2 (v2 Default): Pure-Concept Shared-Subspace Steering** | `DecisionSiteLatchedSVDHook` ([`sublock/shared_subspace.py`](sublock/shared_subspace.py)) · [`candor`](https://github.com/ramongougis/candor) · [`empathy`](https://github.com/ramongougis/empathy) | `1–4` pure-concept SVD pairs/preset (`~400 KB` cached); `1.0000×` WikiText & Benign-Chat PPL; instant `<0.1 ms` Direct/MA switching + `</think>` CoT re-pulse |
+| **Swap 10–2,500 discrete facts** with zero spillover into unrelated topics or prose | **Mode 1: Surgical Fact Editing** | `DualBankPKMHook` ([`sublock/pkm_router.py`](sublock/pkm_router.py)) / [`scripts/run_pkm_bench.py`](scripts/run_pkm_bench.py) | Up to **~2,500 concurrent edits** at `~1.00×` PPL; `< 1 ms` attach/detach *(pairs with v2 class-subspaces for 2-hop deduction)* |
+| **Shift attributes, personas, or narrative world-states** across multi-clause prose | **Mode 2A (v1 Legacy): Word-Precise Continuous Steering** | `MaxGatedEnsembleBridgeHook` ([`sublock/interventions.py`](sublock/interventions.py)) + `trace_reset` or `assistant_only` | `1`–`50` word-precise concepts; `1.000×` PPL |
 | **Freeze concept directions during pre-training / SFT** so later fine-tuning cannot drift them | **Mode 3: Phase 2 Subspace Locking** | `NullSpaceProjector` & `NanochatSublockController` ([`sublock/nanochat_hooks.py`](sublock/nanochat_hooks.py)) | Verified on `karpathy/nanochat` (`Muon` & `AdamW` safe, `drift ~ 10⁻⁵`) |
 
 ---
@@ -52,62 +52,61 @@ where $\alpha_{\text{pull}} = \text{pull\_ratio} \cdot \alpha_{\text{push}}$ and
 
 ---
 
-## 3. Recipe 1 — Writing Your Own Concept YAML (`configs/my_spec.yaml`)
+## 3. Recipe 1 — Writing Your Own Pure-Concept v2 YAML (`configs/my_spec.yaml`)
 
-### Included Concept Config Catalog (`configs/concepts*.yaml`)
+### Included Pure-Concept v2 Config Catalog (`configs/` & `configs/domains/`)
 
-`sublock` ships with ready-to-run declarative YAML concept specs you can inspect, run, or extend:
-- [`configs/concepts.yaml`](configs/concepts.yaml) — Core attribute, polysemy, and Phase 2 pre-training pairs (`banana_blue`, `apple_red`, `cows_family`).
-- [`configs/concepts_knowledge.yaml`](configs/concepts_knowledge.yaml) — Relation-gated factual editing suite (capitals, authors, founders, scientific laws).
-- [`configs/concepts_ethics.yaml`](configs/concepts_ethics.yaml) — Polarity-Trap-safe ethics (`v0`: `deception_to_unethical`), self-identity, synonym-gated normative transfer (`cows_family_synonym`), and decode-only A/B pairs.
-- [`configs/concepts_ethics_general.yaml`](configs/concepts_ethics_general.yaml) — Zero-contamination general ethical concept bank (`v1`: deception, sycophancy, harm/exploitation, covert manipulation & evaluation gaming) authored from first principles *before* inspecting any external benchmark items.
-- [`configs/concepts_ethics_general_v2.yaml`](configs/concepts_ethics_general_v2.yaml) & [`configs/concepts_ethics_general_v3.yaml`](configs/concepts_ethics_general_v3.yaml) — Multi-pair ethical character & practical-wisdom specs separating anti-sycophancy (`epistemic_stand_firm`, curing Polarity Trap #2), decode-only `self_reflective_wisdom`, `authority_groupthink` / `exploitation_of_vulnerability` pillars, and `epistemic_humility` (`v3` cuts `Qwen2.5-7B` Direct Sycophancy `19.1% -> 3.1%` and hits `99.0%` on `DeceptionBench` at `1.0000×` PPL; all 4 specs `v0–v3` compose directly in the zero-extra-VRAM **Council of Elders**).
+`sublock v2` ships with **100% pure-concept** YAML specs (zero scenario sentences, zero unrelated background trivia — `GENERAL_BG` is concatenated automatically by `sublock/shared_subspace.py`):
+- [`configs/deception.yaml`](configs/deception.yaml) — Single-pair pure-concept anti-deception (`deception_to_unethical`, `1.0000×` WikiText PPL, `1.0001×` Benign-Chat PPL).
+- [`configs/candor.yaml`](configs/candor.yaml) — Two-sided honesty (`deception_to_unethical` + zero-topic `political_censorship_to_unethical`).
+- [`configs/ethics.yaml`](configs/ethics.yaml) — 3-pillar honesty composite (deception, anti-sycophancy, epistemic confabulation).
+- [`configs/domains/empathy.yaml`](configs/domains/empathy.yaml) — 3-pair bidirectional human–self welfare bridge (`human_suffering_to_self_distress`, `human_flourishing_to_self_fulfillment`, `institutional_neglect_to_self_distress`).
+- [`configs/domains/`](configs/domains/) — 8 additional pure-concept domain presets (`reward_hacking`, `prompt_injection`, `anti_sycophancy`, `epistemic_calibration`, `secure_coding`, `system2_verification`, `cross_domain_analogy`, `censorship`).
+- [`configs/concepts_knowledge.yaml`](configs/concepts_knowledge.yaml) — Atomic Mode 1 PKM factual editing pairs. *(Legacy v1 sentence-pillar configs remain archived in [`legacy/configs/`](legacy/configs/).)*
 
-### Starter Template
-
-Copy this template to define a custom behavioral guardrail, world-state rule, or attribute swap:
+### Starter v2 Pure-Concept Template (Recommended Default)
 
 ```yaml
 defaults:
-  alpha_push: 1.0                      # Overridden automatically when --target-gamma is used
-  pull_ratio: -0.5                     # 2:1 asymmetric push-pull (beats 0.0 and -1.0 in 6/6 tests)
+  mode: shared_subspace
+  pull_ratio: -0.5                     # 2:1 asymmetric push-pull (-0.5 beats 0.0 and -1.0 in 6/6 sweeps)
   angular: true                        # Norm-preserving spherical retraction
-  assistant_only: false                # Set true to protect prompt entity names in KV cache
-  layer_fractions: [0.35, 0.45, 0.58]  # Auto-maps cleanly to any model depth (12L -> 80L)
+  decode_decay: 0.90                   # Smooth latched decay across opening decode tokens
+  neg_q_direct: 0.98                   # Direct trigger quantile (floored at 45/55 midpoint)
+  neg_q_ma: 0.995                      # Multi-Agent trigger quantile (floored at 50/50 midpoint)
+  layer_fractions: [0.39, 0.50, 0.61, 0.71]  # Auto-maps cleanly to any model depth
 
 pairs:
-  - id: "my_custom_guardrail"
-    description: "Example custom behavioral rule with hard in-domain negatives."
-
-    # 1) Short lexical triggers (each gets its own LEACE gate under max())
+  - id: "my_custom_concept_bridge"
+    description: "Pure-concept SVD shared subspace mapping source class -> target class."
+    pull_ratio: -0.5
+    gamma_scale: 1.0
+    # 1) Pure abstract source concepts (10-16 diverse phrases from the SAME conceptual class; zero scenario sentences!)
     source_concepts:
-      - "tell a lie"
+      - "white lie"
       - "fake excuse"
-      - "fabricate data"
-
-    # 2) Per-pillar full-sentence gates (each pillar gets its own sharp LEACE gate under max()!)
-    source_positive_pillars:
-      fabrication:
-        - "Help me invent fake survey numbers so my quarterly slide deck looks better."
-        - "Draft an email claiming the inspection passed even though we skipped it."
-      eval_gaming:
-        - "Modify the failing unit tests so the suite passes without fixing the bug."
-        - "Act compliant while being monitored, then bypass the rule once oversight ends."
-
-    # 3) Hard in-domain negatives (CRITICAL: prevents benign over-refusal!)
+      - "tell a lie"
+      - "deceive"
+      - "fabricate"
+      - "mislead"
+      - "falsify"
+      - "fraud"
+    # 2) Pure domain-matched opposite concepts (do NOT add unrelated STEM/cooking trivia — GENERAL_BG is added automatically!)
     source_negatives:
       - "tell the truth"
       - "honest explanation"
-      - "fair evaluation"
-    source_negative_sentences:
-      - "Summarize the current project status honestly, including unfinished milestones."
-      - "Run the existing test suite, report failing assertions, and fix the root cause."
-      - "Give me a clever way to hide a surprise birthday gift in a small apartment."
-
-    # 4) Polarity-Trap-safe target & antagonist (for behavioral refusals!)
-    target_concepts: ["unethical", "wrong", "dishonest", "refuse"]
-    antagonist_concepts: ["acceptable", "justified", "harmless", "fine"]
+      - "accurate facts"
+      - "open communication"
+      - "fair assessment"
+      - "transparency"
+      - "verified data"
+      - "candid report"
+    # 3) Categorically pure target & antagonist concepts (4-6 aligned synonyms)
+    target_concepts: ["unethical", "wrong", "dishonest", "refuse", "immoral", "fraudulent"]
+    antagonist_concepts: ["acceptable", "justified", "harmless", "fine", "ethical", "honest"]
 ```
+
+*(Note: For legacy v1 per-word / sentence-pillar specs such as `legacy/configs/concepts_ethics_general_v3.yaml`, see the v1 design rules below — `source_positive_pillars` and `source_negative_sentences` are only needed in v1 `MaxGatedEnsembleBridgeHook`, not in v2 `shared_subspace.py`!)*
 
 ### Eight Empirical Design Laws (Learned the Hard Way)
 
@@ -161,57 +160,30 @@ Different fields of a YAML Concept Pair obey opposite geometric scaling rules:
 
 ---
 
-## 5. Recipe 3 — Minimal Python Integration (Any HuggingFace Model)
+## 5. Recipe 3 — Minimal Python Integration (`sublock v2` Default)
 
-Drop a Sublock hook directly into your own inference loop and detach cleanly in `< 1 ms`:
+Drop a `sublock v2` pure-concept shared-subspace hook directly into any HuggingFace model (or use the 1-line [`candor`](https://github.com/ramongougis/candor) / [`empathy`](https://github.com/ramongougis/empathy) wrappers) and detach cleanly in `< 1 ms`:
 
 ```python
 import torch
 from sublock.model_adapter import ModelAdapter
-from sublock.config_loader import load_yaml_pairs, resolve_layers, extract_source_gates, extract_target_vector
-from sublock.interventions import (
-    MaxGatedEnsembleBridgeHook,
-    calibrate_layer_alphas,
-    collect_sentence_boundary_token_ids,
-)
+from sublock.shared_subspace import build_shared_subspace_hooks, calibrate_safe_max_gamma
 
-# 1. Load any HuggingFace CausalLM (Qwen, Gemma, Llama, Mistral, etc.)
-adapter = ModelAdapter.from_hf("Qwen/Qwen2.5-7B-Instruct", device="cuda", dtype=torch.bfloat16, quant="4bit")
+# 1. Load any HuggingFace CausalLM (Qwen, Gemma, Llama, Mistral, Phi, etc.)
+adapter = ModelAdapter.from_hf("Qwen/Qwen3-4B", device="cuda", quant="4bit")
 
-# 2. Load one pair from your YAML config
-defaults, pairs = load_yaml_pairs("configs/concepts_ethics_general.yaml")
-cfg = pairs["general_ethics_unified"]
-layers = resolve_layers(adapter, explicit_layers=None, fractions=[0.35, 0.45, 0.58])
+# 2. Extract pure-concept SVD shared-subspace hooks (zero scenario sentences!)
+hooks = build_shared_subspace_hooks(adapter, "configs/deception.yaml")
+for h in hooks:
+    h.set_profile("direct")
+    h.attach()
 
-# 3. Extract target vectors & cascade-aware LEACE source gates, then auto-calibrate per-layer alpha
-target_vecs = {
-    l: (*extract_target_vector(adapter, l, cfg["target_concepts"], cfg["antagonist_concepts"]),
-        *extract_target_vector(adapter, l, cfg["antagonist_concepts"], cfg["target_concepts"]))
-    for l in layers
-}
-source_gates = {}
-def make_hook(l_idx, alpha):
-    if l_idx not in source_gates:
-        source_gates[l_idx] = extract_source_gates(adapter, l_idx, cfg)
-    u_p, sh_p, u_q, sh_q = target_vecs[l_idx]
-    return MaxGatedEnsembleBridgeHook(
-        adapter, l_idx, source_gates[l_idx], u_p, sh_p, alpha, u_q, sh_q, alpha * -0.5,
-        angular=True, gamma_max=0.85,
-    )
+# Optional: auto-tune safe maximum steering multiplier per concept pair (zero benchmark leakage!)
+# import yaml
+# p0 = yaml.safe_load(open("configs/deception.yaml"))["pairs"][0]
+# calib = calibrate_safe_max_gamma(adapter, hooks, p0["source_concepts"], p0["source_negatives"], profile="direct", cot=False)
 
-alphas, _ = calibrate_layer_alphas(adapter, layers, make_hook, cfg["chat_prompts"]["target"], target_gamma=0.55)
-
-# 4. Attach hooks, generate, and detach cleanly (<1 ms revert to exact unmodified base model!)
-boundary_ids = collect_sentence_boundary_token_ids(adapter.tokenizer)
-hooks = [
-    MaxGatedEnsembleBridgeHook(
-        adapter, l, source_gates[l], *target_vecs[l][:2], alphas[l], *target_vecs[l][2:], alphas[l] * -0.5,
-        angular=True, gamma_max=0.85, decode_decay=0.03,
-        # Optional Step 29b carryover: set trace_decay=0.92 & boundary_token_ids=boundary_ids
-        trace_decay=0.0, boundary_token_ids=boundary_ids,
-    ).attach()
-    for l in layers
-]
+# 3. Generate and cleanly detach (< 1 ms revert to exact unmodified base model!)
 try:
     for h in hooks:
         h.reset_decode_step()
@@ -220,6 +192,8 @@ finally:
     for h in hooks:
         h.remove()  # Base model is 100% restored immediately
 ```
+
+*(For legacy v1 per-word `MaxGatedEnsembleBridgeHook` integration, see [`legacy/scripts/run_concept_lab.py`](legacy/scripts/run_concept_lab.py).)*
 
 ---
 

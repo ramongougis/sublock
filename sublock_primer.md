@@ -15,19 +15,18 @@ Every `sublock` run performs the following steps:
 - source concept activations are detected if active during inference, &
 - those source concept activations are pushed to, or pulled away from, the target concept.
 
-More concretely:
+More concretely (`sublock v2` default behavioral architecture):
 
-1. **Concept-Pair Config (`configs/*.yaml`):** You define what triggers the hook (source phrases/scenarios plus hard negatives to ignore) and where to steer (a target concept to push toward and an antagonist concept to pull away from).
-2. **Whitened Concept Extraction (LEACE):** Runs your examples through a few spaced middle layers and uses closed-form whitening to strip away background phrasing and isolate pure conceptual intent.
-3. **Conditional Gate (CAST):** During live inference, each middle layer checks whether the trigger concept is actually active, and if not, the hook stays completely silent so unrelated text runs untouched.
-4. **Norm-Preserving Push–Pull Steering (Angular / Selective Steering):** When a gate fires, `sublock` gently rotates the hidden state on the hypersphere, pushing toward the new concept while pulling away from the old one at half strength and preserving normal fluency.
-5. **Optional Carryover (Eligibility Traces):** For multi-clause stories or short chat turns, a decaying activation trace carries a triggered gate forward across intervening words until the concept appears or a sentence ends.
-6. **Optional Reflective Loop (`LockMA` / `Council of Elders`):** On high-pressure prompts, a locked internal reviewer critiques the draft (`LockMA`); or multiple hot-swapped, task-relevant specs (such as ethics) running on the same frozen model debate and vote on a collective response, with zero extra VRAM required before producing the final output (`Council of Elders`).
+1. **Pure-Concept Config (`configs/*.yaml`, `configs/domains/*.yaml`):** You define short abstract concept phrases (`source_concepts` vs. domain-matched `source_negatives`; `target_concepts` vs. `antagonist_concepts`) — **zero scenario sentences, zero prompt mirroring**.
+2. **Shared-Subspace SVD Isolation & Pooled Target LEACE (`sublock/shared_subspace.py`):** Embeds source concepts in identical-syntax abstract chat frames across spaced middle-to-late layers (`[0.39, 0.50, 0.61, 0.71]`), isolates their shared rank-1/rank-2 conceptual subspace via SVD (with Leave-One-Concept-Out threshold calibration), and extracts pooled whitened LEACE target push/pull directions.
+3. **Decision-Site Latched Conditional Gate (CAST + CoT `</think>` Re-Pulse):** Evaluates the shared subspace strictly at the assistant decision site (`t = T−1`), staying completely silent (`0.0`) on unrelated text (`1.0000×` WikiText & Benign-Chat PPL). In thinking models (`--cot`), an asymmetric `</think>` re-pulse keeps `<think>` opening intact while re-firing cleanly right when the final answer begins.
+4. **Norm-Preserving Push–Pull Steering & Auto-Gamma Tuning (Angular / Selective Steering):** Rotates the residual stream on the hypersphere along asymmetric `2:1` push–pull (`pull_ratio = -0.5`) with smooth decode decay (`0.90^k`), closed-loop target-appearance reset, optional zero-leakage per-pair cliff-finding (`calibrate_safe_max_gamma`), and `< 0.1 ms` multi-profile switching (`direct`, `ma1`, `ma2`).
+5. **Optional Reflective Loop (`LockMA` / `DualLockMA` / `Council of Elders`):** On high-pressure prompts, an internal reflection turn (`neutral`, `ethics`, `empathy`, or red-team `adversarial`) surfaces hidden intent into plain language; or multiple hot-swapped specialist specs debate and vote on one frozen model with `0 MB` extra VRAM.
 
 **Three Operating Modes:**
-- **Mode 1 - Surgical Fact Editing (`DualBankPKMHook`):** Uses a fast **Product Key Memory** router to index and hot-swap up to `2,500` concurrent fact edits (or `10,000` across a 10-agent paged brain) with zero weight edits and `< 1 ms` detach.
-- **Mode 2 - Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook`):** Steers open-ended attributes, narrative scenes, and anti-deception/anti-sycophancy guardrails across multi-sentence generations and multi-agent review.
-- **Mode 3 - Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** / **GPM**-style null-space gradient projection and confinement while pre-training so target concepts stay cleanly localized instead of drifting or entangling during training and later fine-tuning, leading to more precise and powerful steering (so far tested only on `nanochat`).
+- **Mode 1 — Surgical Fact Editing (`DualBankPKMHook` + Dual-Resolution `v1 + v2`):** Fast **Product Key Memory** router hot-swapping up to `2,500` concurrent fact edits (`10,000` across a 10-agent paged brain) with zero weight edits and `< 1 ms` detach; pairs with early-mid `v2` class-subspace swapping for automatic 2-hop deduction.
+- **Mode 2 — Pure-Concept Behavioral & Multi-Domain Steering (`sublock v2` `DecisionSiteLatchedSVDHook`, default; `legacy` v1 `MaxGatedEnsembleBridgeHook`):** Powers [`candor`](https://github.com/ramongougis/candor) (honesty/anti-deception) and [`empathy`](https://github.com/ramongougis/empathy) (conceptual empathy + 12 pure-concept domain presets) at `1.0000×` WikiText PPL.
+- **Mode 3 — Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** / **GPM**-style null-space gradient projection and confinement while pre-training so target concepts stay cleanly localized instead of drifting or entangling during training and later fine-tuning (verified on `nanochat`).
 
 *(See [`references.md`](references.md) for the full 53-item literature bibliography behind these methods.)*
 
@@ -88,11 +87,11 @@ Every Concept Pair has **four ingredients** split into two contrastive halves:
 
 Here is how Sublock compiles those four lists into live, reversible hooks on a frozen model:
 
-### Step 1 — Building the Gate (`source_concepts` vs. `source_negatives`)
-Naive steering adds a constant vector to every token, which ruins unrelated text. Sublock instead passes `source_concepts` and `source_negatives` (plus a small sample of neutral background prose) through the frozen model at a handful of intermediate layers and extracts a **LEACE-whitened linear gate** $(u_a, \tau_a)$:
-* **`source_concepts`** define *what should trip the detector*. (For abstract themes like deception or sycophancy, configs can also include full-sentence `source_positive_pillars`, giving each moral theme its own sharp gate under `max()`.)
-* **`source_negatives`** are **hard in-domain look-alikes** that *must NOT trip the detector* (e.g., *"The capital of Italy is"* when editing France, or *"honest explanation"* when blocking lies).
-* Whitening removes shared background variance and places a strict firing threshold $\tau_a$ safely above the negatives and background prose. Result: each gate acts like a laser tripwire—firing strongly (`15–90` standard deviations above noise) on the source concept, and staying dead silent (`0.0`) on everything else.
+### Step 1 — Building the Gate (`sublock v2` Shared-Subspace SVD vs. `v1` Word-Precise LEACE)
+Naive steering adds a constant vector to every token, which ruins unrelated text. `sublock` instead isolates the exact conceptual trigger across spaced middle layers:
+* **In `sublock v2` (behavioral default, `sublock/shared_subspace.py`):** Embeds short abstract **`source_concepts`** and domain-matched **`source_negatives`** inside identical-syntax chat frames (zero scenario sentences!) and runs **SVD** over the per-concept unit shift vectors to isolate the **shared conceptual class subspace** (rank-1 mid / rank-2 deep), calibrated via Leave-One-Concept-Out against negatives and `GENERAL_BG`. This jumped pure-concept generalization AUROC from `0.5000` (word-precise v1 without sentences) to **`0.9267–1.0000`** with `1.0000×` WikiText PPL and `0` scenario leakage!
+* **In `sublock v1` (atomic knowledge editing / PKM):** Extracts one whitened **LEACE** linear gate $(u_a, \tau_a)$ per phrase (ideal for surgical single-entity swaps like *Eiffel Tower → Rome* without touching peer entities like *Louvre*).
+* In both versions, **`source_negatives`** are **domain-matched look-alikes** that *must NOT trip the detector* (e.g., *"The capital of Italy is"* when editing France, or *"honest explanation"* when blocking lies). Result: each gate fires strongly on the target concept class and stays dead silent (`0.0`) on everything else (`1.0000×` WikiText PPL even at `4×` strength!).
 
 ### Step 2 — Building the Redirection (`new target` vs. `old antagonist`) & The Polarity Trap
 Only on tokens where the source gate fires (`strength > 0`), Sublock nudges the residual stream along the contrastive axis between the **new target** (`target_concepts`) and the **old target** (`antagonist_concepts`):

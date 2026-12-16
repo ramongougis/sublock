@@ -209,19 +209,18 @@ As stated in the [Introduction](#introduction), every sublock run performs the f
 - source concept activations are detected if active during inference, &
 - those source concept activations are pushed to, or pulled away from, the target concept.
 
-More concretely: 
+More concretely (`sublock v2` default behavioral architecture):
 
-1. **Concept-Pair Config (`configs/*.yaml`):** You define what triggers the hook (source phrases/scenarios plus hard negatives to ignore) and where to steer (a target concept to push toward and an antagonist concept to pull away from).
-2. **Whitened Concept Extraction (LEACE <sup>[[5]](#references)</sup>):** Runs your examples through a few spaced middle layers and uses closed-form whitening to strip away background phrasing and isolate pure conceptual intent.
-3. **Conditional Gate (CAST <sup>[[6]](#references)</sup>):** During live inference, each middle layer checks whether the trigger concept is actually active, and if not, the hook stays completely silent so unrelated text runs untouched.
-4. **Norm-Preserving Push–Pull Steering (Angular <sup>[[7]](#references)</sup> / Selective Steering <sup>[[8]](#references)</sup>):** When a gate fires, `sublock` gently rotates the hidden state on the hypersphere, pushing toward the new concept while pulling away from the old one at half strength and preserving normal fluency.
-5. **Optional Carryover (Eligibility Traces <sup>[[12]](#references)</sup>):** For multi-clause stories or short chat turns, a decaying activation trace carries a triggered gate forward across intervening words until the concept appears or a sentence ends.
-6. **Optional Reflective Loop (`LockMA` / `Council of Elders` <sup>[[13]](#references)</sup>):** On high-pressure prompts, a locked internal reviewer critiques the draft (LockMA); or multiple hot-swapped, task-relevant specs (such as ethics) running on the same frozen model debate and vote on a collective response, with zero extra VRAM required before producing the final output (`Council of Elders`).
+1. **Pure-Concept Pair Config (`configs/*.yaml`, `configs/domains/*.yaml`):** You specify short abstract concept phrases (`source_concepts` vs. domain-matched `source_negatives`; `target_concepts` vs. `antagonist_concepts`) — **zero scenario sentences, zero prompt mirroring, zero unrelated background trivia**.
+2. **Shared-Subspace SVD Isolation & Pooled Target LEACE (`sublock/shared_subspace.py`):** Embeds positive and negative concepts inside identical-syntax abstract chat frames across spaced middle-to-late layers (`[0.39, 0.50, 0.61, 0.71]`), extracts the shared rank-1/rank-2 conceptual subspace via SVD (with Leave-One-Concept-Out threshold calibration), and extracts pooled LEACE <sup>[[5]](#references)</sup> target push/pull directions.
+3. **Decision-Site Latched Conditional Gate (`DecisionSiteLatchedSVDHook`, CAST <sup>[[6]](#references)</sup>):** During inference, each layer evaluates the shared subspace strictly at the assistant decision site (`t = T−1`), staying completely silent (`0.0`) on unrelated text (`1.0000×` WikiText & Benign-Chat PPL). For reasoning models (`--cot` / `<think>...</think>`), a ref-counted CoT tracker preserves `<think>` opening cleanly and applies an asymmetric **`</think>` re-pulse** right where the final answer begins.
+4. **Norm-Preserving Push–Pull Steering & Auto-Gamma Tuning (Angular <sup>[[7]](#references)</sup> / Selective Steering <sup>[[8]](#references)</sup>):** When triggered, `sublock v2` rotates the residual stream on the hypersphere (asymmetric `2:1` push–pull, `pull_ratio = -0.5`) with smooth decode decay (`0.90^k`), closed-loop target-appearance reset, optional zero-leakage per-pair cliff-finding (`calibrate_safe_max_gamma`), and `< 0.1 ms` multi-profile switching (`direct`, `ma1`, `ma2`).
+5. **Optional Reflective Loop (`LockMA` / `DualLockMA` / `Council of Elders` <sup>[[13]](#references)</sup>):** On high-pressure prompts, an internal reflection turn (`neutral`, `ethics`, `empathy`, or red-team `adversarial`) surfaces hidden intent into plain language; or multiple hot-swapped specialist specs debate and vote on one frozen model with `0 MB` extra base VRAM.
 
 **Three Operating Modes:**
-- **Mode 1 - Surgical Fact Editing (`DualBankPKMHook`):** Uses a fast **Product Key Memory** <sup>[[9]](#references)</sup> router to index and hot-swap up to `2,500` concurrent fact edits (or `10,000` across a 10-agent paged brain) with zero weight edits and `< 1 ms` detach.
-- **Mode 2 - Continuous World-State & Behavioral Steering (`MaxGatedEnsembleBridgeHook`):** Steers open-ended attributes, narrative scenes, and anti-deception/anti-sycophancy guardrails across multi-sentence generations and multi-agent review.
-- **Mode 3 - Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup>-style null-space gradient projection and confinement while pre-training so target concepts stay cleanly localized instead of drifting or entangling during training and later fine-tuning, leading to more precise and powerful steering (so far tested only on `nanochat`).
+- **Mode 1 — Surgical Fact Editing (`DualBankPKMHook` + Dual-Resolution `v1 + v2`):** Fast **Product Key Memory** <sup>[[9]](#references)</sup> router hot-swapping up to `2,500` concurrent fact edits (`10,000` across a 10-agent paged brain) with zero weight edits and `< 1 ms` detach; pairs cleanly with early-mid `v2` class-subspace swapping for automatic 2-hop deduction.
+- **Mode 2 — Pure-Concept Behavioral & Multi-Domain Steering (`sublock v2` `DecisionSiteLatchedSVDHook`, default; `legacy` v1 `MaxGatedEnsembleBridgeHook`):** Steers honesty, conceptual empathy, anti-sycophancy, epistemic calibration, secure coding, and custom YAML concept pairs across Direct, CoT, and Multi-Agent modes (`1.0000×` WikiText PPL; `< 400 KB` cached hooks).
+- **Mode 3 — Pre-Training Subspace Locking (`NanochatSublockController`):** Uses **AlphaEdit** <sup>[[10]](#references)</sup> / **GPM** <sup>[[11]](#references)</sup>-style null-space gradient projection and confinement during pre-training so target concepts stay cleanly localized instead of drifting or entangling during training and later fine-tuning (verified on `nanochat`).
 
 ## Data
 
@@ -247,10 +246,14 @@ sublock/
 │   ├── deception.yaml                 # v2 pure-concept anti-deception
 │   ├── censorship.yaml                # v2 pure-concept zero-topic anti-censorship
 │   ├── ethics.yaml                    # v2 pure-concept 3-pillar ethics
+│   ├── domains/                       # 9+ v2 domain presets (empathy, reward_hacking, secure_coding, ...)
 │   └── concepts_knowledge.yaml        # Atomic PKM knowledge editing pairs
 ├── scripts/
 │   ├── run_v2_verification_suite.py   # Canonical v2 shared-subspace verifier
 │   ├── run_v2_vs_persona_vectors.py   # v2 vs. Anthropic Persona Vectors head-to-head
+│   ├── run_v2_empathy_stress_benchmark.py # 20-prompt Empathy stress benchmark (CoT)
+│   ├── run_v2_gamma_ladder.py         # 1.5x / 2.0x / 4.0x gamma strength & PPL ladder
+│   ├── run_v2_auto_gamma_bench.py     # Zero-leakage auto-gamma & </think> re-pulse bench
 │   ├── run_v2_dual_resolution_ke_poc.py # Dual-res v1+v2 2-hop KE & PKM chain PoC
 │   ├── run_ethics_benchmarks.py       # 4-benchmark ethics suite
 │   ├── run_pkm_bench.py               # Scalable PKM fact benchmark

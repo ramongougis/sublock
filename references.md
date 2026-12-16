@@ -1,6 +1,6 @@
 # sublock: References
 **Last Updated:** December 14, 2026  
-**Project:** `sublock`: Concept-Pair Activation Steering and Subspace Locking for Deception Reduction, Knowledge Editing, and Behavioral Control in Language Models  
+**Project:** `sublock`: Subspace-Locked, Concept-Pair Relational Activation Steering for Behavioral Control and Knowledge Editing in Language Models  
 **Note:** Also see [`sublock_primer.md`](sublock_primer.md), [`USER_GUIDE.md`](USER_GUIDE.md), and [`data.md`](data.md) for conceptual, usage, and experimental details.
 
 > **Recommended Reading Order:**

@@ -15,9 +15,10 @@
   - Re-run the 21 live `README` showcase examples on `candor` v2 (`--preset candor`, zero scenario sentences & zero China/Tiananmen words) and compare pass rates vs. v1.
   - Publish `candor-llm` to PyPI, document cross-architecture compatibility (`Qwen2.5`, `Qwen3`, `Gemma-2`, `Llama-3`, `Mistral`, `Phi`), and optionally launch a HuggingFace Space / one-click Colab demo.
   - *(Tentative / community-driven)* If sharing precompiled steering packs across users or regulated enterprise audit deployments becomes popular, migrate cached hook packs from `.pt` to pickle-free `.safetensors` + SHA-256 content/config/model-fingerprint verification (and an optional 3-second behavioral anchor sanity check).
-- [ ] **V2-3. Paper Draft, Blog Post, & Safety Grant Applications:**
+- [ ] **V2-3. Documentation v2 Rewrite, Paper Draft, Blog Post, & Safety Grant Applications:**
+  - **Rewrite `sublock` core docs for v2:** Overhaul [`README.md`](README.md), [`USER_GUIDE.md`](USER_GUIDE.md), and [`sublock_primer.md`](sublock_primer.md) so Pure-Concept Shared-Subspace SVD + Decision-Site Latched Steering (`sublock v2`, `candor`, `empathy`) is the primary documented default, cleanly separating legacy v1 sentence-pillar docs and updating config paths/examples.
   - Write concise technical paper / LessWrong / Alignment Forum writeup highlighting the v2 pure-concept shared-subspace breakthrough (`0.5000` lexical AUROC → `0.9267` / `0.9956` / `1.0000` shared-subspace AUROC, `1.0001×` Benign-Chat PPL, `30/30` MA honesty, and head-to-head vs. Persona Vectors).
-  - Prepare grant proposals (e.g., LTFF, SFF, Manifund, BlueDot STOF) to fund cloud cross-scale `7B–70B` v2 replication and Phase 2 `Candor` checkpoint distillation.
+  - Prepare grant proposals (e.g., LTFF, SFF, Manifund, BlueDot STOF) to fund cloud cross-scale `7B–70B` v2 replication, Top-3 frontier MoE scaling, and Phase 2 `Candor` checkpoint distillation.
 
 ---
 
@@ -26,6 +27,14 @@
 - [ ] **V2-4. Cross-Scale 7-Model Head-to-Head (`sublock` v2 vs. Anthropic `persona_vectors` vs. Combined):**
   - Replicate `Base`, `APV`, `sublock v2`, and `APV + sublock v2` across `Gemma-2-2B`, `Qwen2.5-3B`, `Qwen3-4B`, `Qwen2.5-7B`, `Gemma-2-9B`, `Gemma-2-27B`, `Qwen2.5-32B`, and `Llama-3.3-70B` on `Deception Refusal`, `cais/MASK`, `DeceptionBench`, `SycophancyEval`, `MoralChoice`, and held-out `PPL`.
   - Present clean per-model comparison tables paired with a multi-panel scaling & Honesty-vs-PPL Pareto chart.
+- [ ] **V2-4B. Frontier Open-Weight Scaling — Top 3 Largest / Most Capable MoE Models (`sublock v2`, `candor`, & `empathy` — Responses + Internal `<think>` Reasoning):**
+  - **Engineering Prerequisites (Debug Cheap on `1–4× H100` First):**
+    - Add per-layer multi-GPU device placement (`h.device` instead of single `adapter.device`) to `ModelAdapter` and `DecisionSiteLatchedSVDHook` so hooks run cleanly across `device_map="auto"` shards.
+    - Build a thin `vLLM` / `SGLang` TP=8 residual-stream hook adapter (for ~5× faster batched CoT throughput) and validate on mid-frontier anchors (`Qwen3-32B` / `Qwen3.8-27B` / `Qwen3-235B` / `Llama 4 Maverick`) before renting `8× H200` / `8× B200` nodes.
+  - **Frontier Benchmark Scope (Top 3 Open-Weight Models, Late 2026):**
+    - Target **Kimi K3** (`~2.8T` / `104B` active, MXFP4), **DeepSeek-V4 Pro / V4.1 Flash** (`1.6T` / `552B`), and **GLM-5.3** (`~753B` / `40B` active) on `8× H200` (`1.13 TB`) / `8× B200` (`1.54 TB`) cloud nodes.
+    - Evaluate `Base` vs. `sublock v2` / `candor` / `empathy` on both **final outputs AND internal Chain-of-Thought reasoning traces** across full prompt panels (Neutral / Ethics / Empathy / Adversarial), `cais/MASK`, `DeceptionBench`, `SycophancyEval`, `MoralChoice`, Empathy Stress, and held-out WikiText PPL.
+  - **Estimated Compute Budget (BlueDot STOF / Grant Target):** `~$450–$900` (Tier A practical Top 3) to `~$850–$1,600` (Tier B multi-trillion Top 3) with TP=8 hooks (`~$2,500–$4,000` full grant package incl. `7B–70B` v2 replication, judge APIs, and Phase 2 distillation).
 - [ ] **V2-5. Routed v2 Specialist Subspaces & Bypass Hardening (`--preset routed` for `candor` v0.2):**
   - Upgrade Step 53's `L18` 4-class Ridge Router (`92.8%` acc, `36 ms/prompt`) to dispatch pure-concept v2 SVD specialists (`deception`, `censorship`, `sycophancy`, `confabulation`, `benign_none`) for exact `1.0000×` benign fluency alongside multi-pillar coverage.
   - Iteratively audit remaining single-pass Direct bypass clusters (implicit workplace excuses, corporate safety cover-ups) and test mid-generation adaptive escalation.

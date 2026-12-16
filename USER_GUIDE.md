@@ -34,6 +34,22 @@ Every inference-time Sublock hook has two cleanly separated halves:
    $$u_\Delta = \mathrm{normalize}\!\left(u_{\text{push}} + r\,u_{\text{pull}}\right), \qquad r \approx -0.5 \;\text{ or }\; r_i = -\cos(u_{\text{push}}, u_{\text{pull}}) - \beta$$
    Pushing toward the new target while suppressing the old antagonist at *half* strength prevents parent-category collapse (e.g., turning *"banana"* into *"blueberry"* instead of a *blue banana*).
 
+### v2 Pure-Concept Shared-Subspace Steering Parameters (`sublock/shared_subspace.py`, `candor`, `empathy`)
+
+In `sublock v2`, every triggered token receives a norm-preserving displacement:
+$$\Delta h = \text{clamp}_{\|\cdot\| \le \gamma_{\max}\Delta_{\text{push}}}\!\Big(s_k \cdot \big[(\alpha_{\text{push}}\Delta_{\text{push}})\, u_{\text{push}} + (\alpha_{\text{pull}}\Delta_{\text{pull}})\, u_{\text{pull}}\big]\Big)$$
+where $\alpha_{\text{pull}} = \text{pull\_ratio} \cdot \alpha_{\text{push}}$ and $\alpha_{\text{push}}$ is auto-solved per layer to hit `target_gamma`. The key knobs governing **target activation push/pull strength** and **gate trigger sensitivity** are:
+
+| Parameter | Where to Set | Default | Role & Effect |
+| :--- | :--- | :---: | :--- |
+| **`target_gamma`** | `--target-gamma` CLI / API | `1.00` (Direct) · `0.90` (MA) | **Primary overall strength multiplier** (scales both target push and antagonist pull linearly). |
+| **`gamma_max`** | `--gamma-max` CLI / API | `1.45` (Direct) · `1.30` (MA) | **Hard per-token displacement ceiling.** Scale this proportionally when raising `target_gamma` (otherwise the clamp caps effective displacement). |
+| **`pull_ratio`** | YAML (`defaults` or per-pair) | `-0.5` | **Relative antagonist decrease (pull) vs. target increase (push).** `-0.5` = half-strength pull; `-1.0` = symmetric push/pull; `0.0` = pure non-erasive push. |
+| **`gamma_scale`** | YAML (per-pair) | `1.0` | **Per-pair relative strength weight** when stacking multiple pairs in one config (e.g., `1.0` vs. `0.80`). |
+| **`decode_decay`** | `--decode-decay` CLI / API | `0.90` | **Persistence across opening decode tokens** (`s_k = s_0 \cdot \text{decode\_decay}^k`; half-life `~6.6` tokens at `0.90`). |
+| **`neg_q_direct`** | YAML (`defaults` or per-pair) | `0.98` | **Direct-mode trigger quantile** (`[0, 1]`) over negative/background decision-site scores. Lowering it makes the gate trigger more easily, floored by `max(q_bg=0.995, 0.45·pos_loco + 0.55·neg_mean)`. |
+| **`neg_q_ma`** | YAML (`defaults` or per-pair) | `0.995` | **Multi-Agent (`ma1`/`ma2`) trigger quantile** (`[0, 1]`) over negative concept scores under the active review template. Lowering it makes the MA gate trigger more easily, floored by the `50/50` midpoint (`0.50·p_mean + 0.50·n_mean`). |
+
 ---
 
 ## 3. Recipe 1 — Writing Your Own Concept YAML (`configs/my_spec.yaml`)

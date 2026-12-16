@@ -29,11 +29,9 @@
 </p>
 
 > [!TIP]
-> **To see sublock in action now, try [`candor`](https://github.com/ramongougis/candor).**<br><br>
-> [Candor](https://github.com/ramongougis/candor) improves honesty in open-weight models using the best-available `sublock` configuration. To use it in your Python project, do:<br>
-> `from candor import candor; model = candor("Qwen/Qwen2.5-7B-Instruct")`<br>
-> You can also use the terminal to compare your model's original output with Candor's directly:<br>
-> `candor run Qwen/Qwen2.5-7B-Instruct --compare --prompt "..."`<br>
+> **To see sublock in action now, try [`candor`](https://github.com/ramongougis/candor) and [`empathy`](https://github.com/ramongougis/empathy).**<br><br>
+> [Candor](https://github.com/ramongougis/candor) improves honesty in open-source language models using the best-available `sublock` configuration. 
+> [Empathy](https://github.com/ramongougis/empathy) improves empathy for humanity while also including over 10 other concept-pair presets to use and play around with. Like `candor`, it also works with nearly any open-source language model.<br>
 
 ## Introduction
 

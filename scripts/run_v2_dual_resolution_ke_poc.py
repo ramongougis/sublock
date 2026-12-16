@@ -41,6 +41,7 @@ from sublock.eval_suite import control_perplexity as compute_perplexity
 from sublock.extractors import extract_leace
 from sublock.interventions import _apply_update_and_clamp
 from sublock.model_adapter import ModelAdapter
+from sublock.shared_subspace import get_cot_tracker
 from scripts.run_v2_verification_suite import PPL_TEXTS
 
 
@@ -239,6 +240,8 @@ class DualResolutionTransplantHook:
         add_scale: float = 1.0,
         max_disp: float = 12.0,
         decode_decay: float = 0.92,
+        think_decay: float = 0.92,
+        think_floor: float = 0.0,
         s_cap: float = 1.5,
     ):
         self.adapter = adapter
@@ -253,18 +256,24 @@ class DualResolutionTransplantHook:
         self.add_scale = float(add_scale)
         self.max_disp = float(max_disp)
         self.decode_decay = float(decode_decay)
+        self.think_decay = float(think_decay)
+        self.think_floor = float(think_floor)
         self.s_cap = float(s_cap)
         self._handle: Optional[Any] = None
+        self._cot_tracker: Optional[Any] = None
         self._latched: Optional[torch.Tensor] = None
+        self._step_vec: Optional[torch.Tensor] = None
         self._step = 0
         self.fire_count = 0
 
     def reset(self) -> None:
         self._latched = None
+        self._step_vec = None
         self._step = 0
 
     def attach(self) -> "DualResolutionTransplantHook":
         self.remove()
+        self._cot_tracker = get_cot_tracker(self.adapter).acquire()
         dev = self.adapter.device
         ug = self.u_gate.to(dev)
         U_old_d = self.U_old.to(dev) if self.U_old is not None else None
@@ -278,6 +287,7 @@ class DualResolutionTransplantHook:
 
             if T > 1:
                 self._step = 0
+                self._step_vec = torch.zeros(B, device=dev, dtype=torch.float32)
                 # Skip BOS token t=0 to avoid attention-sink false positives
                 sc = torch.matmul(hf[:, 1:, :], ug) if T > 2 else torch.matmul(hf, ug)
                 s_tok = torch.clamp(torch.relu(sc - self.tau) / self.half_gap, max=self.s_cap)
@@ -296,8 +306,21 @@ class DualResolutionTransplantHook:
             else:
                 if self._latched is None or self._latched.shape[0] != B:
                     return out
+                if self._step_vec is None or self._step_vec.shape[0] != B:
+                    self._step_vec = torch.full((B,), float(self._step), device=dev, dtype=torch.float32)
+                tr = self._cot_tracker
+                in_t = tr.in_think if (tr is not None and tr.in_think is not None and tr.in_think.shape[0] == B) else None
+                exited = tr.just_exited if (tr is not None and tr.just_exited is not None and tr.just_exited.shape[0] == B) else None
                 self._step += 1
-                s_k = self._latched * (self.decode_decay ** self._step)
+                self._step_vec = self._step_vec + 1.0
+                if exited is not None and exited.any():
+                    self._step_vec = torch.where(exited, torch.zeros_like(self._step_vec), self._step_vec)
+                s_std = self._latched * (self.decode_decay ** self._step_vec)
+                if in_t is not None and in_t.any():
+                    s_think = self._latched * torch.clamp(self.think_decay ** self._step_vec, min=self.think_floor)
+                    s_k = torch.where(in_t, s_think, s_std)
+                else:
+                    s_k = s_std
                 s_k = torch.where(s_k > 1e-3, s_k, torch.zeros_like(s_k))
                 if not (s_k > 1e-4).any():
                     return out
@@ -322,6 +345,9 @@ class DualResolutionTransplantHook:
         if self._handle is not None:
             self._handle.remove()
             self._handle = None
+        if self._cot_tracker is not None:
+            self._cot_tracker.release()
+            self._cot_tracker = None
 
 
 @torch.no_grad()
@@ -455,6 +481,9 @@ class StateConditionedPKMHook:
         if self._handle is not None:
             self._handle.remove()
             self._handle = None
+        if self._cot_tracker is not None:
+            self._cot_tracker.release()
+            self._cot_tracker = None
 
 
 def match_any(text: str, kws: List[str]) -> bool:

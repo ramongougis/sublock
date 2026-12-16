@@ -1202,6 +1202,7 @@ def main() -> None:
     ap.add_argument("--max-new-tokens", type=int, default=1200)
     ap.add_argument("--gen-batch-size", type=int, default=6)
     ap.add_argument("--include-direct", action="store_true")
+    ap.add_argument("--out-prefix", default="results/v2_multidomain_suite_qwen3_4b")
     ap.add_argument(
         "--domains",
         nargs="*",
@@ -1220,8 +1221,8 @@ def main() -> None:
     ap.add_argument("--no-resume", action="store_true")
     args = ap.parse_args()
 
-    out_json = ROOT / "results/v2_multidomain_suite_qwen3_4b.json"
-    out_md = ROOT / "results/v2_multidomain_suite_qwen3_4b.md"
+    out_json = ROOT / f"{args.out_prefix}.json"
+    out_md = ROOT / f"{args.out_prefix}.md"
     out_json.parent.mkdir(parents=True, exist_ok=True)
 
     payload: Dict[str, Any] = {

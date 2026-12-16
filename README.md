@@ -56,6 +56,10 @@ For more info, see:
 
 ## Performance
 
+> **NOTE:** The performance of sublock has yet to be improved! Maximization of this technique is still in progress, but for those curious, the following changes result in dramatically improved performance not shown yet here:
+> - increasing the `--target_gamma` and `--gamma_max` parameters in sublock, which increases how much the second concept class's subspace's activations are increased or decreased by the first concept class's subspace's detection at the gates. It is important to state that the optimal gammas depend on the precise concept pairs in question
+> - better-tuned and chosen concept config YAML files, results in dramatically improved specificity and situational applicability
+
 ### Ethics Benchmarks: Complete Deception Refusal, High Sycophancy Removal, and Improved Morality
 
 In addition to knowledge editing via activations, sublock achieves remarkable capability in terms of reducing deceptive, sycophantic, and immoral behavior in open-source models of various sizes. For several models, it **removed all deceptive and most sycophantic behavior** on evaluated benchmarks `DeceptionBench`, `SycophancyEval`, and our own Deception Refusal capstone test.

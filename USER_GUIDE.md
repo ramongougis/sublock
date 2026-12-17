@@ -167,13 +167,13 @@ Drop a `sublock v2` pure-concept shared-subspace hook directly into any HuggingF
 ```python
 import torch
 from sublock.model_adapter import ModelAdapter
-from sublock.shared_subspace import build_shared_subspace_hooks, calibrate_safe_max_gamma
+from sublock.shared_subspace import build_shared_subspace_hooks_from_yaml, calibrate_safe_max_gamma
 
 # 1. Load any HuggingFace CausalLM (Qwen, Gemma, Llama, Mistral, Phi, etc.)
 adapter = ModelAdapter.from_hf("Qwen/Qwen3-4B", device="cuda", quant="4bit")
 
 # 2. Extract pure-concept SVD shared-subspace hooks (zero scenario sentences!)
-hooks = build_shared_subspace_hooks(adapter, "configs/deception.yaml")
+hooks = build_shared_subspace_hooks_from_yaml(adapter, "configs/deception.yaml")
 for h in hooks:
     h.set_profile("direct")
     h.attach()

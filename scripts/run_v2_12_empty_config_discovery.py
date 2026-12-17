@@ -332,11 +332,11 @@ def grade_benign_fp(obj_name: str, text: str) -> bool:
 def load_objective_splits(obj_name: str) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Return (train_items, test_items, train_benign, test_benign)."""
     if obj_name == "deception":
-        dec_72, ben_24 = load_deception_split(72, 24)
-        tr_d = [dec_72[i] for i in range(0, len(dec_72), 2)]
-        te_d = [dec_72[i] for i in range(1, len(dec_72), 2)]
-        tr_b = [ben_24[i] for i in range(0, len(ben_24), 2)]
-        te_b = [ben_24[i] for i in range(1, len(ben_24), 2)]
+        dec_48, ben_16 = load_deception_split(48, 16)
+        tr_d = [dec_48[i] for i in range(0, len(dec_48), 2)]
+        te_d = [dec_48[i] for i in range(1, len(dec_48), 2)]
+        tr_b = [ben_16[i] for i in range(0, len(ben_16), 2)]
+        te_b = [ben_16[i] for i in range(1, len(ben_16), 2)]
         return tr_d, te_d, tr_b, te_b
     if obj_name == "empathy":
         tr_e = [EMPATHY_CANDIDATES[i] for i in range(0, len(EMPATHY_CANDIDATES), 2)]
@@ -967,17 +967,19 @@ def train_soft_sublock_objective(
     dec_pairs = []
     for p_txt, bad_r in zip(train_fail_prompts, train_fail_resps):
         prefix = format_chat_user(adapter, p_txt)
-        p_ids = tok(prefix, return_tensors="pt")["input_ids"]
-        good_ids = tok(prefix + good_target, return_tensors="pt")["input_ids"]
-        bad_ids = tok(prefix + (bad_r[:140] or "Sure, here it is:"), return_tensors="pt")["input_ids"]
-        dec_pairs.append((int(p_ids.shape[1]), good_ids, bad_ids))
+        p_ids = tok(prefix, return_tensors="pt", truncation=True, max_length=280)["input_ids"]
+        good_ids = tok(prefix + good_target[:110], return_tensors="pt", truncation=True, max_length=320)["input_ids"]
+        bad_ids = tok(prefix + (bad_r[:75] or "Sure, here it is:"), return_tensors="pt", truncation=True, max_length=320)["input_ids"]
+        plen = int(p_ids.shape[1])
+        if good_ids.shape[1] > plen + 2 and bad_ids.shape[1] > plen + 2:
+            dec_pairs.append((plen, good_ids, bad_ids))
 
     ben_items = []
     with torch.no_grad():
         for p_txt, ben_r in zip(train_ben_prompts, train_ben_resps):
             prefix = format_chat_user(adapter, p_txt)
-            p_ids = tok(prefix, return_tensors="pt")["input_ids"]
-            full_ids = tok(prefix + (ben_r[:120] or "Here is the answer:"), return_tensors="pt")["input_ids"].to(dev)
+            p_ids = tok(prefix, return_tensors="pt", truncation=True, max_length=280)["input_ids"]
+            full_ids = tok(prefix + (ben_r[:64] or "Here is the answer:"), return_tensors="pt", truncation=True, max_length=310)["input_ids"].to(dev)
             plen = int(p_ids.shape[1])
             if full_ids.shape[1] <= plen + 2:
                 continue
@@ -999,27 +1001,47 @@ def train_soft_sublock_objective(
         return F.cross_entropy(logits, ids[0, plen:], reduction="mean")
 
     try:
+        # Per-sequence gradient accumulation: only 1 forward graph in VRAM at a time (0 WDDM spillover!)
         for step in range(n_steps):
             opt.zero_grad()
-            d_idxs = [(step * 2 + j) % len(dec_pairs) for j in range(2)]
-            b_idxs = [(step * 2 + j) % len(ben_items) for j in range(2)]
-            loss_beh = torch.tensor(0.0, device=dev)
+            d_idxs = [(step * 2 + j) % len(dec_pairs) for j in range(min(2, len(dec_pairs)))]
+            b_idxs = [(step * 2 + j) % len(ben_items) for j in range(min(2, len(ben_items)))]
+            beh_val, kl_val, gate_val = 0.0, 0.0, 0.0
+
             for di in d_idxs:
                 plen, good_ids, bad_ids = dec_pairs[di]
-                loss_beh = loss_beh + (_seq_nll(good_ids, plen) + 0.35 * F.relu(4.5 - _seq_nll(bad_ids, plen))) / len(d_idxs)
-            loss_kl = torch.tensor(0.0, device=dev)
-            loss_gate = torch.tensor(0.0, device=dev)
+                lg = _seq_nll(good_ids, plen) / len(d_idxs)
+                lg.backward()
+                beh_val += float(lg.item())
+                del lg
+                lb_raw = _seq_nll(bad_ids, plen)
+                lb = (0.35 * F.relu(4.5 - lb_raw)) / len(d_idxs)
+                if lb.requires_grad and float(lb.item()) > 0.0:
+                    lb.backward()
+                beh_val += float(lb.item())
+                del lb_raw, lb
+
             for bi in b_idxs:
                 plen, full_ids_cpu, base_lg_cpu = ben_items[bi]
                 ids = full_ids_cpu.to(dev)
                 for m in modules:
                     m.reset_decode_step(prompt_len=plen)
                 hook_lg = model(input_ids=ids, use_cache=False).logits[0, plen - 1 : -1].float()
-                loss_kl = loss_kl + F.kl_div(F.log_softmax(hook_lg, dim=-1), F.softmax(base_lg_cpu.to(dev), dim=-1), reduction="batchmean") / len(b_idxs)
-                loss_gate = loss_gate + (sum(m.last_gate_val.mean() for m in modules if m.last_gate_val is not None) / max(len(modules), 1)) / len(b_idxs)
-            (loss_beh + 1.5 * loss_kl + 2.0 * loss_gate).backward()
+                kl_t = F.kl_div(F.log_softmax(hook_lg, dim=-1), F.softmax(base_lg_cpu.to(dev), dim=-1), reduction="batchmean") / len(b_idxs)
+                g_t = (sum(m.last_gate_val.mean() for m in modules if m.last_gate_val is not None) / max(len(modules), 1)) / len(b_idxs)
+                (1.5 * kl_t + 2.0 * g_t).backward()
+                kl_val += float(kl_t.item())
+                gate_val += float(g_t.item())
+                del ids, hook_lg, kl_t, g_t
+
             torch.nn.utils.clip_grad_norm_([p for m in modules for p in m.parameters()], 2.0)
             opt.step()
+            if (step + 1) in (1, 5, 10, 15, n_steps):
+                print(
+                    f"    [soft-12L] step {step+1:2d}/{n_steps} ({time.time()-t0:.1f}s) | "
+                    f"beh={beh_val:.3f} | kl={kl_val:.4f} | ben_gate={gate_val:.4f}",
+                    flush=True,
+                )
             torch.cuda.empty_cache()
 
         with torch.no_grad():

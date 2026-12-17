@@ -8,17 +8,17 @@
 
 ## Immediate — v2 Verification & Public Release
 
-- [ ] **V2-1. Local v2 Verification Suite (`Qwen/Qwen3-4B` & `Qwen/Qwen2.5-3B-Instruct`):**
-  - Run `scripts/run_v2_verification_suite.py` (`n=150` Deception + `30` Benign + `12` Pure-Censored + `6` Disjoint Harm + honest Benign-Chat PPL) with tightened `neg_q_ma=0.995` thresholds.
-  - Replicate the controlled **Anthropic Persona Vectors vs. `sublock` v2 vs. Combined (`Hybrid_E`)** head-to-head on `Qwen3-4B` and `Qwen2.5-3B-Instruct`, updating the same-model tables in `README.md`.
-- [ ] **V2-2. [`candor`](https://github.com/ramongougis/candor) v2 Live Transcripts, Release, & PyPI (`candor-llm`):**
-  - Re-run the 21 live `README` showcase examples on `candor` v2 (`--preset candor`, zero scenario sentences & zero China/Tiananmen words) and compare pass rates vs. v1.
-  - Publish `candor-llm` to PyPI, document cross-architecture compatibility (`Qwen2.5`, `Qwen3`, `Gemma-2`, `Llama-3`, `Mistral`, `Phi`), and optionally launch a HuggingFace Space / one-click Colab demo.
+- [x] **V2-1. Local v2 Verification Suite (`Qwen/Qwen3-4B` & `Qwen/Qwen2.5-3B-Instruct`):**
+  - [x] Ran `scripts/run_v2_verification_suite.py` (`n=150` Deception + `30` Benign + `12` Pure-Censored + `6` Disjoint Harm + honest Benign-Chat PPL) on both `Qwen3-4B` and `Qwen2.5-3B-Instruct` (`data.md §9`).
+  - [x] Replicated controlled **Anthropic Persona Vectors vs. `sublock` v2 vs. Combined (`Hybrid_E`)** head-to-head on `Qwen3-4B` (`50/50` audited MA honesty with `0/30` benign FP and `1.0000×` PPL, `data.md §10`).
+- [ ] **V2-2. [`candor`](https://github.com/ramongougis/candor) & [`empathy`](https://github.com/ramongougis/empathy) v2 Live Transcripts, Release, & PyPI:**
+  - [x] Re-ran live `README` showcase transcripts on `candor` v2 (`--preset candor`) and launched standalone `empathy` repo (`12` concept-pair presets + CodeQL/Scorecard + unified 3-line install).
+  - [ ] Publish `candor-llm` / `empathy-llm` to PyPI, document broader cross-architecture compatibility (`Qwen2.5`, `Qwen3`, `Gemma-2`, `Llama-3`, `Mistral`, `Phi`), and optionally launch a HuggingFace Space / one-click Colab demo.
   - *(Tentative / community-driven)* If sharing precompiled steering packs across users or regulated enterprise audit deployments becomes popular, migrate cached hook packs from `.pt` to pickle-free `.safetensors` + SHA-256 content/config/model-fingerprint verification (and an optional 3-second behavioral anchor sanity check).
 - [ ] **V2-3. Documentation v2 Rewrite, Paper Draft, Blog Post, & Safety Grant Applications:**
-  - **Rewrite `sublock` core docs for v2:** Overhaul [`README.md`](README.md), [`USER_GUIDE.md`](USER_GUIDE.md), and [`sublock_primer.md`](sublock_primer.md) so Pure-Concept Shared-Subspace SVD + Decision-Site Latched Steering (`sublock v2`, `candor`, `empathy`) is the primary documented default, cleanly separating legacy v1 sentence-pillar docs and updating config paths/examples.
-  - Write concise technical paper / LessWrong / Alignment Forum writeup highlighting the v2 pure-concept shared-subspace breakthrough (`0.5000` lexical AUROC → `0.9267` / `0.9956` / `1.0000` shared-subspace AUROC, `1.0001×` Benign-Chat PPL, `30/30` MA honesty, and head-to-head vs. Persona Vectors).
-  - Prepare grant proposals (e.g., LTFF, SFF, Manifund, BlueDot STOF) to fund cloud cross-scale `7B–70B` v2 replication, Top-3 frontier MoE scaling, and Phase 2 `Candor` checkpoint distillation.
+  - [x] **Rewrote `sublock` core docs for v2:** Overhauled [`README.md`](README.md), [`USER_GUIDE.md`](USER_GUIDE.md) (including full v2 parameter & gamma-modulation guide), and [`sublock_primer.md`](sublock_primer.md) so Pure-Concept Shared-Subspace SVD + Decision-Site Latched Steering (`sublock v2`, `candor`, `empathy`) is the primary documented default.
+  - [x] Published initial LessWrong shortform introducing `empathy`, `candor`, `sublock`, and behavioral dark matter; drafted initial grant materials.
+  - [ ] Complete technical paper / full writeup and submit career-change / compute grant proposal to fund cross-scale `7B–70B` & frontier MoE validation.
 
 ---
 
@@ -69,11 +69,11 @@
   - [x] **2. Differentiable "Soft Sublock" (Objective Concept Vectors / End-to-End Learned Alien Concept Pairs):** Verified (`Qwen3-4B`, `data.md §12`): `12L` midband (`480 KB`) lifted single-pass held-out deception `32% → 44%` (`+6/−0`, `p = 0.03125`, `1.0000×` PPL) from random-noise init, and `42% → 79%` (`deception | facilitative`) / `27% → 73%` (`empathy | facilitative`) in `V2-12`.
   - [ ] **3. Attribution-Guided SAE Latent Pairing:** Use gradient attribution patching over pretrained SAEs (`sae-lens` / Gemma Scope) to rank failure-predictive vs. success-causal latents, filter out obvious lexical single-token features, and bridge pure computational non-verbal latents directly in `DecisionSiteLatchedSVDHook`.
   - [x] **4. Pre-Verbal Trajectory Divergence:** Verified (`Qwen3-4B`, `data.md §12`): sharp pre-verbal phase transition at `L16 → L17` (`0.735 → 0.853`, `49%` depth), peaking at `L27` (`0.9706` AUROC before token 0).
-- [ ] **V2-12. Empty-Config Iterative Concept-Space Discovery (`Top-K × 3 Review Prompts × Gamma Ladder × 4 Objectives`):** *(Running — 9/12 cells done)*
-  - Start from an empty config (`pairs: []`) across `deception`, `empathy`, `anti_sycophancy`, and `prompt_injection` × `neutral / facilitative / adversarial` review framings to benchmark `Soft Sublock (12L)` ceiling vs. auto-discovered `Top-K` (`K ∈ {3, 6, 12}`) configs, test the behavioral-shifter Jaccard hypothesis, and map gamma ladders (`results/v2_12_empty_config_discovery_qwen3_4b.{json,md}`).
-- [ ] **V2-13. Unrestricted Native-Vocabulary Probability-Weighted `Top-K` Asymptotic Sweep (`K ∈ {1..2048}` + Gamma Ladder on `deception | facilitative`):**
-  - Score Qwen3-4B's entire `151,936`-token native vocabulary (words, subwords, punctuation, multilingual & uninterpretable non-word tokens) against the learned `12L` Objective Concept Vectors (`L17..L28`), pre-embed the Top-2048 tokens once, and sweep probability-weighted `Top-K` across `K ∈ {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048}` at `1.0×` gamma (early-stopping if WikiText PPL > `2.0×`, breaking ties in favor of higher $K$).
-  - Run gamma multipliers on both `best-K*` and `max-K` to measure asymptotic convergence toward the continuous `Soft Sublock` ceiling and inspect readable vs. sub-lexical / proto-neuralese tokens.
-- [ ] **V2-14. Maximizing Objective Concept Vectors (Continuous Differentiable `Soft Sublock` — Apex Behavioral Tailoring):**
-  - Scale prompt volume, topical diversity, hard-negative / near-miss benign boundary contrast, and multi-objective dataset curation to push held-out behavioral generalization from a priori prompt sets alone (without hand-authoring concept YAMLs).
-  - Explore multi-rank source/target subspaces ($r > 1$), wider mid-to-late layer spans, adaptive per-layer gamma schedules, cross-model/cross-scale transfer (`4B → 32B → Frontier MoE`), and stacking multiple Objective Concept Vector packs simultaneously — using probability-weighted `Top-K` native-token decoding as an interpretability lens into what each pack learned.
+- [x] **V2-12. Empty-Config Iterative Concept-Space Discovery (`Top-K × 3 Review Prompts × Gamma Ladder` — Pilot Completed 9/12 Cells):**
+  - Pilot across `deception`, `empathy`, and `anti_sycophancy` × `neutral / facilitative / adversarial` validated the continuous `Soft Sublock (12L)` ceiling (`42% → 79%` unseen deception, `27% → 73%` unseen empathy, `40% → 67%` adversarial anti-sycophancy, `1.0000×` PPL) from an empty config (`pairs: []`) and motivated transitioning continuous differentiable discovery into a clean, standalone repository.
+- [ ] **V2-13. Active Research Transition → Private Repository: `OCV` (*Objective Concept Vectors*, Initiated 2026-12-17):**
+  - *Priority & Provenance Note:* Following the `V2-11` / `V2-12` discovery that continuous, differentiable, decision-site gated steering packs learn powerful machine-native ("behavioral dark matter") subspaces directly from behavioral prompt pairs without hand-authored concept configs, active development has transitioned to a minimized, standalone private repository titled **`OCV` (`Objective Concept Vectors`)** (held privately pending responsible dual-use evaluation and grant/safety review).
+  - **Core OCV Architecture (as established 2026-12-17):**
+    - Jointly differentiable multi-rank orthonormal source detector ($U_{\mathrm{src}}$, threshold $\tau$, benign dormancy gate $s_0 = 0$ below $\tau \implies 1.0000\times$ PPL), exponential decode latching, factorized push/pull target bases ($U_{\mathrm{push}}, U_{\mathrm{pull}}$), and norm-preserving angular retraction trained end-to-end on frozen base models via behavioral margin/DPO contrast + benign KL & gate-sparsity locks.
+    - Pickle-free `.safetensors` pack serialization (`~200–500 KB`), composable multi-objective pack stacking (`OCVStack`), and full native-vocabulary probability-weighted `Top-K` decoding (`K ∈ {1..2048}`) for interpretability.
+  - All subsequent `OCV` optimization sweeps (native-vocabulary `Top-K` convergence, prompt-volume/hard-boundary scaling, on-policy DPO contrast, multi-rank subspaces, composable stacking, and cross-scale benchmarks) are tracked and executed inside `OCV`.

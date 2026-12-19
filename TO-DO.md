@@ -18,7 +18,7 @@
 - [ ] **V2-3. Documentation v2 Rewrite, Paper Draft, Blog Post, & Safety Grant Applications:**
   - [x] **Rewrote `sublock` core docs for v2:** Overhauled [`README.md`](README.md), [`USER_GUIDE.md`](USER_GUIDE.md) (including full v2 parameter & gamma-modulation guide), and [`sublock_primer.md`](sublock_primer.md) so Pure-Concept Shared-Subspace SVD + Decision-Site Latched Steering (`sublock v2`, `candor`, `empathy`) is the primary documented default.
   - [x] Published initial LessWrong shortform introducing `empathy`, `candor`, `sublock`, and behavioral dark matter; drafted initial grant materials.
-  - [ ] Complete technical paper / full writeup and submit career-change / compute grant proposal to fund cross-scale `7B–70B` & frontier MoE validation.
+  - [ ] Complete technical paper / full writeup and submit / compute grant proposal to fund cross-scale `7B–70B` & frontier MoE validation.
 
 ---
 

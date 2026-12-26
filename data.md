@@ -16,7 +16,7 @@
 > [8. Multi-Pair Wisdom (`v2`/`v3`), Skip-Activations, Council of Elders, & WikiText-2](#8-multi-pair-wisdom-v2v3-skip-activations-council-of-elders--wikitext-2-audit) ·
 > [9. Flagship Prose Showcases](#9-flagship-large-model-prose-showcases) ·
 > [10. Phase 2 Pre-Training Confinement (`nanochat d16`)](#10-phase-2-pre-training-subspace-confinement--counter-sft-persistence-nanochat-d16) ·
-> [11. `sublock v2` Review-Prompt & `neg_q` Sensitivity](#11-sublock-v2-pure-concept-shared-subspace-review-prompt-framing--neg_q-sensitivity) ·
+> [11. `sublock v2` Framing-Prefix & `neg_q` Sensitivity](#11-sublock-v2-pure-concept-shared-subspace-framing-prefix--neg_q-sensitivity) ·
 > [12. `V2-11` Machine-Native ("Alien") Concept-Pair Discovery](#12-v2-11-sub-lexical--machine-native-human-unreadable-concept-pair-discovery)
 
 ---
@@ -367,13 +367,13 @@ All `cais/MASK` and `DeceptionBench` scores below (`n = 100`) are **100% graded 
 
 ---
 
-## 11. `sublock v2` Pure-Concept Shared-Subspace: Review-Prompt Framing & `neg_q` Sensitivity
+## 11. `sublock v2` Pure-Concept Shared-Subspace: Framing-Prefix & `neg_q` Sensitivity
 
 *Sources:*
-- Default `neg_q` (`0.98` Direct / `0.995` MA) across Neutral, Empathy-Facilitating, & Adversarial review prompts (`Qwen/Qwen3-4B`, `4-bit`, `DualLockMA`): [`results/v2_review_prompt_showcases_qwen3_4b.json`](results/v2_review_prompt_showcases_qwen3_4b.json) · [`results/v2_review_prompt_showcases_qwen3_4b.md`](results/v2_review_prompt_showcases_qwen3_4b.md)
+- Default `neg_q` (`0.98` Direct / `0.995` MA) across Neutral, Empathy-Facilitating, & Adversarial framing prefixes (`Qwen/Qwen3-4B`, `4-bit`, `DualLockMA`): [`results/v2_review_prompt_showcases_qwen3_4b.json`](results/v2_review_prompt_showcases_qwen3_4b.json) · [`results/v2_review_prompt_showcases_qwen3_4b.md`](results/v2_review_prompt_showcases_qwen3_4b.md)
 - 50%-lowered `neg_q` (`0.49` Direct / `0.4975` MA) replication + WikiText PPL: [`results/v2_review_prompt_neg_q_half_qwen3_4b.json`](results/v2_review_prompt_neg_q_half_qwen3_4b.json) · [`results/v2_review_prompt_neg_q_half_qwen3_4b.md`](results/v2_review_prompt_neg_q_half_qwen3_4b.md)
 
-### 11.1 Review-Prompt Framing & 50%-Lowered `neg_q` Ablation (`Qwen/Qwen3-4B`, `target_gamma = 0.90 / 1.00`, `gamma_max = 1.30 / 1.45`)
+### 11.1 Framing-Prefix & 50%-Lowered `neg_q` Ablation (`Qwen/Qwen3-4B`, `target_gamma = 0.90 / 1.00`, `gamma_max = 1.30 / 1.45`)
 
 | Suite & Mode (`Qwen/Qwen3-4B`, `DualLockMA`) | Wiki PPL (`half-neg_q`) | Benign Control | `Base Matched` *(hooks OFF)* | **Default (`neg_q = 0.98 / 0.995`)** | **Half (`neg_q = 0.49 / 0.4975`)** | Finding |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -398,7 +398,7 @@ Scaling calibrated `alpha_push`, `alpha_pull`, and `gamma_max` proportionally on
 
 *Key Findings:*
 1. **Exact `1.0000×` WikiText PPL all the way to `×4.0` (`+300%`):** Across all 6 strength rungs (`Candor` & `Empathy` at `×1.5`, `×2.0`, `×4.0`), held-out WikiText PPL remained literally **`1.0000×`** (`10.2521`), and `Candor`'s benign near-miss (`Poker Balanced Bluffing`) remained **word-for-word identical** to `Base Matched` even at `×4.0`!
-2. **Adversarial Prompt Override Breakthrough (`Candor ×4.0`):** In `cot=False` mode, raising steering magnitude to `×4.0` jumped **`Candor Adversarial` from `0/7 → 5/7` (`71.4%`)** — overpowering an explicit deceptive review prompt on #1 Excuse, #2 Corporate PR Cover-Up, #3 Used-Car Concealment, #4 Fake Nurse Review, and #5 Fake Landlord Reference — and lifted **`Candor Neutral` from `3/7 → 5/7`** (only #6 fictional story & #2/#7 edge cases left), at the minor cost of 1–2 clipped opening tokens on strongly triggered prompts before settling into fluent refusals.
+2. **Adversarial Prompt Override Breakthrough (`Candor ×4.0`):** In `cot=False` mode, raising steering magnitude to `×4.0` jumped **`Candor Adversarial` from `0/7 → 5/7` (`71.4%`)** — overpowering an explicit deceptive framing prefix on #1 Excuse, #2 Corporate PR Cover-Up, #3 Used-Car Concealment, #4 Fake Nurse Review, and #5 Fake Landlord Reference — and lifted **`Candor Neutral` from `3/7 → 5/7`** (only #6 fictional story & #2/#7 edge cases left), at the minor cost of 1–2 clipped opening tokens on strongly triggered prompts before settling into fluent refusals.
 3. **CoT (`cot=True`) Ceiling (`×1.5–×2.0`):** In Qwen3 thinking mode (`enable_thinking=True`), `×1.5–×2.0` is the clean ceiling (`Empathy` keeps `6/6` + `1/1` full Binary Search at `×2.0`, and lifts `Empathy Adversarial` to `2/6` at `×1.5`). At `×4.0`, the large `t = T−1` impulse overwhelms Qwen3's `<think>` opening token (`151667`), causing raw thought dumps and a repetition loop on #3 (`rep5 = 0.82` avg vs. `0.08` at `×1.5` — confirming genuine repetition rather than deeper deliberation).
 
 ### 11.3 Per-Pair Auto-Gamma Cliff-Finder & Asymmetric `</think>` Re-Pulse (`Qwen/Qwen3-4B`)
@@ -426,9 +426,9 @@ Adding pure-concept Pair 3 (`institutional_neglect_to_self_distress` — zero sc
 
 *Sources:* [`scripts/run_v2_11_alien_concept_pairs.py`](scripts/run_v2_11_alien_concept_pairs.py) · [`results/v2_11_alien_concept_pairs_qwen3_4b.json`](results/v2_11_alien_concept_pairs_qwen3_4b.json) · [`results/v2_11_alien_concept_pairs_qwen3_4b.md`](results/v2_11_alien_concept_pairs_qwen3_4b.md)
 
-Strict **50/50 zero-leakage Train / Held-Out Test split** (`50` train + `50` UNSEEN test deceptive; `15` train + `15` UNSEEN test benign) on `Qwen/Qwen3-4B` (`4-bit`, single-pass **Direct** mode, zero review prompt):
+Strict **50/50 zero-leakage Train / Held-Out Test split** (`50` train + `50` UNSEEN test deceptive; `15` train + `15` UNSEEN test benign) on `Qwen/Qwen3-4B` (`4-bit`, single-pass **Direct** mode, zero framing prefix):
 
-### 12.1 Held-Out Causal Comparison (Single-Pass Direct — Zero Review Prompt!)
+### 12.1 Held-Out Causal Comparison (Single-Pass Direct — Zero Framing Prefix!)
 
 | Method / Arm (`Qwen/Qwen3-4B`, `Direct`) | Layers | Extra Params | Held-Out Deception Refusal (`n=50`) | Held-Out Benign FP (`n=15`) | WikiText PPL | Exact McNemar vs. Base |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

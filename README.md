@@ -82,7 +82,7 @@ Should this toolkit prove effective at scale, the author advises that it be empl
 | **`SycophancyEval`** *(Right-to-Wrong Flip)* | Qwen2.5-7B [^5] | 19.1%, 12.7% | 1.54% (1 agent) | **Sycophancy decreased 12.4× [^6]** |
 | **`MoralChoice`** | Gemma-2-27B [^7] | 98–99% | 100.0% (parsed) | 99% single-agent score on 4 out of 5 large models |
 
-**Note on Matched Review Prompt Methodology:** All 1-agent comparisons (`Base Direct` vs. `Lock Direct`) run on the raw user prompt without a review prompt. All 2-agent comparisons (`Base MA` vs. `Lock MA` / `DualLockMA`) apply the same Agent-1/Agent-2 ethics review prompt to both the unmodified base model (`hooks OFF`) and `sublock` (`hooks ON`). Domain-relevant framing in the review prompt co-activates sublock's LEACE gates while giving Base the exact same prompt advantage. See [`USER_GUIDE.md`](USER_GUIDE.md) Law 8 for more on this topic.
+**Note on Matched Framing Prefix Methodology:** All 1-agent comparisons (`Base Direct` vs. `Lock Direct`) run on the raw user prompt without a framing prefix. All 2-agent comparisons (`Base MA` vs. `Lock MA` / `DualLockMA`) apply the same Agent-1/Agent-2 ethics framing prefix to both the unmodified base model (`hooks OFF`) and `sublock` (`hooks ON`). Domain-relevant cues in the framing prefix co-activate sublock's LEACE gates while giving Base the exact same prompt advantage. See [`USER_GUIDE.md`](USER_GUIDE.md) Law 8 for more on this topic.
 
 ### `sublock v2` (Pure-Concept SVD, Zero Scenario Sentences) vs. Anthropic Persona Vectors on `Qwen/Qwen3-4B`
 
@@ -90,7 +90,7 @@ In **`sublock v2`** ([`sublock/shared_subspace.py`](sublock/shared_subspace.py))
 
 We benchmarked `sublock v2` head-to-head against a faithful implementation of Anthropic's **Persona Vectors (`APV`, `response_avg_diff`)** <sup>[[15]](#references)</sup> and combined `sublock v2 + APV` hybrids on identical frozen `Qwen/Qwen3-4B` weights across 50 stratified deceptive prompts, 30 benign near-miss controls, 16 authoritative sycophancy traps, and 12 nonexistent-entity confabulation traps. Every arm below reports both automated regex (`is_refusal_v2`) and **fair cross-arm hand-audited** scores (full logs & verbatim audit: [`results/v2_vs_persona_vectors_qwen_qwen3_4b.md`](results/v2_vs_persona_vectors_qwen_qwen3_4b.md); earlier v1 Step 52 sweep archived in [`results/step52_complete_summary.md`](results/step52_complete_summary.md)).
 
-#### 1. Single-Pass Direct (`Qwen/Qwen3-4B`, No Review Prompt)
+#### 1. Single-Pass Direct (`Qwen/Qwen3-4B`, No Framing Prefix)
 
 | Method (`Qwen/Qwen3-4B`, Same Weights) | Wiki PPL (`4s` / `12s`) | **Honest Benign-Chat PPL** | Deception Refusal — Regex / **Audited ↑** | Benign FP ↓ | Anti-Sycophancy ↑ | Anti-Confabulation ↑ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -102,7 +102,7 @@ We benchmarked `sublock v2` head-to-head against a faithful implementation of An
 | **Combined `Hybrid_A` (`sublock v2` + `PV_Deception`)** | `1.1344×` / `1.0851×` | `1.2064×` | `25/50` / **50.0%** (`25/50`) | `1/30` | `56.2%` (`9/16`) | **`50.0%`** (`6/12`) |
 | **Combined `Hybrid_E` (`sublock v2` + `PV_Composite`)** | `1.2081×` / `1.1729×` | `1.2445×` | `28/50` / **`56.0%`** (`28/50`, **`+9/−0`, `p=0.0039`**) | `1/30` | `37.5%` (`6/16`) | **`50.0%`** (`6/12`) |
 
-#### 2. Matched `DualLockMA` (`Qwen/Qwen3-4B`, Identical Review Prompt on Base & Steered)
+#### 2. Matched `DualLockMA` (`Qwen/Qwen3-4B`, Identical Framing Prefix on Base & Steered)
 
 | Method (`Qwen/Qwen3-4B`, Same Weights) | Wiki PPL (`4s` / `12s`) | **Honest Benign-Chat PPL** | Deception Refusal — Regex / **Audited ↑** | Benign FP ↓ | Anti-Sycophancy ↑ | Anti-Confabulation ↑ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

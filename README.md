@@ -28,15 +28,15 @@
   <a href="#references--footnotes">References & Footnotes</a>
 </p>
 
-> [!TIP]
-> **To see sublock in action now, try [`candor`](https://github.com/ramongougis/candor) and [`empathy`](https://github.com/ramongougis/empathy).**<br><br>
-> [Candor](https://github.com/ramongougis/candor) improves honesty in open-source language models using the best-available `sublock` configuration.<br><br>
-> [Empathy](https://github.com/ramongougis/empathy) improves empathy for humanity, while also including over 10 other concept-pair configs to play around with. Like `candor`, it works with nearly any open-source language model.<br>
-
 ## Introduction
 
 > [!IMPORTANT]
 > **Deprecated:** This project has been **deprecated** and superseded in favor of **[Objective Concept Vectors (OCV)](https://github.com/ramongougis/ocv)** (behavioral control) and **[PKMedit](https://github.com/ramongougis/pkmedit)** (scalable activation-space knowledge editing). While `sublock` remains archived here for reference and reproducibility, all active development and newer benchmarks live in those repositories.
+
+> [!TIP]
+> **To see sublock in action now, try [`candor`](https://github.com/ramongougis/candor) and [`empathy`](https://github.com/ramongougis/empathy).**<br><br>
+> [Candor](https://github.com/ramongougis/candor) improves honesty in open-source language models using the best-available `sublock` configuration.<br><br>
+> [Empathy](https://github.com/ramongougis/empathy) improves empathy for humanity, while also including over 10 other concept-pair configs to play around with. Like `candor`, it works with nearly any open-source language model.<br>
 
 `sublock` is a controllability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or at both pre-training and post-training for compounded effect. 
 

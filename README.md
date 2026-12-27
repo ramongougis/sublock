@@ -35,7 +35,8 @@
 
 ## Introduction
 
-> NOTE:  This project has been superceded by [`Objective Concept Vectors`](https://github.com/ramongougis/ocv), which will be released publicly soon.
+> [!IMPORTANT]
+> **Deprecated:** This project has been **deprecated** and superseded in favor of **[Objective Concept Vectors (OCV)](https://github.com/ramongougis/ocv)** (behavioral control) and **[PKMedit](https://github.com/ramongougis/pkmedit)** (scalable activation-space knowledge editing). While `sublock` remains archived here for reference and reproducibility, all active development and newer benchmarks live in those repositories.
 
 `sublock` is a controllability toolkit for guiding behavior and editing information in language models. It can either operate at inference time with zero weight changes on most open-source LMs, during pre-training and fine-tuning as demonstrated with `karpathy/nanochat`, or at both pre-training and post-training for compounded effect. 
 
